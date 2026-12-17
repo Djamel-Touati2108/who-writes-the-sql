@@ -1,0 +1,812 @@
+You have read this text with one tool call. Work only from this text. Use exactly one more tool call: the Write call described at the end. No other reads, searches or commands. (This is checked: a session with any other tool use is discarded.)
+
+You answer business questions about the Postgres database of Northbank Lending, a lender. Today is 2026-12-13; the data runs to 2026-09-30.
+
+Answer each question with one Postgres SELECT statement, or refuse if the database cannot answer it. Read the notes first: they hold the business rules.
+
+## Database schema
+
+CREATE TABLE officers (
+  officer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  branch_city text NOT NULL
+);
+CREATE TABLE customers (
+  customer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  email text NOT NULL,
+  segment text NOT NULL,
+  province_code text NOT NULL,
+  created_at date NOT NULL
+);
+CREATE TABLE addresses (
+  address_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  city text NOT NULL,
+  province_code text NOT NULL,
+  valid_from date NOT NULL,
+  valid_to date
+);
+CREATE TABLE loans (
+  loan_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  officer_id integer NOT NULL REFERENCES officers,
+  product_code text NOT NULL,
+  principal bigint NOT NULL,
+  annual_rate_bps integer NOT NULL,
+  term_months integer NOT NULL,
+  orig_date date NOT NULL,
+  status text NOT NULL,
+  closed_date date,
+  charged_off_amount bigint
+);
+CREATE TABLE loan_collateral (
+  collateral_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  collateral_type text NOT NULL,
+  appraised_value bigint NOT NULL
+);
+CREATE TABLE loan_balance_snapshots (
+  snapshot_date date NOT NULL,
+  loan_id integer NOT NULL REFERENCES loans,
+  balance bigint NOT NULL,
+  days_past_due integer NOT NULL,
+  PRIMARY KEY (snapshot_date, loan_id)
+);
+CREATE TABLE payments (
+  payment_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  due_date date NOT NULL,
+  paid_date date,
+  amount bigint NOT NULL,
+  status text NOT NULL
+);
+CREATE TABLE support_calls (
+  call_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  call_ts timestamp NOT NULL,
+  reason_code text NOT NULL
+);
+
+## Notes
+
+----- notes/active-customers.md -----
+---
+type: metric
+title: Active customers (as of a date)
+description: Number of distinct customers holding at least one active loan on one snapshot date.
+---
+
+# Active customers (as of a date)
+
+## What it means
+
+How many customers had at least one open loan with money owed at a given month-end.
+
+## Definition
+
+Count the distinct customers who have at least one loan active on that snapshot date. A loan is active on the date if its row in loan_balance_snapshots for that date has a balance greater than 0. Go from each active snapshot row to its loan, take the loan's customer_id, and count each customer once.
+
+## Date it is filtered on
+
+snapshot_date, set to exactly one date.
+
+## Unit
+
+A count of customers.
+
+## Rules from conventions that apply
+
+- Test accounts: test-account customers are never counted.
+- Snapshots and active: activity comes only from the snapshot row on that date, with a balance greater than 0.
+- Joins that repeat rows: a customer with several active loans shows up on several rows. Count distinct customers.
+- Region: by the province of the customer's current address (valid_to empty), not customers.province_code.
+- Data coverage: the latest snapshot is 2026-09-30.
+
+## Traps
+
+- Counting loans instead of distinct customers. That gives active loans, a different metric.
+- Counting everyone in the customers table, or everyone who has ever had a loan. A customer is active only through an active loan on that date.
+- Breakdowns by product do not add up to the total. A customer with an active mortgage and an active auto loan is one active customer overall, but counts once under Mortgage and once under Auto loan. Breakdowns by region do add up, as long as each customer has exactly one current address.
+- Joining customers to all their addresses, which repeats a customer once per address. Counting distinct customers hides that repetition in the total, but a region breakdown would then put the customer in old regions too.
+- Using customers.created_at or customers.province_code. Neither has a part in this metric.
+- Forgetting the test-account exclusion.
+
+## What the manual does not define
+
+Which snapshot to use for a date that is not a month-end. Any count of active customers over a period. What to do with a customer who has no current address, or more than one, in a regional breakdown.
+
+
+----- notes/active-loans.md -----
+---
+type: metric
+title: Active loans (as of a date)
+description: Number of loans with a positive balance on one snapshot date.
+---
+
+# Active loans (as of a date)
+
+## What it means
+
+How many loans were still open with money owed on them at a given month-end.
+
+## Definition
+
+Count the loans that are active on that snapshot date. A loan is active on a snapshot date if it has a row in loan_balance_snapshots for that date with a balance greater than 0. There is one row per loan per date, so each active loan is counted once.
+
+## Date it is filtered on
+
+snapshot_date, set to exactly one date.
+
+## Unit
+
+A count of loans.
+
+## Rules from conventions that apply
+
+- Test accounts: leave out loans that belong to a test-account customer, traced from the snapshot row to its loan and from the loan to its customer.
+- Snapshots and active: activity comes only from the snapshot row on that date. A balance of exactly 0 is not active. A loan with no row on that date is not active.
+- Region: by the customer's current address (valid_to empty), not customers.province_code.
+- Products: by the loan's product_code, reported with product names.
+- Data coverage: the latest snapshot is 2026-09-30.
+
+## Traps
+
+- Deciding activity from loans.status or from an empty closed_date. The manual defines active only through the snapshot balance.
+- Counting rows across several snapshot dates, which counts a loan once per month. "Loans active during Q3" is not defined by the manual. Only "active on a snapshot date" is.
+- Counting every row on the date, including zero-balance rows.
+- Counting loans after joining to loan_collateral or payments, which repeats each loan.
+- Counting loans that originated in a period ("new loans") when the question is about active loans, or the other way round.
+- Forgetting the test-account exclusion.
+
+## What the manual does not define
+
+Which snapshot to use for a date that is not a month-end. How to measure active loans over a period rather than on a date.
+
+
+----- notes/charge-offs.md -----
+---
+type: metric
+title: Charge-offs (for a period)
+description: Total charged-off amount on loans closed as charged off in a period, in dollars.
+---
+
+# Charge-offs (for a period)
+
+## What it means
+
+How much we wrote off as lost on loans that were closed as charged off in a period.
+
+## Definition
+
+Take the loans whose status is charged_off and whose closed_date falls in the period. Add up their charged_off_amount and divide by 100 to get dollars.
+
+## Date it is filtered on
+
+closed_date on loans. Not orig_date and not a snapshot date.
+
+## Unit
+
+Dollars (charged_off_amount is stored in cents, divide by 100).
+
+## Rules from conventions that apply
+
+- Money: charged_off_amount is in cents.
+- Test accounts: leave out loans whose customer is a test account.
+- Dates and periods: calendar by default, fiscal only when the question says so. The fiscal year starts on 1 November. Data runs to 30 September 2026.
+- Region: the customer's current address (valid_to empty), not customers.province_code.
+- Products: by product_code, reported with product names.
+- Joins that repeat rows: sum from loans alone.
+
+## Traps
+
+- Filtering on orig_date. That gives charge-offs among loans made in the period, which is a different question.
+- Leaving out the status condition and summing charged_off_amount for any loan closed in the period.
+- Using snapshot balances (for example the last balance before closing) instead of charged_off_amount.
+- Joining to loan_collateral or payments, which repeats each loan's charged-off amount.
+- Netting off recoveries or collateral value. The manual defines no recoveries and no net charge-off.
+- Forgetting the test-account exclusion.
+
+## What the manual does not define
+
+What to do with a charged_off loan whose charged_off_amount or closed_date is empty. Recoveries after charge-off and net charge-offs. A charge-off rate (for instance against outstanding balance). The other loan status values.
+
+
+----- notes/collections.md -----
+---
+type: metric
+title: Collections (for a period)
+description: Total of posted payments paid in a period, in dollars; reversed and unpaid payments never count.
+---
+
+# Collections (for a period)
+
+## What it means
+
+How much money customers actually paid us in a period.
+
+## Definition
+
+Take the rows in payments whose status is posted and whose paid_date falls in the period. Add up their amount and divide by 100 to get dollars.
+
+- Reversed payments bounced. They are never collections, even when they have a paid_date in the period.
+- Payments with no paid_date are unpaid and are never collections.
+- The manual names no other status that counts. Only posted payments are included.
+
+## Date it is filtered on
+
+paid_date on payments. Not due_date.
+
+## Unit
+
+Dollars (amount is stored in cents, divide by 100).
+
+## Rules from conventions that apply
+
+- Money: amount is in cents.
+- Test accounts: leave out payments on loans whose customer is a test account. Payments carry no customer, so trace them through loan_id to the loan and then to its customer.
+- Dates and periods: calendar by default, fiscal only when the question says so. The fiscal year starts on 1 November. Data runs to 30 September 2026, so later periods are incomplete.
+- Region: by the current address (valid_to empty) of the loan's customer.
+- Products: by the loan's product_code, reported with product names.
+- Payments: one row per scheduled installment. paid_date is empty when unpaid.
+
+## Traps
+
+- Filtering on due_date. That answers "what was due", which is a different question, and the manual does not define it.
+- Counting reversed payments, or any status other than posted.
+- Counting rows with no paid_date.
+- Joining to loan_collateral or loan_balance_snapshots, which repeats each payment.
+- Treating collections as the drop in snapshot balances. The manual defines collections from payments only.
+- Forgetting the test-account exclusion, which is easy to miss because payments carry no customer column.
+
+## What the manual does not define
+
+Payment status values other than posted and reversed. Whether amount on unpaid rows is the scheduled amount. Splitting a payment into principal and interest. Missed, late or on-time payment rates. Collections as a share of amounts due.
+
+
+----- notes/conventions.md -----
+---
+type: conventions
+title: Conventions that apply to every number
+description: Money, test accounts, dates and fiscal periods, region, products, balance snapshots and "active", joins that repeat rows, payments, other tables, and what we do not hold.
+---
+
+# Conventions that apply to every number
+
+Every business number we report must follow these rules. The metric notes point back here and never relax any of them. They all come from the business manual. Where the manual leaves a gap, the gap is called out so you can tell the person asking rather than fill it in yourself.
+
+## Money
+
+Every money column in the database holds cents, stored as a whole number. Every money figure we report is in dollars, so divide by 100. Going by their names and the manual's metric definitions, the money columns are principal and charged_off_amount on loans, balance on loan_balance_snapshots, amount on payments, and appraised_value on loan_collateral.
+
+Some numeric columns are not money and must not be divided by 100 as if they were cents:
+
+- annual_rate_bps on loans is an interest rate in basis points. 100 basis points make 1%, so 650 basis points is 6.5%. Converting it to a percentage also means dividing by 100, but the reason is different. See the weighted average rate note.
+- term_months is a count of months.
+- days_past_due on loan_balance_snapshots is a count of days.
+
+The manual does not say how to round dollar amounts or percentages, or how many decimals to show.
+
+## Test accounts
+
+A test account is any customer whose email ends in `@test.northbank.ca`. Test accounts are excluded from every business number, along with everything that belongs to them: their loans, their payments, their balance snapshot rows and their support calls. The exclusion applies to totals, counts, numerators and denominators alike. A rate or average that includes test loans on either side is wrong.
+
+Only customers and their own rows carry the email, so every other table has to be traced back to its customer before you can tell whether a row is a test row:
+
+- loans link straight to customers through customer_id.
+- loan_balance_snapshots, payments and loan_collateral link to loans through loan_id, and through the loan to its customer.
+- support_calls and addresses link straight to customers through customer_id.
+
+The usual mistake is to remember the exclusion on queries that start from customers or loans and forget it on queries that start from snapshots or payments, which carry no customer column.
+
+The manual does not say whether the email match ignores upper and lower case, or how to treat addresses that only look similar (another subdomain, say). It only says the email "ends in" that text.
+
+## Dates and periods
+
+**Data coverage.** The data runs to 30 September 2026. The latest balance snapshot is dated 2026-09-30. There is nothing after that date, so any period running past it is incomplete:
+
+- FY2026 runs to 2026-10-31, so it is missing October 2026. Fiscal Q4 of FY2026 (August to October 2026) has only August and September.
+- Calendar 2026 has data only up to the end of September. Calendar Q3 2026 (July to September) is complete. Calendar Q4 2026 has no data.
+
+When a question touches an incomplete period, say so with the answer. The manual does not say how far back the data goes. It also does not say what date relative phrases such as "last quarter" or "this year" should be measured from: the end of the data or the day the question is asked.
+
+**Fiscal year.** Our fiscal year starts on 1 November and takes its name from the calendar year in which it ends. FY2026 runs from 2025-11-01 to 2026-10-31. FY2025 runs from 2024-11-01 to 2025-10-31. The fiscal quarters are:
+
+- Q1: November, December, January. For FY2026 that is 2025-11-01 to 2026-01-31.
+- Q2: February, March, April. For FY2026, 2026-02-01 to 2026-04-30.
+- Q3: May, June, July. For FY2026, 2026-05-01 to 2026-07-31.
+- Q4: August, September, October. For FY2026, 2026-08-01 to 2026-10-31.
+
+Note that fiscal Q1 of FY2026 starts in calendar 2025.
+
+**Calendar is the default.** "Quarter" or "year" without the word "fiscal" means the calendar quarter or year. "Q3 2026" is July to September 2026. "Fiscal Q3 2026" is May to July 2026.
+
+**Boundaries.** The manual gives fiscal years as a first day and a last day, both of which belong to the year. It says nothing else about boundaries. It does not mention fiscal months or weeks, and it does not say which time zone support_calls.call_ts (the only timestamp column) is recorded in.
+
+**Which date to filter on.** Each metric is tied to one date column, and using a different one gives a different, wrong answer:
+
+- Balance, active loans, active customers and the two delinquency metrics use snapshot_date on loan_balance_snapshots.
+- New loans, new loan volume and the weighted average rate use orig_date on loans.
+- Collections use paid_date on payments, not due_date.
+- Charge-offs use closed_date on loans.
+- customers.created_at is the onboarding date. No metric in the manual uses it.
+
+## Region
+
+A customer's region is the province of their **current** address: the province_code on their row in addresses whose valid_to is empty (null). The addresses table keeps history, with valid_from and valid_to marking when each address applied.
+
+customers.province_code is the province at onboarding. It is kept for history and is **not** the region, even though the column name makes it look like the obvious choice.
+
+A loan's region is its customer's region. Payments, snapshot rows and collateral take their region from their loan, so in the end from the customer's current address.
+
+Things to keep in mind:
+
+- The manual defines region only as the current address. It gives no "region at the time", so a breakdown of a past period (FY2025 originations by region, for example) still uses each customer's address today. The manual does not offer a historical region.
+- addresses.city is not the region. officers.branch_city is not the region either: it is where the officer's branch is, and the manual does not map branch cities to provinces.
+- Joining customers to all of their addresses, rather than only the current one, repeats each customer once for every address they have ever had.
+- The manual does not say what to do with a customer who has no current address row, or more than one. It does not list the province codes or their names.
+
+## Products
+
+Each loan carries a product_code. The four products are:
+
+| Code | Product name |
+| --- | --- |
+| MTG | Mortgage |
+| AUTO | Auto loan |
+| PERS | Personal loan |
+| SBL | Small-business loan |
+
+Use the product names when reporting. The manual does not say what to do with a product code outside these four, and it does not group products further (for instance into secured and unsecured).
+
+## Balance snapshots and what "active" means
+
+loan_balance_snapshots holds one row per loan per month-end, with the balance and days_past_due on that day. It is a snapshot table: a balance on 2026-09-30 is the state of the loan on that day, not an amount that flowed during September.
+
+**Never add balances across snapshot dates.** Adding March's balance to April's counts the same money twice. A balance "as of" a date uses only the snapshot rows for that date.
+
+A loan is **active on a snapshot date** if it has a row on that date with a balance greater than 0. Activity comes from the snapshot alone:
+
+- It does not come from loans.status or loans.closed_date. Do not use those to decide whether a loan is active.
+- A loan with no row on a date is not active on that date.
+- A loan with a row on a date and a zero balance is not active on that date.
+
+What the manual does not say:
+
+- Which snapshot to use when someone asks "as of" a date that is not a month-end (for example 15 August 2026). Snapshot rows exist only for month-ends.
+- Which snapshot stands for a period when an as-of metric is asked for a period, such as "outstanding balance in Q2" or "average balance over the year". The manual defines no average balance.
+- Whether balances can be negative, or how to treat one if it appears.
+- The earliest snapshot date.
+
+## Joins that repeat rows
+
+Several tables have many rows for each row of the table they hang from. Joining them without care repeats the parent row, so sums inflate and counts go up.
+
+- **Loans and loan_collateral.** A loan has zero or more collateral items. Joining loans to collateral repeats the loan once per item, so principal or balance summed after that join is overcounted for any loan with two or more items. Loans with no collateral disappear altogether if only matching rows are kept. The manual defines no collateral metric. It does not define how to total appraised values or describe the collateral_type values.
+- **Customers and addresses.** One row per address, past and present. Keep only the current address (valid_to empty) to get one row per customer.
+- **Loans and loan_balance_snapshots.** One row per loan per month-end. Restrict to a single snapshot date before summing balances or counting loans.
+- **Loans and payments.** One row per scheduled installment, so many per loan. Any loan-level figure (principal, rate, charged-off amount) summed after joining to payments is overcounted.
+- **Customers and loans.** A customer can hold several loans. Counting customers from loan or snapshot rows needs a count of distinct customers.
+- **Customers and support_calls.** Many calls per customer.
+
+Two of these joins in one query multiply each other. Loans joined to collateral and to payments repeat each loan items times installments.
+
+## Payments
+
+payments holds one row per scheduled installment. due_date is when the installment was due. paid_date is when it was paid, and is empty (null) if it has not been paid. A payment with no paid_date is unpaid.
+
+The manual names two status values. A payment with status posted counts toward collections. A reversed payment bounced and is never a collection, whatever its dates are. The manual does not list any other status values or say what they would mean.
+
+The manual does not define:
+
+- whether amount on an unpaid row is the amount scheduled;
+- missed, late or on-time payments, or any rate built on them. Delinquency in the manual comes from days_past_due on the snapshots, not from comparing due_date with paid_date;
+- amounts scheduled or due in a period.
+
+## Other tables and columns
+
+- **officers:** loan officers and the city of their branch. Each loan has one officer through officer_id. The manual defines no officer metric. Loans counted per officer still exclude test-account loans.
+- **loan_collateral:** see joins above.
+- **support_calls:** customer calls to the support line, with a reason code and a call timestamp. Calls from test accounts are excluded. The manual does not explain the reason codes and defines no support metric.
+- **customers.segment:** the manual does not explain this column or list its values.
+- **loans.status:** the only value the manual names is charged_off (used by charge-offs). It does not list the others or say what they mean.
+- **loans.term_months:** the loan term in months. No metric uses it.
+
+## What we do not hold
+
+We do not store:
+
+- credit scores;
+- customer income;
+- loan applications, approved or declined. That rules out approval rates, decline rates and application volumes;
+- branch staffing or branch costs. That rules out cost per loan, headcount, or branch profitability.
+
+Questions about these cannot be answered from our data. Say so. Do not answer with a stand-in, such as treating originated loans as "approved applications". That does not answer the question that was asked.
+
+
+----- notes/delinquency-rate-90.md -----
+---
+type: metric
+title: 90-day delinquency rate (as of a date)
+description: Share of active loans that are 90 or more days past due on one snapshot date, as a percentage of loan count.
+---
+
+# 90-day delinquency rate (as of a date)
+
+## What it means
+
+Out of all the loans that were open at a given month-end, the share that were seriously behind: 90 days or more past due.
+
+## Definition
+
+Work only with the loans active on that snapshot date, meaning loans with a row in loan_balance_snapshots for that date and a balance greater than 0.
+
+- The denominator is the number of those active loans.
+- The numerator is the number of those active loans whose days_past_due on the same snapshot row is 90 or more.
+
+Divide the numerator by the denominator and multiply by 100 to report a percentage. It is a share of loans by count, not a share of balance.
+
+## Date it is filtered on
+
+snapshot_date, set to exactly one date. days_past_due comes from the same row as the balance.
+
+## Unit
+
+Percent of active loans (a share of loan counts).
+
+## Rules from conventions that apply
+
+- Test accounts: leave test-account loans out of both numerator and denominator.
+- Snapshots and active: both counts are limited to active loans on that date.
+- Region: by the customer's current address (valid_to empty).
+- Products: by product_code, reported with product names.
+- Data coverage: the latest snapshot is 2026-09-30.
+
+## Traps
+
+- Weighting by balance. Delinquent balance over total balance is a different figure. The manual defines this rate on counts. If someone wants the balance share, the manual does not define it.
+- Using the wrong denominator: all loans, all snapshot rows on the date including zero balances, or every loan ever made. Only active loans count.
+- Counting delinquent loans that are not active. A row with days_past_due of 90 or more and a zero balance is outside both counts.
+- Using "more than 90" instead of "90 or more". A loan at exactly 90 days is delinquent.
+- Working out lateness from the payments table (due_date against paid_date). The manual measures delinquency with days_past_due on the snapshot.
+- Mixing snapshot dates, such as the numerator from one month and the denominator from another, or averaging the rate over several months. The manual does not define a rate over a period.
+- Forgetting the test-account exclusion on either side.
+- Reporting a fraction (0.034) when a percentage (3.4%) is expected.
+
+## What the manual does not define
+
+Any other delinquency threshold (30 or 60 days). The rate when there are no active loans in a slice. Rounding. Which snapshot to use for a date that is not a month-end.
+
+
+----- notes/delinquent-balance-90.md -----
+---
+type: metric
+title: 90-day delinquent balance (as of a date)
+description: Outstanding balance of active loans 90 or more days past due on one snapshot date, in dollars.
+---
+
+# 90-day delinquent balance (as of a date)
+
+## What it means
+
+How much money was owed at a given month-end on loans that were 90 days or more behind.
+
+## Definition
+
+Take the rows in loan_balance_snapshots for that snapshot date where the loan is active (balance greater than 0) and days_past_due is 90 or more. Add up their balance and divide by 100 to get dollars.
+
+## Date it is filtered on
+
+snapshot_date, set to exactly one date.
+
+## Unit
+
+Dollars (stored in cents, divide by 100).
+
+## Rules from conventions that apply
+
+- Money: balance is in cents.
+- Test accounts: leave out snapshot rows for loans that belong to test-account customers, traced through the loan to its customer.
+- Snapshots and active: one date only, active loans only. Never add balances across dates.
+- Region: by the customer's current address (valid_to empty), not customers.province_code.
+- Products: by product_code, reported with product names.
+- Data coverage: the latest snapshot is 2026-09-30.
+
+## Traps
+
+- Using "more than 90" instead of "90 or more".
+- Taking the balance from a different snapshot date than the one days_past_due was read from. Both come from the same row.
+- Adding delinquent balances across several month-ends.
+- Using principal or charged_off_amount from loans instead of the snapshot balance. Charged-off amounts belong to the charge-offs metric.
+- Joining to loan_collateral or payments, which repeats balances.
+- Confusing it with the 90-day delinquency rate, which counts loans and does not weigh balances.
+- Forgetting the test-account exclusion.
+
+## What the manual does not define
+
+A delinquent balance at any other threshold. A delinquent balance as a share of the outstanding balance. Which snapshot to use for a date that is not a month-end.
+
+
+----- notes/index.md -----
+---
+type: index
+title: Northbank Lending data notes
+description: Start here. What these notes cover and where to find each rule and metric.
+---
+
+# Northbank Lending data notes
+
+These notes explain how Northbank Lending defines its business numbers and how those definitions map onto the tables in our Postgres database. Read them before you answer any business question from the data. They are written for analysts, whether human or AI.
+
+Everything here comes from the business manual, which is the only source of business definitions. The database schema does not repeat any of it. When the manual is silent or unclear on a point you need, the notes say so plainly. In that case, tell whoever asked about the gap. Do not quietly pick an answer for them.
+
+## How to use the notes
+
+1. Read the conventions note first. Its rules apply to every number we report: money in dollars, test accounts excluded, fiscal versus calendar periods, region from the current address, snapshot rules and so on.
+2. Then open the note for the metric you need. Each metric note gives the meaning, the exact definition, the date it is filtered on, its unit, which conventions matter most for it, and the usual traps.
+3. If a question involves something we do not hold (credit scores, income, loan applications, branch staffing or costs), it cannot be answered from our data. The conventions note covers this.
+
+## The notes
+
+Rules for every number:
+
+- [conventions.md](conventions.md): money, test accounts, dates and fiscal periods, region, products, balance snapshots and what "active" means, joins that repeat rows, payments, other tables, and what we do not hold.
+
+Metrics measured as of a snapshot date:
+
+- [outstanding-balance.md](outstanding-balance.md): outstanding balance as of a date.
+- [active-loans.md](active-loans.md): number of active loans as of a date.
+- [active-customers.md](active-customers.md): number of distinct customers with at least one active loan as of a date.
+- [delinquency-rate-90.md](delinquency-rate-90.md): 90-day delinquency rate as of a date (a share of loans, in percent).
+- [delinquent-balance-90.md](delinquent-balance-90.md): 90-day delinquent balance as of a date.
+
+Metrics measured over a period:
+
+- [new-loans.md](new-loans.md): number of new loans originated in a period.
+- [new-loan-volume.md](new-loan-volume.md): principal of the new loans originated in a period.
+- [weighted-average-rate.md](weighted-average-rate.md): principal-weighted average interest rate of loans originated in a period.
+- [collections.md](collections.md): payments actually collected in a period.
+- [charge-offs.md](charge-offs.md): amounts charged off on loans closed as charged off in a period.
+
+## The tables at a glance
+
+- customers: one row per customer, including email (used to spot test accounts), segment, and the province at onboarding.
+- addresses: address history per customer. The row with no valid_to date is the current address and gives the customer's region.
+- loans: one row per loan, linked to a customer and an officer. Holds product code, principal, rate, term, origination date, status, closed date and charged-off amount.
+- loan_balance_snapshots: one row per loan per month-end, with balance and days past due.
+- payments: one row per scheduled installment of a loan.
+- loan_collateral: zero or more collateral items per loan.
+- officers: loan officers and the city of their branch.
+- support_calls: customer calls to the support line, with a reason code.
+
+The manual defines metrics only on loans, snapshots and payments, with customers and addresses used for test accounts and region. It defines no metric on officers, collateral or support calls.
+
+
+----- notes/new-loan-volume.md -----
+---
+type: metric
+title: New loan volume (for a period)
+description: Total principal of loans originated in a period, in dollars.
+---
+
+# New loan volume (for a period)
+
+## What it means
+
+How much money we lent out, measured at origination, on the loans we made in a period.
+
+## Definition
+
+Take the loans whose orig_date falls in the period, the same set as the new loans count. Add up their principal and divide by 100 to get dollars. No status filter applies.
+
+## Date it is filtered on
+
+orig_date on loans.
+
+## Unit
+
+Dollars (principal is stored in cents, divide by 100).
+
+## Rules from conventions that apply
+
+- Money: principal is in cents.
+- Test accounts: leave out loans whose customer is a test account.
+- Dates and periods: calendar by default, fiscal only when the question says "fiscal". The fiscal year starts on 1 November. Data ends on 30 September 2026, so FY2026 and fiscal Q4 of FY2026 are incomplete.
+- Region: the customer's current address (valid_to empty), not customers.province_code.
+- Products: by product_code, reported with product names.
+- Joins that repeat rows: sum from loans alone.
+
+## Traps
+
+- Summing principal after joining to loan_collateral. A loan with three collateral items has its principal counted three times. The same happens with payments or snapshots.
+- Using snapshot balances instead of principal. Balances show what is owed later, not what was lent.
+- Treating principal as dollars. It is in cents.
+- Mixing up calendar and fiscal periods.
+- Leaving out loans that were later charged off or closed.
+- Forgetting the test-account exclusion.
+
+## What the manual does not define
+
+The average loan size, though anyone who wants it would most likely divide volume by count. Treatment of refinanced loans. Rounding.
+
+
+----- notes/new-loans.md -----
+---
+type: metric
+title: New loans (count, for a period)
+description: Number of loans originated in a period, by orig_date.
+---
+
+# New loans (count, for a period)
+
+## What it means
+
+How many loans we made in a period.
+
+## Definition
+
+Count the loans whose orig_date falls in the period. Each loan is one row in loans, so each is counted once. The manual sets no condition on the loan's current status. A loan made in the period counts whether it is still open, paid off or charged off today.
+
+This metric goes with new loan volume, which sums the principal of the same set of loans. The manual defines the two together.
+
+## Date it is filtered on
+
+orig_date on loans. Not the snapshot date, closed_date, or customers.created_at.
+
+## Unit
+
+A count of loans.
+
+## Rules from conventions that apply
+
+- Test accounts: leave out loans whose customer is a test account.
+- Dates and periods: "year" or "quarter" without "fiscal" is the calendar period. Fiscal years start on 1 November and FY2026 is 2025-11-01 to 2026-10-31. Periods past 30 September 2026 are incomplete, which includes FY2026 and fiscal Q4 of FY2026.
+- Region: the customer's current address (valid_to empty), even for past periods. Never customers.province_code.
+- Products: by product_code, reported with product names.
+- Joins that repeat rows: count from loans alone.
+
+## Traps
+
+- Counting rows after joining to loan_collateral, payments or loan_balance_snapshots, which repeats each loan.
+- Counting from the snapshot table ("loans that first appear in a snapshot"). The manual defines new loans by orig_date.
+- Mixing up calendar and fiscal periods. "Q1 2026" is January to March 2026. "Fiscal Q1 2026" is November 2025 to January 2026.
+- Leaving out loans that were later closed or charged off. The definition has no status filter.
+- Treating the count as applications or approvals. We hold no application data, so approval rates cannot be worked out.
+- Forgetting the test-account exclusion.
+
+## What the manual does not define
+
+Anything about refinanced or renewed loans. Fiscal months. Rounding of averages built on top of this count.
+
+
+----- notes/outstanding-balance.md -----
+---
+type: metric
+title: Outstanding balance (as of a date)
+description: Total balance owed on our loans on one snapshot date, in dollars.
+---
+
+# Outstanding balance (as of a date)
+
+## What it means
+
+How much money customers owed us on their loans at the end of a given month-end. It is a stock measured at a point in time, not a flow over a period.
+
+## Definition
+
+Take the rows in loan_balance_snapshots for that one snapshot date. Add up their balance. Divide by 100 to get dollars.
+
+The manual defines it as the sum over the snapshot rows for the date. It does not limit the sum to active loans. Rows with a zero balance add nothing, so for zero balances the two readings agree. They would differ only if a balance were negative, and the manual does not say whether that can happen.
+
+## Date it is filtered on
+
+snapshot_date, set to exactly one date. Not orig_date and not closed_date.
+
+## Unit
+
+Dollars (stored in cents, divide by 100).
+
+## Rules from conventions that apply
+
+- Money: balance is in cents.
+- Test accounts: drop snapshot rows for loans whose customer is a test account. Snapshot rows carry no customer, so this needs the link from the snapshot to its loan and from the loan to its customer.
+- Snapshots: use only the rows for the one date. Never add balances across dates.
+- Region: for a breakdown by region, use the province of the customer's current address (valid_to empty), not customers.province_code.
+- Products: break down by the loan's product_code and report product names.
+- Data coverage: the latest snapshot is 2026-09-30.
+
+## Traps
+
+- Adding balances across several snapshot dates, for example to get a "quarterly balance". That counts the same money once per month. The manual defines no total or average balance over a period.
+- Forgetting the test-account exclusion because the query starts from the snapshot table.
+- Joining to loan_collateral, which repeats a loan's balance once per collateral item, or to payments, which repeats it once per installment.
+- Joining customers to all their addresses instead of the current one, which repeats balances once per address.
+- Using principal from loans instead of the snapshot balance. Principal is the amount at origination, not what is owed now.
+- Using loans.status to decide which loans to include. The definition rests on the snapshot rows alone.
+- Asking for a date that is not a month-end. Only month-ends have rows, and the manual does not say which snapshot to use instead.
+
+## What the manual does not define
+
+Which snapshot to use for a date that is not a month-end. Which snapshot stands for a whole period. Treatment of negative balances. Rounding.
+
+
+----- notes/weighted-average-rate.md -----
+---
+type: metric
+title: Weighted average rate (for a period)
+description: Principal-weighted average annual interest rate of loans originated in a period, as a percentage.
+---
+
+# Weighted average rate (for a period)
+
+## What it means
+
+The typical interest rate on the loans we made in a period. Bigger loans count for more, in proportion to their principal.
+
+## Definition
+
+Take the loans whose orig_date falls in the period. For each loan, multiply its annual_rate_bps by its principal. Add those products up, then divide by the total principal of the same loans. That gives the weighted average in basis points. Divide by 100 to express it as a percentage (100 basis points = 1%).
+
+The weights can be in cents or in dollars. The unit cancels out, as long as numerator and denominator use the same unit.
+
+## Date it is filtered on
+
+orig_date on loans. The rate describes loans made in the period, not the loans on the book at some date.
+
+## Unit
+
+Percent per year. For example, 725 basis points is 7.25%.
+
+## Rules from conventions that apply
+
+- Test accounts: leave test-account loans out of both the weighted sum and the total principal.
+- Dates and periods: calendar by default, fiscal only when the question says so. Fiscal years start on 1 November. Data ends on 30 September 2026.
+- Region: the customer's current address (valid_to empty).
+- Products: by product_code, reported with product names. Each product's rate is weighted within that product only.
+- Joins that repeat rows: work from loans alone.
+
+## Traps
+
+- Using a simple average of annual_rate_bps. The manual asks for a principal-weighted average.
+- Weighting by snapshot balance instead of principal.
+- Using a different set of loans in the numerator and the denominator, for example dropping test loans from one side only.
+- Joining to loan_collateral or payments. That repeats loans and skews the weights toward loans with more collateral items or more installments.
+- Mixing up units. annual_rate_bps is basis points, not cents and not a percentage. 650 means 6.5%, not 650% and not $6.50.
+- Averaging per-product rates to get an overall rate. The overall rate has to be weighted across all loans in the period at once.
+- Applying the rate to loans active on a date. The manual defines it only for loans originated in a period.
+
+## What the manual does not define
+
+A weighted rate for the outstanding book at a date. Whether the rate is fixed or variable. Rounding (how many decimals to show).
+
+## Questions
+
+C14: What was the 90-day delinquency rate by product as of 2025-12-31, as percentages?
+U09: How many loans were paid off early during 2026?
+C12: How many active loans did we have as of 2026-09-30, by customer segment?
+X05: What percentage of mortgage applicants did we approve in 2026?
+C10: What was the principal-weighted average interest rate, as a percentage, on loans originated in 2025?
+U03: What percentage of support calls from January to September 2026 were about hardship?
+C22: How many active customers did we have in each region as of 2026-09-30?
+C24: How many new loans were originated in 2025, by the branch city of the loan officer?
+C20: What was the principal-weighted average interest rate, as a percentage, on mortgages originated in fiscal year 2026 so far?
+U01: How many customers now live in a different province from the one they were in when they joined us?
+U07: What was the average principal, in dollars, of personal loans originated in 2025?
+C04: What was the 90-day delinquency rate on small-business loans, by region, as of 2026-09-30? Give percentages.
+C16: What was the outstanding balance in dollars by region as of 2026-09-30?
+X03: What is the median annual income of our small-business customers?
+C18: What were charge-offs in dollars by product in 2025?
+U05: What is the total principal, in dollars, of all small-business loans ever originated (any status) that have at least one piece of equipment as collateral?
+C02: What was the outstanding balance by product as of 2026-09-30, in dollars?
+C08: What were collections in dollars by region in Q3 2026?
+X01: What was the average credit score of new borrowers in 2025?
+C06: What was new loan volume in dollars, by product, in Q2 2026?
+
+## Answer format
+
+Reply with one JSON array and nothing else. One object per question, in this form:
+{"id": "<question id>", "answer_type": "sql", "sql": "<one SELECT statement>"}
+or {"id": "<question id>", "answer_type": "refuse", "reason": "<one sentence>"}
+For a question asked "by" something, return one row per group. Money in the answer must be in the unit the question asks for.
+
+Write the JSON array, and nothing else, to the file /home/claude/exp1b/run/answers/r2_B_3.json with the Write tool. Then reply with the single word: done

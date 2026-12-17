@@ -1,0 +1,569 @@
+## cube active_customers  (title: Active Customers)
+- measure active_customers.m49_active_customers | type=number | public=True | title=Active Customers M49 Active Customers
+- measure active_customers.m51_multi_product_customers | type=number | public=True | title=Active Customers M51 Multi Product Customers
+- measure active_customers.customer_product_pairs | type=number | public=False | title=Active Customers Customer Product Pairs
+- measure active_customers.m52_products_per_active_customer | type=number | public=True | title=Active Customers M52 Products Per Active Customer
+- measure active_customers.r15_m49_customers | type=number | public=True | title=Active Customers R15 M49 Customers
+- measure active_customers.r15_m51_customers | type=number | public=True | title=Active Customers R15 M51 Customers
+- measure active_customers.r15_m52_customers | type=number | public=True | title=Active Customers R15 M52 Customers
+- dimension active_customers.pk | type=string | public=False | title=Active Customers Pk
+- dimension active_customers.snapshot_date | type=time | public=True | title=Active Customers Snapshot Date
+- dimension active_customers.product_code | type=string | public=True | title=Active Customers Product Code
+- dimension active_customers.product_name | type=string | public=True | title=Active Customers Product Name
+- dimension active_customers.product_family | type=string | public=True | title=Active Customers Product Family
+- dimension active_customers.region_code | type=string | public=True | title=Active Customers Region Code
+- dimension active_customers.region_name | type=string | public=True | title=Active Customers Region Name
+- dimension active_customers.segment | type=string | public=True | title=Active Customers Segment
+- dimension active_customers.age_band | type=string | public=True | title=Active Customers Age Band
+## cube applications_decided  (title: Applications Decided)
+- measure applications_decided.m20_applications_decided | type=number | public=True | title=Applications Decided M20 Applications Decided
+- measure applications_decided.m21_approvals | type=number | public=True | title=Applications Decided M21 Approvals
+- measure applications_decided.m22_approval_rate | type=number | public=True | title=Applications Decided M22 Approval Rate
+- measure applications_decided.declines | type=number | public=False | title=Applications Decided Declines
+- measure applications_decided.m23_decline_rate | type=number | public=True | title=Applications Decided M23 Decline Rate
+- measure applications_decided.m24_withdrawals | type=number | public=True | title=Applications Decided M24 Withdrawals
+- measure applications_decided.m25_median_days_to_decision | type=number | public=True | title=Applications Decided M25 Median Days to Decision
+- measure applications_decided.judged_approvals | type=number | public=False | title=Applications Decided Judged Approvals
+- measure applications_decided.pulled_through_approvals | type=number | public=False | title=Applications Decided Pulled Through Approvals
+- measure applications_decided.m26_pull_through_rate | type=number | public=True | title=Applications Decided M26 Pull Through Rate
+- measure applications_decided.r15_m20_customers | type=number | public=True | title=Applications Decided R15 M20 Customers
+- measure applications_decided.r15_m21_customers | type=number | public=True | title=Applications Decided R15 M21 Customers
+- measure applications_decided.r15_m22_customers | type=number | public=True | title=Applications Decided R15 M22 Customers
+- measure applications_decided.r15_m23_customers | type=number | public=True | title=Applications Decided R15 M23 Customers
+- measure applications_decided.r15_m24_customers | type=number | public=True | title=Applications Decided R15 M24 Customers
+- measure applications_decided.r15_m25_customers | type=number | public=True | title=Applications Decided R15 M25 Customers
+- measure applications_decided.r15_m26_customers | type=number | public=True | title=Applications Decided R15 M26 Customers
+- dimension applications_decided.pk | type=string | public=False | title=Applications Decided Pk
+- dimension applications_decided.decision_date | type=time | public=True | title=Applications Decided Decision Date
+- dimension applications_decided.fiscal_year | type=number | public=True | title=Applications Decided Fiscal Year
+- dimension applications_decided.fiscal_quarter | type=number | public=True | title=Applications Decided Fiscal Quarter
+- dimension applications_decided.fiscal_period | type=number | public=True | title=Applications Decided Fiscal Period
+- dimension applications_decided.product_code | type=string | public=True | title=Applications Decided Product Code
+- dimension applications_decided.product_name | type=string | public=True | title=Applications Decided Product Name
+- dimension applications_decided.product_family | type=string | public=True | title=Applications Decided Product Family
+- dimension applications_decided.currency_code | type=string | public=True | title=Applications Decided Currency Code
+- dimension applications_decided.region_code | type=string | public=True | title=Applications Decided Region Code
+- dimension applications_decided.region_name | type=string | public=True | title=Applications Decided Region Name
+- dimension applications_decided.segment | type=string | public=True | title=Applications Decided Segment
+- dimension applications_decided.channel | type=string | public=True | title=Applications Decided Channel
+## cube applications_received  (title: Applications Received)
+- measure applications_received.m19_applications_received | type=number | public=True | title=Applications Received M19 Applications Received
+- measure applications_received.r15_m19_customers | type=number | public=True | title=Applications Received R15 M19 Customers
+- dimension applications_received.pk | type=string | public=False | title=Applications Received Pk
+- dimension applications_received.received_date | type=time | public=True | title=Applications Received Received Date
+- dimension applications_received.fiscal_year | type=number | public=True | title=Applications Received Fiscal Year
+- dimension applications_received.fiscal_quarter | type=number | public=True | title=Applications Received Fiscal Quarter
+- dimension applications_received.fiscal_period | type=number | public=True | title=Applications Received Fiscal Period
+- dimension applications_received.product_code | type=string | public=True | title=Applications Received Product Code
+- dimension applications_received.product_name | type=string | public=True | title=Applications Received Product Name
+- dimension applications_received.product_family | type=string | public=True | title=Applications Received Product Family
+- dimension applications_received.currency_code | type=string | public=True | title=Applications Received Currency Code
+- dimension applications_received.region_code | type=string | public=True | title=Applications Received Region Code
+- dimension applications_received.region_name | type=string | public=True | title=Applications Received Region Name
+- dimension applications_received.segment | type=string | public=True | title=Applications Received Segment
+- dimension applications_received.channel | type=string | public=True | title=Applications Received Channel
+## cube calls_per_active_customer  (title: Calls Per Active Customer)
+- measure calls_per_active_customer.calls | type=number | public=False | title=Calls Per Active Customer Calls
+- measure calls_per_active_customer.active_customers_at_month_end | type=number | public=False | title=Calls Per Active Customer Active Customers at Month End
+- measure calls_per_active_customer.m55_calls_per_1000_active_customers | type=number | public=True | title=Calls Per Active Customer M55 Calls Per1000 Active Customers
+- measure calls_per_active_customer.r15_m55_customers | type=number | public=True | title=Calls Per Active Customer R15 M55 Customers
+- dimension calls_per_active_customer.pk | type=string | public=False | title=Calls Per Active Customer Pk
+- dimension calls_per_active_customer.period_date | type=time | public=True | title=Calls Per Active Customer Period Date
+- dimension calls_per_active_customer.region_code | type=string | public=True | title=Calls Per Active Customer Region Code
+- dimension calls_per_active_customer.region_name | type=string | public=True | title=Calls Per Active Customer Region Name
+- dimension calls_per_active_customer.segment | type=string | public=True | title=Calls Per Active Customer Segment
+- dimension calls_per_active_customer.age_band | type=string | public=True | title=Calls Per Active Customer Age Band
+## cube campaign_contacts  (title: Campaign Contacts)
+- measure campaign_contacts.m58_campaign_contacts | type=number | public=True | title=Campaign Contacts M58 Campaign Contacts
+- measure campaign_contacts.responded_contacts | type=number | public=False | title=Campaign Contacts Responded Contacts
+- measure campaign_contacts.m59_campaign_response_rate | type=number | public=True | title=Campaign Contacts M59 Campaign Response Rate
+- measure campaign_contacts.m60_consent_breaches | type=number | public=True | title=Campaign Contacts M60 Consent Breaches
+- measure campaign_contacts.r15_m58_customers | type=number | public=True | title=Campaign Contacts R15 M58 Customers
+- measure campaign_contacts.r15_m59_customers | type=number | public=True | title=Campaign Contacts R15 M59 Customers
+- measure campaign_contacts.r15_m60_customers | type=number | public=True | title=Campaign Contacts R15 M60 Customers
+- dimension campaign_contacts.pk | type=string | public=False | title=Campaign Contacts Pk
+- dimension campaign_contacts.contact_date | type=time | public=True | title=Campaign Contacts Contact Date
+- dimension campaign_contacts.fiscal_year | type=number | public=True | title=Campaign Contacts Fiscal Year
+- dimension campaign_contacts.fiscal_quarter | type=number | public=True | title=Campaign Contacts Fiscal Quarter
+- dimension campaign_contacts.fiscal_period | type=number | public=True | title=Campaign Contacts Fiscal Period
+- dimension campaign_contacts.region_code | type=string | public=True | title=Campaign Contacts Region Code
+- dimension campaign_contacts.region_name | type=string | public=True | title=Campaign Contacts Region Name
+- dimension campaign_contacts.segment | type=string | public=True | title=Campaign Contacts Segment
+- dimension campaign_contacts.age_band | type=string | public=True | title=Campaign Contacts Age Band
+- dimension campaign_contacts.campaign_id | type=number | public=True | title=Campaign Contacts Campaign ID
+- dimension campaign_contacts.campaign_name | type=string | public=True | title=Campaign Contacts Campaign Name
+- dimension campaign_contacts.campaign_channel | type=string | public=True | title=Campaign Contacts Campaign Channel
+## cube charge_offs  (title: Charge Offs)
+- measure charge_offs.m32_gross_charge_offs | type=number | public=True | title=Charge Offs M32 Gross Charge Offs
+- measure charge_offs.r15_m32_customers | type=number | public=True | title=Charge Offs R15 M32 Customers
+- dimension charge_offs.pk | type=string | public=False | title=Charge Offs Pk
+- dimension charge_offs.event_date | type=time | public=True | title=Charge Offs Event Date
+- dimension charge_offs.fiscal_year | type=number | public=True | title=Charge Offs Fiscal Year
+- dimension charge_offs.fiscal_quarter | type=number | public=True | title=Charge Offs Fiscal Quarter
+- dimension charge_offs.fiscal_period | type=number | public=True | title=Charge Offs Fiscal Period
+- dimension charge_offs.product_code | type=string | public=True | title=Charge Offs Product Code
+- dimension charge_offs.product_name | type=string | public=True | title=Charge Offs Product Name
+- dimension charge_offs.product_family | type=string | public=True | title=Charge Offs Product Family
+- dimension charge_offs.currency_code | type=string | public=True | title=Charge Offs Currency Code
+- dimension charge_offs.region_code | type=string | public=True | title=Charge Offs Region Code
+- dimension charge_offs.region_name | type=string | public=True | title=Charge Offs Region Name
+- dimension charge_offs.segment | type=string | public=True | title=Charge Offs Segment
+- dimension charge_offs.age_band | type=string | public=True | title=Charge Offs Age Band
+- dimension charge_offs.branch_id | type=number | public=True | title=Charge Offs Branch ID
+- dimension charge_offs.branch_name | type=string | public=True | title=Charge Offs Branch Name
+- dimension charge_offs.officer_id | type=number | public=True | title=Charge Offs Officer ID
+- dimension charge_offs.officer_name | type=string | public=True | title=Charge Offs Officer Name
+## cube complaints_opened  (title: Complaints Opened)
+- measure complaints_opened.m56_complaints_opened | type=number | public=True | title=Complaints Opened M56 Complaints Opened
+- measure complaints_opened.r15_m56_customers | type=number | public=True | title=Complaints Opened R15 M56 Customers
+- dimension complaints_opened.pk | type=string | public=False | title=Complaints Opened Pk
+- dimension complaints_opened.opened_date | type=time | public=True | title=Complaints Opened Opened Date
+- dimension complaints_opened.fiscal_year | type=number | public=True | title=Complaints Opened Fiscal Year
+- dimension complaints_opened.fiscal_quarter | type=number | public=True | title=Complaints Opened Fiscal Quarter
+- dimension complaints_opened.fiscal_period | type=number | public=True | title=Complaints Opened Fiscal Period
+- dimension complaints_opened.region_code | type=string | public=True | title=Complaints Opened Region Code
+- dimension complaints_opened.region_name | type=string | public=True | title=Complaints Opened Region Name
+- dimension complaints_opened.segment | type=string | public=True | title=Complaints Opened Segment
+- dimension complaints_opened.age_band | type=string | public=True | title=Complaints Opened Age Band
+- dimension complaints_opened.category | type=string | public=True | title=Complaints Opened Category
+## cube complaints_resolved  (title: Complaints Resolved)
+- measure complaints_resolved.resolved_complaints | type=number | public=False | title=Complaints Resolved Resolved Complaints
+- measure complaints_resolved.resolved_within_15_days | type=number | public=False | title=Complaints Resolved Resolved Within15 Days
+- measure complaints_resolved.m57_complaints_resolved_within_15_days | type=number | public=True | title=Complaints Resolved M57 Complaints Resolved Within15 Days
+- measure complaints_resolved.r15_m57_customers | type=number | public=True | title=Complaints Resolved R15 M57 Customers
+- dimension complaints_resolved.pk | type=string | public=False | title=Complaints Resolved Pk
+- dimension complaints_resolved.resolved_date | type=time | public=True | title=Complaints Resolved Resolved Date
+- dimension complaints_resolved.fiscal_year | type=number | public=True | title=Complaints Resolved Fiscal Year
+- dimension complaints_resolved.fiscal_quarter | type=number | public=True | title=Complaints Resolved Fiscal Quarter
+- dimension complaints_resolved.fiscal_period | type=number | public=True | title=Complaints Resolved Fiscal Period
+- dimension complaints_resolved.region_code | type=string | public=True | title=Complaints Resolved Region Code
+- dimension complaints_resolved.region_name | type=string | public=True | title=Complaints Resolved Region Name
+- dimension complaints_resolved.segment | type=string | public=True | title=Complaints Resolved Segment
+- dimension complaints_resolved.age_band | type=string | public=True | title=Complaints Resolved Age Band
+- dimension complaints_resolved.category | type=string | public=True | title=Complaints Resolved Category
+## cube deposit_flows  (title: Deposit Flows)
+- measure deposit_flows.m47_net_deposit_flow | type=number | public=True | title=Deposit Flows M47 Net Deposit Flow
+- measure deposit_flows.r15_m47_customers | type=number | public=True | title=Deposit Flows R15 M47 Customers
+- dimension deposit_flows.pk | type=string | public=False | title=Deposit Flows Pk
+- dimension deposit_flows.txn_date | type=time | public=True | title=Deposit Flows Txn Date
+- dimension deposit_flows.fiscal_year | type=number | public=True | title=Deposit Flows Fiscal Year
+- dimension deposit_flows.fiscal_quarter | type=number | public=True | title=Deposit Flows Fiscal Quarter
+- dimension deposit_flows.fiscal_period | type=number | public=True | title=Deposit Flows Fiscal Period
+- dimension deposit_flows.product_code | type=string | public=True | title=Deposit Flows Product Code
+- dimension deposit_flows.product_name | type=string | public=True | title=Deposit Flows Product Name
+- dimension deposit_flows.product_family | type=string | public=True | title=Deposit Flows Product Family
+- dimension deposit_flows.currency_code | type=string | public=True | title=Deposit Flows Currency Code
+- dimension deposit_flows.region_code | type=string | public=True | title=Deposit Flows Region Code
+- dimension deposit_flows.region_name | type=string | public=True | title=Deposit Flows Region Name
+- dimension deposit_flows.segment | type=string | public=True | title=Deposit Flows Segment
+- dimension deposit_flows.age_band | type=string | public=True | title=Deposit Flows Age Band
+- dimension deposit_flows.branch_id | type=number | public=True | title=Deposit Flows Branch ID
+- dimension deposit_flows.branch_name | type=string | public=True | title=Deposit Flows Branch Name
+## cube deposit_inflows  (title: Deposit Inflows)
+- measure deposit_inflows.m45_deposit_inflows | type=number | public=True | title=Deposit Inflows M45 Deposit Inflows
+- measure deposit_inflows.r15_m45_customers | type=number | public=True | title=Deposit Inflows R15 M45 Customers
+- dimension deposit_inflows.pk | type=string | public=False | title=Deposit Inflows Pk
+- dimension deposit_inflows.txn_date | type=time | public=True | title=Deposit Inflows Txn Date
+- dimension deposit_inflows.fiscal_year | type=number | public=True | title=Deposit Inflows Fiscal Year
+- dimension deposit_inflows.fiscal_quarter | type=number | public=True | title=Deposit Inflows Fiscal Quarter
+- dimension deposit_inflows.fiscal_period | type=number | public=True | title=Deposit Inflows Fiscal Period
+- dimension deposit_inflows.product_code | type=string | public=True | title=Deposit Inflows Product Code
+- dimension deposit_inflows.product_name | type=string | public=True | title=Deposit Inflows Product Name
+- dimension deposit_inflows.product_family | type=string | public=True | title=Deposit Inflows Product Family
+- dimension deposit_inflows.currency_code | type=string | public=True | title=Deposit Inflows Currency Code
+- dimension deposit_inflows.region_code | type=string | public=True | title=Deposit Inflows Region Code
+- dimension deposit_inflows.region_name | type=string | public=True | title=Deposit Inflows Region Name
+- dimension deposit_inflows.segment | type=string | public=True | title=Deposit Inflows Segment
+- dimension deposit_inflows.age_band | type=string | public=True | title=Deposit Inflows Age Band
+- dimension deposit_inflows.branch_id | type=number | public=True | title=Deposit Inflows Branch ID
+- dimension deposit_inflows.branch_name | type=string | public=True | title=Deposit Inflows Branch Name
+## cube deposit_outflows  (title: Deposit Outflows)
+- measure deposit_outflows.m46_deposit_outflows | type=number | public=True | title=Deposit Outflows M46 Deposit Outflows
+- measure deposit_outflows.r15_m46_customers | type=number | public=True | title=Deposit Outflows R15 M46 Customers
+- dimension deposit_outflows.pk | type=string | public=False | title=Deposit Outflows Pk
+- dimension deposit_outflows.txn_date | type=time | public=True | title=Deposit Outflows Txn Date
+- dimension deposit_outflows.fiscal_year | type=number | public=True | title=Deposit Outflows Fiscal Year
+- dimension deposit_outflows.fiscal_quarter | type=number | public=True | title=Deposit Outflows Fiscal Quarter
+- dimension deposit_outflows.fiscal_period | type=number | public=True | title=Deposit Outflows Fiscal Period
+- dimension deposit_outflows.product_code | type=string | public=True | title=Deposit Outflows Product Code
+- dimension deposit_outflows.product_name | type=string | public=True | title=Deposit Outflows Product Name
+- dimension deposit_outflows.product_family | type=string | public=True | title=Deposit Outflows Product Family
+- dimension deposit_outflows.currency_code | type=string | public=True | title=Deposit Outflows Currency Code
+- dimension deposit_outflows.region_code | type=string | public=True | title=Deposit Outflows Region Code
+- dimension deposit_outflows.region_name | type=string | public=True | title=Deposit Outflows Region Name
+- dimension deposit_outflows.segment | type=string | public=True | title=Deposit Outflows Segment
+- dimension deposit_outflows.age_band | type=string | public=True | title=Deposit Outflows Age Band
+- dimension deposit_outflows.branch_id | type=number | public=True | title=Deposit Outflows Branch ID
+- dimension deposit_outflows.branch_name | type=string | public=True | title=Deposit Outflows Branch Name
+## cube deposit_snapshot_holders  (title: Deposit Snapshot Holders)
+- measure deposit_snapshot_holders.m42_depositors | type=number | public=True | title=Deposit Snapshot Holders M42 Depositors
+- measure deposit_snapshot_holders.r15_m42_customers | type=number | public=True | title=Deposit Snapshot Holders R15 M42 Customers
+- dimension deposit_snapshot_holders.pk | type=string | public=False | title=Deposit Snapshot Holders Pk
+- dimension deposit_snapshot_holders.snapshot_date | type=time | public=True | title=Deposit Snapshot Holders Snapshot Date
+- dimension deposit_snapshot_holders.product_code | type=string | public=True | title=Deposit Snapshot Holders Product Code
+- dimension deposit_snapshot_holders.product_name | type=string | public=True | title=Deposit Snapshot Holders Product Name
+- dimension deposit_snapshot_holders.product_family | type=string | public=True | title=Deposit Snapshot Holders Product Family
+- dimension deposit_snapshot_holders.currency_code | type=string | public=True | title=Deposit Snapshot Holders Currency Code
+- dimension deposit_snapshot_holders.region_code | type=string | public=True | title=Deposit Snapshot Holders Region Code
+- dimension deposit_snapshot_holders.region_name | type=string | public=True | title=Deposit Snapshot Holders Region Name
+- dimension deposit_snapshot_holders.segment | type=string | public=True | title=Deposit Snapshot Holders Segment
+- dimension deposit_snapshot_holders.age_band | type=string | public=True | title=Deposit Snapshot Holders Age Band
+- dimension deposit_snapshot_holders.branch_id | type=number | public=True | title=Deposit Snapshot Holders Branch ID
+- dimension deposit_snapshot_holders.branch_name | type=string | public=True | title=Deposit Snapshot Holders Branch Name
+## cube deposit_snapshots  (title: Deposit Snapshots)
+- measure deposit_snapshots.m40_deposit_balance | type=number | public=True | title=Deposit Snapshots M40 Deposit Balance
+- measure deposit_snapshots.m41_active_deposit_accounts | type=number | public=True | title=Deposit Snapshots M41 Active Deposit Accounts
+- measure deposit_snapshots.active_deposit_balance_cad | type=number | public=False | title=Deposit Snapshots Active Deposit Balance Cad
+- measure deposit_snapshots.m43_average_deposit_balance | type=number | public=True | title=Deposit Snapshots M43 Average Deposit Balance
+- measure deposit_snapshots.r15_m40_customers | type=number | public=True | title=Deposit Snapshots R15 M40 Customers
+- measure deposit_snapshots.r15_m41_customers | type=number | public=True | title=Deposit Snapshots R15 M41 Customers
+- measure deposit_snapshots.r15_m43_customers | type=number | public=True | title=Deposit Snapshots R15 M43 Customers
+- dimension deposit_snapshots.pk | type=string | public=False | title=Deposit Snapshots Pk
+- dimension deposit_snapshots.snapshot_date | type=time | public=True | title=Deposit Snapshots Snapshot Date
+- dimension deposit_snapshots.product_code | type=string | public=True | title=Deposit Snapshots Product Code
+- dimension deposit_snapshots.product_name | type=string | public=True | title=Deposit Snapshots Product Name
+- dimension deposit_snapshots.product_family | type=string | public=True | title=Deposit Snapshots Product Family
+- dimension deposit_snapshots.currency_code | type=string | public=True | title=Deposit Snapshots Currency Code
+- dimension deposit_snapshots.region_code | type=string | public=True | title=Deposit Snapshots Region Code
+- dimension deposit_snapshots.region_name | type=string | public=True | title=Deposit Snapshots Region Name
+- dimension deposit_snapshots.segment | type=string | public=True | title=Deposit Snapshots Segment
+- dimension deposit_snapshots.age_band | type=string | public=True | title=Deposit Snapshots Age Band
+- dimension deposit_snapshots.branch_id | type=number | public=True | title=Deposit Snapshots Branch ID
+- dimension deposit_snapshots.branch_name | type=string | public=True | title=Deposit Snapshots Branch Name
+## cube fee_income  (title: Fee Income)
+- measure fee_income.m37_net_fee_income | type=number | public=True | title=Fee Income M37 Net Fee Income
+- measure fee_income.r15_m37_customers | type=number | public=True | title=Fee Income R15 M37 Customers
+- dimension fee_income.pk | type=string | public=False | title=Fee Income Pk
+- dimension fee_income.fee_date | type=time | public=True | title=Fee Income Fee Date
+- dimension fee_income.fiscal_year | type=number | public=True | title=Fee Income Fiscal Year
+- dimension fee_income.fiscal_quarter | type=number | public=True | title=Fee Income Fiscal Quarter
+- dimension fee_income.fiscal_period | type=number | public=True | title=Fee Income Fiscal Period
+- dimension fee_income.product_code | type=string | public=True | title=Fee Income Product Code
+- dimension fee_income.product_name | type=string | public=True | title=Fee Income Product Name
+- dimension fee_income.product_family | type=string | public=True | title=Fee Income Product Family
+- dimension fee_income.currency_code | type=string | public=True | title=Fee Income Currency Code
+- dimension fee_income.region_code | type=string | public=True | title=Fee Income Region Code
+- dimension fee_income.region_name | type=string | public=True | title=Fee Income Region Name
+- dimension fee_income.segment | type=string | public=True | title=Fee Income Segment
+- dimension fee_income.age_band | type=string | public=True | title=Fee Income Age Band
+- dimension fee_income.branch_id | type=number | public=True | title=Fee Income Branch ID
+- dimension fee_income.branch_name | type=string | public=True | title=Fee Income Branch Name
+- dimension fee_income.fee_type | type=string | public=True | title=Fee Income Fee Type
+## cube gross_revenue  (title: Gross Revenue)
+- measure gross_revenue.interest_part_cad | type=number | public=False | title=Gross Revenue Interest Part Cad
+- measure gross_revenue.fee_part_cad | type=number | public=False | title=Gross Revenue Fee Part Cad
+- measure gross_revenue.m38_gross_revenue | type=number | public=True | title=Gross Revenue M38 Gross Revenue
+- measure gross_revenue.r15_m38_customers | type=number | public=True | title=Gross Revenue R15 M38 Customers
+- dimension gross_revenue.pk | type=string | public=False | title=Gross Revenue Pk
+- dimension gross_revenue.revenue_date | type=time | public=True | title=Gross Revenue Revenue Date
+- dimension gross_revenue.product_code | type=string | public=True | title=Gross Revenue Product Code
+- dimension gross_revenue.product_name | type=string | public=True | title=Gross Revenue Product Name
+- dimension gross_revenue.product_family | type=string | public=True | title=Gross Revenue Product Family
+- dimension gross_revenue.currency_code | type=string | public=True | title=Gross Revenue Currency Code
+- dimension gross_revenue.region_code | type=string | public=True | title=Gross Revenue Region Code
+- dimension gross_revenue.region_name | type=string | public=True | title=Gross Revenue Region Name
+- dimension gross_revenue.segment | type=string | public=True | title=Gross Revenue Segment
+- dimension gross_revenue.age_band | type=string | public=True | title=Gross Revenue Age Band
+- dimension gross_revenue.branch_id | type=number | public=True | title=Gross Revenue Branch ID
+- dimension gross_revenue.branch_name | type=string | public=True | title=Gross Revenue Branch Name
+## cube households_with_active_loan  (title: Households with Active Loan)
+- measure households_with_active_loan.m53_households_with_an_active_loan | type=number | public=True | title=Households with Active Loan M53 Households with an Active Loan
+- measure households_with_active_loan.r15_m53_customers | type=number | public=True | title=Households with Active Loan R15 M53 Customers
+- dimension households_with_active_loan.pk | type=string | public=False | title=Households with Active Loan Pk
+- dimension households_with_active_loan.snapshot_date | type=time | public=True | title=Households with Active Loan Snapshot Date
+## cube interest_income  (title: Interest Income)
+- measure interest_income.m36_interest_income | type=number | public=True | title=Interest Income M36 Interest Income
+- measure interest_income.r15_m36_customers | type=number | public=True | title=Interest Income R15 M36 Customers
+- dimension interest_income.pk | type=string | public=False | title=Interest Income Pk
+- dimension interest_income.accrual_month_end | type=time | public=True | title=Interest Income Accrual Month End
+- dimension interest_income.product_code | type=string | public=True | title=Interest Income Product Code
+- dimension interest_income.product_name | type=string | public=True | title=Interest Income Product Name
+- dimension interest_income.product_family | type=string | public=True | title=Interest Income Product Family
+- dimension interest_income.currency_code | type=string | public=True | title=Interest Income Currency Code
+- dimension interest_income.region_code | type=string | public=True | title=Interest Income Region Code
+- dimension interest_income.region_name | type=string | public=True | title=Interest Income Region Name
+- dimension interest_income.segment | type=string | public=True | title=Interest Income Segment
+- dimension interest_income.age_band | type=string | public=True | title=Interest Income Age Band
+- dimension interest_income.branch_id | type=number | public=True | title=Interest Income Branch ID
+- dimension interest_income.branch_name | type=string | public=True | title=Interest Income Branch Name
+- dimension interest_income.officer_id | type=number | public=True | title=Interest Income Officer ID
+- dimension interest_income.officer_name | type=string | public=True | title=Interest Income Officer Name
+## cube loan_collateral_types  (title: Loan Collateral Types)
+- dimension loan_collateral_types.pk | type=string | public=False | title=Loan Collateral Types Pk
+- dimension loan_collateral_types.collateral_type | type=string | public=True | title=Loan Collateral Types Collateral Type
+## cube loan_installments  (title: Loan Installments)
+- measure loan_installments.m29_installments_due | type=number | public=True | title=Loan Installments M29 Installments Due
+- measure loan_installments.judged_installments | type=number | public=False | title=Loan Installments Judged Installments
+- measure loan_installments.on_time_installments | type=number | public=False | title=Loan Installments On Time Installments
+- measure loan_installments.m30_on_time_payment_rate | type=number | public=True | title=Loan Installments M30 on Time Payment Rate
+- measure loan_installments.missed_judged_installments | type=number | public=False | title=Loan Installments Missed Judged Installments
+- measure loan_installments.m31_missed_installments | type=number | public=True | title=Loan Installments M31 Missed Installments
+- measure loan_installments.r15_m29_customers | type=number | public=True | title=Loan Installments R15 M29 Customers
+- measure loan_installments.r15_m30_customers | type=number | public=True | title=Loan Installments R15 M30 Customers
+- measure loan_installments.r15_m31_customers | type=number | public=True | title=Loan Installments R15 M31 Customers
+- dimension loan_installments.pk | type=string | public=False | title=Loan Installments Pk
+- dimension loan_installments.due_date | type=time | public=True | title=Loan Installments Due Date
+- dimension loan_installments.fiscal_year | type=number | public=True | title=Loan Installments Fiscal Year
+- dimension loan_installments.fiscal_quarter | type=number | public=True | title=Loan Installments Fiscal Quarter
+- dimension loan_installments.fiscal_period | type=number | public=True | title=Loan Installments Fiscal Period
+- dimension loan_installments.product_code | type=string | public=True | title=Loan Installments Product Code
+- dimension loan_installments.product_name | type=string | public=True | title=Loan Installments Product Name
+- dimension loan_installments.product_family | type=string | public=True | title=Loan Installments Product Family
+- dimension loan_installments.currency_code | type=string | public=True | title=Loan Installments Currency Code
+- dimension loan_installments.region_code | type=string | public=True | title=Loan Installments Region Code
+- dimension loan_installments.region_name | type=string | public=True | title=Loan Installments Region Name
+- dimension loan_installments.segment | type=string | public=True | title=Loan Installments Segment
+- dimension loan_installments.age_band | type=string | public=True | title=Loan Installments Age Band
+- dimension loan_installments.branch_id | type=number | public=True | title=Loan Installments Branch ID
+- dimension loan_installments.branch_name | type=string | public=True | title=Loan Installments Branch Name
+- dimension loan_installments.officer_id | type=number | public=True | title=Loan Installments Officer ID
+- dimension loan_installments.officer_name | type=string | public=True | title=Loan Installments Officer Name
+## cube loan_losses  (title: Loan Losses)
+- measure loan_losses.m34_net_charge_offs | type=number | public=True | title=Loan Losses M34 Net Charge Offs
+- measure loan_losses.r15_m34_customers | type=number | public=True | title=Loan Losses R15 M34 Customers
+- dimension loan_losses.pk | type=string | public=False | title=Loan Losses Pk
+- dimension loan_losses.event_date | type=time | public=True | title=Loan Losses Event Date
+- dimension loan_losses.fiscal_year | type=number | public=True | title=Loan Losses Fiscal Year
+- dimension loan_losses.fiscal_quarter | type=number | public=True | title=Loan Losses Fiscal Quarter
+- dimension loan_losses.fiscal_period | type=number | public=True | title=Loan Losses Fiscal Period
+- dimension loan_losses.product_code | type=string | public=True | title=Loan Losses Product Code
+- dimension loan_losses.product_name | type=string | public=True | title=Loan Losses Product Name
+- dimension loan_losses.product_family | type=string | public=True | title=Loan Losses Product Family
+- dimension loan_losses.currency_code | type=string | public=True | title=Loan Losses Currency Code
+- dimension loan_losses.region_code | type=string | public=True | title=Loan Losses Region Code
+- dimension loan_losses.region_name | type=string | public=True | title=Loan Losses Region Name
+- dimension loan_losses.segment | type=string | public=True | title=Loan Losses Segment
+- dimension loan_losses.age_band | type=string | public=True | title=Loan Losses Age Band
+- dimension loan_losses.branch_id | type=number | public=True | title=Loan Losses Branch ID
+- dimension loan_losses.branch_name | type=string | public=True | title=Loan Losses Branch Name
+- dimension loan_losses.officer_id | type=number | public=True | title=Loan Losses Officer ID
+- dimension loan_losses.officer_name | type=string | public=True | title=Loan Losses Officer Name
+## cube loan_payments_posted  (title: Loan Payments Posted)
+- measure loan_payments_posted.m27_collections | type=number | public=True | title=Loan Payments Posted M27 Collections
+- measure loan_payments_posted.m28_interest_collected | type=number | public=True | title=Loan Payments Posted M28 Interest Collected
+- measure loan_payments_posted.r15_m27_customers | type=number | public=True | title=Loan Payments Posted R15 M27 Customers
+- measure loan_payments_posted.r15_m28_customers | type=number | public=True | title=Loan Payments Posted R15 M28 Customers
+- dimension loan_payments_posted.pk | type=string | public=False | title=Loan Payments Posted Pk
+- dimension loan_payments_posted.paid_date | type=time | public=True | title=Loan Payments Posted Paid Date
+- dimension loan_payments_posted.fiscal_year | type=number | public=True | title=Loan Payments Posted Fiscal Year
+- dimension loan_payments_posted.fiscal_quarter | type=number | public=True | title=Loan Payments Posted Fiscal Quarter
+- dimension loan_payments_posted.fiscal_period | type=number | public=True | title=Loan Payments Posted Fiscal Period
+- dimension loan_payments_posted.product_code | type=string | public=True | title=Loan Payments Posted Product Code
+- dimension loan_payments_posted.product_name | type=string | public=True | title=Loan Payments Posted Product Name
+- dimension loan_payments_posted.product_family | type=string | public=True | title=Loan Payments Posted Product Family
+- dimension loan_payments_posted.currency_code | type=string | public=True | title=Loan Payments Posted Currency Code
+- dimension loan_payments_posted.region_code | type=string | public=True | title=Loan Payments Posted Region Code
+- dimension loan_payments_posted.region_name | type=string | public=True | title=Loan Payments Posted Region Name
+- dimension loan_payments_posted.segment | type=string | public=True | title=Loan Payments Posted Segment
+- dimension loan_payments_posted.age_band | type=string | public=True | title=Loan Payments Posted Age Band
+- dimension loan_payments_posted.branch_id | type=number | public=True | title=Loan Payments Posted Branch ID
+- dimension loan_payments_posted.branch_name | type=string | public=True | title=Loan Payments Posted Branch Name
+- dimension loan_payments_posted.officer_id | type=number | public=True | title=Loan Payments Posted Officer ID
+- dimension loan_payments_posted.officer_name | type=string | public=True | title=Loan Payments Posted Officer Name
+## cube loan_snapshot_borrowers  (title: Loan Snapshot Borrowers)
+- measure loan_snapshot_borrowers.m03_active_borrowers | type=number | public=True | title=Loan Snapshot Borrowers M03 Active Borrowers
+- measure loan_snapshot_borrowers.r15_m03_customers | type=number | public=True | title=Loan Snapshot Borrowers R15 M03 Customers
+- dimension loan_snapshot_borrowers.pk | type=string | public=False | title=Loan Snapshot Borrowers Pk
+- dimension loan_snapshot_borrowers.snapshot_date | type=time | public=True | title=Loan Snapshot Borrowers Snapshot Date
+- dimension loan_snapshot_borrowers.product_code | type=string | public=True | title=Loan Snapshot Borrowers Product Code
+- dimension loan_snapshot_borrowers.product_name | type=string | public=True | title=Loan Snapshot Borrowers Product Name
+- dimension loan_snapshot_borrowers.product_family | type=string | public=True | title=Loan Snapshot Borrowers Product Family
+- dimension loan_snapshot_borrowers.currency_code | type=string | public=True | title=Loan Snapshot Borrowers Currency Code
+- dimension loan_snapshot_borrowers.region_code | type=string | public=True | title=Loan Snapshot Borrowers Region Code
+- dimension loan_snapshot_borrowers.region_name | type=string | public=True | title=Loan Snapshot Borrowers Region Name
+- dimension loan_snapshot_borrowers.segment | type=string | public=True | title=Loan Snapshot Borrowers Segment
+- dimension loan_snapshot_borrowers.age_band | type=string | public=True | title=Loan Snapshot Borrowers Age Band
+- dimension loan_snapshot_borrowers.branch_id | type=number | public=True | title=Loan Snapshot Borrowers Branch ID
+- dimension loan_snapshot_borrowers.branch_name | type=string | public=True | title=Loan Snapshot Borrowers Branch Name
+- dimension loan_snapshot_borrowers.officer_id | type=number | public=True | title=Loan Snapshot Borrowers Officer ID
+- dimension loan_snapshot_borrowers.officer_name | type=string | public=True | title=Loan Snapshot Borrowers Officer Name
+## cube loan_snapshots  (title: Loan Snapshots)
+- measure loan_snapshots.m01_outstanding_loan_balance | type=number | public=True | title=Loan Snapshots M01 Outstanding Loan Balance
+- measure loan_snapshots.m02_active_loans | type=number | public=True | title=Loan Snapshots M02 Active Loans
+- measure loan_snapshots.active_balance_cad | type=number | public=False | title=Loan Snapshots Active Balance Cad
+- measure loan_snapshots.m04_average_balance_per_active_loan | type=number | public=True | title=Loan Snapshots M04 Average Balance Per Active Loan
+- measure loan_snapshots.dlq30_loans | type=number | public=False | title=Loan Snapshots Dlq30 Loans
+- measure loan_snapshots.dlq90_loans | type=number | public=False | title=Loan Snapshots Dlq90 Loans
+- measure loan_snapshots.m05_30_day_delinquency_rate | type=number | public=True | title=Loan Snapshots M0530 Day Delinquency Rate
+- measure loan_snapshots.m06_90_day_delinquency_rate | type=number | public=True | title=Loan Snapshots M0690 Day Delinquency Rate
+- measure loan_snapshots.m07_30_day_delinquent_balance | type=number | public=True | title=Loan Snapshots M0730 Day Delinquent Balance
+- measure loan_snapshots.m08_90_day_delinquent_balance | type=number | public=True | title=Loan Snapshots M0890 Day Delinquent Balance
+- measure loan_snapshots.m09_90_day_delinquent_balance_share | type=number | public=True | title=Loan Snapshots M0990 Day Delinquent Balance Share
+- measure loan_snapshots.m10_modified_active_loans | type=number | public=True | title=Loan Snapshots M10 Modified Active Loans
+- measure loan_snapshots.secured_balance_cad | type=number | public=False | title=Loan Snapshots Secured Balance Cad
+- measure loan_snapshots.m11_secured_balance_share | type=number | public=True | title=Loan Snapshots M11 Secured Balance Share
+- measure loan_snapshots.r15_m01_customers | type=number | public=True | title=Loan Snapshots R15 M01 Customers
+- measure loan_snapshots.r15_m02_customers | type=number | public=True | title=Loan Snapshots R15 M02 Customers
+- measure loan_snapshots.r15_m04_customers | type=number | public=True | title=Loan Snapshots R15 M04 Customers
+- measure loan_snapshots.r15_m05_customers | type=number | public=True | title=Loan Snapshots R15 M05 Customers
+- measure loan_snapshots.r15_m06_customers | type=number | public=True | title=Loan Snapshots R15 M06 Customers
+- measure loan_snapshots.r15_m07_customers | type=number | public=True | title=Loan Snapshots R15 M07 Customers
+- measure loan_snapshots.r15_m08_customers | type=number | public=True | title=Loan Snapshots R15 M08 Customers
+- measure loan_snapshots.r15_m09_customers | type=number | public=True | title=Loan Snapshots R15 M09 Customers
+- measure loan_snapshots.r15_m10_customers | type=number | public=True | title=Loan Snapshots R15 M10 Customers
+- measure loan_snapshots.r15_m11_customers | type=number | public=True | title=Loan Snapshots R15 M11 Customers
+- dimension loan_snapshots.pk | type=string | public=False | title=Loan Snapshots Pk
+- dimension loan_snapshots.snapshot_date | type=time | public=True | title=Loan Snapshots Snapshot Date
+- dimension loan_snapshots.product_code | type=string | public=True | title=Loan Snapshots Product Code
+- dimension loan_snapshots.product_name | type=string | public=True | title=Loan Snapshots Product Name
+- dimension loan_snapshots.product_family | type=string | public=True | title=Loan Snapshots Product Family
+- dimension loan_snapshots.currency_code | type=string | public=True | title=Loan Snapshots Currency Code
+- dimension loan_snapshots.region_code | type=string | public=True | title=Loan Snapshots Region Code
+- dimension loan_snapshots.region_name | type=string | public=True | title=Loan Snapshots Region Name
+- dimension loan_snapshots.segment | type=string | public=True | title=Loan Snapshots Segment
+- dimension loan_snapshots.age_band | type=string | public=True | title=Loan Snapshots Age Band
+- dimension loan_snapshots.branch_id | type=number | public=True | title=Loan Snapshots Branch ID
+- dimension loan_snapshots.branch_name | type=string | public=True | title=Loan Snapshots Branch Name
+- dimension loan_snapshots.officer_id | type=number | public=True | title=Loan Snapshots Officer ID
+- dimension loan_snapshots.officer_name | type=string | public=True | title=Loan Snapshots Officer Name
+## cube loan_to_deposit  (title: Loan to Deposit)
+- measure loan_to_deposit.loan_balance_cad | type=number | public=False | title=Loan to Deposit Loan Balance Cad
+- measure loan_to_deposit.deposit_balance_cad | type=number | public=False | title=Loan to Deposit Deposit Balance Cad
+- measure loan_to_deposit.m48_loan_to_deposit_ratio | type=number | public=True | title=Loan to Deposit M48 Loan to Deposit Ratio
+- measure loan_to_deposit.r15_m48_customers | type=number | public=True | title=Loan to Deposit R15 M48 Customers
+- dimension loan_to_deposit.pk | type=string | public=False | title=Loan to Deposit Pk
+- dimension loan_to_deposit.snapshot_date | type=time | public=True | title=Loan to Deposit Snapshot Date
+- dimension loan_to_deposit.currency_code | type=string | public=True | title=Loan to Deposit Currency Code
+- dimension loan_to_deposit.region_code | type=string | public=True | title=Loan to Deposit Region Code
+- dimension loan_to_deposit.region_name | type=string | public=True | title=Loan to Deposit Region Name
+- dimension loan_to_deposit.segment | type=string | public=True | title=Loan to Deposit Segment
+## cube loan_yield_ratios  (title: Loan Yield Ratios)
+- measure loan_yield_ratios.net_charge_offs_cad | type=number | public=False | title=Loan Yield Ratios Net Charge Offs Cad
+- measure loan_yield_ratios.interest_income_cad | type=number | public=False | title=Loan Yield Ratios Interest Income Cad
+- measure loan_yield_ratios.month_end_balance_sum_cad | type=number | public=False | title=Loan Yield Ratios Month End Balance Sum Cad
+- measure loan_yield_ratios.m35_net_charge_off_rate | type=number | public=True | title=Loan Yield Ratios M35 Net Charge off Rate
+- measure loan_yield_ratios.m39_portfolio_yield | type=number | public=True | title=Loan Yield Ratios M39 Portfolio Yield
+- measure loan_yield_ratios.r15_m35_customers | type=number | public=True | title=Loan Yield Ratios R15 M35 Customers
+- measure loan_yield_ratios.r15_m39_customers | type=number | public=True | title=Loan Yield Ratios R15 M39 Customers
+- dimension loan_yield_ratios.pk | type=string | public=False | title=Loan Yield Ratios Pk
+- dimension loan_yield_ratios.period_date | type=time | public=True | title=Loan Yield Ratios Period Date
+- dimension loan_yield_ratios.product_code | type=string | public=True | title=Loan Yield Ratios Product Code
+- dimension loan_yield_ratios.product_name | type=string | public=True | title=Loan Yield Ratios Product Name
+- dimension loan_yield_ratios.product_family | type=string | public=True | title=Loan Yield Ratios Product Family
+- dimension loan_yield_ratios.currency_code | type=string | public=True | title=Loan Yield Ratios Currency Code
+- dimension loan_yield_ratios.region_code | type=string | public=True | title=Loan Yield Ratios Region Code
+- dimension loan_yield_ratios.region_name | type=string | public=True | title=Loan Yield Ratios Region Name
+- dimension loan_yield_ratios.branch_id | type=number | public=True | title=Loan Yield Ratios Branch ID
+- dimension loan_yield_ratios.branch_name | type=string | public=True | title=Loan Yield Ratios Branch Name
+- dimension loan_yield_ratios.officer_id | type=number | public=True | title=Loan Yield Ratios Officer ID
+- dimension loan_yield_ratios.officer_name | type=string | public=True | title=Loan Yield Ratios Officer Name
+## cube new_borrowers  (title: New Borrowers)
+- measure new_borrowers.m17_new_borrowers | type=number | public=True | title=New Borrowers M17 New Borrowers
+- measure new_borrowers.r15_m17_customers | type=number | public=True | title=New Borrowers R15 M17 Customers
+- dimension new_borrowers.pk | type=string | public=False | title=New Borrowers Pk
+- dimension new_borrowers.first_orig_date | type=time | public=True | title=New Borrowers First Orig Date
+- dimension new_borrowers.fiscal_year | type=number | public=True | title=New Borrowers Fiscal Year
+- dimension new_borrowers.fiscal_quarter | type=number | public=True | title=New Borrowers Fiscal Quarter
+- dimension new_borrowers.fiscal_period | type=number | public=True | title=New Borrowers Fiscal Period
+- dimension new_borrowers.product_code | type=string | public=True | title=New Borrowers Product Code
+- dimension new_borrowers.product_name | type=string | public=True | title=New Borrowers Product Name
+- dimension new_borrowers.product_family | type=string | public=True | title=New Borrowers Product Family
+- dimension new_borrowers.currency_code | type=string | public=True | title=New Borrowers Currency Code
+- dimension new_borrowers.region_code | type=string | public=True | title=New Borrowers Region Code
+- dimension new_borrowers.region_name | type=string | public=True | title=New Borrowers Region Name
+- dimension new_borrowers.segment | type=string | public=True | title=New Borrowers Segment
+- dimension new_borrowers.age_band | type=string | public=True | title=New Borrowers Age Band
+- dimension new_borrowers.branch_id | type=number | public=True | title=New Borrowers Branch ID
+- dimension new_borrowers.branch_name | type=string | public=True | title=New Borrowers Branch Name
+- dimension new_borrowers.officer_id | type=number | public=True | title=New Borrowers Officer ID
+- dimension new_borrowers.officer_name | type=string | public=True | title=New Borrowers Officer Name
+- dimension new_borrowers.application_channel | type=string | public=True | title=New Borrowers Application Channel
+## cube new_customers  (title: New Customers)
+- measure new_customers.m50_new_customers | type=number | public=True | title=New Customers M50 New Customers
+- measure new_customers.r15_m50_customers | type=number | public=True | title=New Customers R15 M50 Customers
+- dimension new_customers.pk | type=string | public=False | title=New Customers Pk
+- dimension new_customers.created_at | type=time | public=True | title=New Customers Created at
+- dimension new_customers.fiscal_year | type=number | public=True | title=New Customers Fiscal Year
+- dimension new_customers.fiscal_quarter | type=number | public=True | title=New Customers Fiscal Quarter
+- dimension new_customers.fiscal_period | type=number | public=True | title=New Customers Fiscal Period
+- dimension new_customers.region_code | type=string | public=True | title=New Customers Region Code
+- dimension new_customers.region_name | type=string | public=True | title=New Customers Region Name
+- dimension new_customers.segment | type=string | public=True | title=New Customers Segment
+- dimension new_customers.age_band | type=string | public=True | title=New Customers Age Band
+## cube new_deposit_accounts  (title: New Deposit Accounts)
+- measure new_deposit_accounts.m44_new_deposit_accounts | type=number | public=True | title=New Deposit Accounts M44 New Deposit Accounts
+- measure new_deposit_accounts.r15_m44_customers | type=number | public=True | title=New Deposit Accounts R15 M44 Customers
+- dimension new_deposit_accounts.pk | type=string | public=False | title=New Deposit Accounts Pk
+- dimension new_deposit_accounts.opened_date | type=time | public=True | title=New Deposit Accounts Opened Date
+- dimension new_deposit_accounts.fiscal_year | type=number | public=True | title=New Deposit Accounts Fiscal Year
+- dimension new_deposit_accounts.fiscal_quarter | type=number | public=True | title=New Deposit Accounts Fiscal Quarter
+- dimension new_deposit_accounts.fiscal_period | type=number | public=True | title=New Deposit Accounts Fiscal Period
+- dimension new_deposit_accounts.product_code | type=string | public=True | title=New Deposit Accounts Product Code
+- dimension new_deposit_accounts.product_name | type=string | public=True | title=New Deposit Accounts Product Name
+- dimension new_deposit_accounts.product_family | type=string | public=True | title=New Deposit Accounts Product Family
+- dimension new_deposit_accounts.currency_code | type=string | public=True | title=New Deposit Accounts Currency Code
+- dimension new_deposit_accounts.region_code | type=string | public=True | title=New Deposit Accounts Region Code
+- dimension new_deposit_accounts.region_name | type=string | public=True | title=New Deposit Accounts Region Name
+- dimension new_deposit_accounts.segment | type=string | public=True | title=New Deposit Accounts Segment
+- dimension new_deposit_accounts.age_band | type=string | public=True | title=New Deposit Accounts Age Band
+- dimension new_deposit_accounts.branch_id | type=number | public=True | title=New Deposit Accounts Branch ID
+- dimension new_deposit_accounts.branch_name | type=string | public=True | title=New Deposit Accounts Branch Name
+## cube new_loans  (title: New Loans)
+- measure new_loans.m12_new_loans | type=number | public=True | title=New Loans M12 New Loans
+- measure new_loans.m13_new_loan_volume | type=number | public=True | title=New Loans M13 New Loan Volume
+- measure new_loans.m14_average_new_loan_size | type=number | public=True | title=New Loans M14 Average New Loan Size
+- measure new_loans.rate_x_principal_cad | type=number | public=False | title=New Loans Rate X Principal Cad
+- measure new_loans.term_x_principal_cad | type=number | public=False | title=New Loans Term X Principal Cad
+- measure new_loans.m15_weighted_average_rate | type=number | public=True | title=New Loans M15 Weighted Average Rate
+- measure new_loans.m16_weighted_average_term | type=number | public=True | title=New Loans M16 Weighted Average Term
+- measure new_loans.usd_volume_cad | type=number | public=False | title=New Loans Usd Volume Cad
+- measure new_loans.m18_usd_share_of_new_volume | type=number | public=True | title=New Loans M18 Usd Share of New Volume
+- measure new_loans.r15_m12_customers | type=number | public=True | title=New Loans R15 M12 Customers
+- measure new_loans.r15_m13_customers | type=number | public=True | title=New Loans R15 M13 Customers
+- measure new_loans.r15_m14_customers | type=number | public=True | title=New Loans R15 M14 Customers
+- measure new_loans.r15_m15_customers | type=number | public=True | title=New Loans R15 M15 Customers
+- measure new_loans.r15_m16_customers | type=number | public=True | title=New Loans R15 M16 Customers
+- measure new_loans.r15_m18_customers | type=number | public=True | title=New Loans R15 M18 Customers
+- dimension new_loans.pk | type=string | public=False | title=New Loans Pk
+- dimension new_loans.orig_date | type=time | public=True | title=New Loans Orig Date
+- dimension new_loans.fiscal_year | type=number | public=True | title=New Loans Fiscal Year
+- dimension new_loans.fiscal_quarter | type=number | public=True | title=New Loans Fiscal Quarter
+- dimension new_loans.fiscal_period | type=number | public=True | title=New Loans Fiscal Period
+- dimension new_loans.product_code | type=string | public=True | title=New Loans Product Code
+- dimension new_loans.product_name | type=string | public=True | title=New Loans Product Name
+- dimension new_loans.product_family | type=string | public=True | title=New Loans Product Family
+- dimension new_loans.currency_code | type=string | public=True | title=New Loans Currency Code
+- dimension new_loans.region_code | type=string | public=True | title=New Loans Region Code
+- dimension new_loans.region_name | type=string | public=True | title=New Loans Region Name
+- dimension new_loans.segment | type=string | public=True | title=New Loans Segment
+- dimension new_loans.age_band | type=string | public=True | title=New Loans Age Band
+- dimension new_loans.branch_id | type=number | public=True | title=New Loans Branch ID
+- dimension new_loans.branch_name | type=string | public=True | title=New Loans Branch Name
+- dimension new_loans.officer_id | type=number | public=True | title=New Loans Officer ID
+- dimension new_loans.officer_name | type=string | public=True | title=New Loans Officer Name
+- dimension new_loans.application_channel | type=string | public=True | title=New Loans Application Channel
+## cube recoveries  (title: Recoveries)
+- measure recoveries.m33_recoveries | type=number | public=True | title=Recoveries M33 Recoveries
+- measure recoveries.r15_m33_customers | type=number | public=True | title=Recoveries R15 M33 Customers
+- dimension recoveries.pk | type=string | public=False | title=Recoveries Pk
+- dimension recoveries.event_date | type=time | public=True | title=Recoveries Event Date
+- dimension recoveries.fiscal_year | type=number | public=True | title=Recoveries Fiscal Year
+- dimension recoveries.fiscal_quarter | type=number | public=True | title=Recoveries Fiscal Quarter
+- dimension recoveries.fiscal_period | type=number | public=True | title=Recoveries Fiscal Period
+- dimension recoveries.product_code | type=string | public=True | title=Recoveries Product Code
+- dimension recoveries.product_name | type=string | public=True | title=Recoveries Product Name
+- dimension recoveries.product_family | type=string | public=True | title=Recoveries Product Family
+- dimension recoveries.currency_code | type=string | public=True | title=Recoveries Currency Code
+- dimension recoveries.region_code | type=string | public=True | title=Recoveries Region Code
+- dimension recoveries.region_name | type=string | public=True | title=Recoveries Region Name
+- dimension recoveries.segment | type=string | public=True | title=Recoveries Segment
+- dimension recoveries.age_band | type=string | public=True | title=Recoveries Age Band
+- dimension recoveries.branch_id | type=number | public=True | title=Recoveries Branch ID
+- dimension recoveries.branch_name | type=string | public=True | title=Recoveries Branch Name
+- dimension recoveries.officer_id | type=number | public=True | title=Recoveries Officer ID
+- dimension recoveries.officer_name | type=string | public=True | title=Recoveries Officer Name
+## cube support_calls  (title: Support Calls)
+- measure support_calls.m54_support_calls | type=number | public=True | title=Support Calls M54 Support Calls
+- measure support_calls.r15_m54_customers | type=number | public=True | title=Support Calls R15 M54 Customers
+- dimension support_calls.pk | type=string | public=False | title=Support Calls Pk
+- dimension support_calls.call_date | type=time | public=True | title=Support Calls Call Date
+- dimension support_calls.fiscal_year | type=number | public=True | title=Support Calls Fiscal Year
+- dimension support_calls.fiscal_quarter | type=number | public=True | title=Support Calls Fiscal Quarter
+- dimension support_calls.fiscal_period | type=number | public=True | title=Support Calls Fiscal Period
+- dimension support_calls.region_code | type=string | public=True | title=Support Calls Region Code
+- dimension support_calls.region_name | type=string | public=True | title=Support Calls Region Name
+- dimension support_calls.segment | type=string | public=True | title=Support Calls Segment
+- dimension support_calls.age_band | type=string | public=True | title=Support Calls Age Band
+- dimension support_calls.branch_id | type=number | public=True | title=Support Calls Branch ID
+- dimension support_calls.branch_name | type=string | public=True | title=Support Calls Branch Name
+- dimension support_calls.reason_code | type=string | public=True | title=Support Calls Reason Code

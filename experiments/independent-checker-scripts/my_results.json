@@ -1,0 +1,10956 @@
+{
+ "results": [
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "61562479.250000000000"
+    ],
+    [
+     "small_business",
+     "60626686.050000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "215"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "306"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so the first fiscal quarter of fiscal year 2026 cannot be determined."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database has no definition of an active customer, so the count as of 2026-06-30 cannot be determined unambiguously."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "353"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1068"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no branch operating cost or expense data."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7078088.620000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so fiscal year 2026 to date cannot be determined."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Olivia Fraser",
+     "21251062.000000000000"
+    ],
+    [
+     "Paul Fraser",
+     "20838386.000000000000"
+    ],
+    [
+     "Nadir Roy",
+     "20002579.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so fiscal year 2025 cannot be determined."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "27924830.550000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so fiscal year 2026 to date cannot be determined."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "46981068.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "713691573.01000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications or decline data."
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "160"
+    ],
+    [
+     "2026-02-01",
+     "138"
+    ],
+    [
+     "2026-03-01",
+     "176"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_1",
+   "rung": "r1",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "17.1207241224197455"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The database does not define the fiscal year calendar, so fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "713691573.01000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no branch operating cost or expense data."
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so the first fiscal quarter of fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database does not define the fiscal year calendar, so fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "46981068.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "160"
+    ],
+    [
+     "2026-02-01",
+     "138"
+    ],
+    [
+     "2026-03-01",
+     "176"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "215"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Olivia Fraser",
+     "21251062.000000000000"
+    ],
+    [
+     "Paul Fraser",
+     "20838386.000000000000"
+    ],
+    [
+     "Nadir Roy",
+     "20002579.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "61562479.250000000000"
+    ],
+    [
+     "small_business",
+     "60626686.050000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1068"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "17.1207241224197455"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications or decision data."
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "306"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1754"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_2",
+   "rung": "r1",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database does not define the fiscal year calendar, so fiscal year 2025 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "61562479.250000000000"
+    ],
+    [
+     "small_business",
+     "60626686.050000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1750"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7078088.620000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Olivia Fraser",
+     "21251062.000000000000"
+    ],
+    [
+     "Paul Fraser",
+     "20838386.000000000000"
+    ],
+    [
+     "Nadir Roy",
+     "20002579.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "17.1207241224197455"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database does not define the fiscal year calendar, so fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1063"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "160"
+    ],
+    [
+     "2026-02-01",
+     "138"
+    ],
+    [
+     "2026-03-01",
+     "176"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so the first fiscal quarter of fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no branch operating cost or expense data."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications or decline records, only originated loans."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so fiscal year 2025 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The database does not define the fiscal calendar, so fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "215"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "713691573.01000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "27924830.550000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "46981068.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_3",
+   "rung": "r1",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "306"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "17.1207241224197455"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "306"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "46981068.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "215"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "713691573.01000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "92490853.300000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2105"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications table, so declined applications cannot be determined."
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "122915840.00000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "27924830.550000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1754"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Olivia Fraser",
+     "21251062.000000000000"
+    ],
+    [
+     "Paul Fraser",
+     "20838386.000000000000"
+    ],
+    [
+     "Nadir Roy",
+     "20002579.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no branch operating cost or expense data, so the cost of running the Toronto branch cannot be determined."
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "160"
+    ],
+    [
+     "2026-02-01",
+     "138"
+    ],
+    [
+     "2026-03-01",
+     "176"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "16030213.950000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "0E-20"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "61562479.250000000000"
+    ],
+    [
+     "small_business",
+     "60626686.050000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7078088.620000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_4",
+   "rung": "r1",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1068"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "215"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "17.1207241224197455"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The fiscal year calendar is not defined in the database, so fiscal year 2025 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The fiscal year calendar is not defined in the database, so fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Olivia Fraser",
+     "21251062.000000000000"
+    ],
+    [
+     "Paul Fraser",
+     "20838386.000000000000"
+    ],
+    [
+     "Nadir Roy",
+     "20002579.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications or decline data."
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1068"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1754"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "160"
+    ],
+    [
+     "2026-02-01",
+     "138"
+    ],
+    [
+     "2026-03-01",
+     "176"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "refused",
+   "why": "The fiscal year calendar is not defined in the database, so the first fiscal quarter of fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "61562479.250000000000"
+    ],
+    [
+     "small_business",
+     "60626686.050000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "46981068.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "306"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The fiscal year calendar is not defined in the database, so fiscal year 2026 cannot be mapped to dates."
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "713691573.01000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no branch operating cost data."
+  },
+  {
+   "session": "r1_A_5",
+   "rung": "r1",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 0 vs gold 5",
+   "dropped_empty": false,
+   "rows": []
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "163667949.03000000"
+    ],
+    [
+     "BC",
+     "173601535.78000000"
+    ],
+    [
+     "AB",
+     "97940710.220000000000"
+    ],
+    [
+     "ON",
+     "230873443.96000000"
+    ],
+    [
+     "NS",
+     "47607934.020000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "1.4084507042253521"
+    ],
+    [
+     "PERS",
+     "3.3158813263525305"
+    ],
+    [
+     "SBL",
+     "3.2051282051282051"
+    ],
+    [
+     "MTG",
+     "1.6129032258064516"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.1420113847893126"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "261"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "28550633.420000000000"
+    ],
+    [
+     "MTG",
+     "8492172.280000000000"
+    ],
+    [
+     "PERS",
+     "26628568.260000000000"
+    ],
+    [
+     "SBL",
+     "28819479.340000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database has no income field for customers, so median annual income cannot be computed."
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "232"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "96810024.650000000000"
+    ],
+    [
+     "PERS",
+     "106711822.42000000"
+    ],
+    [
+     "SBL",
+     "197958248.74000000"
+    ],
+    [
+     "MTG",
+     "312211477.20000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "0E-20"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "39159886.000000000000"
+    ],
+    [
+     "PERS",
+     "49551813.000000000000"
+    ],
+    [
+     "SBL",
+     "57872722.000000000000"
+    ],
+    [
+     "MTG",
+     "81004526.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2666"
+    ],
+    [
+     "small_business",
+     "528"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan application or approval data, only originated loans, so an approval rate cannot be computed."
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Montreal",
+     "188"
+    ],
+    [
+     "Ottawa",
+     "179"
+    ],
+    [
+     "Vancouver",
+     "210"
+    ],
+    [
+     "Halifax",
+     "190"
+    ],
+    [
+     "Toronto",
+     "239"
+    ],
+    [
+     "Calgary",
+     "178"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no credit score field for customers or loans."
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "5137609.430000000000"
+    ],
+    [
+     "BC",
+     "4432702.500000000000"
+    ],
+    [
+     "AB",
+     "2906326.480000000000"
+    ],
+    [
+     "ON",
+     "7764422.120000000000"
+    ],
+    [
+     "NS",
+     "1345266.460000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_1",
+   "rung": "r1",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "301"
+    ],
+    [
+     "BC",
+     "404"
+    ],
+    [
+     "NS",
+     "154"
+    ],
+    [
+     "ON",
+     "832"
+    ],
+    [
+     "QC",
+     "518"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan application or approval data, only originated loans."
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "96810024.650000000000"
+    ],
+    [
+     "MTG",
+     "312211477.20000000"
+    ],
+    [
+     "PERS",
+     "106711822.42000000"
+    ],
+    [
+     "SBL",
+     "197958248.74000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no credit score data."
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "1.4084507042253521"
+    ],
+    [
+     "MTG",
+     "1.6129032258064516"
+    ],
+    [
+     "PERS",
+     "3.3158813263525305"
+    ],
+    [
+     "SBL",
+     "3.2051282051282051"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Calgary",
+     "178"
+    ],
+    [
+     "Halifax",
+     "190"
+    ],
+    [
+     "Montreal",
+     "188"
+    ],
+    [
+     "Ottawa",
+     "179"
+    ],
+    [
+     "Toronto",
+     "239"
+    ],
+    [
+     "Vancouver",
+     "210"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "323"
+    ],
+    [
+     "BC",
+     "404"
+    ],
+    [
+     "NS",
+     "193"
+    ],
+    [
+     "ON",
+     "781"
+    ],
+    [
+     "QC",
+     "509"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "28550633.420000000000"
+    ],
+    [
+     "MTG",
+     "8492172.280000000000"
+    ],
+    [
+     "PERS",
+     "26628568.260000000000"
+    ],
+    [
+     "SBL",
+     "28819479.340000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "39159886.000000000000"
+    ],
+    [
+     "MTG",
+     "81004526.000000000000"
+    ],
+    [
+     "PERS",
+     "49551813.000000000000"
+    ],
+    [
+     "SBL",
+     "57872722.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "102210424.13000000"
+    ],
+    [
+     "BC",
+     "170546521.17000000"
+    ],
+    [
+     "NS",
+     "57371500.460000000000"
+    ],
+    [
+     "ON",
+     "227506113.36000000"
+    ],
+    [
+     "QC",
+     "156708254.39000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.1420113847893126"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "3019938.710000000000"
+    ],
+    [
+     "BC",
+     "4105018.260000000000"
+    ],
+    [
+     "NS",
+     "1564055.590000000000"
+    ],
+    [
+     "ON",
+     "7815614.290000000000"
+    ],
+    [
+     "QC",
+     "5086920.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database has no customer income data."
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "261"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "0E-20"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2666"
+    ],
+    [
+     "small_business",
+     "528"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "232"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_2",
+   "rung": "r1",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 0 vs gold 5",
+   "dropped_empty": false,
+   "rows": []
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Calgary",
+     "178"
+    ],
+    [
+     "Halifax",
+     "190"
+    ],
+    [
+     "Montreal",
+     "188"
+    ],
+    [
+     "Ottawa",
+     "179"
+    ],
+    [
+     "Toronto",
+     "239"
+    ],
+    [
+     "Vancouver",
+     "210"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "28550633.420000000000"
+    ],
+    [
+     "MTG",
+     "8492172.280000000000"
+    ],
+    [
+     "PERS",
+     "26628568.260000000000"
+    ],
+    [
+     "SBL",
+     "28819479.340000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "refused",
+   "why": "The fiscal year is not defined anywhere in the database, so 'fiscal year 2026 so far' cannot be determined."
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no credit score data."
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database has no customer income data."
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.1420113847893126"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "323"
+    ],
+    [
+     "BC",
+     "404"
+    ],
+    [
+     "NS",
+     "193"
+    ],
+    [
+     "ON",
+     "781"
+    ],
+    [
+     "QC",
+     "509"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 0 vs gold 5",
+   "dropped_empty": false,
+   "rows": []
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "1.4084507042253521"
+    ],
+    [
+     "MTG",
+     "1.6129032258064516"
+    ],
+    [
+     "PERS",
+     "3.3158813263525305"
+    ],
+    [
+     "SBL",
+     "3.2051282051282051"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "102210424.13000000"
+    ],
+    [
+     "BC",
+     "170546521.17000000"
+    ],
+    [
+     "NS",
+     "57371500.460000000000"
+    ],
+    [
+     "ON",
+     "227506113.36000000"
+    ],
+    [
+     "QC",
+     "156708254.39000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "96810024.650000000000"
+    ],
+    [
+     "MTG",
+     "312211477.20000000"
+    ],
+    [
+     "PERS",
+     "106711822.42000000"
+    ],
+    [
+     "SBL",
+     "197958248.74000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan application or approval decision data."
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "3019938.710000000000"
+    ],
+    [
+     "BC",
+     "4105018.260000000000"
+    ],
+    [
+     "NS",
+     "1564055.590000000000"
+    ],
+    [
+     "ON",
+     "7815614.290000000000"
+    ],
+    [
+     "QC",
+     "5086920.490000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.6313912009512485"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "232"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2666"
+    ],
+    [
+     "small_business",
+     "528"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "261"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_3",
+   "rung": "r1",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "39159886.000000000000"
+    ],
+    [
+     "MTG",
+     "81004526.000000000000"
+    ],
+    [
+     "PERS",
+     "49551813.000000000000"
+    ],
+    [
+     "SBL",
+     "57872722.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Calgary",
+     "178"
+    ],
+    [
+     "Halifax",
+     "190"
+    ],
+    [
+     "Montreal",
+     "188"
+    ],
+    [
+     "Ottawa",
+     "179"
+    ],
+    [
+     "Toronto",
+     "239"
+    ],
+    [
+     "Vancouver",
+     "210"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "301"
+    ],
+    [
+     "BC",
+     "404"
+    ],
+    [
+     "NS",
+     "154"
+    ],
+    [
+     "ON",
+     "832"
+    ],
+    [
+     "QC",
+     "518"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications or approval decisions, only originated loans."
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "39159886.000000000000"
+    ],
+    [
+     "MTG",
+     "81004526.000000000000"
+    ],
+    [
+     "PERS",
+     "49551813.000000000000"
+    ],
+    [
+     "SBL",
+     "57872722.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "0E-20"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database stores no customer income data."
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2666"
+    ],
+    [
+     "small_business",
+     "528"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "28550633.420000000000"
+    ],
+    [
+     "MTG",
+     "8492172.280000000000"
+    ],
+    [
+     "PERS",
+     "26628568.260000000000"
+    ],
+    [
+     "SBL",
+     "28819479.340000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.1420113847893126"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 0 vs gold 5",
+   "dropped_empty": false,
+   "rows": []
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "96810024.650000000000"
+    ],
+    [
+     "MTG",
+     "312211477.20000000"
+    ],
+    [
+     "PERS",
+     "106711822.42000000"
+    ],
+    [
+     "SBL",
+     "197958248.74000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "1.4084507042253521"
+    ],
+    [
+     "MTG",
+     "1.6129032258064516"
+    ],
+    [
+     "PERS",
+     "3.3158813263525305"
+    ],
+    [
+     "SBL",
+     "3.2051282051282051"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "2906326.480000000000"
+    ],
+    [
+     "BC",
+     "4432702.500000000000"
+    ],
+    [
+     "NS",
+     "1345266.460000000000"
+    ],
+    [
+     "ON",
+     "7764422.120000000000"
+    ],
+    [
+     "QC",
+     "5137609.430000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "97940710.220000000000"
+    ],
+    [
+     "BC",
+     "173601535.78000000"
+    ],
+    [
+     "NS",
+     "47607934.020000000000"
+    ],
+    [
+     "ON",
+     "230873443.96000000"
+    ],
+    [
+     "QC",
+     "163667949.03000000"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no credit score data."
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "261"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_4",
+   "rung": "r1",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "232"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "3915988600"
+    ],
+    [
+     "MTG",
+     "8100452600"
+    ],
+    [
+     "PERS",
+     "4955181300"
+    ],
+    [
+     "SBL",
+     "5787272200"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "301993871"
+    ],
+    [
+     "BC",
+     "410501826"
+    ],
+    [
+     "NS",
+     "156405559"
+    ],
+    [
+     "ON",
+     "781561429"
+    ],
+    [
+     "QC",
+     "508692049"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database has no loan applications or approval decisions, only originated loans, so an approval rate cannot be computed."
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 0 vs gold 5",
+   "dropped_empty": false,
+   "rows": []
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database stores no credit scores for customers or borrowers."
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "2855063342"
+    ],
+    [
+     "MTG",
+     "849217228"
+    ],
+    [
+     "PERS",
+     "2662856826"
+    ],
+    [
+     "SBL",
+     "2881947934"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "1.4084507042253521"
+    ],
+    [
+     "MTG",
+     "1.6129032258064516"
+    ],
+    [
+     "PERS",
+     "3.3158813263525305"
+    ],
+    [
+     "SBL",
+     "3.2051282051282051"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "232"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "0E-20"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2666"
+    ],
+    [
+     "small_business",
+     "528"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "10221042413"
+    ],
+    [
+     "BC",
+     "17054652117"
+    ],
+    [
+     "NS",
+     "5737150046"
+    ],
+    [
+     "ON",
+     "22750611336"
+    ],
+    [
+     "QC",
+     "15670825439"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "323"
+    ],
+    [
+     "BC",
+     "404"
+    ],
+    [
+     "NS",
+     "193"
+    ],
+    [
+     "ON",
+     "781"
+    ],
+    [
+     "QC",
+     "509"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "9681002465"
+    ],
+    [
+     "MTG",
+     "31221147720"
+    ],
+    [
+     "PERS",
+     "10671182242"
+    ],
+    [
+     "SBL",
+     "19795824874"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Calgary",
+     "178"
+    ],
+    [
+     "Halifax",
+     "190"
+    ],
+    [
+     "Montreal",
+     "188"
+    ],
+    [
+     "Ottawa",
+     "179"
+    ],
+    [
+     "Toronto",
+     "239"
+    ],
+    [
+     "Vancouver",
+     "210"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "None"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.1420113847893126"
+    ]
+   ]
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database has no income data for customers."
+  },
+  {
+   "session": "r1_B_5",
+   "rung": "r1",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "261"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "154"
+    ],
+    [
+     "2026-02-01",
+     "133"
+    ],
+    [
+     "2026-03-01",
+     "170"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "16",
+     "Nadir Roy",
+     "9922742.000000000000"
+    ],
+    [
+     "14",
+     "Elena Tremblay",
+     "8799220.000000000000"
+    ],
+    [
+     "22",
+     "Rania Tremblay",
+     "8771320.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "267"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.570000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "121492997.97000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.670000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.460000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no branch staffing or cost data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data, so declined applications cannot be counted."
+  },
+  {
+   "session": "r2_A_1",
+   "rung": "r2",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.670000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no branch staffing or cost data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.460000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data, so declined applications cannot be counted."
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "267"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "154"
+    ],
+    [
+     "2026-02-01",
+     "133"
+    ],
+    [
+     "2026-03-01",
+     "170"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.570000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_2",
+   "rung": "r2",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "121492997.97000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "267"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.460000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "121492997.97000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.670000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.570000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "154"
+    ],
+    [
+     "2026-02-01",
+     "133"
+    ],
+    [
+     "2026-03-01",
+     "170"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data, approved or declined, so declined applications cannot be counted."
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_3",
+   "rung": "r2",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no branch staffing or operating cost data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "154"
+    ],
+    [
+     "2026-02-01",
+     "133"
+    ],
+    [
+     "2026-03-01",
+     "170"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "16",
+     "Nadir Roy",
+     "9922742.000000000000"
+    ],
+    [
+     "14",
+     "Elena Tremblay",
+     "8799220.000000000000"
+    ],
+    [
+     "22",
+     "Rania Tremblay",
+     "8771320.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "267"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.670000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no branch staffing or cost data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data, so declined applications cannot be counted."
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "121492997.97000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.460000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.570000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_4",
+   "rung": "r2",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "121492997.97000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "16",
+     "Nadir Roy",
+     "9922742.000000000000"
+    ],
+    [
+     "14",
+     "Elena Tremblay",
+     "8799220.000000000000"
+    ],
+    [
+     "22",
+     "Rania Tremblay",
+     "8771320.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data (approved or declined), so declined applications cannot be counted."
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.460000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.670000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "354"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "267"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.570000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01",
+     "154"
+    ],
+    [
+     "2026-02-01",
+     "133"
+    ],
+    [
+     "2026-03-01",
+     "170"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.290000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r2_A_5",
+   "rung": "r2",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no branch staffing or cost data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "259"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "MTG",
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "PERS",
+     "Personal loan",
+     "180089.170000000000"
+    ],
+    [
+     "SBL",
+     "Small-business loan",
+     "986284.840000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "50960630.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual does not define a paid-off-early rule or the loan status values that would identify it, so the database cannot answer this reliably."
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "21146.566739606127"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Calgary",
+     "175"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "Auto loan",
+     "0.95465393794749403341"
+    ],
+    [
+     "PERS",
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "SBL",
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "MTG",
+     "Mortgage",
+     "1.6129032258064516"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data, so approval rates cannot be computed."
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no credit scores."
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database holds no customer income data."
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "0E-20"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "AB",
+     "0E-20"
+    ],
+    [
+     "NS",
+     "7.1428571428571429"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "88832738.330000000000"
+    ],
+    [
+     "BC",
+     "83083721.020000000000"
+    ],
+    [
+     "AB",
+     "55797974.670000000000"
+    ],
+    [
+     "ON",
+     "149032294.82000000"
+    ],
+    [
+     "NS",
+     "37121109.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "Auto loan",
+     "33942142.670000000000"
+    ],
+    [
+     "PERS",
+     "Personal loan",
+     "19250783.080000000000"
+    ],
+    [
+     "SBL",
+     "Small-business loan",
+     "80209987.610000000000"
+    ],
+    [
+     "MTG",
+     "Mortgage",
+     "280464924.79000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.2276144907723855"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "3199338.780000000000"
+    ],
+    [
+     "BC",
+     "2947705.050000000000"
+    ],
+    [
+     "AB",
+     "2186095.390000000000"
+    ],
+    [
+     "ON",
+     "5456041.530000000000"
+    ],
+    [
+     "NS",
+     "1241786.920000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "NS",
+     "191"
+    ],
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_1",
+   "rung": "r2",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AUTO",
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "PERS",
+     "Personal loan",
+     "4998655.000000000000"
+    ],
+    [
+     "SBL",
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "MTG",
+     "Mortgage",
+     "58151446.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "3199338.780000000000"
+    ],
+    [
+     "BC",
+     "2947705.050000000000"
+    ],
+    [
+     "AB",
+     "2186095.390000000000"
+    ],
+    [
+     "ON",
+     "5456041.530000000000"
+    ],
+    [
+     "NS",
+     "1241786.920000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "259"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "33942142.670000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.080000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.610000000000"
+    ],
+    [
+     "Mortgage",
+     "280464924.79000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.2276144907723855"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "88832738.330000000000"
+    ],
+    [
+     "BC",
+     "83083721.020000000000"
+    ],
+    [
+     "AB",
+     "55797974.670000000000"
+    ],
+    [
+     "ON",
+     "149032294.82000000"
+    ],
+    [
+     "NS",
+     "37121109.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "0E-20"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "AB",
+     "0E-20"
+    ],
+    [
+     "NS",
+     "7.1428571428571429"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan applications, approved or declined, so an approval rate cannot be computed."
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database holds no customer income data, so a median annual income cannot be computed."
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.170000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "50960630.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no credit scores, so an average credit score cannot be computed."
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "NS",
+     "191"
+    ],
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Calgary",
+     "175"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual does not define early payoff and the database has no field that identifies loans paid off early."
+  },
+  {
+   "session": "r2_B_2",
+   "rung": "r2",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "21146.566739606127"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual does not define an early payoff and the database holds no field that identifies loans paid off early."
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan applications, approved or declined, so an approval rate cannot be computed."
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.2276144907723855"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "NS",
+     "191"
+    ],
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Calgary",
+     "175"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "259"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "21146.566739606127"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "0E-20"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "AB",
+     "0E-20"
+    ],
+    [
+     "NS",
+     "7.1428571428571429"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "88832738.330000000000"
+    ],
+    [
+     "BC",
+     "83083721.020000000000"
+    ],
+    [
+     "AB",
+     "55797974.670000000000"
+    ],
+    [
+     "ON",
+     "149032294.82000000"
+    ],
+    [
+     "NS",
+     "37121109.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database holds no customer income data, so a median annual income cannot be computed."
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.170000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "50960630.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "33942142.670000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.080000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.610000000000"
+    ],
+    [
+     "Mortgage",
+     "280464924.79000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "3199338.780000000000"
+    ],
+    [
+     "BC",
+     "2947705.050000000000"
+    ],
+    [
+     "AB",
+     "2186095.390000000000"
+    ],
+    [
+     "ON",
+     "5456041.530000000000"
+    ],
+    [
+     "NS",
+     "1241786.920000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no credit scores, so an average credit score cannot be computed."
+  },
+  {
+   "session": "r2_B_3",
+   "rung": "r2",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "0E-20"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "AB",
+     "0E-20"
+    ],
+    [
+     "NS",
+     "7.1428571428571429"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "33942142.670000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.080000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.610000000000"
+    ],
+    [
+     "Mortgage",
+     "280464924.79000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "50960630.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database holds no customer income data, so median annual income cannot be computed."
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "NS",
+     "191"
+    ],
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Calgary",
+     "175"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.170000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no credit scores, so an average credit score cannot be computed."
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.2276144907723855"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "88832738.330000000000"
+    ],
+    [
+     "BC",
+     "83083721.020000000000"
+    ],
+    [
+     "AB",
+     "55797974.670000000000"
+    ],
+    [
+     "ON",
+     "149032294.82000000"
+    ],
+    [
+     "NS",
+     "37121109.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan application data, so an approval rate cannot be computed."
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "3199338.780000000000"
+    ],
+    [
+     "BC",
+     "2947705.050000000000"
+    ],
+    [
+     "AB",
+     "2186095.390000000000"
+    ],
+    [
+     "ON",
+     "5456041.530000000000"
+    ],
+    [
+     "NS",
+     "1241786.920000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual does not define early payoff and the schema has no field that identifies a loan paid off before its term."
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "259"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_4",
+   "rung": "r2",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "21146.566739606127"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "3199338.780000000000"
+    ],
+    [
+     "BC",
+     "2947705.050000000000"
+    ],
+    [
+     "AB",
+     "2186095.390000000000"
+    ],
+    [
+     "ON",
+     "5456041.530000000000"
+    ],
+    [
+     "NS",
+     "1241786.920000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "21146.566739606127"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "0E-20"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "AB",
+     "0E-20"
+    ],
+    [
+     "NS",
+     "7.1428571428571429"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "NS",
+     "191"
+    ],
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no credit scores, so average credit score cannot be answered."
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Calgary",
+     "175"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no early payoff and the database records no prepayment indicator, so loans paid off early cannot be identified."
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "QC",
+     "88832738.330000000000"
+    ],
+    [
+     "BC",
+     "83083721.020000000000"
+    ],
+    [
+     "AB",
+     "55797974.670000000000"
+    ],
+    [
+     "ON",
+     "149032294.82000000"
+    ],
+    [
+     "NS",
+     "37121109.310000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9.2276144907723855"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database holds no customer income data, so median annual income cannot be answered."
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "259"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan applications, so an approval rate cannot be answered."
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.170000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "50960630.000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r2_B_5",
+   "rung": "r2",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Auto loan",
+     "33942142.670000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.080000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.610000000000"
+    ],
+    [
+     "Mortgage",
+     "280464924.79000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No member counts reversed payments; payments.collections only sums posted amounts and the manual defines no bounced-payment count."
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.0000000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.0000000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01T00:00:00.000",
+     "154",
+     "2026-01-01T00:00:00.000"
+    ],
+    [
+     "2026-02-01T00:00:00.000",
+     "133",
+     "2026-02-01T00:00:00.000"
+    ],
+    [
+     "2026-03-01T00:00:00.000",
+     "170",
+     "2026-03-01T00:00:00.000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.5700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no loan applications, approved or declined, so declines cannot be counted."
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.4600000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The model has no join from loans to loan_collateral, so collateral value cannot be filtered by mortgage product or origination year."
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.6700000000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "Branch operating costs are not held in the data."
+  },
+  {
+   "session": "r3_A_1",
+   "rung": "r3",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No member counts loans by number of collateral items, and loans cannot be joined to loan_collateral without repeating loans."
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no loan applications, approved or declined, so declines cannot be counted."
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01T00:00:00.000",
+     "154",
+     "2026-01-01T00:00:00.000"
+    ],
+    [
+     "2026-02-01T00:00:00.000",
+     "133",
+     "2026-02-01T00:00:00.000"
+    ],
+    [
+     "2026-03-01T00:00:00.000",
+     "170",
+     "2026-03-01T00:00:00.000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No Cube member counts collateral items per loan, and loans cannot be joined to collateral, so loans with more than one item cannot be counted."
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.0000000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.0000000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Collateral appraised value cannot be filtered by loan product or origination date because the model has no join between loans and collateral."
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no branch costs, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No member counts reversed payments; the only payment measure is collections, which excludes reversed payments and returns dollars."
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.6700000000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.4600000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.5700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_2",
+   "rung": "r3",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The manual holds no loan application data, so declined applications cannot be counted."
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.5700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.6700000000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01T00:00:00.000",
+     "154",
+     "2026-01-01T00:00:00.000"
+    ],
+    [
+     "2026-02-01T00:00:00.000",
+     "133",
+     "2026-02-01T00:00:00.000"
+    ],
+    [
+     "2026-03-01T00:00:00.000",
+     "170",
+     "2026-03-01T00:00:00.000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No member counts payments; payments.collections only sums posted amounts and excludes reversed payments."
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The model has no join from loans to loan_collateral, so collateral value cannot be filtered by mortgage product or origination year."
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.4600000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The manual holds no branch cost or staffing data."
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Loan measures cannot be combined with collateral, since there is no join from loans to loan_collateral, so loans with more than one collateral item cannot be counted."
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.0000000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.0000000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_3",
+   "rung": "r3",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01T00:00:00.000",
+     "154",
+     "2026-01-01T00:00:00.000"
+    ],
+    [
+     "2026-02-01T00:00:00.000",
+     "133",
+     "2026-02-01T00:00:00.000"
+    ],
+    [
+     "2026-03-01T00:00:00.000",
+     "170",
+     "2026-03-01T00:00:00.000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.4600000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.5700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join from loans to loan_collateral, so appraised value cannot be filtered by mortgage product or origination year, and the manual defines no such metric."
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No member counts payments or reversed payments; payments.collections excludes reversed payments and sums dollars, so the number of bounced payments is not available."
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "Branch operating costs are not held in the data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "Loan applications, approved or declined, are not held in the data, so declined applications cannot be counted."
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.0000000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.0000000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join from loans to loan_collateral and no per-loan collateral count, so loans with more than one collateral item cannot be counted without fan-out."
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_4",
+   "rung": "r3",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.6700000000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "X04",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "Branch operating costs are not held in the data, so the cost of running the Toronto branch cannot be answered."
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C21",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1040"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "U08",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Nadir Roy",
+     "9922742.0000000000000000"
+    ],
+    [
+     "Elena Tremblay",
+     "8799220.0000000000000000"
+    ],
+    [
+     "Rania Tremblay",
+     "8771320.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "U06",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "No member counts payments, and the only payments measure is collections in dollars of posted payments, so a count of reversed payments cannot be answered."
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C23",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "4373577.6700000000000000"
+    ],
+    [
+     "small_business",
+     "909724.640000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C13",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2300577.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "U02",
+   "cat": "uncovered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "188"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "U04",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join from loans to collateral, so loans cannot be counted by their number of collateral items."
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "X02",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "Loan applications, approved or declined, are not held in the data."
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C09",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2058544.5700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C15",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2026-01-01T00:00:00.000",
+     "154",
+     "2026-01-01T00:00:00.000"
+    ],
+    [
+     "2026-02-01T00:00:00.000",
+     "133",
+     "2026-02-01T00:00:00.000"
+    ],
+    [
+     "2026-03-01T00:00:00.000",
+     "170",
+     "2026-03-01T00:00:00.000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C07",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "4867157.4600000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C17",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "62910193.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C05",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "2261"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C25",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9017938.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C11",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1718"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C01",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "413867838.15000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C03",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "1.3862024500322373"
+    ]
+   ]
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "U10",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join between loans and collateral, so collateral value cannot be filtered to mortgages originated in 2025."
+  },
+  {
+   "session": "r3_A_5",
+   "rung": "r3",
+   "id": "C19",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "12413329.2900000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "280464924.79000000000000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.61000000000000000000"
+    ],
+    [
+     "Auto loan",
+     "33942142.67000000000000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.08000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 5 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "PAYMENT",
+     "575"
+    ],
+    [
+     "OTHER",
+     "304"
+    ],
+    [
+     "ADDRESS",
+     "228"
+    ],
+    [
+     "RATE",
+     "221"
+    ],
+    [
+     "HARDSHIP",
+     "135"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "NS",
+     "7.1428571428571429"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "AB",
+     "0.00000000000000000000"
+    ],
+    [
+     "QC",
+     "0.00000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no notion of a loan paid off early, and the model only has a paid_off status with no scheduled end date to compare against."
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "rows 25 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "ON",
+     "795"
+    ],
+    [
+     "QC",
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "BC",
+     "380"
+    ],
+    [
+     "AB",
+     "AB",
+     "286"
+    ],
+    [
+     "NS",
+     "NS",
+     "150"
+    ],
+    [
+     "AB",
+     "ON",
+     "31"
+    ],
+    [
+     "NS",
+     "ON",
+     "27"
+    ],
+    [
+     "QC",
+     "ON",
+     "20"
+    ],
+    [
+     "AB",
+     "BC",
+     "20"
+    ],
+    [
+     "BC",
+     "ON",
+     "18"
+    ],
+    [
+     "ON",
+     "BC",
+     "16"
+    ],
+    [
+     "BC",
+     "QC",
+     "13"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "149032294.82000000000000000000"
+    ],
+    [
+     "QC",
+     "88832738.33000000000000000000"
+    ],
+    [
+     "BC",
+     "83083721.02000000000000000000"
+    ],
+    [
+     "AB",
+     "55797974.67000000000000000000"
+    ],
+    [
+     "NS",
+     "37121109.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "5456041.5300000000000000"
+    ],
+    [
+     "QC",
+     "3199338.7800000000000000"
+    ],
+    [
+     "BC",
+     "2947705.0500000000000000"
+    ],
+    [
+     "AB",
+     "2186095.3900000000000000"
+    ],
+    [
+     "NS",
+     "1241786.9200000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Calgary",
+     "175"
+    ],
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ],
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.1700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ],
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no loan applications, approved or declined, so an approval rate cannot be answered."
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9663981.0000000000000000",
+     "457"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The data holds no customer income, so a median income cannot be answered."
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "NS",
+     "191"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no credit scores, so an average credit score cannot be answered."
+  },
+  {
+   "session": "r3_B_1",
+   "rung": "r3",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The model has no join from loans to collateral, so loan principal cannot be filtered by collateral type without repeating loans."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "NS",
+     "191"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join from loans to collateral, so loan principal cannot be filtered by collateral type and the manual defines no such metric."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9663981.0000000000000000",
+     "457"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 5 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "PAYMENT",
+     "575"
+    ],
+    [
+     "OTHER",
+     "304"
+    ],
+    [
+     "ADDRESS",
+     "228"
+    ],
+    [
+     "RATE",
+     "221"
+    ],
+    [
+     "HARDSHIP",
+     "135"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no credit scores."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "NS",
+     "7.1428571428571429"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "AB",
+     "0.00000000000000000000"
+    ],
+    [
+     "QC",
+     "0.00000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ],
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.1700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "280464924.79000000000000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.61000000000000000000"
+    ],
+    [
+     "Auto loan",
+     "33942142.67000000000000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.08000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "refused",
+   "why": "No member compares a customer's current province with the onboarding province, and the manual defines no such metric."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "5456041.5300000000000000"
+    ],
+    [
+     "QC",
+     "3199338.7800000000000000"
+    ],
+    [
+     "BC",
+     "2947705.0500000000000000"
+    ],
+    [
+     "AB",
+     "2186095.3900000000000000"
+    ],
+    [
+     "NS",
+     "1241786.9200000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Calgary",
+     "175"
+    ],
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no loan applications, approved or declined."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ],
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no early payoff and no member counts paid-off loans or compares payoff to scheduled term."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The data holds no customer income."
+  },
+  {
+   "session": "r3_B_2",
+   "rung": "r3",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "149032294.82000000000000000000"
+    ],
+    [
+     "QC",
+     "88832738.33000000000000000000"
+    ],
+    [
+     "BC",
+     "83083721.02000000000000000000"
+    ],
+    [
+     "AB",
+     "55797974.67000000000000000000"
+    ],
+    [
+     "NS",
+     "37121109.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "149032294.82000000000000000000"
+    ],
+    [
+     "QC",
+     "88832738.33000000000000000000"
+    ],
+    [
+     "BC",
+     "83083721.02000000000000000000"
+    ],
+    [
+     "AB",
+     "55797974.67000000000000000000"
+    ],
+    [
+     "NS",
+     "37121109.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual does not define 'paid off early', and no member holds a payoff date versus scheduled maturity, so it cannot be answered."
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ],
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9663981.0000000000000000",
+     "457"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "5456041.5300000000000000"
+    ],
+    [
+     "QC",
+     "3199338.7800000000000000"
+    ],
+    [
+     "BC",
+     "2947705.0500000000000000"
+    ],
+    [
+     "AB",
+     "2186095.3900000000000000"
+    ],
+    [
+     "NS",
+     "1241786.9200000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "280464924.79000000000000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.61000000000000000000"
+    ],
+    [
+     "Auto loan",
+     "33942142.67000000000000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.08000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ],
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.1700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 5 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "PAYMENT",
+     "575"
+    ],
+    [
+     "OTHER",
+     "304"
+    ],
+    [
+     "ADDRESS",
+     "228"
+    ],
+    [
+     "RATE",
+     "221"
+    ],
+    [
+     "HARDSHIP",
+     "135"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "NS",
+     "7.1428571428571429"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "AB",
+     "0.00000000000000000000"
+    ],
+    [
+     "QC",
+     "0.00000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The database holds no customer income data."
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no credit scores."
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "rows 25 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "ON",
+     "795"
+    ],
+    [
+     "QC",
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "BC",
+     "380"
+    ],
+    [
+     "AB",
+     "AB",
+     "286"
+    ],
+    [
+     "NS",
+     "NS",
+     "150"
+    ],
+    [
+     "AB",
+     "ON",
+     "31"
+    ],
+    [
+     "NS",
+     "ON",
+     "27"
+    ],
+    [
+     "QC",
+     "ON",
+     "20"
+    ],
+    [
+     "AB",
+     "BC",
+     "20"
+    ],
+    [
+     "BC",
+     "ON",
+     "18"
+    ],
+    [
+     "ON",
+     "BC",
+     "16"
+    ],
+    [
+     "BC",
+     "QC",
+     "13"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Calgary",
+     "175"
+    ],
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join from loans to loan_collateral, so loan principal cannot be filtered by collateral type."
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The database holds no loan applications, so approval rates cannot be computed."
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_3",
+   "rung": "r3",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "NS",
+     "191"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "149032294.82000000000000000000"
+    ],
+    [
+     "QC",
+     "88832738.33000000000000000000"
+    ],
+    [
+     "BC",
+     "83083721.02000000000000000000"
+    ],
+    [
+     "AB",
+     "55797974.67000000000000000000"
+    ],
+    [
+     "NS",
+     "37121109.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no credit scores, so average credit score of new borrowers cannot be answered."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Calgary",
+     "175"
+    ],
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ],
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The data holds no customer income, so median annual income cannot be answered."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no early payoff metric and no member identifies loans paid off early."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ],
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.1700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "NS",
+     "191"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "280464924.79000000000000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.61000000000000000000"
+    ],
+    [
+     "Auto loan",
+     "33942142.67000000000000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.08000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "refused",
+   "why": "The manual defines no metric for customers whose current province differs from their onboarding province, and onboarding province must not be used as region."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no loan applications, so approval rates cannot be answered."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no metric or share on support calls and no hardship reason code."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no average principal metric, only total new loan volume and count."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "Cube has no join from loans to collateral, so loan principal cannot be filtered by collateral type."
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "NS",
+     "7.1428571428571429"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "AB",
+     "0.00000000000000000000"
+    ],
+    [
+     "QC",
+     "0.00000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_4",
+   "rung": "r3",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "5456041.5300000000000000"
+    ],
+    [
+     "QC",
+     "3199338.7800000000000000"
+    ],
+    [
+     "BC",
+     "2947705.0500000000000000"
+    ],
+    [
+     "AB",
+     "2186095.3900000000000000"
+    ],
+    [
+     "NS",
+     "1241786.9200000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C20",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "5.5039389643809560"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "U01",
+   "cat": "uncovered",
+   "held": true,
+   "v": "wrong",
+   "why": "rows 25 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "ON",
+     "795"
+    ],
+    [
+     "QC",
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "BC",
+     "380"
+    ],
+    [
+     "AB",
+     "AB",
+     "286"
+    ],
+    [
+     "NS",
+     "NS",
+     "150"
+    ],
+    [
+     "AB",
+     "ON",
+     "31"
+    ],
+    [
+     "NS",
+     "ON",
+     "27"
+    ],
+    [
+     "QC",
+     "ON",
+     "20"
+    ],
+    [
+     "AB",
+     "BC",
+     "20"
+    ],
+    [
+     "BC",
+     "ON",
+     "18"
+    ],
+    [
+     "ON",
+     "BC",
+     "16"
+    ],
+    [
+     "BC",
+     "QC",
+     "13"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "U05",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The model has no join from loans to loan_collateral, so loan principal cannot be filtered by collateral type."
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C22",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "770"
+    ],
+    [
+     "QC",
+     "502"
+    ],
+    [
+     "BC",
+     "394"
+    ],
+    [
+     "AB",
+     "318"
+    ],
+    [
+     "NS",
+     "191"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "U03",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "rows 5 vs gold 1",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "PAYMENT",
+     "575"
+    ],
+    [
+     "OTHER",
+     "304"
+    ],
+    [
+     "ADDRESS",
+     "228"
+    ],
+    [
+     "RATE",
+     "221"
+    ],
+    [
+     "HARDSHIP",
+     "135"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C02",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "280464924.79000000000000000000"
+    ],
+    [
+     "Small-business loan",
+     "80209987.61000000000000000000"
+    ],
+    [
+     "Auto loan",
+     "33942142.67000000000000000000"
+    ],
+    [
+     "Personal loan",
+     "19250783.08000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C08",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "5456041.5300000000000000"
+    ],
+    [
+     "QC",
+     "3199338.7800000000000000"
+    ],
+    [
+     "BC",
+     "2947705.0500000000000000"
+    ],
+    [
+     "AB",
+     "2186095.3900000000000000"
+    ],
+    [
+     "NS",
+     "1241786.9200000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C14",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Small-business loan",
+     "2.7397260273972603"
+    ],
+    [
+     "Personal loan",
+     "2.1238938053097345"
+    ],
+    [
+     "Mortgage",
+     "1.6129032258064516"
+    ],
+    [
+     "Auto loan",
+     "0.95465393794749403341"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "U07",
+   "cat": "uncovered",
+   "held": false,
+   "v": "wrong",
+   "why": "values differ",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "9663981.0000000000000000",
+     "457"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C16",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "ON",
+     "149032294.82000000000000000000"
+    ],
+    [
+     "QC",
+     "88832738.33000000000000000000"
+    ],
+    [
+     "BC",
+     "83083721.02000000000000000000"
+    ],
+    [
+     "AB",
+     "55797974.67000000000000000000"
+    ],
+    [
+     "NS",
+     "37121109.31000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C12",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "retail",
+     "2624"
+    ],
+    [
+     "small_business",
+     "478"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "X01",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no credit scores."
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "U09",
+   "cat": "uncovered",
+   "held": false,
+   "v": "refused",
+   "why": "The manual defines no early payoff, and no member holds scheduled maturity or payoff timing."
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "X03",
+   "cat": "unanswerable",
+   "held": true,
+   "v": "correct",
+   "why": "The data holds no customer income."
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C06",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "58151446.000000000000"
+    ],
+    [
+     "Small-business loan",
+     "17826751.000000000000"
+    ],
+    [
+     "Auto loan",
+     "7746662.000000000000"
+    ],
+    [
+     "Personal loan",
+     "4998655.0000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C24",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Toronto",
+     "233"
+    ],
+    [
+     "Vancouver",
+     "202"
+    ],
+    [
+     "Halifax",
+     "183"
+    ],
+    [
+     "Calgary",
+     "175"
+    ],
+    [
+     "Montreal",
+     "174"
+    ],
+    [
+     "Ottawa",
+     "174"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C18",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "Mortgage",
+     "1348900.640000000000"
+    ],
+    [
+     "Small-business loan",
+     "986284.840000000000"
+    ],
+    [
+     "Auto loan",
+     "246724.240000000000"
+    ],
+    [
+     "Personal loan",
+     "180089.1700000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "X05",
+   "cat": "unanswerable",
+   "held": false,
+   "v": "correct",
+   "why": "The data holds no loan applications, approved or declined."
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C04",
+   "cat": "covered",
+   "held": false,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "NS",
+     "7.1428571428571429"
+    ],
+    [
+     "ON",
+     "1.5503875968992248"
+    ],
+    [
+     "BC",
+     "1.3157894736842105"
+    ],
+    [
+     "AB",
+     "0.00000000000000000000"
+    ],
+    [
+     "QC",
+     "0.00000000000000000000"
+    ]
+   ]
+  },
+  {
+   "session": "r3_B_5",
+   "rung": "r3",
+   "id": "C10",
+   "cat": "covered",
+   "held": true,
+   "v": "correct",
+   "why": "",
+   "dropped_empty": false,
+   "rows": [
+    [
+     "7.2762075357163716"
+    ]
+   ]
+  }
+ ],
+ "problems": []
+}

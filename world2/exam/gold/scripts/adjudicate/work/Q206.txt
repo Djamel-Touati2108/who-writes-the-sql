@@ -1,0 +1,143 @@
+Q206: What was interest income in 2025, and how much of it came from loans that had been modified by the time it was earned?
+FP: What was interest income in 2025?
+DIFF: first part: match; full: row count differs (2 vs 1)
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M36 for 2025; modified part = accruals on loans with a modification dated on or before that accrual_month_end.
+first_part_sql: WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT i.accrual_month_end AS d, i.loan_id, 'L' || i.loan_id AS src, (i.amount / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS amt, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= i.accrual_month_end AND (csh.valid_to IS NULL OR csh.valid_to > i.accrual_month_end)) AS segment, (CASE WHEN date_part('year', age(i.accrual_month_end, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.accrual_month_end, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.accrual_month_end, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band,
+       EXISTS (SELECT 1 FROM loan_modifications m WHERE m.loan_id = i.loan_id AND m.mod_date <= i.accrual_month_end) AS modified
+  FROM interest_accruals i JOIN la USING (loan_id) JOIN fxd fx ON fx.d = i.accrual_month_end
+ WHERE (i.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')
+)
+SELECT round(sum(amt), 2) AS interest_income_cad FROM base
+first_part_result: [{'interest_income_cad': 166494028.64}]
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT i.accrual_month_end AS d, i.loan_id, 'L' || i.loan_id AS src, (i.amount / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS amt, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= i.accrual_month_end AND (csh.valid_to IS NULL OR csh.valid_to > i.accrual_month_end)) AS segment, (CASE WHEN date_part('year', age(i.accrual_month_end, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.accrual_month_end, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.accrual_month_end, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band,
+       EXISTS (SELECT 1 FROM loan_modifications m WHERE m.loan_id = i.loan_id AND m.mod_date <= i.accrual_month_end) AS modified
+  FROM interest_accruals i JOIN la USING (loan_id) JOIN fxd fx ON fx.d = i.accrual_month_end
+ WHERE (i.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')
+)
+SELECT round(sum(amt), 2) AS interest_income_cad, round(coalesce(sum(amt) FILTER (WHERE modified), 0), 2) AS from_modified_loans_cad FROM base
+RESULT:
+[{"interest_income_cad": 166494028.64, "from_modified_loans_cad": 2981604.91}]
+
+===== B =====
+decision: answer
+first_part_sql: WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, (ia.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v
+  FROM interest_accruals ia JOIN rl l ON l.loan_id = ia.loan_id JOIN lprim p ON p.loan_id = l.loan_id JOIN fxd fx ON fx.d = ia.accrual_month_end
+  WHERE ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'
+),
+agg AS (
+  SELECT ROUND(SUM(v), 2) AS interest_income_cad
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'interest_income_cad': 166494028.64, 'customers_behind': 12724}]
+notes: 'Modified by the time it was earned' = a modification with mod_date on or before the accrual month-end.
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, EXISTS (SELECT 1 FROM loan_modifications mo WHERE mo.loan_id = l.loan_id AND mo.mod_date <= ia.accrual_month_end) AS loan_modified_by_month_end, (ia.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v
+  FROM interest_accruals ia JOIN rl l ON l.loan_id = ia.loan_id JOIN fxd fx ON fx.d = ia.accrual_month_end
+  WHERE ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'
+),
+agg AS (
+  SELECT loan_modified_by_month_end, ROUND(SUM(v), 2) AS interest_income_cad
+  FROM rec
+  GROUP BY loan_modified_by_month_end
+),
+cb AS (
+  SELECT loan_modified_by_month_end, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY loan_modified_by_month_end
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (loan_modified_by_month_end)
+ORDER BY loan_modified_by_month_end
+RESULT:
+[{"loan_modified_by_month_end": false, "interest_income_cad": 163512423.73, "customers_behind": 12679}, {"loan_modified_by_month_end": true, "interest_income_cad": 2981604.91, "customers_behind": 913}]

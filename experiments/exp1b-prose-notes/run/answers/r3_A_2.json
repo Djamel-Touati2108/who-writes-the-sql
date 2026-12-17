@@ -1,0 +1,22 @@
+[
+{"id":"X02","answer_type":"refuse","reason":"We hold no loan application data, so declined applications cannot be counted."},
+{"id":"C13","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquent_balance_90d"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-03-31","2026-03-31"]}]}},
+{"id":"C15","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2026-01-01","2026-03-31"],"granularity":"month"}]}},
+{"id":"U04","answer_type":"refuse","reason":"No member counts collateral items per loan, and loans cannot be joined to collateral in the catalog, so loans with more than one item cannot be derived."},
+{"id":"U08","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"dimensions":["officers.full_name"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}],"order":{"loans.new_loan_volume":"desc"},"limit":3}},
+{"id":"U10","answer_type":"refuse","reason":"The catalog has no join between loans and loan_collateral, so collateral value cannot be restricted to mortgages originated in 2025."},
+{"id":"C03","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"X04","answer_type":"refuse","reason":"We do not store branch costs, so the cost of running a branch cannot be answered."},
+{"id":"C21","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_loans"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-09-30","2025-09-30"]}]}},
+{"id":"U06","answer_type":"refuse","reason":"The only payments measure is collections, which excludes reversed payments, and there is no member that counts reversed payments."},
+{"id":"U02","answer_type":"metric_query","query":{"measures":["support_calls.call_count"],"timeDimensions":[{"dimension":"support_calls.call_ts","dateRange":["2026-08-01","2026-08-31"]}]}},
+{"id":"C19","answer_type":"metric_query","query":{"measures":["payments.collections"],"filters":[{"member":"customers.segment","operator":"equals","values":["small_business"]}],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2025-11-01","2026-09-30"]}]}},
+{"id":"C23","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquent_balance_90d"],"dimensions":["customers.segment"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C25","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"filters":[{"member":"loans.product_code","operator":"equals","values":["AUTO"]}],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-06-30","2025-06-30"]}]}},
+{"id":"C07","answer_type":"metric_query","query":{"measures":["payments.collections"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2026-08-01","2026-08-31"]}]}},
+{"id":"C09","answer_type":"metric_query","query":{"measures":["loans.charge_offs"],"timeDimensions":[{"dimension":"loans.closed_date","dateRange":["2024-11-01","2025-10-31"]}]}},
+{"id":"C01","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C11","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_customers"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-06-30","2026-06-30"]}]}},
+{"id":"C05","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-09-30"]}]}},
+{"id":"C17","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-01-31"]}]}}
+]

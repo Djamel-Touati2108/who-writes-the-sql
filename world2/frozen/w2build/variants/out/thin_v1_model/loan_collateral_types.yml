@@ -1,0 +1,18 @@
+cubes:
+- name: loan_collateral_types
+  sql: |-
+    SELECT x.loan_id, x.collateral_type, x.loan_id::text || '-' || x.collateral_type AS pk
+    FROM (SELECT DISTINCT lc.loan_id, lc.collateral_type FROM public.loan_collateral lc
+          UNION ALL
+          SELECT l.loan_id, 'none' FROM public.loans l
+          WHERE NOT EXISTS (SELECT 1 FROM public.loan_collateral lc2 WHERE lc2.loan_id = l.loan_id)) x
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: collateral_type
+    sql: collateral_type
+    type: string
+  measures: []

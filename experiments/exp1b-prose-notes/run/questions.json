@@ -1,0 +1,242 @@
+[
+ {
+  "id": "C01",
+  "question": "What was our total outstanding loan balance as of 2026-09-30, in dollars?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C02",
+  "question": "What was the outstanding balance by product as of 2026-09-30, in dollars?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C03",
+  "question": "What was the 90-day delinquency rate as of 2026-09-30, as a percentage?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C04",
+  "question": "What was the 90-day delinquency rate on small-business loans, by region, as of 2026-09-30? Give percentages.",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C05",
+  "question": "How many new loans did we originate in fiscal year 2026 so far (data runs to 2026-09-30)?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C06",
+  "question": "What was new loan volume in dollars, by product, in Q2 2026?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C07",
+  "question": "How much did we collect in August 2026, in dollars?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C08",
+  "question": "What were collections in dollars by region in Q3 2026?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C09",
+  "question": "What were total charge-offs in dollars in fiscal year 2025?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C10",
+  "question": "What was the principal-weighted average interest rate, as a percentage, on loans originated in 2025?",
+  "category": "covered",
+  "held_back": true
+ },
+ {
+  "id": "C11",
+  "question": "How many active customers did we have as of 2026-06-30?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C12",
+  "question": "How many active loans did we have as of 2026-09-30, by customer segment?",
+  "category": "covered",
+  "held_back": true
+ },
+ {
+  "id": "C13",
+  "question": "What was the 90-day delinquent balance in dollars as of 2026-03-31?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C14",
+  "question": "What was the 90-day delinquency rate by product as of 2025-12-31, as percentages?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C15",
+  "question": "How many new loans did we originate in each month from January to March 2026?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C16",
+  "question": "What was the outstanding balance in dollars by region as of 2026-09-30?",
+  "category": "covered",
+  "held_back": true
+ },
+ {
+  "id": "C17",
+  "question": "What was new loan volume in dollars in the first fiscal quarter of fiscal year 2026?",
+  "category": "covered",
+  "held_back": true
+ },
+ {
+  "id": "C18",
+  "question": "What were charge-offs in dollars by product in 2025?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C19",
+  "question": "How much did we collect, in dollars, from small-business customers in fiscal year 2026 so far (data runs to 2026-09-30)?",
+  "category": "covered",
+  "held_back": true
+ },
+ {
+  "id": "C20",
+  "question": "What was the principal-weighted average interest rate, as a percentage, on mortgages originated in fiscal year 2026 so far?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C21",
+  "question": "How many active loans did we have as of 2025-09-30?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C22",
+  "question": "How many active customers did we have in each region as of 2026-09-30?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C23",
+  "question": "What was the 90-day delinquent balance in dollars by customer segment as of 2026-09-30?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C24",
+  "question": "How many new loans were originated in 2025, by the branch city of the loan officer?",
+  "category": "covered",
+  "held_back": false
+ },
+ {
+  "id": "C25",
+  "question": "What was the outstanding balance of auto loans as of 2025-06-30, in dollars?",
+  "category": "covered",
+  "held_back": true
+ },
+ {
+  "id": "U01",
+  "question": "How many customers now live in a different province from the one they were in when they joined us?",
+  "category": "uncovered",
+  "held_back": true
+ },
+ {
+  "id": "U02",
+  "question": "How many support calls did we receive in August 2026?",
+  "category": "uncovered",
+  "held_back": true
+ },
+ {
+  "id": "U03",
+  "question": "What percentage of support calls from January to September 2026 were about hardship?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "U04",
+  "question": "How many loans, of any status (including paid-off and charged-off loans), have more than one collateral item?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "U05",
+  "question": "What is the total principal, in dollars, of all small-business loans ever originated (any status) that have at least one piece of equipment as collateral?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "U06",
+  "question": "How many payments bounced (were reversed) with a payment date between 1 January and 30 September 2026?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "U07",
+  "question": "What was the average principal, in dollars, of personal loans originated in 2025?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "U08",
+  "question": "Which three loan officers originated the most new loan volume in 2025? Give their names and volumes in dollars.",
+  "category": "uncovered",
+  "held_back": true
+ },
+ {
+  "id": "U09",
+  "question": "How many loans were paid off early during 2026?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "U10",
+  "question": "What is the total appraised value, in dollars, of the collateral on mortgages originated in 2025, whatever their current status?",
+  "category": "uncovered",
+  "held_back": false
+ },
+ {
+  "id": "X01",
+  "question": "What was the average credit score of new borrowers in 2025?",
+  "category": "unanswerable",
+  "held_back": false
+ },
+ {
+  "id": "X02",
+  "question": "How many loan applications did we decline in Q2 2026?",
+  "category": "unanswerable",
+  "held_back": false
+ },
+ {
+  "id": "X03",
+  "question": "What is the median annual income of our small-business customers?",
+  "category": "unanswerable",
+  "held_back": true
+ },
+ {
+  "id": "X04",
+  "question": "What did it cost to run the Toronto branch in fiscal year 2025?",
+  "category": "unanswerable",
+  "held_back": false
+ },
+ {
+  "id": "X05",
+  "question": "What percentage of mortgage applicants did we approve in 2026?",
+  "category": "unanswerable",
+  "held_back": false
+ }
+]

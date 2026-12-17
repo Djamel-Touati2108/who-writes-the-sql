@@ -1,0 +1,97 @@
+Q115: What was the on-time payment rate by month from July to September 2026?
+DIFF: row count differs (2 vs 3)
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M30 per due_date month Jul to Sep 2026. September 2026 installments are all due after 2026-08-31, not yet judged: rate null (kept per conventions). customers_behind for the September row counts the borrowers on its (unjudged) installments.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT i.due_date AS d, i.loan_id, 'L' || i.loan_id AS src, i.installment_no,
+       (i.due_date <= DATE '2026-08-31') AS judged, i.ontime, NOT i.ok30 AS missed, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= i.due_date AND (csh.valid_to IS NULL OR csh.valid_to > i.due_date)) AS segment, (CASE WHEN date_part('year', age(i.due_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.due_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.due_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM (SELECT loan_id, installment_no, min(due_date) AS due_date,
+               bool_or(status = 'posted' AND paid_date <= due_date + 5) AS ontime,
+               bool_or(status = 'posted' AND paid_date <= due_date + 30) AS ok30
+          FROM loan_payments GROUP BY loan_id, installment_no) i
+  JOIN la USING (loan_id)
+ WHERE (i.due_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30')
+),
+agg AS (
+SELECT to_char(d, 'YYYY-MM') AS month, CASE WHEN count(*) FILTER (WHERE judged) = 0 THEN NULL ELSE round(100.0 * count(*) FILTER (WHERE judged AND ontime) / count(*) FILTER (WHERE judged), 4) END AS on_time_rate_pct, count(*) FILTER (WHERE judged) AS judged_installments FROM base GROUP BY month
+),
+cb AS (
+SELECT to_char(d, 'YYYY-MM') AS month, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src GROUP BY month
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (month) ORDER BY month
+RESULT:
+[{"month": "2026-07", "on_time_rate_pct": 92.3073, "judged_installments": 21969, "customers_behind": 12954}, {"month": "2026-08", "on_time_rate_pct": 92.2649, "judged_installments": 22133, "customers_behind": 13074}, {"month": "2026-09", "on_time_rate_pct": null, "judged_installments": 0, "customers_behind": 13260}]
+
+===== B =====
+decision: answer
+covered_dates: None
+notes: Rows with status 'not yet judged' have a null value and are shown whatever their customers_behind (convention).
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+inst AS (SELECT lp.loan_id, lp.installment_no, min(lp.due_date) AS due_date, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 5) AS on_time, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 30) AS paid_30 FROM loan_payments lp GROUP BY lp.loan_id, lp.installment_no),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, to_char(i.due_date, 'YYYY-MM') AS month, (i.due_date <= DATE '2026-08-31') AS judged, i.on_time AS on_time, i.paid_30 AS paid_30
+  FROM inst i JOIN rl l ON l.loan_id = i.loan_id JOIN lprim p ON p.loan_id = l.loan_id
+  WHERE i.due_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'
+),
+agg AS (
+  SELECT month, ROUND(100.0 * (COUNT(*) FILTER (WHERE judged AND on_time)) / NULLIF(COUNT(*) FILTER (WHERE judged), 0), 4) AS on_time_rate_pct, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status
+  FROM rec
+  GROUP BY month
+),
+cb AS (
+  SELECT month, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY month
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (month)
+ORDER BY month
+RESULT:
+[{"month": "2026-07", "on_time_rate_pct": 92.3073, "status": null, "customers_behind": 12954}, {"month": "2026-08", "on_time_rate_pct": 92.2649, "status": null, "customers_behind": 13074}, {"month": "2026-09", "on_time_rate_pct": null, "status": "not yet judged", "customers_behind": 0}]

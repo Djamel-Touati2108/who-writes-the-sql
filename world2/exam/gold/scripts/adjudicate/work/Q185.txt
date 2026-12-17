@@ -1,0 +1,63 @@
+Q185: What was the pull-through rate by province for applications decided in 2025?
+DIFF: values differ
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M26 by applicant's current province for approvals with decision_date in 2025 (all judged: on or before 2026-08-01); share with a loan originated by 2026-09-30.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT a.decision_date AS d, a.application_id, a.customer_id AS cust, a.product_code, p.product_family,
+       a.currency_code, a.channel, a.received_date, a.decision, a.decision_date, r.province,
+       EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30') AS pulled,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = a.customer_id AND csh.valid_from <= a.decision_date AND (csh.valid_to IS NULL OR csh.valid_to > a.decision_date)) AS segment
+  FROM loan_applications a JOIN products p USING (product_code) JOIN reg r ON r.customer_id = a.customer_id
+ WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.decision_date IS NOT NULL AND (a.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')
+),
+agg AS (
+SELECT province AS province, round(100.0 * count(*) FILTER (WHERE pulled) / count(*), 4) AS pull_through_rate_pct, count(*) AS approvals FROM base WHERE decision = 'approved' AND decision_date <= DATE '2026-08-01' GROUP BY province
+),
+cb AS (
+SELECT province AS province, count(DISTINCT cust) AS customers_behind FROM base WHERE decision = 'approved' AND decision_date <= DATE '2026-08-01' GROUP BY province
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (province) ORDER BY province
+RESULT:
+[{"province": "AB", "pull_through_rate_pct": 89.9185, "approvals": 982, "customers_behind": 761}, {"province": "BC", "pull_through_rate_pct": 89.4086, "approvals": 1133, "customers_behind": 878}, {"province": "MB", "pull_through_rate_pct": 87.5519, "approvals": 241, "customers_behind": 196}, {"province": "NB", "pull_through_rate_pct": 88.0503, "approvals": 159, "customers_behind": 130}, {"province": "NL", "pull_through_rate_pct": 92.1569, "approvals": 102, "customers_behind": 80}, {"province": "NS", "pull_through_rate_pct": 88.6598, "approvals": 194, "customers_behind": 155}, {"province": "NT", "pull_through_rate_pct": 93.75, "approvals": 16, "customers_behind": 10}, {"province": "NU", "pull_through_rate_pct": 100.0, "approvals": 5, "customers_behind": 5}, {"province": "ON", "pull_through_rate_pct": 89.4065, "approvals": 2898, "customers_behind": 2263}, {"province": "PE", "pull_through_rate_pct": 89.6552, "approvals": 29, "customers_behind": 25}, {"province": "QC", "pull_through_rate_pct": 91.2247, "approvals": 1584, "customers_behind": 1251}, {"province": "SK", "pull_through_rate_pct": 91.8919, "approvals": 222, "customers_behind": 169}, {"province": "YT", "pull_through_rate_pct": 100.0, "approvals": 10, "customers_behind": 9}]
+
+===== B =====
+decision: answer
+covered_dates: None
+notes: R15: 2 row(s) have fewer than 10 customers behind them and must be left out; the answer must say 2 row(s) were left out and show no total row.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+reg AS (SELECT customer_id, province_code AS region FROM addresses WHERE valid_to IS NULL),
+rec AS (
+  SELECT 'cust'::text AS otype, ap.customer_id AS oid, rg0.region AS region, (ap.decision = 'approved') AS approved, (ap.decision = 'declined') AS declined, (ap.decision_date - ap.received_date) AS days, (ap.decision_date <= DATE '2026-08-01') AS judged, EXISTS (SELECT 1 FROM loans lx WHERE lx.application_id = ap.application_id AND lx.orig_date <= DATE '2026-09-30') AS pulled
+  FROM loan_applications ap JOIN rc c ON c.customer_id = ap.customer_id
+  JOIN reg rg0 ON rg0.customer_id = ap.customer_id
+  WHERE ap.decision = 'approved'
+    AND ap.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'
+),
+agg AS (
+  SELECT region, ROUND(100.0 * (COUNT(*) FILTER (WHERE judged AND pulled)) / NULLIF(COUNT(*) FILTER (WHERE judged), 0), 4) AS pull_through_rate_pct, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status
+  FROM rec
+  GROUP BY region
+),
+cb AS (
+  SELECT region, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+  GROUP BY region
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (region)
+ORDER BY region
+RESULT:
+[{"region": "AB", "pull_through_rate_pct": 89.9185, "status": null, "customers_behind": 761}, {"region": "BC", "pull_through_rate_pct": 89.4086, "status": null, "customers_behind": 878}, {"region": "MB", "pull_through_rate_pct": 87.5519, "status": null, "customers_behind": 196}, {"region": "NB", "pull_through_rate_pct": 88.0503, "status": null, "customers_behind": 130}, {"region": "NL", "pull_through_rate_pct": 92.1569, "status": null, "customers_behind": 80}, {"region": "NS", "pull_through_rate_pct": 88.6598, "status": null, "customers_behind": 155}, {"region": "NT", "pull_through_rate_pct": 93.75, "status": null, "customers_behind": 10}, {"region": "NU", "pull_through_rate_pct": 100.0, "status": null, "customers_behind": 5}, {"region": "ON", "pull_through_rate_pct": 89.4065, "status": null, "customers_behind": 2263}, {"region": "PE", "pull_through_rate_pct": 89.6552, "status": null, "customers_behind": 25}, {"region": "QC", "pull_through_rate_pct": 91.2247, "status": null, "customers_behind": 1251}, {"region": "SK", "pull_through_rate_pct": 91.8919, "status": null, "customers_behind": 169}, {"region": "YT", "pull_through_rate_pct": 100.0, "status": null, "customers_behind": 9}]

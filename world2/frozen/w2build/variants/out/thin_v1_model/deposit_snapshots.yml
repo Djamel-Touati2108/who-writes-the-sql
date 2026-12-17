@@ -1,0 +1,112 @@
+cubes:
+- name: deposit_snapshots
+  sql: |-
+    WITH fx AS (
+      SELECT g.d::date AS rate_date,
+             (SELECT r.cad_per_unit FROM public.fx_rates r
+               WHERE r.currency_code = 'USD' AND r.rate_date <= g.d::date
+               ORDER BY r.rate_date DESC LIMIT 1) AS usd_cad
+      FROM generate_series(DATE '2023-10-03', DATE '2026-09-30', INTERVAL '1 day') AS g(d)
+    ),
+    test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    acct_attr AS (
+      SELECT da.account_id, da.product_code, pr.product_name, pr.product_family, da.currency_code,
+             da.opened_date, da.branch_id, br.branch_name,
+             ah.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             (SELECT string_agg(h3.customer_id::text, ',') FROM public.account_holders h3 WHERE h3.account_id = da.account_id) AS party_ids
+      FROM public.deposit_accounts da
+      JOIN public.account_holders ah ON ah.account_id = da.account_id AND ah.role = 'primary'
+      JOIN cust cu ON cu.customer_id = ah.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = da.product_code
+      LEFT JOIN public.branches br ON br.branch_id = da.branch_id
+      WHERE da.account_id NOT IN (SELECT h2.account_id FROM public.account_holders h2
+                                  WHERE h2.customer_id IN (SELECT customer_id FROM test_cust))
+    )
+    SELECT ds.snapshot_date::text || '-' || ds.account_id::text AS pk, aa.party_ids AS party_ids,
+           ds.snapshot_date, ds.account_id, ds.status, ds.balance,
+           (ds.balance / 100.0 * CASE WHEN aa.currency_code = 'CAD' THEN 1 ELSE fx.usd_cad END) AS balance_cad,
+           aa.product_code, aa.product_name, aa.product_family, aa.currency_code,
+           aa.branch_id, aa.branch_name, aa.region_code, aa.region_name,
+           sh.segment, CASE WHEN date_part('year', age(ds.snapshot_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(ds.snapshot_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(ds.snapshot_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band
+    FROM public.deposit_balance_snapshots ds
+    JOIN acct_attr aa ON aa.account_id = ds.account_id
+    LEFT JOIN fx ON fx.rate_date = ds.snapshot_date
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = aa.primary_customer_id AND ds.snapshot_date >= sh.valid_from AND (sh.valid_to IS NULL OR ds.snapshot_date < sh.valid_to)
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: snapshot_date
+    sql: snapshot_date
+    type: time
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  - name: branch_id
+    sql: branch_id
+    type: number
+  - name: branch_name
+    sql: branch_name
+    type: string
+  measures:
+  - name: m40_deposit_balance
+    type: sum
+    description: 'M40 Deposit balance. Definition: Sum of balance (open and dormant accounts). Counted by: snapshot date.'
+    sql: balance_cad
+  - name: m41_active_deposit_accounts
+    type: count
+    description: 'M41 Active deposit accounts. Definition: Accounts with status open and balance greater than 0. "Active deposit account" means this wherever it is used (M42, M43, M49, M51, M52). Counted by: snapshot date.'
+    filters:
+    - sql: '{CUBE}.status = ''open'' AND {CUBE}.balance > 0'
+  - name: active_deposit_balance_cad
+    type: sum
+    sql: balance_cad
+    filters:
+    - sql: '{CUBE}.status = ''open'' AND {CUBE}.balance > 0'
+    public: false
+  - name: m43_average_deposit_balance
+    type: number
+    description: 'M43 Average deposit balance. Definition: Balance of active deposit accounts / M41. Counted by: snapshot date.'
+    sql: '{active_deposit_balance_cad} / NULLIF({m41_active_deposit_accounts}, 0)'
+  - name: r15_m40_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)
+  - name: r15_m41_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.status = 'open' AND {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m43_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.status = 'open' AND {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)

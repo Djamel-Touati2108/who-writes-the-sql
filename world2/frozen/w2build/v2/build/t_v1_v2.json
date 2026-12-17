@@ -1,0 +1,566 @@
+[
+ {
+  "query": "M01 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m01_outstanding_loan_balance": "3780333754.20683100000000000000"
+  },
+  "v2": {
+   "total:m01_outstanding_loan_balance": "3780333754.20683100000000000000"
+  }
+ },
+ {
+  "query": "M02 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m02_active_loans": "26111"
+  },
+  "v2": {
+   "total:m02_active_loans": "26111"
+  }
+ },
+ {
+  "query": "M03 @2026-06-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m03_active_borrowers": "13460"
+  },
+  "v2": {
+   "total:m03_active_borrowers": "13460"
+  }
+ },
+ {
+  "query": "M04 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m04_average_balance_per_active_loan": "144779.35560517908161311325"
+  },
+  "v2": {
+   "total:m04_average_balance_per_active_loan": "144779.35560517908161311325"
+  }
+ },
+ {
+  "query": "M05,M06 @2025-12-31",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m05_30_day_delinquency_rate": "1.00983491394450298560",
+   "total:m06_90_day_delinquency_rate": "0.18440463645943097998"
+  },
+  "v2": {
+   "total:m05_30_day_delinquency_rate": "1.00983491394450298560",
+   "total:m06_90_day_delinquency_rate": "0.18440463645943097998"
+  }
+ },
+ {
+  "query": "M07,M08 @2025-12-31",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m07_30_day_delinquent_balance": "14340244.48783600000000000000",
+   "total:m08_90_day_delinquent_balance": "6598222.57769400000000000000"
+  },
+  "v2": {
+   "total:m07_30_day_delinquent_balance": "14340244.48783600000000000000",
+   "total:m08_90_day_delinquent_balance": "6598222.57769400000000000000"
+  }
+ },
+ {
+  "query": "M09 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m09_90_day_delinquent_balance_share": "0.217933738717273201610"
+  },
+  "v2": {
+   "total:m09_90_day_delinquent_balance_share": "0.217933738717273201610"
+  }
+ },
+ {
+  "query": "M11 @2025-12-31",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m11_secured_balance_share": "85.099086875694194279172"
+  },
+  "v2": {
+   "total:m11_secured_balance_share": "85.099086875694194279172"
+  }
+ },
+ {
+  "query": "M12,M13,M14 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m12_new_loans": "6843",
+   "total:m13_new_loan_volume": "839097878.22000000000000000000",
+   "total:m14_average_new_loan_size": "122621.34710214818062253398"
+  },
+  "v2": {
+   "total:m12_new_loans": "6843",
+   "total:m13_new_loan_volume": "839097878.22000000000000000000",
+   "total:m14_average_new_loan_size": "122621.34710214818062253398"
+  }
+ },
+ {
+  "query": "M15,M16,M18 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m15_weighted_average_rate": "6.36245300574191219530",
+   "total:m16_weighted_average_term": "198.57615472581763096810",
+   "total:m18_usd_share_of_new_volume": "7.819013719731772437707"
+  },
+  "v2": {
+   "total:m15_weighted_average_rate": "6.36245300574191219530",
+   "total:m16_weighted_average_term": "198.57615472581763096810",
+   "total:m18_usd_share_of_new_volume": "7.819013719731772437707"
+  }
+ },
+ {
+  "query": "M12 by segment 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "retail:m12_new_loans": "4338",
+   "small_business:m12_new_loans": "1170",
+   "premier:m12_new_loans": "1119",
+   "private:m12_new_loans": "216"
+  },
+  "v2": {
+   "retail:m12_new_loans": "4338",
+   "small_business:m12_new_loans": "1170",
+   "premier:m12_new_loans": "1119",
+   "private:m12_new_loans": "216"
+  }
+ },
+ {
+  "query": "M20,M21,M22,M23 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m20_applications_decided": "14303",
+   "total:m21_approvals": "7575",
+   "total:m22_approval_rate": "52.9609172900790044",
+   "total:m23_decline_rate": "47.0390827099209956"
+  },
+  "v2": {
+   "total:m20_applications_decided": "14303",
+   "total:m21_approvals": "7575",
+   "total:m22_approval_rate": "52.9609172900790044",
+   "total:m23_decline_rate": "47.0390827099209956"
+  }
+ },
+ {
+  "query": "M27,M28 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m27_collections": "473311796.55133400000000000000",
+   "total:m28_interest_collected": "162338680.663265000000000000000000"
+  },
+  "v2": {
+   "total:m27_collections": "473311796.55133400000000000000",
+   "total:m28_interest_collected": "162338680.663265000000000000000000"
+  }
+ },
+ {
+  "query": "M29 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m29_installments_due": "215313"
+  },
+  "v2": {
+   "total:m29_installments_due": "215313"
+  }
+ },
+ {
+  "query": "M40,M41,M43 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m40_deposit_balance": "415963982.739860000000000000000000",
+   "total:m41_active_deposit_accounts": "20666",
+   "total:m43_average_deposit_balance": "19757.31243600130649375786"
+  },
+  "v2": {
+   "total:m40_deposit_balance": "415963982.739860000000000000000000",
+   "total:m41_active_deposit_accounts": "20666",
+   "total:m43_average_deposit_balance": "19757.31243600130649375786"
+  }
+ },
+ {
+  "query": "M42 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m42_depositors": "15488"
+  },
+  "v2": {
+   "total:m42_depositors": "15488"
+  }
+ },
+ {
+  "query": "M46 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m46_deposit_outflows": "1103596215.97637900000000000000"
+  },
+  "v2": {
+   "total:m46_deposit_outflows": "1103596215.97637900000000000000"
+  }
+ },
+ {
+  "query": "M48 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m48_loan_to_deposit_ratio": "908.812760495904885869420808"
+  },
+  "v2": {
+   "total:m48_loan_to_deposit_ratio": "908.812760495904885869420808"
+  }
+ },
+ {
+  "query": "M49,M52 @2026-09-30",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m49_active_customers": "18311",
+   "total:m52_products_per_active_customer": "2.4390257222434602"
+  },
+  "v2": {
+   "total:m49_active_customers": "18311",
+   "total:m52_products_per_active_customer": "2.4390257222434602"
+  }
+ },
+ {
+  "query": "M50 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m50_new_customers": "2855"
+  },
+  "v2": {
+   "total:m50_new_customers": "2855"
+  }
+ },
+ {
+  "query": "M54 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m54_support_calls": "7297"
+  },
+  "v2": {
+   "total:m54_support_calls": "7297"
+  }
+ },
+ {
+  "query": "M56 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m56_complaints_opened": "976"
+  },
+  "v2": {
+   "total:m56_complaints_opened": "976"
+  }
+ },
+ {
+  "query": "M54 by segment 2025",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "retail:m54_support_calls": "4806",
+   "premier:m54_support_calls": "1373",
+   "small_business:m54_support_calls": "834",
+   "private:m54_support_calls": "284"
+  },
+  "v2": {
+   "retail:m54_support_calls": "4806",
+   "premier:m54_support_calls": "1373",
+   "small_business:m54_support_calls": "834",
+   "private:m54_support_calls": "284"
+  }
+ },
+ {
+  "query": "M10 @2026-09-30",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m10_modified_active_loans": "1146"
+  },
+  "v2": {
+   "total:m10_modified_active_loans": "854"
+  }
+ },
+ {
+  "query": "M17 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m17_new_borrowers": "2073"
+  },
+  "v2": {
+   "total:m17_new_borrowers": "2043"
+  }
+ },
+ {
+  "query": "M19 2025 (no same-day withdrawals in data)",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m19_applications_received": "15720"
+  },
+  "v2": {
+   "total:m19_applications_received": "15720"
+  }
+ },
+ {
+  "query": "M24 2025 (no same-day withdrawals in data)",
+  "expected": "same",
+  "ok": true,
+  "v1": {
+   "total:m24_withdrawals": "1313"
+  },
+  "v2": {
+   "total:m24_withdrawals": "1313"
+  }
+ },
+ {
+  "query": "M25 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m25_median_days_to_decision": "3"
+  },
+  "v2": {
+   "total:m25_median_days_to_decision": "2"
+  }
+ },
+ {
+  "query": "M26 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m26_pull_through_rate": "89.8877887788778878"
+  },
+  "v2": {
+   "total:m26_pull_through_rate": "89.8613861386138614"
+  }
+ },
+ {
+  "query": "M30 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m30_on_time_payment_rate": "92.4635298379568349"
+  },
+  "v2": {
+   "total:m30_on_time_payment_rate": "95.0541769424047782"
+  }
+ },
+ {
+  "query": "M31 2026-08",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m31_missed_installments": "301"
+  },
+  "v2": {
+   "total:m31_missed_installments": null
+  }
+ },
+ {
+  "query": "M32 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m32_gross_charge_offs": "13621562.86404200000000000000"
+  },
+  "v2": {
+   "total:m32_gross_charge_offs": "13622239.71060736064660353600000000000000"
+  }
+ },
+ {
+  "query": "M33 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m33_recoveries": "4613146.20025900000000000000"
+  },
+  "v2": {
+   "total:m33_recoveries": "4612795.34320333235252068100000000000000"
+  }
+ },
+ {
+  "query": "M34 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m34_net_charge_offs": "9008416.66378300000000000000"
+  },
+  "v2": {
+   "total:m34_net_charge_offs": "9009444.36740402829408285500000000000000"
+  }
+ },
+ {
+  "query": "M35,M39 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m35_net_charge_off_rate": "0.285814082946434925072",
+   "total:m39_portfolio_yield": "5.2824308519425646645486154"
+  },
+  "v2": {
+   "total:m35_net_charge_off_rate": "0.285745040825920394215781341675779",
+   "total:m39_portfolio_yield": "5.2716773648820905580424557917665033621"
+  }
+ },
+ {
+  "query": "M36 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m36_interest_income": "166494028.640426000000000000000000"
+  },
+  "v2": {
+   "total:m36_interest_income": "166214202.019144626111846255000000000000000000"
+  }
+ },
+ {
+  "query": "M37 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m37_net_fee_income": "5312482.69991000000000000000"
+  },
+  "v2": {
+   "total:m37_net_fee_income": "4981968.07837892555722905000000000000000"
+  }
+ },
+ {
+  "query": "M38 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m38_gross_revenue": "171806511.340336000000000000000000"
+  },
+  "v2": {
+   "total:m38_gross_revenue": "171196170.097523551669075305000000000000000000"
+  }
+ },
+ {
+  "query": "M44 Jan-Sep 2026",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m44_new_deposit_accounts": "2624"
+  },
+  "v2": {
+   "total:m44_new_deposit_accounts": "2619"
+  }
+ },
+ {
+  "query": "M45 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m45_deposit_inflows": "1136826054.270001000000000000000000"
+  },
+  "v2": {
+   "total:m45_deposit_inflows": "1129059775.36045100000000000000"
+  }
+ },
+ {
+  "query": "M47 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m47_net_deposit_flow": "33229838.293622000000000000000000"
+  },
+  "v2": {
+   "total:m47_net_deposit_flow": "25463559.38407200000000000000"
+  }
+ },
+ {
+  "query": "M51 @2026-09-30",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m51_multi_product_customers": "13071"
+  },
+  "v2": {
+   "total:m51_multi_product_customers": "12150"
+  }
+ },
+ {
+  "query": "M53 @2026-09-30",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m53_households_with_an_active_loan": "6476"
+  },
+  "v2": {
+   "total:m53_households_with_an_active_loan": "11243"
+  }
+ },
+ {
+  "query": "M55 2024-03",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m55_calls_per_1000_active_customers": "43.4853954709550377"
+  },
+  "v2": {
+   "total:m55_calls_per_1000_active_customers": "44.0309047104760322"
+  }
+ },
+ {
+  "query": "M57 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m57_complaints_resolved_within_56_days": "67.1081677704194260"
+  },
+  "v2": {
+   "total:m57_complaints_resolved_within_56_days": "94.1501103752759382"
+  }
+ },
+ {
+  "query": "M58,M59,M60 2025",
+  "expected": "changed",
+  "ok": true,
+  "v1": {
+   "total:m58_campaign_contacts": "22803",
+   "total:m59_campaign_response_rate": "3.8240582379511468",
+   "total:m60_consent_breaches": "718"
+  },
+  "v2": {
+   "total:m58_campaign_contacts": "23085",
+   "total:m59_campaign_response_rate": "3.7860082304526749",
+   "total:m60_consent_breaches": "436"
+  }
+ },
+ {
+  "query": "M02 by region @2024-06-30 (R8)",
+  "expected": "changed",
+  "ok": true,
+  "v1": "13 values",
+  "v2": "13 values"
+ },
+ {
+  "query": "M13 by branch 2025 (R10)",
+  "expected": "changed",
+  "ok": true,
+  "v1": "14 values",
+  "v2": "14 values"
+ }
+]

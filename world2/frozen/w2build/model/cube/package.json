@@ -1,0 +1,16 @@
+{
+  "name": "cube",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cubejs-backend/postgres-driver": "^1.8.40",
+    "@cubejs-backend/server": "^1.8.40"
+  }
+}

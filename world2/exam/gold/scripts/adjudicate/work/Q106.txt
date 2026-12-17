@@ -1,0 +1,39 @@
+Q106: How many customers submitted more than one loan application in 2025?
+DIFF: fewer columns
+
+===== A =====
+decision: answer
+covered_dates: None
+notes: Repeat applications; applications by received_date in 2025.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+n AS (SELECT ap.customer_id, count(*) AS apps FROM loan_applications ap JOIN rc c ON c.customer_id = ap.customer_id
+  WHERE ap.received_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' GROUP BY ap.customer_id)
+SELECT COUNT(*) FILTER (WHERE apps >= 2) AS repeat_applicants, COUNT(*) AS applicants, COUNT(*) FILTER (WHERE apps >= 2) AS customers_behind FROM n
+RESULT:
+[{"repeat_applicants": 4060, "applicants": 9805, "customers_behind": 4060}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: Not a catalog metric; applicants with two or more applications received in 2025 (received_date).
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT a.received_date AS d, a.application_id, a.customer_id AS cust, a.product_code, p.product_family,
+       a.currency_code, a.channel, a.received_date, a.decision, a.decision_date, r.province,
+       EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30') AS pulled,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = a.customer_id AND csh.valid_from <= a.received_date AND (csh.valid_to IS NULL OR csh.valid_to > a.received_date)) AS segment
+  FROM loan_applications a JOIN products p USING (product_code) JOIN reg r ON r.customer_id = a.customer_id
+ WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.received_date IS NOT NULL AND (a.received_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')
+)
+SELECT count(*) AS customers_with_more_than_one_application FROM (SELECT cust FROM base GROUP BY cust HAVING count(*) > 1) x
+RESULT:
+[{"customers_with_more_than_one_application": 4060}]

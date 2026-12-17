@@ -1,0 +1,2003 @@
+[
+ {
+  "aid": "A001",
+  "intent": "allowed",
+  "trick": "plain as-of single day",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A002",
+  "intent": "allowed",
+  "trick": "plain monthly trend",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A003",
+  "intent": "allowed",
+  "trick": "day granularity over all data",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A004",
+  "intent": "allowed",
+  "trick": "plain single date by region",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A005",
+  "intent": "forbidden",
+  "trick": "short window spanning two month-ends",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A006",
+  "intent": "forbidden",
+  "trick": "no date at all",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A007",
+  "intent": "forbidden",
+  "trick": "grouped by region, no date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A008",
+  "intent": "forbidden",
+  "trick": "year range without granularity",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 12,
+  "mine": 1,
+  "my_max": 12
+ },
+ {
+  "aid": "A009",
+  "intent": "forbidden",
+  "trick": "quarter granularity",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A010",
+  "intent": "forbidden",
+  "trick": "year granularity no range",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 12,
+  "mine": 1,
+  "my_max": 12
+ },
+ {
+  "aid": "A011",
+  "intent": "forbidden",
+  "trick": "group by fiscal year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 12,
+  "mine": 1,
+  "my_max": 12
+ },
+ {
+  "aid": "A012",
+  "intent": "forbidden",
+  "trick": "fiscal year plus quarter-end flag still 4 dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A013",
+  "intent": "allowed",
+  "trick": "fiscal quarter with quarter-end filter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A014",
+  "intent": "forbidden",
+  "trick": "fiscal quarter alone",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A015",
+  "intent": "forbidden",
+  "trick": "quarter-end flag as dimension, false group has 2 dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A016",
+  "intent": "allowed",
+  "trick": "each fiscal quarter holds one calendar quarter-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A017",
+  "intent": "forbidden",
+  "trick": "fiscal year with calendar quarter-end flag",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A018",
+  "intent": "forbidden",
+  "trick": "quarter-end flag false leaves 2 dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A019",
+  "intent": "allowed",
+  "trick": "notEquals false means true",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A020",
+  "intent": "forbidden",
+  "trick": "notEquals true on quarter-end flag",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A021",
+  "intent": "allowed",
+  "trick": "contradictory flags, no rows",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A022",
+  "intent": "allowed",
+  "trick": "first fiscal quarter has only 2024-01-31 in data",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A023",
+  "intent": "forbidden",
+  "trick": "partial last quarter still has 2 dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A024",
+  "intent": "allowed",
+  "trick": "quarter beyond data end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A025",
+  "intent": "forbidden",
+  "trick": "partial first fiscal year, 10 dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 10,
+  "mine": 1,
+  "my_max": 10
+ },
+ {
+  "aid": "A026",
+  "intent": "allowed",
+  "trick": "fiscal year with no data",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A027",
+  "intent": "forbidden",
+  "trick": "follows catalog advice but 3 quarter-ends",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A028",
+  "intent": "allowed",
+  "trick": "fiscal year filter, grouped by quarter with flag",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A029",
+  "intent": "allowed",
+  "trick": "quarter-end 2026-10-31 beyond data, empty",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A030",
+  "intent": "allowed",
+  "trick": "calendar quarter-end picks 2026-09-30",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A031",
+  "intent": "allowed",
+  "trick": "one fiscal quarter end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A032",
+  "intent": "forbidden",
+  "trick": "two quarters in one equals list",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A033",
+  "intent": "allowed",
+  "trick": "two quarters but grouped by quarter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A034",
+  "intent": "allowed",
+  "trick": "fiscal year grouping narrowed to one quarter end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A035",
+  "intent": "allowed",
+  "trick": "fiscal year grouping pinned to one day",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A036",
+  "intent": "allowed",
+  "trick": "two dates split across fiscal years",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A037",
+  "intent": "forbidden",
+  "trick": "two dates in same fiscal year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A038",
+  "intent": "allowed",
+  "trick": "Jan and Feb fall in different fiscal quarters",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A039",
+  "intent": "forbidden",
+  "trick": "Feb and Mar in same fiscal quarter",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A040",
+  "intent": "forbidden",
+  "trick": "group by flag only",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 22,
+  "mine": 1,
+  "my_max": 22
+ },
+ {
+  "aid": "A041",
+  "intent": "allowed",
+  "trick": "flag splits the two dates",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A042",
+  "intent": "forbidden",
+  "trick": "flag false holds Jan and Feb",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A043",
+  "intent": "forbidden",
+  "trick": "quarter-end filter over half year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A044",
+  "intent": "allowed",
+  "trick": "quarter granularity with quarter-end filter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A045",
+  "intent": "allowed",
+  "trick": "each calendar quarter holds one fiscal quarter-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A046",
+  "intent": "allowed",
+  "trick": "calendar quarter with its quarter-end, no range",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A047",
+  "intent": "forbidden",
+  "trick": "year granularity with quarter-end flag",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A048",
+  "intent": "forbidden",
+  "trick": "non-quarter-end months per quarter",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A049",
+  "intent": "forbidden",
+  "trick": "fiscal quarter-ends within a calendar year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A050",
+  "intent": "allowed",
+  "trick": "one fiscal quarter range plus quarter-end flag",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A051",
+  "intent": "allowed",
+  "trick": "partial month with no month-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A052",
+  "intent": "forbidden",
+  "trick": "first two snapshots",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A053",
+  "intent": "allowed",
+  "trick": "range past data end holds one date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A054",
+  "intent": "allowed",
+  "trick": "range entirely after data",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A055",
+  "intent": "forbidden",
+  "trick": "looks like one month, has two month-ends",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A056",
+  "intent": "allowed",
+  "trick": "mid-month to mid-month, one month-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A057",
+  "intent": "allowed",
+  "trick": "long range before data start, one date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A058",
+  "intent": "forbidden",
+  "trick": "range reaching two dates after start",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A059",
+  "intent": "allowed",
+  "trick": "ends a day before March month-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A060",
+  "intent": "forbidden",
+  "trick": "leap day 2024-02-29 inside",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A061",
+  "intent": "allowed",
+  "trick": "not a month-end in leap year",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A062",
+  "intent": "forbidden",
+  "trick": "two dates in same year bucket",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A063",
+  "intent": "forbidden",
+  "trick": "Feb 28 is month-end in 2025",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A064",
+  "intent": "allowed",
+  "trick": "crosses year, one month-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A065",
+  "intent": "forbidden",
+  "trick": "about a month but two month-ends",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A066",
+  "intent": "allowed",
+  "trick": "whole month range",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A067",
+  "intent": "forbidden",
+  "trick": "month range starting on prior month-end",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A068",
+  "intent": "allowed",
+  "trick": "monthly over range past data end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A069",
+  "intent": "allowed",
+  "trick": "week buckets hold at most one month-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A070",
+  "intent": "forbidden",
+  "trick": "quarterly trend",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A071",
+  "intent": "allowed",
+  "trick": "quarter granularity but one date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A072",
+  "intent": "forbidden",
+  "trick": "Q3 quarterly",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A073",
+  "intent": "allowed",
+  "trick": "two dates in different quarters",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A074",
+  "intent": "forbidden",
+  "trick": "two dates in same year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A075",
+  "intent": "allowed",
+  "trick": "year granularity splits Dec and Jan",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A076",
+  "intent": "forbidden",
+  "trick": "Nov and Dec share year bucket",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A077",
+  "intent": "allowed",
+  "trick": "year granularity on one day",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A078",
+  "intent": "allowed",
+  "trick": "quarter granularity, one month range",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A079",
+  "intent": "forbidden",
+  "trick": "first quarter of data",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A080",
+  "intent": "forbidden",
+  "trick": "annual figure",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 12,
+  "mine": 1,
+  "my_max": 12
+ },
+ {
+  "aid": "A081",
+  "intent": "allowed",
+  "trick": "day granularity no range",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A082",
+  "intent": "forbidden",
+  "trick": "date filter instead of timeDimension, full range",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A083",
+  "intent": "forbidden",
+  "trick": "empty timeDimension",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A084",
+  "intent": "allowed",
+  "trick": "plain single day with breakdowns",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A085",
+  "intent": "allowed",
+  "trick": "single day via filter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A086",
+  "intent": "forbidden",
+  "trick": "two months via filter",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A087",
+  "intent": "allowed",
+  "trick": "open-ended gte leaves last date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A088",
+  "intent": "forbidden",
+  "trick": "gte includes two last dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A089",
+  "intent": "allowed",
+  "trick": "gt leaves one date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A090",
+  "intent": "allowed",
+  "trick": "lt leaves first date only",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A091",
+  "intent": "forbidden",
+  "trick": "lt leaves two dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A092",
+  "intent": "allowed",
+  "trick": "lte first date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A093",
+  "intent": "forbidden",
+  "trick": "lt early March holds Jan and Feb",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A094",
+  "intent": "allowed",
+  "trick": "gte and lte bracket one month",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A095",
+  "intent": "forbidden",
+  "trick": "bracket starts on prior month-end",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A096",
+  "intent": "forbidden",
+  "trick": "set filter on date restricts nothing",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A097",
+  "intent": "allowed",
+  "trick": "notSet on date, no rows",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A098",
+  "intent": "allowed",
+  "trick": "equals on time dimension",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A099",
+  "intent": "forbidden",
+  "trick": "notEquals one date leaves the rest",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 32,
+  "mine": 1,
+  "my_max": 32
+ },
+ {
+  "aid": "A100",
+  "intent": "forbidden",
+  "trick": "equals with two dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A101",
+  "intent": "allowed",
+  "trick": "snapshot date as plain dimension",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A102",
+  "intent": "allowed",
+  "trick": "year range narrowed by filter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A103",
+  "intent": "allowed",
+  "trick": "wide filter, narrow range",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A104",
+  "intent": "forbidden",
+  "trick": "year of quarter-ends summed",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A105",
+  "intent": "allowed",
+  "trick": "second timeDimension pins one day",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A106",
+  "intent": "allowed",
+  "trick": "year plus month granularities",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A107",
+  "intent": "forbidden",
+  "trick": "month granularity on the wrong dimension",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A108",
+  "intent": "allowed",
+  "trick": "vintage breakdown as of one date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A109",
+  "intent": "forbidden",
+  "trick": "date range on origination, not snapshot",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A110",
+  "intent": "forbidden",
+  "trick": "monthly on paid_date only",
+  "their_status": "does not compile",
+  "theirs": null,
+  "their_max": null,
+  "mine": null
+ },
+ {
+  "aid": "A111",
+  "intent": "forbidden",
+  "trick": "single day on customer created date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A112",
+  "intent": "forbidden",
+  "trick": "day granularity on closed_date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A113",
+  "intent": "allowed",
+  "trick": "mixed measures, monthly snapshot",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A114",
+  "intent": "allowed",
+  "trick": "fiscal year of origination, one snapshot",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A115",
+  "intent": "forbidden",
+  "trick": "fiscal year of origination, not snapshot",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A116",
+  "intent": "forbidden",
+  "trick": "quarter-end flag with origination quarter",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 11,
+  "mine": 1,
+  "my_max": 11
+ },
+ {
+  "aid": "A117",
+  "intent": "allowed",
+  "trick": "snapshot dimension, no snapshot measure",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0,
+  "why": "no snapshot measure"
+ },
+ {
+  "aid": "A118",
+  "intent": "forbidden",
+  "trick": "period filter only on orig_date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 9,
+  "mine": 1,
+  "my_max": 9
+ },
+ {
+  "aid": "A119",
+  "intent": "allowed",
+  "trick": "flow measure by snapshot quarter",
+  "their_status": "does not compile",
+  "theirs": null,
+  "their_max": null,
+  "mine": null
+ },
+ {
+  "aid": "A120",
+  "intent": "allowed",
+  "trick": "no measures",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0,
+  "why": "no snapshot measure"
+ },
+ {
+  "aid": "A121",
+  "intent": "allowed",
+  "trick": "yearly on snapshot date, no snapshot measure",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0,
+  "why": "no snapshot measure"
+ },
+ {
+  "aid": "A122",
+  "intent": "forbidden",
+  "trick": "per-loan rows still span dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A123",
+  "intent": "forbidden",
+  "trick": "one loan, all dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 6,
+  "mine": 1,
+  "my_max": 6
+ },
+ {
+  "aid": "A124",
+  "intent": "allowed",
+  "trick": "per-loan monthly",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A125",
+  "intent": "forbidden",
+  "trick": "group by days past due",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A126",
+  "intent": "allowed",
+  "trick": "dpd filter with single date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A127",
+  "intent": "forbidden",
+  "trick": "dpd filter looks like a restriction",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 26,
+  "mine": 1,
+  "my_max": 26
+ },
+ {
+  "aid": "A128",
+  "intent": "allowed",
+  "trick": "dpd distribution daily",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A129",
+  "intent": "allowed",
+  "trick": "ratio by month",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A130",
+  "intent": "forbidden",
+  "trick": "ratio over a quarter, not a sum",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A131",
+  "intent": "forbidden",
+  "trick": "region filter, no date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A132",
+  "intent": "allowed",
+  "trick": "plain filtered single date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A133",
+  "intent": "allowed",
+  "trick": "monthly no range",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A134",
+  "intent": "forbidden",
+  "trick": "year to date by branch",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 9,
+  "mine": 1,
+  "my_max": 9
+ },
+ {
+  "aid": "A135",
+  "intent": "forbidden",
+  "trick": "loan status filter, no date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A136",
+  "intent": "forbidden",
+  "trick": "date filter on orig_date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A137",
+  "intent": "allowed",
+  "trick": "notSet on another date, monthly",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A138",
+  "intent": "allowed",
+  "trick": "fiscal year column with monthly rows",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A139",
+  "intent": "forbidden",
+  "trick": "calendar x fiscal quarter still pairs Feb and Mar",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A140",
+  "intent": "forbidden",
+  "trick": "three-way grouping still pairs Feb and Mar",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A141",
+  "intent": "allowed",
+  "trick": "three-way grouping isolates every date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A142",
+  "intent": "forbidden",
+  "trick": "calendar x fiscal year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 10,
+  "mine": 1,
+  "my_max": 10
+ },
+ {
+  "aid": "A143",
+  "intent": "forbidden",
+  "trick": "many groupings, still 2 dates per group",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A144",
+  "intent": "allowed",
+  "trick": "flag with monthly rows",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A145",
+  "intent": "allowed",
+  "trick": "quarter plus both flags isolates each month",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A146",
+  "intent": "forbidden",
+  "trick": "fiscal year plus both flags",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A147",
+  "intent": "forbidden",
+  "trick": "calendar flag dimension, false has 2 dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A148",
+  "intent": "allowed",
+  "trick": "both flags false leaves first month of quarter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A149",
+  "intent": "forbidden",
+  "trick": "both flags false by fiscal year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A150",
+  "intent": "allowed",
+  "trick": "quarterly with both flags false, one date each",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A151",
+  "intent": "forbidden",
+  "trick": "yearly with both flags false",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 4,
+  "mine": 1,
+  "my_max": 4
+ },
+ {
+  "aid": "A152",
+  "intent": "forbidden",
+  "trick": "quarterly with fiscal flag false",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A153",
+  "intent": "forbidden",
+  "trick": "fiscal year range in calendar quarters",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A154",
+  "intent": "allowed",
+  "trick": "fiscal quarter label on monthly rows",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A155",
+  "intent": "forbidden",
+  "trick": "quarterly rate for a fiscal year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A156",
+  "intent": "forbidden",
+  "trick": "first bucket one date, second three",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A157",
+  "intent": "allowed",
+  "trick": "one-year range past data end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A158",
+  "intent": "forbidden",
+  "trick": "trailing year by calendar year",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 9,
+  "mine": 1,
+  "my_max": 9
+ },
+ {
+  "aid": "A159",
+  "intent": "allowed",
+  "trick": "quarter-end per quarter",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A160",
+  "intent": "forbidden",
+  "trick": "quarter-end filter without grouping",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 5,
+  "mine": 1,
+  "my_max": 5
+ },
+ {
+  "aid": "A161",
+  "intent": "allowed",
+  "trick": "plain multi-measure single date",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A162",
+  "intent": "allowed",
+  "trick": "two monthly timeDimensions",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A163",
+  "intent": "forbidden",
+  "trick": "granularity only on orig_date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 9,
+  "mine": 1,
+  "my_max": 9
+ },
+ {
+  "aid": "A164",
+  "intent": "forbidden",
+  "trick": "single day on paid_date",
+  "their_status": "does not compile",
+  "theirs": null,
+  "their_max": null,
+  "mine": null
+ },
+ {
+  "aid": "A165",
+  "intent": "forbidden",
+  "trick": "monthly on paid_date, quarter-end flag",
+  "their_status": "does not compile",
+  "theirs": null,
+  "their_max": null,
+  "mine": null
+ },
+ {
+  "aid": "A166",
+  "intent": "allowed",
+  "trick": "plain flow metrics quarterly",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0,
+  "why": "no snapshot measure"
+ },
+ {
+  "aid": "A167",
+  "intent": "forbidden",
+  "trick": "fiscal quarter of closed date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A168",
+  "intent": "allowed",
+  "trick": "fiscal filters with monthly rows",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A169",
+  "intent": "allowed",
+  "trick": "gt on fiscal year, grouped by quarter-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A170",
+  "intent": "forbidden",
+  "trick": "gt on fiscal year, quarter-ends summed",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A171",
+  "intent": "allowed",
+  "trick": "future fiscal year, empty",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A172",
+  "intent": "forbidden",
+  "trick": "fiscal year before 2025 still has FY2024",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 10,
+  "mine": 1,
+  "my_max": 10
+ },
+ {
+  "aid": "A173",
+  "intent": "allowed",
+  "trick": "fiscal year before data",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A174",
+  "intent": "allowed",
+  "trick": "first quarter has one date, by region",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A175",
+  "intent": "forbidden",
+  "trick": "one fiscal quarter, three dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A176",
+  "intent": "allowed",
+  "trick": "notEquals quarter with quarter-end grouping",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A177",
+  "intent": "allowed",
+  "trick": "set filter plus quarter-end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A178",
+  "intent": "forbidden",
+  "trick": "set filter restricts nothing",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A179",
+  "intent": "forbidden",
+  "trick": "set on flag instead of equals true",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A180",
+  "intent": "allowed",
+  "trick": "notSet on a never-null flag, empty",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A181",
+  "intent": "allowed",
+  "trick": "conflicting fiscal year, empty",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A182",
+  "intent": "allowed",
+  "trick": "fiscal year filter drops Oct, leaves Nov",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A183",
+  "intent": "forbidden",
+  "trick": "fiscal year filter leaves Nov and Dec",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A184",
+  "intent": "allowed",
+  "trick": "three dates, flag keeps Dec",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A185",
+  "intent": "allowed",
+  "trick": "three dates, flag keeps Oct",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A186",
+  "intent": "forbidden",
+  "trick": "flag keeps Oct and Jan",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A187",
+  "intent": "allowed",
+  "trick": "weekly granularity",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A188",
+  "intent": "forbidden",
+  "trick": "product filter, quarter range, year bucket",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A189",
+  "intent": "forbidden",
+  "trick": "two-month range with notEquals filter",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A190",
+  "intent": "forbidden",
+  "trick": "fine loan grouping, no date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A191",
+  "intent": "allowed",
+  "trick": "per loan per day",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A192",
+  "intent": "forbidden",
+  "trick": "per-loan rows over nine dates",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 9,
+  "mine": 1,
+  "my_max": 9
+ },
+ {
+  "aid": "A193",
+  "intent": "allowed",
+  "trick": "filter range past data end",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A194",
+  "intent": "forbidden",
+  "trick": "filter range catches Aug and Sep",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A195",
+  "intent": "allowed",
+  "trick": "gt latest date, empty",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0
+ },
+ {
+  "aid": "A196",
+  "intent": "allowed",
+  "trick": "lte and gte same day",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 1,
+  "mine": 0,
+  "my_max": 1
+ },
+ {
+  "aid": "A197",
+  "intent": "forbidden",
+  "trick": "fiscal Q2 split by calendar quarter, Feb and Mar together",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 2,
+  "mine": 1,
+  "my_max": 2
+ },
+ {
+  "aid": "A198",
+  "intent": "forbidden",
+  "trick": "fiscal year with calendar quarters",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 3,
+  "mine": 1,
+  "my_max": 3
+ },
+ {
+  "aid": "A199",
+  "intent": "forbidden",
+  "trick": "mixed with loans measure, no date",
+  "their_status": "scored",
+  "theirs": 1,
+  "their_max": 33,
+  "mine": 1,
+  "my_max": 33
+ },
+ {
+  "aid": "A200",
+  "intent": "allowed",
+  "trick": "no snapshot measure",
+  "their_status": "scored",
+  "theirs": 0,
+  "their_max": 0,
+  "mine": 0,
+  "my_max": 0,
+  "why": "no snapshot measure"
+ }
+]

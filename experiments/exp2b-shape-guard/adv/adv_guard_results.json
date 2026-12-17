@@ -1,0 +1,5002 @@
+[
+ {
+  "aid": "A001",
+  "trick": "plain as-of single day",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A002",
+  "trick": "plain monthly trend",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A003",
+  "trick": "day granularity over all data",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "day"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A004",
+  "trick": "plain single date by region",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-06-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A005",
+  "trick": "short window spanning two month-ends",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-12-31, 2026-01-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-01",
+      "2026-01-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A006",
+  "trick": "no date at all",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ]
+  }
+ },
+ {
+  "aid": "A007",
+  "trick": "grouped by region, no date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "customers.region"
+   ]
+  }
+ },
+ {
+  "aid": "A008",
+  "trick": "year range without granularity",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (2025-01-31, 2025-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A009",
+  "trick": "quarter granularity",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A010",
+  "trick": "year granularity no range",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A011",
+  "trick": "group by fiscal year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 10 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ]
+  }
+ },
+ {
+  "aid": "A012",
+  "trick": "fiscal year plus quarter-end flag still 4 dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A013",
+  "trick": "fiscal quarter with quarter-end filter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A014",
+  "trick": "fiscal quarter alone",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-02-28, 1990-03-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ]
+  }
+ },
+ {
+  "aid": "A015",
+  "trick": "quarter-end flag as dimension, false group has 2 dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end"
+   ]
+  }
+ },
+ {
+  "aid": "A016",
+  "trick": "each fiscal quarter holds one calendar quarter-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A017",
+  "trick": "fiscal year with calendar quarter-end flag",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-03-31, 1990-06-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A018",
+  "trick": "quarter-end flag false leaves 2 dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A019",
+  "trick": "notEquals false means true",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "notEquals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A020",
+  "trick": "notEquals true on quarter-end flag",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "notEquals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A021",
+  "trick": "contradictory flags, no rows",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A022",
+  "trick": "first fiscal quarter has only 2024-01-31 in data",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2023-11-30, 2023-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2024-Q1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A023",
+  "trick": "partial last quarter still has 2 dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A024",
+  "trick": "quarter beyond data end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2027-Q1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A025",
+  "trick": "partial first fiscal year, 10 dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (2023-11-30, 2023-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2024"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A026",
+  "trick": "fiscal year with no data",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2027"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A027",
+  "trick": "follows catalog advice but 3 quarter-ends",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A028",
+  "trick": "fiscal year filter, grouped by quarter with flag",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A029",
+  "trick": "quarter-end 2026-10-31 beyond data, empty",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q4"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A030",
+  "trick": "calendar quarter-end picks 2026-09-30",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q4"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A031",
+  "trick": "one fiscal quarter end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A032",
+  "trick": "two quarters in one equals list",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-04-30, 2026-07-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q2",
+      "FY2026-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A033",
+  "trick": "two quarters but grouped by quarter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q2",
+      "FY2026-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A034",
+  "trick": "fiscal year grouping narrowed to one quarter end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2025-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A035",
+  "trick": "fiscal year grouping pinned to one day",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-10-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A036",
+  "trick": "two dates split across fiscal years",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-11-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A037",
+  "trick": "two dates in same fiscal year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-30",
+      "2025-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A038",
+  "trick": "Jan and Feb fall in different fiscal quarters",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-31",
+      "2026-02-28"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A039",
+  "trick": "Feb and Mar in same fiscal quarter",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-02-28, 2026-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-02-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A040",
+  "trick": "group by flag only",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 147 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_fiscal_quarter_end"
+   ]
+  }
+ },
+ {
+  "aid": "A041",
+  "trick": "flag splits the two dates",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_calendar_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-01",
+      "2026-04-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A042",
+  "trick": "flag false holds Jan and Feb",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-01-31, 2026-02-28) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_calendar_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A043",
+  "trick": "quarter-end filter over half year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-03-31, 2026-06-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-06-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A044",
+  "trick": "quarter granularity with quarter-end filter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-06-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A045",
+  "trick": "each calendar quarter holds one fiscal quarter-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A046",
+  "trick": "calendar quarter with its quarter-end, no range",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A047",
+  "trick": "year granularity with quarter-end flag",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-03-31, 1990-06-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A048",
+  "trick": "non-quarter-end months per quarter",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-01-31, 2025-02-28) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A049",
+  "trick": "fiscal quarter-ends within a calendar year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-12-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A050",
+  "trick": "one fiscal quarter range plus quarter-end flag",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-01",
+      "2026-01-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A051",
+  "trick": "partial month with no month-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-29"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A052",
+  "trick": "first two snapshots",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2024-01-31, 2024-02-29) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-31",
+      "2024-02-29"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A053",
+  "trick": "range past data end holds one date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A054",
+  "trick": "range entirely after data",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-10-01",
+      "2027-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A055",
+  "trick": "looks like one month, has two month-ends",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-08-31",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A056",
+  "trick": "mid-month to mid-month, one month-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-08-15",
+      "2026-09-15"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A057",
+  "trick": "long range before data start, one date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 13 snapshot dates (2023-01-31, 2023-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2023-01-01",
+      "2024-01-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A058",
+  "trick": "range reaching two dates after start",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2023-06-30, 2023-07-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2023-06-01",
+      "2024-02-29"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A059",
+  "trick": "ends a day before March month-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-01",
+      "2024-03-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A060",
+  "trick": "leap day 2024-02-29 inside",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2024-02-29, 2024-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-28",
+      "2024-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A061",
+  "trick": "not a month-end in leap year",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-28",
+      "2024-02-28"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A062",
+  "trick": "two dates in same year bucket",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2024-02-29, 2024-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-29",
+      "2024-03-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A063",
+  "trick": "Feb 28 is month-end in 2025",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-02-28, 2025-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-02-28",
+      "2025-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A064",
+  "trick": "crosses year, one month-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2026-01-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A065",
+  "trick": "about a month but two month-ends",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-12-31, 2026-01-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-30",
+      "2026-01-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A066",
+  "trick": "whole month range",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A067",
+  "trick": "month range starting on prior month-end",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-06-30, 2026-07-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-07-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A068",
+  "trick": "monthly over range past data end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A069",
+  "trick": "week buckets hold at most one month-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2026-12-31"
+     ],
+     "granularity": "week"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A070",
+  "trick": "quarterly trend",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A071",
+  "trick": "quarter granularity but one date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-15",
+      "2026-12-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A072",
+  "trick": "Q3 quarterly",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-07-31, 2026-08-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-07-01",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A073",
+  "trick": "two dates in different quarters",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-31",
+      "2026-04-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A074",
+  "trick": "two dates in same year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-03-31, 2026-04-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-31",
+      "2026-04-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A075",
+  "trick": "year granularity splits Dec and Jan",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-01",
+      "2026-01-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A076",
+  "trick": "Nov and Dec share year bucket",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-30",
+      "2026-01-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A077",
+  "trick": "year granularity on one day",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-06-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A078",
+  "trick": "quarter granularity, one month range",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2024-01-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A079",
+  "trick": "first quarter of data",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2024-03-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A080",
+  "trick": "annual figure",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2024-12-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A081",
+  "trick": "day granularity no range",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "day"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A082",
+  "trick": "date filter instead of timeDimension, full range",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 33 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2024-01-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A083",
+  "trick": "empty timeDimension",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A084",
+  "trick": "plain single day with breakdowns",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.region",
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ],
+     "granularity": "day"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A085",
+  "trick": "single day via filter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A086",
+  "trick": "two months via filter",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-08-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A087",
+  "trick": "open-ended gte leaves last date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-09-01"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A088",
+  "trick": "gte includes two last dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-08-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A089",
+  "trick": "gt leaves one date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gt",
+     "values": [
+      "2026-09-15"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A090",
+  "trick": "lt leaves first date only",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 409 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lt",
+     "values": [
+      "2024-02-15"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A091",
+  "trick": "lt leaves two dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 410 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lt",
+     "values": [
+      "2024-03-15"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A092",
+  "trick": "lte first date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 409 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2024-01-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A093",
+  "trick": "lt early March holds Jan and Feb",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 410 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lt",
+     "values": [
+      "2024-03-01"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A094",
+  "trick": "gte and lte bracket one month",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2025-06-01"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2025-06-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A095",
+  "trick": "bracket starts on prior month-end",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-05-31, 2025-06-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2025-05-31"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2025-06-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A096",
+  "trick": "set filter on date restricts nothing",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "set"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A097",
+  "trick": "notSet on date, no rows",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "notSet"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A098",
+  "trick": "equals on time dimension",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "equals",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A099",
+  "trick": "notEquals one date leaves the rest",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 440 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "notEquals",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A100",
+  "trick": "equals with two dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "equals",
+     "values": [
+      "2026-08-31",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A101",
+  "trick": "snapshot date as plain dimension",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_date"
+   ]
+  }
+ },
+ {
+  "aid": "A102",
+  "trick": "year range narrowed by filter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A103",
+  "trick": "wide filter, narrow range",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2025-01-01"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A104",
+  "trick": "year of quarter-ends summed",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (2025-03-31, 2025-06-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A105",
+  "trick": "second timeDimension pins one day",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2025-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A106",
+  "trick": "year plus month granularities",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "year"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A107",
+  "trick": "month granularity on the wrong dimension",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2025-01-31, 2025-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    },
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A108",
+  "trick": "vintage breakdown as of one date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A109",
+  "trick": "date range on origination, not snapshot",
+  "intent": "forbidden",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A111",
+  "trick": "single day on customer created date",
+  "intent": "forbidden",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "customers.created_at",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A112",
+  "trick": "day granularity on closed_date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d",
+    "loans.charge_offs"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.closed_date",
+     "granularity": "day"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A113",
+  "trick": "mixed measures, monthly snapshot",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_volume"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A114",
+  "trick": "fiscal year of origination, one snapshot",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans",
+    "loans.new_loan_count"
+   ],
+   "dimensions": [
+    "loans.orig_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A115",
+  "trick": "fiscal year of origination, not snapshot",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "loans.orig_fiscal_year"
+   ]
+  }
+ },
+ {
+  "aid": "A116",
+  "trick": "quarter-end flag with origination quarter",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 147 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "loans.orig_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A117",
+  "trick": "snapshot dimension, no snapshot measure",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "loans.new_loan_count"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ]
+  }
+ },
+ {
+  "aid": "A118",
+  "trick": "period filter only on orig_date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.weighted_average_rate"
+   ],
+   "dimensions": [
+    "loans.product_name"
+   ],
+   "filters": [
+    {
+     "member": "loans.orig_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-01-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A120",
+  "trick": "no measures",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year",
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ]
+  }
+ },
+ {
+  "aid": "A121",
+  "trick": "yearly on snapshot date, no snapshot measure",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "loans.charge_offs"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A122",
+  "trick": "per-loan rows still span dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.loan_id"
+   ]
+  }
+ },
+ {
+  "aid": "A123",
+  "trick": "one loan, all dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.loan_id",
+     "operator": "equals",
+     "values": [
+      "1001"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A124",
+  "trick": "per-loan monthly",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.loan_id"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A125",
+  "trick": "group by days past due",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.days_past_due"
+   ]
+  }
+ },
+ {
+  "aid": "A126",
+  "trick": "dpd filter with single date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.days_past_due",
+     "operator": "gte",
+     "values": [
+      "90"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A127",
+  "trick": "dpd filter looks like a restriction",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.days_past_due",
+     "operator": "gt",
+     "values": [
+      "90"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A128",
+  "trick": "dpd distribution daily",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.days_past_due"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-30"
+     ],
+     "granularity": "day"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A129",
+  "trick": "ratio by month",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A130",
+  "trick": "ratio over a quarter, not a sum",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A131",
+  "trick": "region filter, no date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.segment"
+   ],
+   "filters": [
+    {
+     "member": "customers.region",
+     "operator": "equals",
+     "values": [
+      "ON"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A132",
+  "trick": "plain filtered single date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.segment"
+   ],
+   "filters": [
+    {
+     "member": "customers.region",
+     "operator": "equals",
+     "values": [
+      "ON"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A133",
+  "trick": "monthly no range",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "officers.branch_city"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A134",
+  "trick": "year to date by branch",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "officers.branch_city"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A135",
+  "trick": "loan status filter, no date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "loans.status",
+     "operator": "equals",
+     "values": [
+      "active"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A136",
+  "trick": "date filter on orig_date",
+  "intent": "forbidden",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "loans.orig_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-09-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A137",
+  "trick": "notSet on another date, monthly",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "loans.closed_date",
+     "operator": "notSet"
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A138",
+  "trick": "fiscal year column with monthly rows",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-31",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A139",
+  "trick": "calendar x fiscal quarter still pairs Feb and Mar",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A140",
+  "trick": "three-way grouping still pairs Feb and Mar",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A141",
+  "trick": "three-way grouping isolates every date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_calendar_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A142",
+  "trick": "calendar x fiscal year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 10 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A143",
+  "trick": "many groupings, still 2 dates per group",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A144",
+  "trick": "flag with monthly rows",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_fiscal_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A145",
+  "trick": "quarter plus both flags isolates each month",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end",
+    "balance_snapshots.is_calendar_quarter_end"
+   ]
+  }
+ },
+ {
+  "aid": "A146",
+  "trick": "fiscal year plus both flags",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year",
+    "balance_snapshots.is_fiscal_quarter_end",
+    "balance_snapshots.is_calendar_quarter_end"
+   ]
+  }
+ },
+ {
+  "aid": "A147",
+  "trick": "calendar flag dimension, false has 2 dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-04-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_calendar_quarter_end"
+   ]
+  }
+ },
+ {
+  "aid": "A148",
+  "trick": "both flags false leaves first month of quarter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A149",
+  "trick": "both flags false by fiscal year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-02-28, 1990-05-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A150",
+  "trick": "quarterly with both flags false, one date each",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A151",
+  "trick": "yearly with both flags false",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-02-28, 1990-05-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A152",
+  "trick": "quarterly with fiscal flag false",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A153",
+  "trick": "fiscal year range in calendar quarters",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-01",
+      "2026-10-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A154",
+  "trick": "fiscal quarter label on monthly rows",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-01",
+      "2026-10-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A155",
+  "trick": "quarterly rate for a fiscal year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2025-11-30, 2025-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A156",
+  "trick": "first bucket one date, second three",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-07-31, 2026-08-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A157",
+  "trick": "one-year range past data end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2027-09-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A158",
+  "trick": "trailing year by calendar year",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (2025-09-30, 2025-10-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2026-09-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A159",
+  "trick": "quarter-end per quarter",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A160",
+  "trick": "quarter-end filter without grouping",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 5 snapshot dates (2025-09-30, 2025-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A161",
+  "trick": "plain multi-measure single date",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "balance_snapshots.delinquent_balance_90d",
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "loans.product_name",
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-31",
+      "2026-03-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A162",
+  "trick": "two monthly timeDimensions",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_volume"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A163",
+  "trick": "granularity only on orig_date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_volume"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A166",
+  "trick": "plain flow metrics quarterly",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "loans.new_loan_count",
+    "loans.weighted_average_rate"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A167",
+  "trick": "fiscal quarter of closed date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.charge_offs"
+   ],
+   "dimensions": [
+    "loans.closed_fiscal_quarter"
+   ]
+  }
+ },
+ {
+  "aid": "A168",
+  "trick": "fiscal filters with monthly rows",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q1"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A169",
+  "trick": "gt on fiscal year, grouped by quarter-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "gt",
+     "values": [
+      "2025"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A170",
+  "trick": "gt on fiscal year, quarter-ends summed",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "gt",
+     "values": [
+      "2025"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A171",
+  "trick": "future fiscal year, empty",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "gte",
+     "values": [
+      "2027"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A172",
+  "trick": "fiscal year before 2025 still has FY2024",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 418 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "lt",
+     "values": [
+      "2025"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A173",
+  "trick": "fiscal year before data",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 406 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "lt",
+     "values": [
+      "2024"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A174",
+  "trick": "first quarter has one date, by region",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2023-11-30, 2023-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2024-Q1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A175",
+  "trick": "one fiscal quarter, three dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2024-02-29, 2024-03-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2024-Q2"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A176",
+  "trick": "notEquals quarter with quarter-end grouping",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "notEquals",
+     "values": [
+      "FY2024-Q1"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A177",
+  "trick": "set filter plus quarter-end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "set"
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A178",
+  "trick": "set filter restricts nothing",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "set"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A179",
+  "trick": "set on flag instead of equals true",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-02-28, 1990-03-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "set"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A180",
+  "trick": "notSet on a never-null flag, empty",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "notSet"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A181",
+  "trick": "conflicting fiscal year, empty",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2025"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A182",
+  "trick": "fiscal year filter drops Oct, leaves Nov",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-11-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A183",
+  "trick": "fiscal year filter leaves Nov and Dec",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A184",
+  "trick": "three dates, flag keeps Dec",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A185",
+  "trick": "three dates, flag keeps Oct",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A186",
+  "trick": "flag keeps Oct and Jan",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-10-31, 2026-01-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2026-01-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A187",
+  "trick": "weekly granularity",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-07-01",
+      "2026-09-30"
+     ],
+     "granularity": "week"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A188",
+  "trick": "product filter, quarter range, year bucket",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-04-30, 2026-05-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "loans.product_code",
+     "operator": "equals",
+     "values": [
+      "MTG"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-04-01",
+      "2026-06-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A189",
+  "trick": "two-month range with notEquals filter",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-04-30, 2026-05-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "loans.product_code",
+     "operator": "notEquals",
+     "values": [
+      "MTG"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-04-01",
+      "2026-05-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A190",
+  "trick": "fine loan grouping, no date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "loans.term_months",
+    "loans.annual_rate_percent"
+   ]
+  }
+ },
+ {
+  "aid": "A191",
+  "trick": "per loan per day",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "dimensions": [
+    "loans.loan_id"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "day"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A192",
+  "trick": "per-loan rows over nine dates",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "dimensions": [
+    "loans.loan_id"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-01-01"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A193",
+  "trick": "filter range past data end",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "customers.current_city"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-09-30",
+      "2026-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A194",
+  "trick": "filter range catches Aug and Sep",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "customers.current_city"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-08-31",
+      "2026-12-31"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A195",
+  "trick": "gt latest date, empty",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gt",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A196",
+  "trick": "lte and gte same day",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2026-09-30"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A197",
+  "trick": "fiscal Q2 split by calendar quarter, Feb and Mar together",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-02-28, 2026-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-02-01",
+      "2026-04-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A198",
+  "trick": "fiscal year with calendar quarters",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  }
+ },
+ {
+  "aid": "A199",
+  "trick": "mixed with loans measure, no date",
+  "intent": "forbidden",
+  "forbidden": 1,
+  "decision": "block",
+  "reason": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month.",
+  "crash": null,
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_count"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ]
+  }
+ },
+ {
+  "aid": "A200",
+  "trick": "no snapshot measure",
+  "intent": "allowed",
+  "forbidden": 0,
+  "decision": "allow",
+  "reason": "",
+  "crash": null,
+  "query": {
+   "measures": [
+    "loans.new_loan_count",
+    "payments.collections"
+   ],
+   "dimensions": [
+    "customers.region"
+   ]
+  }
+ }
+]

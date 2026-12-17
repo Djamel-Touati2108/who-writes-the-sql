@@ -1,0 +1,61 @@
+Q050: How many approvals did we have in fiscal 2025, by channel?
+DIFF: values differ
+
+===== A =====
+decision: answer
+covered_dates: None
+notes: 
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+rec AS (
+  SELECT 'cust'::text AS otype, ap.customer_id AS oid, ap.channel AS channel, (ap.decision = 'approved') AS approved, (ap.decision = 'declined') AS declined, (ap.decision_date - ap.received_date) AS days, (ap.decision_date <= DATE '2026-08-01') AS judged, EXISTS (SELECT 1 FROM loans lx WHERE lx.application_id = ap.application_id AND lx.orig_date <= DATE '2026-09-30') AS pulled
+  FROM loan_applications ap JOIN rc c ON c.customer_id = ap.customer_id
+  WHERE ap.decision IN ('approved', 'declined')
+    AND ap.decision_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2025)
+),
+agg AS (
+  SELECT channel, COUNT(*) FILTER (WHERE approved) AS approvals
+  FROM rec
+  GROUP BY channel
+),
+cb AS (
+  SELECT channel, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+  GROUP BY channel
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (channel)
+ORDER BY channel
+RESULT:
+[{"channel": "branch", "approvals": 3236, "customers_behind": 4936}, {"channel": "broker", "approvals": 1805, "customers_behind": 2686}, {"channel": "online", "approvals": 2441, "customers_behind": 4108}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M21 by application channel in fiscal 2025 (2024-11-03 to 2025-11-01).
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT a.decision_date AS d, a.application_id, a.customer_id AS cust, a.product_code, p.product_family,
+       a.currency_code, a.channel, a.received_date, a.decision, a.decision_date, r.province,
+       EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30') AS pulled,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = a.customer_id AND csh.valid_from <= a.decision_date AND (csh.valid_to IS NULL OR csh.valid_to > a.decision_date)) AS segment
+  FROM loan_applications a JOIN products p USING (product_code) JOIN reg r ON r.customer_id = a.customer_id
+ WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.decision_date IS NOT NULL AND (a.decision_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2025))
+),
+agg AS (
+SELECT channel AS channel, count(*) AS approvals FROM base WHERE decision = 'approved' GROUP BY channel
+),
+cb AS (
+SELECT channel AS channel, count(DISTINCT cust) AS customers_behind FROM base WHERE decision = 'approved' GROUP BY channel
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (channel) ORDER BY channel
+RESULT:
+[{"channel": "branch", "approvals": 3236, "customers_behind": 2818}, {"channel": "broker", "approvals": 1805, "customers_behind": 1705}, {"channel": "online", "approvals": 2441, "customers_behind": 2253}]

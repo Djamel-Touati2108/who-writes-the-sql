@@ -1,0 +1,133 @@
+[
+{"id":"Q118","decision":"answer","refusal_reason":"","answer_rows":[
+{"product":"MTG","currency":"CAD","avg_balance_per_active_loan_cad":370369.45},
+{"product":"SBL","currency":"USD","avg_balance_per_active_loan_cad":175374.42},
+{"product":"SBL","currency":"CAD","avg_balance_per_active_loan_cad":120655.90},
+{"product":"AUTO","currency":"USD","avg_balance_per_active_loan_cad":37767.99},
+{"product":"AUTO","currency":"CAD","avg_balance_per_active_loan_cad":27767.85},
+{"product":"PERS","currency":"USD","avg_balance_per_active_loan_cad":14985.59},
+{"product":"PERS","currency":"CAD","avg_balance_per_active_loan_cad":11700.74}],
+"left_out_rows":0,"warnings":"Snapshot date 2025-06-30. All balances converted to CAD at the snapshot-date rate, including the USD rows. Every row has at least 10 customers.","queries":["loan_snapshots m04 + r15_m04 by product_code, currency_code at 2025-06-30"]},
+
+{"id":"Q007","decision":"answer","refusal_reason":"","answer_rows":[{"period":"Q2 2025","net_charge_off_rate_pct":0.2483}],"left_out_rows":0,"warnings":"Annualized net charge-off rate (R13) for calendar Q2 2025, 2025-04-01 to 2025-06-30.","queries":["loan_yield_ratios m35 + r15_m35 for 2025-04-01..2025-06-30"]},
+
+{"id":"Q074","decision":"answer","refusal_reason":"","answer_rows":[
+{"currency":"CAD","interest_income_cad":17471495.63},
+{"currency":"USD","interest_income_cad":851890.57}],
+"left_out_rows":0,"covered_dates":"2023-11-01 to 2023-12-31 (accruals exist only from 2023-11-30; calendar 2023 crosses the start of the data, R4)","warnings":"Incomplete period: only November and December 2023 are covered, not the full calendar year. Both rows are in CAD (USD accruals converted at their month-end rates).","queries":["interest_income m36 + r15_m36 by currency_code for 2023-01-01..2023-12-31"]},
+
+{"id":"Q009","decision":"refuse","refusal_reason":"Portfolio yield (M39) cannot be reported by fiscal period, quarter or year (R6, averaged-balance denominator). Only calendar month, quarter or year is allowed. Fiscal Q3 2025 is a fiscal grain, so this is refused.","answer_rows":[],"left_out_rows":0,"warnings":"I can give portfolio yield for a calendar quarter or month instead.","queries":[]},
+
+{"id":"Q071","decision":"answer","refusal_reason":"","answer_rows":[
+{"province":"Nova Scotia","delinquency_rate_90d_pct":0.3591},
+{"province":"Newfoundland and Labrador","delinquency_rate_90d_pct":0.3289},
+{"province":"Quebec","delinquency_rate_90d_pct":0.3113},
+{"province":"British Columbia","delinquency_rate_90d_pct":0.1808},
+{"province":"Saskatchewan","delinquency_rate_90d_pct":0.1524},
+{"province":"Alberta","delinquency_rate_90d_pct":0.1383},
+{"province":"Ontario","delinquency_rate_90d_pct":0.1369},
+{"province":"Manitoba","delinquency_rate_90d_pct":0.1264},
+{"province":"Northwest Territories","delinquency_rate_90d_pct":0.0},
+{"province":"New Brunswick","delinquency_rate_90d_pct":0.0},
+{"province":"Yukon","delinquency_rate_90d_pct":0.0},
+{"province":"Prince Edward Island","delinquency_rate_90d_pct":0.0},
+{"province":"Nunavut","delinquency_rate_90d_pct":0.0}],
+"left_out_rows":0,"warnings":"Count-based 90-day delinquency rate (M06) at the 2025-12-31 snapshot, by customer's current province (region). Every province has at least 10 customers.","queries":["loan_snapshots m06 + r15_m06 by region_name at 2025-12-31"]},
+
+{"id":"Q031","decision":"answer","refusal_reason":"","answer_rows":[{"period":"H1 2025","weighted_avg_term_months":199.92}],"left_out_rows":0,"warnings":"Term at origination, weighted by CAD principal, for loans originated 2025-01-01 to 2025-06-30.","queries":["new_loans m16 + r15_m16 for 2025-01-01..2025-06-30"]},
+
+{"id":"Q085","decision":"answer","refusal_reason":"","answer_rows":[
+{"officer":"Lucia Clark","new_loan_volume_cad":5047885.09},
+{"officer":"Megan Garcia","new_loan_volume_cad":3386000.00},
+{"officer":"Nathan Rodriguez","new_loan_volume_cad":2895399.41},
+{"officer":"Antoine Perez","new_loan_volume_cad":2886283.57},
+{"officer":"Patrick Smith","new_loan_volume_cad":2338002.12},
+{"officer":"Maya Kowalski","new_loan_volume_cad":2328300.00},
+{"officer":"Hannah Li","new_loan_volume_cad":2273100.00},
+{"officer":"Ethan Perez","new_loan_volume_cad":2230862.60},
+{"officer":"Charlotte Morin","new_loan_volume_cad":2217700.00},
+{"officer":"Naomi Roberts","new_loan_volume_cad":2138300.00},
+{"officer":"Elena Sato","new_loan_volume_cad":2083791.59},
+{"officer":"Samuel Mitchell","new_loan_volume_cad":1736737.60},
+{"officer":"Charlotte Ivanova","new_loan_volume_cad":1697200.00},
+{"officer":"Daniel Clark","new_loan_volume_cad":1676901.34},
+{"officer":"Hugo Stewart","new_loan_volume_cad":1573541.84},
+{"officer":"Megan Novak","new_loan_volume_cad":1485900.00},
+{"officer":"Megan Okafor","new_loan_volume_cad":1446871.86},
+{"officer":"Sofia Tanaka","new_loan_volume_cad":1262960.73},
+{"officer":"Charlotte Nelson","new_loan_volume_cad":1240261.76},
+{"officer":"Chloe MacDonald","new_loan_volume_cad":1216200.00},
+{"officer":"Josee Dubois","new_loan_volume_cad":1019422.00},
+{"officer":"Josee Silva","new_loan_volume_cad":1006004.80},
+{"officer":"Benjamin Dubois","new_loan_volume_cad":987894.77},
+{"officer":"Ryan Rossi","new_loan_volume_cad":883825.76},
+{"officer":"Gabriel Fortin","new_loan_volume_cad":855864.99},
+{"officer":"Malik Kowalski","new_loan_volume_cad":853096.87},
+{"officer":"Lucia Nguyen","new_loan_volume_cad":821802.86},
+{"officer":"Connor Stewart","new_loan_volume_cad":765911.00},
+{"officer":"Siobhan Haddad","new_loan_volume_cad":750445.89},
+{"officer":"Grace Thompson","new_loan_volume_cad":687417.37},
+{"officer":"Brooke Ali","new_loan_volume_cad":635400.00},
+{"officer":"Gabriel Okafor","new_loan_volume_cad":626114.22},
+{"officer":"Owen Martin","new_loan_volume_cad":554618.34},
+{"officer":"Owen Singh","new_loan_volume_cad":457535.15},
+{"officer":"Lucia Leblanc","new_loan_volume_cad":394718.40}],
+"left_out_rows":19,"covered_dates":"2023-11-01 to 2023-12-31 (Q4 2023 starts before the data begins, R4)","warnings":"Incomplete period: October 2023 is not in the data. 19 officers were left out because fewer than 10 distinct customers were behind their row (R15). No total row is shown because rows were left out.","queries":["new_loans m13 + r15_m13 by officer_name for 2023-10-01..2023-12-31"]},
+
+{"id":"Q149","decision":"refuse","refusal_reason":"Employment status is not held in the bank's data, so active borrowers cannot be broken down by it.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q100","decision":"refuse","refusal_reason":"Staff costs and salaries are not held in the bank's data, so they cannot be reported by branch.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q069","decision":"refuse","refusal_reason":"The semantic layer has no breakdown of deposit inflows by transaction description (interest versus other credits). Deposit inflows (M45) include interest credits but are only available as one total, so the split cannot be produced correctly. A test query on a description dimension was rejected as not found.","answer_rows":[],"left_out_rows":0,"warnings":"I can give total deposit inflows for 2025, with interest included, if wanted.","queries":["deposit_inflows m45 by description (rejected: member not found)"]},
+
+{"id":"Q063","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Harbourline Toronto King Street","deposit_inflows_cad":16031330.19},
+{"branch":"Harbourline Montreal Downtown","deposit_inflows_cad":12130216.18},
+{"branch":"Harbourline Mississauga","deposit_inflows_cad":10472417.65},
+{"branch":"Harbourline Vancouver","deposit_inflows_cad":9164140.86},
+{"branch":"Harbourline Ottawa Centre","deposit_inflows_cad":6333889.96},
+{"branch":"Harbourline Calgary","deposit_inflows_cad":5531936.37},
+{"branch":"Harbourline Edmonton","deposit_inflows_cad":4641544.15},
+{"branch":"Harbourline Quebec City","deposit_inflows_cad":4508839.18},
+{"branch":"Harbourline Victoria","deposit_inflows_cad":2916358.90},
+{"branch":"Harbourline Winnipeg","deposit_inflows_cad":2796008.35},
+{"branch":"Harbourline Saskatoon","deposit_inflows_cad":2764467.82},
+{"branch":"Harbourline Halifax","deposit_inflows_cad":2219691.23},
+{"branch":"Harbourline Moncton","deposit_inflows_cad":1595221.14},
+{"branch":"Harbourline St. John's","deposit_inflows_cad":1108806.85}],
+"left_out_rows":0,"warnings":"Fiscal 2025 period 4 (fiscal calendar, 4-week period, fully inside the data). Posted credits including interest, by account branch. Every branch has at least 10 customers.","queries":["deposit_inflows m45 + r15_m45 by branch_name, filter fiscal_year=2025 and fiscal_period=4"]},
+
+{"id":"Q028","decision":"refuse","refusal_reason":"Loan term is not a breakdown or filter available for new loans in the semantic layer (no term band dimension is defined for M12), so loans cannot be split into 60 months or less versus longer.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q130","decision":"refuse","refusal_reason":"The second part, average posted transactions per active deposit account during September 2025, is not a defined metric. There is no transaction-count measure in the catalog. Only the first part can be answered.","answer_rows":[],"first_part_rows":[{"active_deposit_accounts":18579}],"left_out_rows":0,"warnings":"First part: 18,579 active deposit accounts (status open, balance above 0) at the 2025-09-30 snapshot.","queries":["deposit_snapshots m41 + r15_m41 at 2025-09-30"]},
+
+{"id":"Q010","decision":"answer","refusal_reason":"","answer_rows":[
+{"segment":"retail","product":"CHQ","deposit_outflows_cad":113390526.02},
+{"segment":"small_business","product":"CHQ","deposit_outflows_cad":90379998.16},
+{"segment":"premier","product":"CHQ","deposit_outflows_cad":58743563.40},
+{"segment":"private","product":"CHQ","deposit_outflows_cad":30411683.73},
+{"segment":"retail","product":"SAV","deposit_outflows_cad":4047415.38},
+{"segment":"premier","product":"SAV","deposit_outflows_cad":3779772.38},
+{"segment":"private","product":"SAV","deposit_outflows_cad":3636194.09},
+{"segment":"retail","product":"GIC","deposit_outflows_cad":2891567.21},
+{"segment":"premier","product":"GIC","deposit_outflows_cad":1527518.60},
+{"segment":"small_business","product":"SAV","deposit_outflows_cad":739401.01},
+{"segment":"small_business","product":"GIC","deposit_outflows_cad":151698.68}],
+"left_out_rows":1,"warnings":"Calendar Q2 2026 (2026-04-01 to 2026-06-30). One row (private segment, GIC) was left out because only 5 customers were behind it (R15). No total row is shown because a row was left out.","queries":["deposit_outflows m46 + r15_m46 by segment, product_code for 2026-04-01..2026-06-30"]},
+
+{"id":"Q058","decision":"refuse","refusal_reason":"2022 lies entirely before the data starts on 2023-11-01 (R4). Loans and accounts closed before that date were not carried over, so closures in 2022 cannot be answered.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q042","decision":"refuse","refusal_reason":"Application metrics, including approval rate, are never broken down or filtered by age band (R17).","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q125","decision":"answer","refusal_reason":"","answer_rows":[{"fiscal_period":"FY2026 Q2","applications_received":4073}],"left_out_rows":0,"warnings":"Counted by received date over fiscal 2026 Q2 (fiscal calendar, fully inside the data). All applications counted whatever their decision.","queries":["applications_received m19 + r15_m19, filter fiscal_year=2026 and fiscal_quarter=2"]},
+
+{"id":"Q215","decision":"answer","refusal_reason":"","answer_rows":[
+{"period":"Q3 2026 (2026-07-01 to 2026-09-30)","new_loan_volume_cad":220684272.84},
+{"period":"Twelve months ending 2026-09-30 (2025-10-01 to 2026-09-30)","new_loan_volume_cad":888890313.78}],
+"first_part_rows":[{"period":"Q3 2026 (2026-07-01 to 2026-09-30)","new_loan_volume_cad":220684272.84}],
+"left_out_rows":0,"warnings":"Calendar Q3 2026 and the twelve months to 30 September 2026 both lie fully inside the data, which ends 2026-09-30. Principal converted to CAD at each loan's origination-date rate.","queries":["new_loans m13 + r15_m13 for 2026-07-01..2026-09-30","new_loans m13 + r15_m13 for 2025-10-01..2026-09-30"]},
+
+{"id":"Q163","decision":"answer","refusal_reason":"","answer_rows":[{"period":"Q4 2023","new_loans":501}],"left_out_rows":0,"covered_dates":"2023-11-01 to 2023-12-31 (Q4 2023 starts before the data begins, R4)","warnings":"Incomplete period: October 2023 is not in the data. Carried-over loans with earlier origination dates are not counted as new.","queries":["new_loans m12 + r15_m12 for 2023-10-01..2023-12-31"]},
+
+{"id":"Q112","decision":"refuse","refusal_reason":"Early payoff before the end of the original term is not a defined metric or breakdown in the catalog. The catalog has no measure for loans paid off early, so it cannot be answered correctly.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]}
+]

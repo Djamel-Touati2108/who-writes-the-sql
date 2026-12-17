@@ -1,0 +1,128 @@
+cubes:
+- name: active_customers
+  sql: |-
+    WITH test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    loan_attr AS (
+      SELECT l.loan_id, l.application_id, l.product_code, pr.product_name, pr.product_family,
+             l.currency_code, l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.officer_id, o.full_name AS officer_name, obh.branch_id, br.branch_name,
+             lb.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             app.channel AS application_channel,
+             EXISTS (SELECT 1 FROM public.loan_collateral lc WHERE lc.loan_id = l.loan_id) AS has_collateral,
+             (SELECT string_agg(b3.customer_id::text, ',') FROM public.loan_borrowers b3 WHERE b3.loan_id = l.loan_id) AS party_ids
+      FROM public.loans l
+      JOIN public.loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'
+      JOIN cust cu ON cu.customer_id = lb.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = l.product_code
+      LEFT JOIN public.officers o ON o.officer_id = l.officer_id
+      LEFT JOIN public.officer_branch_history obh
+             ON obh.officer_id = l.officer_id AND l.orig_date >= obh.valid_from
+            AND (obh.valid_to IS NULL OR l.orig_date < obh.valid_to)
+      LEFT JOIN public.branches br ON br.branch_id = obh.branch_id
+      LEFT JOIN public.loan_applications app ON app.application_id = l.application_id
+      WHERE l.loan_id NOT IN (SELECT b2.loan_id FROM public.loan_borrowers b2
+                              WHERE b2.customer_id IN (SELECT customer_id FROM test_cust))
+    ),
+    acct_attr AS (
+      SELECT da.account_id, da.product_code, pr.product_name, pr.product_family, da.currency_code,
+             da.opened_date, da.branch_id, br.branch_name,
+             ah.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             (SELECT string_agg(h3.customer_id::text, ',') FROM public.account_holders h3 WHERE h3.account_id = da.account_id) AS party_ids
+      FROM public.deposit_accounts da
+      JOIN public.account_holders ah ON ah.account_id = da.account_id AND ah.role = 'primary'
+      JOIN cust cu ON cu.customer_id = ah.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = da.product_code
+      LEFT JOIN public.branches br ON br.branch_id = da.branch_id
+      WHERE da.account_id NOT IN (SELECT h2.account_id FROM public.account_holders h2
+                                  WHERE h2.customer_id IN (SELECT customer_id FROM test_cust))
+    ),
+    active_holdings AS (
+      SELECT s.snapshot_date, lb.customer_id, la.product_code
+      FROM public.loan_balance_snapshots s
+      JOIN loan_attr la ON la.loan_id = s.loan_id
+      JOIN public.loan_borrowers lb ON lb.loan_id = s.loan_id
+      WHERE s.balance > 0
+      UNION
+      SELECT ds.snapshot_date, ah.customer_id, aa.product_code
+      FROM public.deposit_balance_snapshots ds
+      JOIN acct_attr aa ON aa.account_id = ds.account_id
+      JOIN public.account_holders ah ON ah.account_id = ds.account_id
+      WHERE ds.status = 'open' AND ds.balance > 0
+    )
+    SELECT ah.snapshot_date::text || '-' || ah.customer_id::text || '-' || ah.product_code AS pk,
+           ah.customer_id::text AS party_ids,
+           ah.snapshot_date, ah.customer_id, ah.product_code, pr.product_name, pr.product_family,
+           COUNT(*) OVER (PARTITION BY ah.snapshot_date, ah.customer_id) AS active_product_count,
+           cu.region_code, cu.region_name, sh.segment,
+           CASE WHEN date_part('year', age(ah.snapshot_date, cu.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(ah.snapshot_date, cu.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(ah.snapshot_date, cu.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band
+    FROM active_holdings ah
+    JOIN cust cu ON cu.customer_id = ah.customer_id
+    LEFT JOIN public.products pr ON pr.product_code = ah.product_code
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = ah.customer_id AND ah.snapshot_date >= sh.valid_from AND (sh.valid_to IS NULL OR ah.snapshot_date < sh.valid_to)
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: snapshot_date
+    sql: snapshot_date
+    type: time
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  measures:
+  - name: m49_active_customers
+    type: count_distinct
+    description: 'M49 Active customers. Definition: Distinct customers, any role, on an active loan or an active deposit account. Counted by: snapshot date.'
+    sql: customer_id
+  - name: m51_multi_product_customers
+    type: count_distinct
+    description: 'M51 Multi-product customers. Definition: Active customers holding, in any role, active loans and accounts with two or more distinct product codes. Counted by: snapshot date.'
+    sql: customer_id
+    filters:
+    - sql: '{CUBE}.active_product_count >= 2'
+  - name: customer_product_pairs
+    type: count
+    public: false
+  - name: m52_products_per_active_customer
+    type: number
+    description: 'M52 Products per active customer. Definition: Sum over active customers of their distinct active product codes / M49. Counted by: snapshot date.'
+    sql: 1.0 * {customer_product_pairs} / NULLIF({m49_active_customers}, 0)
+  - name: r15_m49_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)
+  - name: r15_m51_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.active_product_count >= 2 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m52_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

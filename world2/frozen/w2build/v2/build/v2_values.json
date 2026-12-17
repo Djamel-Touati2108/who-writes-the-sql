@@ -1,0 +1,193 @@
+{
+ "M01 @2026-09-30": {
+  "total:m01_outstanding_loan_balance": "3780333754.20683100000000000000"
+ },
+ "M02 @2026-09-30": {
+  "total:m02_active_loans": "26111"
+ },
+ "M03 @2026-06-30": {
+  "total:m03_active_borrowers": "13460"
+ },
+ "M04 @2026-09-30": {
+  "total:m04_average_balance_per_active_loan": "144779.35560517908161311325"
+ },
+ "M05,M06 @2025-12-31": {
+  "total:m05_30_day_delinquency_rate": "1.00983491394450298560",
+  "total:m06_90_day_delinquency_rate": "0.18440463645943097998"
+ },
+ "M07,M08 @2025-12-31": {
+  "total:m07_30_day_delinquent_balance": "14340244.48783600000000000000",
+  "total:m08_90_day_delinquent_balance": "6598222.57769400000000000000"
+ },
+ "M09 @2026-09-30": {
+  "total:m09_90_day_delinquent_balance_share": "0.217933738717273201610"
+ },
+ "M11 @2025-12-31": {
+  "total:m11_secured_balance_share": "85.099086875694194279172"
+ },
+ "M12,M13,M14 2025": {
+  "total:m12_new_loans": "6843",
+  "total:m13_new_loan_volume": "839097878.22000000000000000000",
+  "total:m14_average_new_loan_size": "122621.34710214818062253398"
+ },
+ "M15,M16,M18 2025": {
+  "total:m15_weighted_average_rate": "6.36245300574191219530",
+  "total:m16_weighted_average_term": "198.57615472581763096810",
+  "total:m18_usd_share_of_new_volume": "7.819013719731772437707"
+ },
+ "M12 by segment 2025": {
+  "retail:m12_new_loans": "4338",
+  "small_business:m12_new_loans": "1170",
+  "premier:m12_new_loans": "1119",
+  "private:m12_new_loans": "216"
+ },
+ "M20,M21,M22,M23 2025": {
+  "total:m20_applications_decided": "14303",
+  "total:m21_approvals": "7575",
+  "total:m22_approval_rate": "52.9609172900790044",
+  "total:m23_decline_rate": "47.0390827099209956"
+ },
+ "M27,M28 2025": {
+  "total:m27_collections": "473311796.55133400000000000000",
+  "total:m28_interest_collected": "162338680.663265000000000000000000"
+ },
+ "M29 2025": {
+  "total:m29_installments_due": "215313"
+ },
+ "M40,M41,M43 @2026-09-30": {
+  "total:m40_deposit_balance": "415963982.739860000000000000000000",
+  "total:m41_active_deposit_accounts": "20666",
+  "total:m43_average_deposit_balance": "19757.31243600130649375786"
+ },
+ "M42 @2026-09-30": {
+  "total:m42_depositors": "15488"
+ },
+ "M46 2025": {
+  "total:m46_deposit_outflows": "1103596215.97637900000000000000"
+ },
+ "M48 @2026-09-30": {
+  "total:m48_loan_to_deposit_ratio": "908.812760495904885869420808"
+ },
+ "M49,M52 @2026-09-30": {
+  "total:m49_active_customers": "18311",
+  "total:m52_products_per_active_customer": "2.4390257222434602"
+ },
+ "M50 2025": {
+  "total:m50_new_customers": "2855"
+ },
+ "M54 2025": {
+  "total:m54_support_calls": "7297"
+ },
+ "M56 2025": {
+  "total:m56_complaints_opened": "976"
+ },
+ "M54 by segment 2025": {
+  "retail:m54_support_calls": "4806",
+  "premier:m54_support_calls": "1373",
+  "small_business:m54_support_calls": "834",
+  "private:m54_support_calls": "284"
+ },
+ "M10 @2026-09-30": {
+  "total:m10_modified_active_loans": "854"
+ },
+ "M17 2025": {
+  "total:m17_new_borrowers": "2043"
+ },
+ "M19 2025 (no same-day withdrawals in data)": {
+  "total:m19_applications_received": "15720"
+ },
+ "M24 2025 (no same-day withdrawals in data)": {
+  "total:m24_withdrawals": "1313"
+ },
+ "M25 2025": {
+  "total:m25_median_days_to_decision": "2"
+ },
+ "M26 2025": {
+  "total:m26_pull_through_rate": "89.8613861386138614"
+ },
+ "M30 2025": {
+  "total:m30_on_time_payment_rate": "95.0541769424047782"
+ },
+ "M31 2026-08": {
+  "total:m31_missed_installments": null
+ },
+ "M32 2025": {
+  "total:m32_gross_charge_offs": "13622239.71060736064660353600000000000000"
+ },
+ "M33 2025": {
+  "total:m33_recoveries": "4612795.34320333235252068100000000000000"
+ },
+ "M34 2025": {
+  "total:m34_net_charge_offs": "9009444.36740402829408285500000000000000"
+ },
+ "M35,M39 2025": {
+  "total:m35_net_charge_off_rate": "0.285745040825920394215781341675779",
+  "total:m39_portfolio_yield": "5.2716773648820905580424557917665033621"
+ },
+ "M36 2025": {
+  "total:m36_interest_income": "166214202.019144626111846255000000000000000000"
+ },
+ "M37 2025": {
+  "total:m37_net_fee_income": "4981968.07837892555722905000000000000000"
+ },
+ "M38 2025": {
+  "total:m38_gross_revenue": "171196170.097523551669075305000000000000000000"
+ },
+ "M44 Jan-Sep 2026": {
+  "total:m44_new_deposit_accounts": "2619"
+ },
+ "M45 2025": {
+  "total:m45_deposit_inflows": "1129059775.36045100000000000000"
+ },
+ "M47 2025": {
+  "total:m47_net_deposit_flow": "25463559.38407200000000000000"
+ },
+ "M51 @2026-09-30": {
+  "total:m51_multi_product_customers": "12150"
+ },
+ "M53 @2026-09-30": {
+  "total:m53_households_with_an_active_loan": "11243"
+ },
+ "M55 2024-03": {
+  "total:m55_calls_per_1000_active_customers": "44.0309047104760322"
+ },
+ "M57 2025": {
+  "total:m57_complaints_resolved_within_56_days": "94.1501103752759382"
+ },
+ "M58,M59,M60 2025": {
+  "total:m58_campaign_contacts": "23085",
+  "total:m59_campaign_response_rate": "3.7860082304526749",
+  "total:m60_consent_breaches": "436"
+ },
+ "M02 by region @2024-06-30 (R8)": {
+  "ON:m02_active_loans": "6221",
+  "QC:m02_active_loans": "3394",
+  "BC:m02_active_loans": "2321",
+  "AB:m02_active_loans": "2028",
+  "MB:m02_active_loans": "593",
+  "SK:m02_active_loans": "462",
+  "NS:m02_active_loans": "382",
+  "NB:m02_active_loans": "328",
+  "NL:m02_active_loans": "216",
+  "PE:m02_active_loans": "80",
+  "YT:m02_active_loans": "28",
+  "NU:m02_active_loans": "25",
+  "NT:m02_active_loans": "25"
+ },
+ "M13 by branch 2025 (R10)": {
+  "101:m13_new_loan_volume": "198445832.79000000000000000000",
+  "106:m13_new_loan_volume": "108485410.28000000000000000000",
+  "104:m13_new_loan_volume": "107446926.08000000000000000000",
+  "103:m13_new_loan_volume": "97667450.58000000000000000000",
+  "108:m13_new_loan_volume": "92228549.92000000000000000000",
+  "105:m13_new_loan_volume": "60767165.64000000000000000000",
+  "102:m13_new_loan_volume": "44498194.55000000000000000000",
+  "107:m13_new_loan_volume": "27349937.85000000000000000000",
+  "109:m13_new_loan_volume": "22237060.83000000000000000000",
+  "111:m13_new_loan_volume": "20986655.80000000000000000000",
+  "110:m13_new_loan_volume": "19681628.36000000000000000000",
+  "112:m13_new_loan_volume": "17618300.95000000000000000000",
+  "113:m13_new_loan_volume": "14728728.78000000000000000000",
+  "114:m13_new_loan_volume": "6956035.81000000000000000000"
+ }
+}

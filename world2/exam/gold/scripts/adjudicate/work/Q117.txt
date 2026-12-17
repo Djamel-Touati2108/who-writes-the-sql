@@ -1,0 +1,145 @@
+Q117: What were collections in Q3 2025, and how much of that was paid on weekends?
+FP: What were collections in Q3 2025?
+DIFF: first part: match; full: row count differs (2 vs 1)
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M27 for Q3 2025; weekend part = posted payments whose paid_date is a Saturday or Sunday.
+first_part_sql: WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT p.paid_date AS d, p.loan_id, 'L' || p.loan_id AS src, (p.amount / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS amt,
+       (p.interest_part / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS interest_amt, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= p.paid_date AND (csh.valid_to IS NULL OR csh.valid_to > p.paid_date)) AS segment, (CASE WHEN date_part('year', age(p.paid_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(p.paid_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(p.paid_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM loan_payments p JOIN la USING (loan_id) JOIN fxd fx ON fx.d = p.paid_date
+ WHERE p.status = 'posted' AND (p.paid_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30')
+)
+SELECT round(sum(amt), 2) AS collections_cad FROM base
+first_part_result: [{'collections_cad': 121945641.07}]
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT p.paid_date AS d, p.loan_id, 'L' || p.loan_id AS src, (p.amount / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS amt,
+       (p.interest_part / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS interest_amt, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= p.paid_date AND (csh.valid_to IS NULL OR csh.valid_to > p.paid_date)) AS segment, (CASE WHEN date_part('year', age(p.paid_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(p.paid_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(p.paid_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM loan_payments p JOIN la USING (loan_id) JOIN fxd fx ON fx.d = p.paid_date
+ WHERE p.status = 'posted' AND (p.paid_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30')
+)
+SELECT round(sum(amt), 2) AS collections_cad, round(coalesce(sum(amt) FILTER (WHERE extract(isodow FROM d) IN (6, 7)), 0), 2) AS weekend_collections_cad FROM base
+RESULT:
+[{"collections_cad": 121945641.07, "weekend_collections_cad": 32993972.02}]
+
+===== B =====
+decision: answer
+first_part_sql: WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, (lp.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS amt, (lp.interest_part/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS intr
+  FROM loan_payments lp JOIN rl l ON l.loan_id = lp.loan_id JOIN lprim p ON p.loan_id = l.loan_id JOIN fxd fx ON fx.d = lp.paid_date
+  WHERE lp.status = 'posted'
+    AND lp.paid_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30'
+),
+agg AS (
+  SELECT ROUND(SUM(amt), 2) AS collections_cad
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'collections_cad': 121945641.07, 'customers_behind': 11744}]
+notes: 
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, CASE WHEN extract(isodow from lp.paid_date) >= 6 THEN 'weekend' ELSE 'weekday' END AS day_type, (lp.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v
+  FROM loan_payments lp JOIN rl l ON l.loan_id = lp.loan_id JOIN fxd fx ON fx.d = lp.paid_date
+  WHERE lp.status = 'posted'
+    AND lp.paid_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30'
+),
+agg AS (
+  SELECT day_type, ROUND(SUM(v), 2) AS collections_cad
+  FROM rec
+  GROUP BY day_type
+),
+cb AS (
+  SELECT day_type, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY day_type
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (day_type)
+ORDER BY day_type
+RESULT:
+[{"day_type": "weekday", "collections_cad": 88951669.05, "customers_behind": 11524}, {"day_type": "weekend", "collections_cad": 32993972.02, "customers_behind": 9387}]

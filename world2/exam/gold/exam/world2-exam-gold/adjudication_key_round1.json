@@ -1,0 +1,110 @@
+{
+ "Q005": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q021": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q028": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q041": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q050": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q053": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q057": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q069": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q082": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q093": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q106": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q115": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q116": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q117": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q124": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q133": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q148": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q171": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q181": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q185": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q189": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q195": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q206": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q222": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q223": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q227": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q230": {
+  "A": "checker",
+  "B": "writer"
+ }
+}

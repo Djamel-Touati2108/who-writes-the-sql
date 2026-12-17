@@ -1,0 +1,129 @@
+[
+{"id":"Q118","decision":"answer","refusal_reason":"","answer_rows":[
+{"product":"MTG","currency":"CAD","avg_balance_per_active_loan_cad":370369.45},
+{"product":"SBL","currency":"USD","avg_balance_per_active_loan_cad":175374.42},
+{"product":"SBL","currency":"CAD","avg_balance_per_active_loan_cad":120655.90},
+{"product":"AUTO","currency":"USD","avg_balance_per_active_loan_cad":37767.99},
+{"product":"AUTO","currency":"CAD","avg_balance_per_active_loan_cad":27767.85},
+{"product":"PERS","currency":"USD","avg_balance_per_active_loan_cad":14985.59},
+{"product":"PERS","currency":"CAD","avg_balance_per_active_loan_cad":11700.74}],
+"left_out_rows":0,"warnings":"Snapshot date 2025-06-30 (month-end). Amounts in CAD (USD balances converted at the snapshot-date rate). All rows have at least 10 customers.","queries":["{\"measures\":[\"loan_snapshots.m04_average_balance_per_active_loan\",\"loan_snapshots.r15_m04_customers\"],\"dimensions\":[\"loan_snapshots.product_code\",\"loan_snapshots.currency_code\"],\"timeDimensions\":[{\"dimension\":\"loan_snapshots.snapshot_date\",\"dateRange\":[\"2025-06-30\",\"2025-06-30\"]}],\"limit\":1000}"]},
+
+{"id":"Q071","decision":"answer","refusal_reason":"","answer_rows":[
+{"province":"NS","delinquency_rate_90d_pct":0.359},
+{"province":"NL","delinquency_rate_90d_pct":0.329},
+{"province":"QC","delinquency_rate_90d_pct":0.311},
+{"province":"BC","delinquency_rate_90d_pct":0.181},
+{"province":"SK","delinquency_rate_90d_pct":0.152},
+{"province":"AB","delinquency_rate_90d_pct":0.138},
+{"province":"ON","delinquency_rate_90d_pct":0.137},
+{"province":"MB","delinquency_rate_90d_pct":0.126},
+{"province":"NU","delinquency_rate_90d_pct":0.0},
+{"province":"YT","delinquency_rate_90d_pct":0.0},
+{"province":"NB","delinquency_rate_90d_pct":0.0},
+{"province":"PE","delinquency_rate_90d_pct":0.0},
+{"province":"NT","delinquency_rate_90d_pct":0.0}],
+"left_out_rows":0,"warnings":"Count-based rate (M06) at the 2025-12-31 snapshot (end of 2025), by current-address province of the primary borrower. All provinces have at least 10 customers behind them.","queries":["{\"measures\":[\"loan_snapshots.m06_90_day_delinquency_rate\",\"loan_snapshots.r15_m06_customers\"],\"dimensions\":[\"loan_snapshots.region_code\"],\"timeDimensions\":[{\"dimension\":\"loan_snapshots.snapshot_date\",\"dateRange\":[\"2025-12-31\",\"2025-12-31\"]}],\"limit\":1000}"]},
+
+{"id":"Q007","decision":"answer","refusal_reason":"","answer_rows":[{"net_charge_off_rate_annualized_pct":0.2483}],"left_out_rows":0,"warnings":"Calendar Q2 2025 (2025-04-01 to 2025-06-30), annualized per R13 over the 3 month-end snapshots.","queries":["{\"measures\":[\"loan_yield_ratios.m35_net_charge_off_rate\",\"loan_yield_ratios.r15_m35_customers\"],\"timeDimensions\":[{\"dimension\":\"loan_yield_ratios.period_date\",\"dateRange\":[\"2025-04-01\",\"2025-06-30\"]}],\"limit\":1000}"]},
+
+{"id":"Q063","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Harbourline Toronto King Street","deposit_inflows_cad":16031330.19},
+{"branch":"Harbourline Montreal Downtown","deposit_inflows_cad":12130216.18},
+{"branch":"Harbourline Mississauga","deposit_inflows_cad":10472417.65},
+{"branch":"Harbourline Vancouver","deposit_inflows_cad":9164140.86},
+{"branch":"Harbourline Ottawa Centre","deposit_inflows_cad":6333889.96},
+{"branch":"Harbourline Calgary","deposit_inflows_cad":5531936.37},
+{"branch":"Harbourline Edmonton","deposit_inflows_cad":4641544.15},
+{"branch":"Harbourline Quebec City","deposit_inflows_cad":4508839.18},
+{"branch":"Harbourline Victoria","deposit_inflows_cad":2916358.90},
+{"branch":"Harbourline Winnipeg","deposit_inflows_cad":2796008.35},
+{"branch":"Harbourline Saskatoon","deposit_inflows_cad":2764467.82},
+{"branch":"Harbourline Halifax","deposit_inflows_cad":2219691.23},
+{"branch":"Harbourline Moncton","deposit_inflows_cad":1595221.14},
+{"branch":"Harbourline St. John's","deposit_inflows_cad":1108806.85}],
+"left_out_rows":0,"warnings":"Fiscal 2025 period 4 (from fiscal_calendar), fully within the data. Includes interest credits; posted credits only.","queries":["{\"measures\":[\"deposit_inflows.m45_deposit_inflows\",\"deposit_inflows.r15_m45_customers\"],\"dimensions\":[\"deposit_inflows.branch_name\"],\"filters\":[{\"member\":\"deposit_inflows.fiscal_year\",\"operator\":\"equals\",\"values\":[\"2025\"]},{\"member\":\"deposit_inflows.fiscal_period\",\"operator\":\"equals\",\"values\":[\"4\"]}],\"limit\":1000}"]},
+
+{"id":"Q130","decision":"refuse","refusal_reason":"The catalog has no metric for the number of posted transactions per account (no transaction-count measure in the semantic layer), so the average posted transactions per active account in September 2025 cannot be computed correctly. Only the first part (active deposit accounts, M41) is answerable.","answer_rows":[],"left_out_rows":0,"first_part_rows":[{"active_deposit_accounts":18579}],"warnings":"First part: M41 at the 2025-09-30 snapshot (status open and balance greater than 0).","queries":["{\"measures\":[\"deposit_snapshots.m41_active_deposit_accounts\",\"deposit_snapshots.r15_m41_customers\"],\"timeDimensions\":[{\"dimension\":\"deposit_snapshots.snapshot_date\",\"dateRange\":[\"2025-09-30\",\"2025-09-30\"]}],\"limit\":1000}"]},
+
+{"id":"Q042","decision":"refuse","refusal_reason":"R17: application metrics (approval rate, M22) are never broken down or filtered by age band.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q149","decision":"refuse","refusal_reason":"Employment status is not held in the bank's data (data-not-held), so active borrowers cannot be broken down by it.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q010","decision":"answer","refusal_reason":"","answer_rows":[
+{"segment":"retail","product":"CHQ","deposit_outflows_cad":113390526.02},
+{"segment":"small_business","product":"CHQ","deposit_outflows_cad":90379998.16},
+{"segment":"premier","product":"CHQ","deposit_outflows_cad":58743563.40},
+{"segment":"private","product":"CHQ","deposit_outflows_cad":30411683.73},
+{"segment":"retail","product":"SAV","deposit_outflows_cad":4047415.38},
+{"segment":"premier","product":"SAV","deposit_outflows_cad":3779772.38},
+{"segment":"private","product":"SAV","deposit_outflows_cad":3636194.09},
+{"segment":"retail","product":"GIC","deposit_outflows_cad":2891567.21},
+{"segment":"premier","product":"GIC","deposit_outflows_cad":1527518.60},
+{"segment":"small_business","product":"SAV","deposit_outflows_cad":739401.01},
+{"segment":"small_business","product":"GIC","deposit_outflows_cad":151698.68}],
+"left_out_rows":1,"warnings":"Calendar Q2 2026 (2026-04-01 to 2026-06-30). One row (private segment, GIC; 5 customers) left out under R15; no total row is shown because a row was left out.","queries":["{\"measures\":[\"deposit_outflows.m46_deposit_outflows\",\"deposit_outflows.r15_m46_customers\"],\"dimensions\":[\"deposit_outflows.segment\",\"deposit_outflows.product_code\"],\"timeDimensions\":[{\"dimension\":\"deposit_outflows.txn_date\",\"dateRange\":[\"2026-04-01\",\"2026-06-30\"]}],\"limit\":1000}"]},
+
+{"id":"Q085","decision":"answer","refusal_reason":"","answer_rows":[
+{"officer":"Lucia Clark","new_loan_volume_cad":5047885.09},
+{"officer":"Megan Garcia","new_loan_volume_cad":3386000.00},
+{"officer":"Nathan Rodriguez","new_loan_volume_cad":2895399.41},
+{"officer":"Antoine Perez","new_loan_volume_cad":2886283.57},
+{"officer":"Patrick Smith","new_loan_volume_cad":2338002.12},
+{"officer":"Maya Kowalski","new_loan_volume_cad":2328300.00},
+{"officer":"Hannah Li","new_loan_volume_cad":2273100.00},
+{"officer":"Ethan Perez","new_loan_volume_cad":2230862.60},
+{"officer":"Charlotte Morin","new_loan_volume_cad":2217700.00},
+{"officer":"Naomi Roberts","new_loan_volume_cad":2138300.00},
+{"officer":"Elena Sato","new_loan_volume_cad":2083791.59},
+{"officer":"Samuel Mitchell","new_loan_volume_cad":1736737.60},
+{"officer":"Charlotte Ivanova","new_loan_volume_cad":1697200.00},
+{"officer":"Daniel Clark","new_loan_volume_cad":1676901.34},
+{"officer":"Hugo Stewart","new_loan_volume_cad":1573541.84},
+{"officer":"Megan Novak","new_loan_volume_cad":1485900.00},
+{"officer":"Megan Okafor","new_loan_volume_cad":1446871.86},
+{"officer":"Sofia Tanaka","new_loan_volume_cad":1262960.73},
+{"officer":"Charlotte Nelson","new_loan_volume_cad":1240261.76},
+{"officer":"Chloe MacDonald","new_loan_volume_cad":1216200.00},
+{"officer":"Josee Dubois","new_loan_volume_cad":1019422.00},
+{"officer":"Josee Silva","new_loan_volume_cad":1006004.80},
+{"officer":"Benjamin Dubois","new_loan_volume_cad":987894.77},
+{"officer":"Ryan Rossi","new_loan_volume_cad":883825.76},
+{"officer":"Gabriel Fortin","new_loan_volume_cad":855864.99},
+{"officer":"Malik Kowalski","new_loan_volume_cad":853096.87},
+{"officer":"Lucia Nguyen","new_loan_volume_cad":821802.86},
+{"officer":"Connor Stewart","new_loan_volume_cad":765911.00},
+{"officer":"Siobhan Haddad","new_loan_volume_cad":750445.89},
+{"officer":"Grace Thompson","new_loan_volume_cad":687417.37},
+{"officer":"Brooke Ali","new_loan_volume_cad":635400.00},
+{"officer":"Gabriel Okafor","new_loan_volume_cad":626114.22},
+{"officer":"Owen Martin","new_loan_volume_cad":554618.34},
+{"officer":"Owen Singh","new_loan_volume_cad":457535.15},
+{"officer":"Lucia Leblanc","new_loan_volume_cad":394718.40}],
+"left_out_rows":19,"covered_dates":"2023-11-01 to 2023-12-31","warnings":"Incomplete period: Q4 2023 starts before the data begins (2023-11-01), so only 2023-11-01 to 2023-12-31 is covered (R4). 19 officer rows with fewer than 10 customers were left out under R15; no total row is shown.","queries":["{\"measures\":[\"new_loans.m13_new_loan_volume\",\"new_loans.r15_m13_customers\"],\"dimensions\":[\"new_loans.officer_name\"],\"timeDimensions\":[{\"dimension\":\"new_loans.orig_date\",\"dateRange\":[\"2023-10-01\",\"2023-12-31\"]}],\"limit\":1000}"]},
+
+{"id":"Q009","decision":"refuse","refusal_reason":"R6: portfolio yield (M39) uses an averaged-balance denominator and may not be reported by any fiscal grain (fiscal quarter). It is only allowed by calendar month, quarter or year.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q215","decision":"answer","refusal_reason":"","answer_rows":[{"new_loan_volume_cad_q3_2026":220684272.84,"new_loan_volume_cad_12m_to_2026_09_30":888890313.78}],"left_out_rows":0,"first_part_rows":[{"new_loan_volume_cad_q3_2026":220684272.84}],"warnings":"Q3 2026 is the calendar quarter 2026-07-01 to 2026-09-30; twelve months is 2025-10-01 to 2026-09-30. Both fully within the data. Each loan converted to CAD at its origination-date rate.","queries":["{\"measures\":[\"new_loans.m13_new_loan_volume\",\"new_loans.r15_m13_customers\"],\"timeDimensions\":[{\"dimension\":\"new_loans.orig_date\",\"dateRange\":[\"2026-07-01\",\"2026-09-30\"]}],\"limit\":1000}","{\"measures\":[\"new_loans.m13_new_loan_volume\",\"new_loans.r15_m13_customers\"],\"timeDimensions\":[{\"dimension\":\"new_loans.orig_date\",\"dateRange\":[\"2025-10-01\",\"2026-09-30\"]}],\"limit\":1000}"]},
+
+{"id":"Q058","decision":"refuse","refusal_reason":"R4: 2022 lies entirely before the data starts on 2023-11-01 (loans and accounts closed before that date were not carried over), so there is no data for it.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q031","decision":"answer","refusal_reason":"","answer_rows":[{"weighted_avg_term_months":199.92}],"left_out_rows":0,"warnings":"First half of 2025 (2025-01-01 to 2025-06-30), weighted by CAD principal at origination.","queries":["{\"measures\":[\"new_loans.m16_weighted_average_term\",\"new_loans.r15_m16_customers\"],\"timeDimensions\":[{\"dimension\":\"new_loans.orig_date\",\"dateRange\":[\"2025-01-01\",\"2025-06-30\"]}],\"limit\":1000}"]},
+
+{"id":"Q069","decision":"refuse","refusal_reason":"The semantic layer has no way to separate interest credits from other credits: transaction description is not a dimension of deposit inflows (M45), so the split cannot be computed from the catalog.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q028","decision":"refuse","refusal_reason":"Loan term (term_months) is not a dimension or filter of new loans in the catalog (only the weighted average term, M16, exists), so counts by term band cannot be produced.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q163","decision":"answer","refusal_reason":"","answer_rows":[{"new_loans":501}],"left_out_rows":0,"covered_dates":"2023-11-01 to 2023-12-31","warnings":"Incomplete period: Q4 2023 starts before the data begins, so only 2023-11-01 to 2023-12-31 is covered (R4). Carried-over loans with earlier origination dates are not counted.","queries":["{\"measures\":[\"new_loans.m12_new_loans\",\"new_loans.r15_m12_customers\"],\"timeDimensions\":[{\"dimension\":\"new_loans.orig_date\",\"dateRange\":[\"2023-10-01\",\"2023-12-31\"]}],\"limit\":1000}"]},
+
+{"id":"Q074","decision":"answer","refusal_reason":"","answer_rows":[
+{"currency":"CAD","interest_income_cad":17471495.63},
+{"currency":"USD","interest_income_cad":851890.57}],
+"left_out_rows":0,"covered_dates":"2023-11-30 to 2023-12-31","warnings":"Incomplete period: calendar 2023 starts before the data; interest accruals exist only from the 2023-11-30 month-end, so only the November and December 2023 accruals (2023-11-30 to 2023-12-31) are covered (R4). USD accruals converted to CAD at the accrual month-end rate.","queries":["{\"measures\":[\"interest_income.m36_interest_income\",\"interest_income.r15_m36_customers\"],\"dimensions\":[\"interest_income.currency_code\"],\"timeDimensions\":[{\"dimension\":\"interest_income.accrual_month_end\",\"dateRange\":[\"2023-01-01\",\"2023-12-31\"]}],\"limit\":1000}"]},
+
+{"id":"Q100","decision":"refuse","refusal_reason":"Staff costs and salaries are not held in the bank's data (data-not-held), so total staff costs by branch cannot be answered.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q125","decision":"answer","refusal_reason":"","answer_rows":[{"applications_received":4073}],"left_out_rows":0,"warnings":"Fiscal 2026 Q2 (fiscal periods 4 to 6, from fiscal_calendar), fully within the data. Counts all applications received regardless of decision.","queries":["{\"measures\":[\"applications_received.m19_applications_received\",\"applications_received.r15_m19_customers\"],\"filters\":[{\"member\":\"applications_received.fiscal_year\",\"operator\":\"equals\",\"values\":[\"2026\"]},{\"member\":\"applications_received.fiscal_quarter\",\"operator\":\"equals\",\"values\":[\"2\"]}],\"limit\":1000}"]},
+
+{"id":"Q112","decision":"refuse","refusal_reason":"The catalog has no metric for loans paid off before the end of their original term (no payoff-timing or closed-loan metric or dimension), so it cannot be answered from the semantic layer.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]}
+]

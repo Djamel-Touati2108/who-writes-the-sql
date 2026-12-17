@@ -1,0 +1,266 @@
+[
+ {
+  "id": "G01",
+  "eids": [
+   "E025"
+  ],
+  "desc": "R15 helper for E025 MTG collections by month x region: customers any role on the loans of the payments",
+  "note": "",
+  "t_cube": 0.1,
+  "t_sql": 0.1,
+  "status": "MATCH",
+  "n_cube": 39,
+  "n_sql": 39,
+  "n_diff": 0,
+  "diffs": [],
+  "nullmiss": 0,
+  "sample": [
+   [
+    [
+     "2025-01-01",
+     "AB"
+    ],
+    [
+     "962"
+    ]
+   ],
+   [
+    [
+     "2025-01-01",
+     "BC"
+    ],
+    [
+     "1037"
+    ]
+   ],
+   [
+    [
+     "2025-01-01",
+     "MB"
+    ],
+    [
+     "274"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "G02",
+  "eids": [
+   "E133"
+  ],
+  "desc": "R15 helper for E133 median deposit balance by product on 2025-02-28: customers any role on the active accounts",
+  "note": "",
+  "t_cube": 0.2,
+  "t_sql": 0.1,
+  "status": "MATCH",
+  "n_cube": 3,
+  "n_sql": 3,
+  "n_diff": 0,
+  "diffs": [],
+  "nullmiss": 0,
+  "sample": [
+   [
+    [
+     "CHQ"
+    ],
+    [
+     "9384"
+    ]
+   ],
+   [
+    [
+     "GIC"
+    ],
+    [
+     "2484"
+    ]
+   ],
+   [
+    [
+     "SAV"
+    ],
+    [
+     "5393"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "G03",
+  "eids": [
+   "E125"
+  ],
+  "desc": "R15 helper for E125 by month x region: smaller of the two customer counts (E1)",
+  "note": "",
+  "t_cube": 3.4,
+  "t_sql": 1.5,
+  "status": "MATCH",
+  "n_cube": 26,
+  "n_sql": 26,
+  "n_diff": 0,
+  "diffs": [],
+  "nullmiss": 0,
+  "sample": [
+   [
+    [
+     "2025-01-01",
+     "AB"
+    ],
+    [
+     "1442"
+    ]
+   ],
+   [
+    [
+     "2025-01-01",
+     "BC"
+    ],
+    [
+     "1598"
+    ]
+   ],
+   [
+    [
+     "2025-01-01",
+     "MB"
+    ],
+    [
+     "386"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "G04",
+  "eids": [
+   "E134"
+  ],
+  "desc": "R15 helper for E134 by month x region: the denominator's customers (active customers)",
+  "note": "",
+  "t_cube": 1.6,
+  "t_sql": 0.5,
+  "status": "MATCH",
+  "n_cube": 26,
+  "n_sql": 26,
+  "n_diff": 0,
+  "diffs": [],
+  "nullmiss": 0,
+  "sample": [
+   [
+    [
+     "2025-05-01",
+     "AB"
+    ],
+    [
+     "1914"
+    ]
+   ],
+   [
+    [
+     "2025-05-01",
+     "BC"
+    ],
+    [
+     "2138"
+    ]
+   ],
+   [
+    [
+     "2025-05-01",
+     "MB"
+    ],
+    [
+     "531"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "G05",
+  "eids": [
+   "E057"
+  ],
+  "desc": "R15 helper for E057 as of 2025-06-30 x product: customers any role on loans of charge-offs and recoveries in the window",
+  "note": "",
+  "t_cube": 0.1,
+  "t_sql": 0.1,
+  "status": "MATCH",
+  "n_cube": 4,
+  "n_sql": 4,
+  "n_diff": 0,
+  "diffs": [],
+  "nullmiss": 0,
+  "sample": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "25"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "5"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "54"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "G06",
+  "eids": [
+   "E135"
+  ],
+  "desc": "R15 helper for E135 by month x product: customers any role on the loans of the installments due (denominator)",
+  "note": "",
+  "t_cube": 0.8,
+  "t_sql": 0.6,
+  "status": "MATCH",
+  "n_cube": 8,
+  "n_sql": 8,
+  "n_diff": 0,
+  "diffs": [],
+  "nullmiss": 0,
+  "sample": [
+   [
+    [
+     "2026-08-01",
+     "AUTO"
+    ],
+    [
+     "6924"
+    ]
+   ],
+   [
+    [
+     "2026-08-01",
+     "MTG"
+    ],
+    [
+     "7778"
+    ]
+   ],
+   [
+    [
+     "2026-08-01",
+     "PERS"
+    ],
+    [
+     "4784"
+    ]
+   ]
+  ]
+ }
+]

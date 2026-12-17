@@ -1,0 +1,42 @@
+Q057: What was interest income on each day of March 2026?
+DIFF: decision differs (A answer, B refuse)
+
+===== A =====
+decision: answer
+covered_dates: None
+notes: Interest income has no day grain in the catalog (M36: day is not defined). Accruals are stamped at month-end, so the whole month's income sits on 2026-03-31; other days are 0.
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, ia.accrual_month_end AS day, (ia.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v
+  FROM interest_accruals ia JOIN rl l ON l.loan_id = ia.loan_id JOIN lprim p ON p.loan_id = l.loan_id JOIN fxd fx ON fx.d = ia.accrual_month_end
+  WHERE ia.accrual_month_end BETWEEN DATE '2026-03-01' AND DATE '2026-03-31'
+),
+agg AS (
+  SELECT day, ROUND(SUM(v), 2) AS interest_income_cad
+  FROM rec
+  GROUP BY day
+),
+cb AS (
+  SELECT day, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY day
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (day)
+ORDER BY day
+RESULT:
+[{"day": "2026-03-31", "interest_income_cad": 15923075.29, "customers_behind": 12975}]
+
+===== B =====
+decision: refuse
+refusal_reason: not defined: M36 has no day grain (interest accruals are held only per calendar month, stamped at month-end)
+covered_dates: None
+notes: Section 7 time grains: 'M36, M38: Calendar month, quarter, year (day is not defined)'. Daily interest income is not held.
+SQL:
+None
+RESULT:
+null

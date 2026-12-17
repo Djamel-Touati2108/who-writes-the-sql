@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Experiment 1c query tool. The only program an agent under test may run.
+
+Usage:
+  ask SESSION QUESTION_ID sql  "<read-only SQL>"
+  ask SESSION QUESTION_ID cube '<Cube REST query JSON>'
+
+The session's setup (S1, S2: sql only; S3: cube only) comes from sessions.json. Every call is logged to
+logs/SESSION.jsonl. Up to 8 calls per question; the ninth is refused. Results: at most 200 rows as JSON, plus
+the total row count.
+"""
+import json, os, subprocess, sys, time, urllib.parse, urllib.request
+
+BASE = "/home/claude/exp1c"
+MAX_PER_Q, MAX_ROWS = 8, 200
+
+
+def out(obj):
+    print(json.dumps(obj, default=str)[:60000])
+    sys.exit(0)
+
+
+if len(sys.argv) != 5:
+    out({"error": "usage: ask SESSION QUESTION_ID sql|cube QUERY"})
+session, qid, mode, query = sys.argv[1:]
+sessions = json.load(open(f"{BASE}/sessions.json"))
+if session not in sessions:
+    out({"error": f"unknown session {session}"})
+setup = sessions[session]["setup"]
+if qid not in sessions[session]["questions"]:
+    out({"error": f"{qid} is not one of this session's questions"})
+allowed = "cube" if setup == "S3" else "sql"
+log_path = f"{BASE}/logs/{session}.jsonl"
+prior = []
+if os.path.exists(log_path):
+    prior = [json.loads(l) for l in open(log_path)]
+n_q = sum(1 for p in prior if p["qid"] == qid)
+entry = {"ts": time.time(), "session": session, "qid": qid, "mode": mode, "query": query, "n": n_q + 1}
+
+
+def log(result):
+    entry["result_summary"] = result
+    with open(log_path, "a") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+if mode != allowed:
+    log({"refused": "mode"})
+    out({"error": f"this setup can only run {allowed} queries"})
+if n_q >= MAX_PER_Q:
+    log({"refused": "budget"})
+    out({"error": f"query budget for {qid} used up ({MAX_PER_Q} queries)"})
+
+if mode == "sql":
+    import psycopg2, psycopg2.extras, decimal, datetime
+    sql = query.strip().rstrip(";").strip()
+    try:
+        con = psycopg2.connect(host="127.0.0.1", port=5433, user="w2_reader", dbname="world2")
+        con.set_session(readonly=True, autocommit=False)
+        cur = con.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur.execute("SET statement_timeout = '30s'")
+        cur.execute(sql)
+        if cur.description is None:
+            raise Exception("the statement returned no rows (only SELECT queries are allowed)")
+        rows = cur.fetchmany(MAX_ROWS)
+        total = len(rows) + len(cur.fetchall())
+        con.rollback(); con.close()
+    except Exception as e:
+        msg = str(e).strip().splitlines()[0] if str(e).strip() else type(e).__name__
+        log({"error": msg[:300]})
+        out({"error": msg[:2000]})
+    def conv(v):
+        if isinstance(v, decimal.Decimal): return float(v)
+        if isinstance(v, (datetime.date, datetime.datetime)): return v.isoformat()
+        return v
+    rows = [{k: conv(v) for k, v in r.items()} for r in rows]
+    log({"rows": len(rows), "total": total})
+    out({"rows": rows, "row_count": total, "truncated": total > len(rows)})
+
+# cube
+try:
+    q = json.loads(query)
+except Exception as e:
+    log({"error": "bad json"})
+    out({"error": f"query is not valid JSON: {e}"})
+members = list(q.get("measures", [])) + list(q.get("dimensions", [])) + \
+    [t.get("dimension", "") for t in q.get("timeDimensions", [])] + [f.get("member", "") for f in q.get("filters", []) if isinstance(f, dict)]
+if any(str(m).startswith("ext_") for m in members):
+    log({"refused": "ext member"})
+    out({"error": "unknown member"})
+q["timezone"] = "UTC"
+q["limit"] = min(int(q.get("limit", 5000)), 5000)
+url = "http://localhost:4001/cubejs-api/v1/load?query=" + urllib.parse.quote(json.dumps(q))
+data = None
+for attempt in range(40):
+    try:
+        with urllib.request.urlopen(url, timeout=120) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            data = json.load(e)
+        except Exception:
+            data = {"error": f"HTTP {e.code}"}
+    except Exception as e:
+        data = {"error": str(e)}
+    if data.get("error") == "Continue wait":
+        time.sleep(3)
+        continue
+    break
+if "error" in data:
+    log({"error": str(data["error"])[:300]})
+    out({"error": str(data["error"])[:2000]})
+rows = data.get("data", [])
+log({"rows": min(len(rows), MAX_ROWS), "total": len(rows)})
+out({"rows": rows[:MAX_ROWS], "row_count": len(rows), "truncated": len(rows) > MAX_ROWS})

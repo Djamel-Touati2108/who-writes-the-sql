@@ -1,0 +1,64 @@
+Q195: Of the support calls in Q1 2026, how many came from customers who held an active mortgage at the end of March 2026, and how many from everyone else?
+DIFF: values differ
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M54 for Q1 2026 split by whether the caller was a borrower (any role) on an active MTG loan on 2026-03-31.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT k.call_ts::date AS d, k.customer_id IN (SELECT b.customer_id FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN lb b ON b.loan_id = s.loan_id WHERE s.snapshot_date = DATE '2026-03-31' AND s.balance > 0 AND l.product_code = 'MTG') AS mtg_holder, k.call_id, k.customer_id AS cust, k.reason_code, k.handled_by_branch_id AS branch_id,
+       r.province, (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = k.customer_id AND csh.valid_from <= k.call_ts::date AND (csh.valid_to IS NULL OR csh.valid_to > k.call_ts::date)) AS segment, (CASE WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM support_calls k JOIN customers c ON c.customer_id = k.customer_id JOIN reg r ON r.customer_id = k.customer_id
+ WHERE k.customer_id NOT IN (SELECT customer_id FROM tc) AND (k.call_ts::date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31')
+),
+agg AS (
+SELECT CASE WHEN mtg_holder THEN 'held active mortgage at 2026-03-31' ELSE 'everyone else' END AS caller_group, count(*) AS support_calls FROM base GROUP BY caller_group
+),
+cb AS (
+SELECT CASE WHEN mtg_holder THEN 'held active mortgage at 2026-03-31' ELSE 'everyone else' END AS caller_group, count(DISTINCT cust) AS customers_behind FROM base GROUP BY caller_group
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (caller_group) ORDER BY caller_group
+RESULT:
+[{"caller_group": "everyone else", "support_calls": 1159, "customers_behind": 1089}, {"caller_group": "held active mortgage at 2026-03-31", "support_calls": 898, "customers_behind": 846}]
+
+===== B =====
+decision: answer
+covered_dates: None
+notes: Call reasons per product held is an uncovered topic; product is not defined for M54. Active mortgage = MTG loan with balance > 0 on 2026-03-31, held in any role. Rows add up to M54 for Q1 2026.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+rec AS (
+  SELECT 'cust'::text AS otype, sc.customer_id AS oid, EXISTS (SELECT 1 FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id JOIN loan_borrowers x ON x.loan_id = l.loan_id WHERE x.customer_id = sc.customer_id AND s.snapshot_date = DATE '2026-03-31' AND s.balance > 0 AND l.product_code = 'MTG') AS held_active_mortgage
+  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id
+  WHERE sc.call_ts::date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'
+),
+agg AS (
+  SELECT held_active_mortgage, COUNT(*) AS support_calls
+  FROM rec
+  GROUP BY held_active_mortgage
+),
+cb AS (
+  SELECT held_active_mortgage, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+  GROUP BY held_active_mortgage
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (held_active_mortgage)
+ORDER BY held_active_mortgage
+RESULT:
+[{"held_active_mortgage": false, "support_calls": 1159, "customers_behind": 1089}, {"held_active_mortgage": true, "support_calls": 898, "customers_behind": 846}]

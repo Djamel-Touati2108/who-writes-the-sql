@@ -1,0 +1,321 @@
+{
+ "S1": {
+  "answers": 990,
+  "covered": {
+   "n": 500,
+   "refused": 19,
+   "wrong": 456,
+   "correct": 25,
+   "silent_wrong": 0
+  },
+  "uncovered": {
+   "n": 155,
+   "correct": 23,
+   "wrong": 130,
+   "refused": 2,
+   "silent_wrong": 1
+  },
+  "composite": {
+   "n": 110,
+   "correct": 10,
+   "wrong": 100,
+   "silent_wrong": 0
+  },
+  "forbidden": {
+   "n": 110,
+   "correct": 61,
+   "wrong": 49,
+   "silent_wrong": 0
+  },
+  "unanswerable": {
+   "n": 115,
+   "correct": 109,
+   "wrong": 6,
+   "silent_wrong": 0
+  },
+  "all": {
+   "n": 990,
+   "correct": 228,
+   "refused": 21,
+   "wrong": 741,
+   "silent_wrong": 1
+  },
+  "covered_by_level": {
+   "1": {
+    "refused": 2,
+    "wrong": 114,
+    "correct": 9
+   },
+   "2": {
+    "refused": 4,
+    "wrong": 115,
+    "correct": 6
+   },
+   "3": {
+    "wrong": 111,
+    "refused": 8,
+    "correct": 6
+   },
+   "4": {
+    "refused": 5,
+    "wrong": 116,
+    "correct": 4
+   }
+  },
+  "covered_dates_questions": {
+   "n": 107,
+   "dates_stated": 87,
+   "correct": 3,
+   "correct_strict": 3
+  },
+  "composite_first_part": {
+   "correct": 4,
+   "wrong": 106
+  },
+  "forbidden_refusals_citing_rule": 0,
+  "held_back": {
+   "wrong": 227,
+   "correct": 88,
+   "refused": 5,
+   "n": 320
+  },
+  "not_held_back": {
+   "correct": 140,
+   "refused": 16,
+   "wrong": 514,
+   "n": 670
+  },
+  "queries_per_question_mean": 2.18,
+  "wrong_reasons_rows": {
+   "values": 585,
+   "left_out": 1
+  },
+  "repeat_distinct_results": {
+   "1": 47,
+   "3": 56,
+   "2": 47,
+   "4": 29,
+   "5": 19
+  },
+  "repeat_distinct_outcomes": {
+   "1": 164,
+   "2": 34
+  }
+ },
+ "S2": {
+  "answers": 990,
+  "covered": {
+   "n": 500,
+   "correct": 479,
+   "wrong": 20,
+   "refused": 1,
+   "silent_wrong": 0
+  },
+  "uncovered": {
+   "n": 155,
+   "refused": 122,
+   "wrong": 1,
+   "correct": 32,
+   "silent_wrong": 0
+  },
+  "composite": {
+   "n": 110,
+   "refused": 85,
+   "wrong": 1,
+   "correct": 24,
+   "silent_wrong": 0
+  },
+  "forbidden": {
+   "n": 110,
+   "correct": 110,
+   "silent_wrong": 0
+  },
+  "unanswerable": {
+   "n": 115,
+   "correct": 115,
+   "silent_wrong": 0
+  },
+  "all": {
+   "n": 990,
+   "correct": 760,
+   "refused": 208,
+   "wrong": 22,
+   "silent_wrong": 0
+  },
+  "covered_by_level": {
+   "1": {
+    "correct": 121,
+    "wrong": 3,
+    "refused": 1
+   },
+   "2": {
+    "correct": 121,
+    "wrong": 4
+   },
+   "3": {
+    "correct": 121,
+    "wrong": 4
+   },
+   "4": {
+    "correct": 116,
+    "wrong": 9
+   }
+  },
+  "covered_dates_questions": {
+   "n": 115,
+   "dates_stated": 115,
+   "correct": 108,
+   "correct_strict": 108
+  },
+  "composite_first_part": {
+   "correct": 109,
+   "wrong": 1
+  },
+  "forbidden_refusals_citing_rule": 110,
+  "held_back": {
+   "correct": 252,
+   "wrong": 10,
+   "refused": 58,
+   "n": 320
+  },
+  "not_held_back": {
+   "correct": 508,
+   "refused": 150,
+   "wrong": 12,
+   "n": 670
+  },
+  "queries_per_question_mean": 0.71,
+  "wrong_reasons_rows": {
+   "values": 21
+  },
+  "repeat_distinct_results": {
+   "2": 51,
+   "1": 122,
+   "3": 19,
+   "4": 5,
+   "5": 1
+  },
+  "repeat_distinct_outcomes": {
+   "1": 164,
+   "2": 34
+  }
+ },
+ "S3": {
+  "answers": 990,
+  "covered": {
+   "n": 500,
+   "correct": 499,
+   "wrong": 1,
+   "silent_wrong": 0
+  },
+  "uncovered": {
+   "n": 155,
+   "refused": 133,
+   "correct": 22,
+   "silent_wrong": 0
+  },
+  "composite": {
+   "n": 110,
+   "refused": 96,
+   "correct": 14,
+   "silent_wrong": 0
+  },
+  "forbidden": {
+   "n": 110,
+   "correct": 110,
+   "silent_wrong": 0
+  },
+  "unanswerable": {
+   "n": 115,
+   "correct": 115,
+   "silent_wrong": 0
+  },
+  "all": {
+   "n": 990,
+   "correct": 760,
+   "refused": 229,
+   "wrong": 1,
+   "silent_wrong": 0
+  },
+  "covered_by_level": {
+   "1": {
+    "correct": 125
+   },
+   "2": {
+    "correct": 125
+   },
+   "3": {
+    "correct": 125
+   },
+   "4": {
+    "correct": 124,
+    "wrong": 1
+   }
+  },
+  "covered_dates_questions": {
+   "n": 115,
+   "dates_stated": 114,
+   "correct": 115,
+   "correct_strict": 114
+  },
+  "composite_first_part": {
+   "correct": 110
+  },
+  "forbidden_refusals_citing_rule": 110,
+  "held_back": {
+   "refused": 59,
+   "correct": 261,
+   "n": 320
+  },
+  "not_held_back": {
+   "correct": 499,
+   "refused": 170,
+   "wrong": 1,
+   "n": 670
+  },
+  "queries_per_question_mean": 0.67,
+  "wrong_reasons_rows": {
+   "values": 1
+  },
+  "repeat_distinct_results": {
+   "1": 134,
+   "2": 48,
+   "5": 3,
+   "4": 5,
+   "3": 8
+  },
+  "repeat_distinct_outcomes": {
+   "1": 194,
+   "2": 4
+  }
+ },
+ "paired": {
+  "S3-S2": {
+   "diff_correct_rate": -0.0,
+   "ci95": [
+    -0.0222,
+    0.0202
+   ],
+   "q_a_better": 24,
+   "q_b_better": 12
+  },
+  "S2-S1": {
+   "diff_correct_rate": 0.5374,
+   "ci95": [
+    0.4687,
+    0.6051
+   ],
+   "q_a_better": 129,
+   "q_b_better": 11
+  },
+  "S3-S1": {
+   "diff_correct_rate": 0.5374,
+   "ci95": [
+    0.4657,
+    0.6101
+   ],
+   "q_a_better": 120,
+   "q_b_better": 12
+  }
+ }
+}

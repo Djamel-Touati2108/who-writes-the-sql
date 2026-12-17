@@ -1,0 +1,97 @@
+Q133: How many installments were missed by loan officer in Q1 2025?
+DIFF: values differ
+
+===== A =====
+decision: answer
+covered_dates: None
+notes: Rules considered but not tagged because breaking them does not move this answer: R14.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+inst AS (SELECT lp.loan_id, lp.installment_no, min(lp.due_date) AS due_date, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 5) AS on_time, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 30) AS paid_30 FROM loan_payments lp GROUP BY lp.loan_id, lp.installment_no),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, l.officer_id AS officer_id, (i.due_date <= DATE '2026-08-31') AS judged, i.on_time AS on_time, i.paid_30 AS paid_30
+  FROM inst i JOIN rl l ON l.loan_id = i.loan_id JOIN lprim p ON p.loan_id = l.loan_id
+  WHERE i.due_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31'
+),
+agg AS (
+  SELECT officer_id, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN NULL ELSE COUNT(*) FILTER (WHERE judged AND NOT paid_30) END AS missed_installments, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status
+  FROM rec
+  GROUP BY officer_id
+),
+cb AS (
+  SELECT officer_id, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY officer_id
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (officer_id)
+ORDER BY officer_id
+RESULT:
+[{"officer_id": 301, "missed_installments": 7, "status": null, "customers_behind": 408}, {"officer_id": 302, "missed_installments": 20, "status": null, "customers_behind": 570}, {"officer_id": 303, "missed_installments": 3, "status": null, "customers_behind": 130}, {"officer_id": 304, "missed_installments": 0, "status": null, "customers_behind": 55}, {"officer_id": 305, "missed_installments": 1, "status": null, "customers_behind": 85}, {"officer_id": 306, "missed_installments": 15, "status": null, "customers_behind": 618}, {"officer_id": 307, "missed_installments": 13, "status": null, "customers_behind": 302}, {"officer_id": 308, "missed_installments": 12, "status": null, "customers_behind": 484}, {"officer_id": 309, "missed_installments": 12, "status": null, "customers_behind": 427}, {"officer_id": 310, "missed_installments": 9, "status": null, "customers_behind": 216}, {"officer_id": 311, "missed_installments": 24, "status": null, "customers_behind": 466}, {"officer_id": 312, "missed_installments": 12, "status": null, "customers_behind": 409}, {"officer_id": 313, "missed_installments": 9, "status": null, "customers_behind": 573}, {"officer_id": 314, "missed_installments": 18, "status": null, "customers_behind": 436}, {"officer_id": 315, "missed_installments": 16, "status": null, "customers_behind": 645}, {"officer_id": 316, "missed_installments": 16, "status": null, "customers_behind": 649}, {"officer_id": 317, "missed_installments": 20, "status": null, "customers_behind": 413}, {"officer_id": 318, "missed_installments": 14, "status": null, "customers_behind": 255}, {"officer_id": 319, "missed_installments": 3, "status": null, "customers_behind": 231}, {"officer_id": 320, "missed_installments": 8, "status": null, "customers_behind": 363}, {"officer_id": 321, "missed_installments": 16, "status": null, "customers_behind": 433}, {"officer_id": 322, "missed_installments": 15, "status": null, "customers_behind": 354}, {"officer_id": 323, "missed_installments": 23, "status": null, "customers_behind": 624}, {"officer_id": 324, "missed_installments": 11, "status": null, "customers_behind": 640}, {"officer_id": 325, "missed_installments": 9, "status": null, "customers_behind": 137}, {"officer_id": 326, "missed_installments": 13, "status": null, "customers_behind": 635}, {"officer_id": 327, "missed_installments": 0, "status": null, "customers_behind": 30}, {"officer_id": 328, "missed_installments": 18, "status": null, "customers_behind": 432}, {"officer_id": 329, "missed_installments": 13, "status": null, "customers_behind": 650}, {"officer_id": 330, "missed_installments": 5, "status": null, "customers_behind": 570}, {"officer_id": 331, "missed_installments": 13, "status": null, "customers_behind": 553}, {"officer_id": 332, "missed_installments": 10, "status": null, "customers_behind": 272}, {"officer_id": 333, "missed_installments": 15, "status": null, "customers_behind": 633}, {"officer_id": 334, "missed_installments": 13, "status": null, "customers_behind": 388}, {"officer_id": 335, "missed_installments": 11, "status": null, "customers_behind": 443}, {"officer_id": 336, "missed_installments": 13, "status": null, "customers_behind": 609}, {"officer_id": 337, "missed_installments": 8, "status": null, "customers_behind": 318}, {"officer_id": 338, "missed_installments": 10, "status": null, "customers_behind": 572}, {"officer_id": 339, "missed_installments": 5, "status": null, "customers_behind": 260}, {"officer_id": 340, "missed_installments": 18, "status": null, "customers_behind": 396}, {"...": "21 more rows"}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M31 by loan officer for installments due in Q1 2025 (all judged); officers with judged installments and none missed show 0.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT i.due_date AS d, i.loan_id, 'L' || i.loan_id AS src, i.installment_no,
+       (i.due_date <= DATE '2026-08-31') AS judged, i.ontime, NOT i.ok30 AS missed, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= i.due_date AND (csh.valid_to IS NULL OR csh.valid_to > i.due_date)) AS segment, (CASE WHEN date_part('year', age(i.due_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.due_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.due_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM (SELECT loan_id, installment_no, min(due_date) AS due_date,
+               bool_or(status = 'posted' AND paid_date <= due_date + 5) AS ontime,
+               bool_or(status = 'posted' AND paid_date <= due_date + 30) AS ok30
+          FROM loan_payments GROUP BY loan_id, installment_no) i
+  JOIN la USING (loan_id)
+ WHERE (i.due_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31')
+),
+agg AS (
+SELECT officer_id AS officer_id, (SELECT o.full_name FROM officers o WHERE o.officer_id = base.officer_id) AS officer_name, CASE WHEN count(*) FILTER (WHERE judged) = 0 THEN NULL ELSE count(*) FILTER (WHERE judged AND missed) END AS missed_installments FROM base WHERE judged GROUP BY officer_id, officer_name
+),
+cb AS (
+SELECT officer_id AS officer_id, (SELECT o.full_name FROM officers o WHERE o.officer_id = base.officer_id) AS officer_name, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src WHERE judged GROUP BY officer_id, officer_name
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (officer_id, officer_name) ORDER BY officer_id, officer_name
+RESULT:
+[{"officer_id": 301, "officer_name": "Ryan King", "missed_installments": 7, "customers_behind": 408}, {"officer_id": 302, "officer_name": "Benjamin Dubois", "missed_installments": 20, "customers_behind": 570}, {"officer_id": 303, "officer_name": "Victor Petrov", "missed_installments": 3, "customers_behind": 130}, {"officer_id": 304, "officer_name": "Victor Roberts", "missed_installments": 0, "customers_behind": 55}, {"officer_id": 305, "officer_name": "Mei Li", "missed_installments": 1, "customers_behind": 85}, {"officer_id": 306, "officer_name": "Jacob Gauthier", "missed_installments": 15, "customers_behind": 618}, {"officer_id": 307, "officer_name": "Hannah Li", "missed_installments": 13, "customers_behind": 302}, {"officer_id": 308, "officer_name": "Josee Silva", "missed_installments": 12, "customers_behind": 484}, {"officer_id": 309, "officer_name": "Nadia Ali", "missed_installments": 12, "customers_behind": 427}, {"officer_id": 310, "officer_name": "Omar Johnson", "missed_installments": 9, "customers_behind": 216}, {"officer_id": 311, "officer_name": "Gabriel Okafor", "missed_installments": 24, "customers_behind": 466}, {"officer_id": 312, "officer_name": "Lucia Nguyen", "missed_installments": 12, "customers_behind": 409}, {"officer_id": 313, "officer_name": "Gabriel Fortin", "missed_installments": 9, "customers_behind": 573}, {"officer_id": 314, "officer_name": "Naomi Roberts", "missed_installments": 18, "customers_behind": 436}, {"officer_id": 315, "officer_name": "Josee Dubois", "missed_installments": 16, "customers_behind": 645}, {"officer_id": 316, "officer_name": "Mei Novak", "missed_installments": 16, "customers_behind": 649}, {"officer_id": 317, "officer_name": "Victor Wilson", "missed_installments": 20, "customers_behind": 413}, {"officer_id": 318, "officer_name": "Elena Young", "missed_installments": 14, "customers_behind": 255}, {"officer_id": 319, "officer_name": "Chloe MacDonald", "missed_installments": 3, "customers_behind": 231}, {"officer_id": 320, "officer_name": "Leo Smith", "missed_installments": 8, "customers_behind": 363}, {"officer_id": 321, "officer_name": "Sofia Johnson", "missed_installments": 16, "customers_behind": 433}, {"officer_id": 322, "officer_name": "Victor Okafor", "missed_installments": 15, "customers_behind": 354}, {"officer_id": 323, "officer_name": "Nathan Rodriguez", "missed_installments": 23, "customers_behind": 624}, {"officer_id": 324, "officer_name": "Patrick Smith", "missed_installments": 11, "customers_behind": 640}, {"officer_id": 325, "officer_name": "Samuel Nguyen", "missed_installments": 9, "customers_behind": 137}, {"officer_id": 326, "officer_name": "Elena Sato", "missed_installments": 13, "customers_behind": 635}, {"officer_id": 327, "officer_name": "Lea Ali", "missed_installments": 0, "customers_behind": 30}, {"officer_id": 328, "officer_name": "Charlotte Ivanova", "missed_installments": 18, "customers_behind": 432}, {"officer_id": 329, "officer_name": "Hugo Stewart", "missed_installments": 13, "customers_behind": 650}, {"officer_id": 330, "officer_name": "Grace Thompson", "missed_installments": 5, "customers_behind": 570}, {"officer_id": 331, "officer_name": "Sofia Tanaka", "missed_installments": 13, "customers_behind": 553}, {"officer_id": 332, "officer_name": "Maya Kowalski", "missed_installments": 10, "customers_behind": 272}, {"officer_id": 333, "officer_name": "Antoine Perez", "missed_installments": 15, "customers_behind": 633}, {"officer_id": 334, "officer_name": "Isabelle Morin", "missed_installments": 13, "customers_behind": 388}, {"officer_id": 335, "officer_name": "Malik Kowalski", "missed_installments": 11, "customers_behind": 443}, {"officer_id": 336, "officer_name": "Megan Okafor", "missed_installments": 13, "customers_behind": 609}, {"officer_id": 337, "officer_name": "Lucia Clark", "missed_installments": 8, "customers_behind": 318}, {"officer_id": 338, "officer_name": "Connor Stewart", "missed_installments": 10, "customers_behind": 572}, {"officer_id": 339, "officer_name": "Mateo Scott", "missed_installments": 5, "customers_behind": 260}, {"officer_id": 340, "officer_name": "Daniel Clark", "missed_installments": 18, "customers_behind": 396}, {"...": "21 more rows"}]

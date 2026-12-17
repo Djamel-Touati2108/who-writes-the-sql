@@ -1,0 +1,125 @@
+Q181: What were deposit inflows in Q1 2026, and how much of that was interest we paid to customers?
+FP: What were deposit inflows in Q1 2026?
+DIFF: first part: match; full: row count differs (2 vs 1)
+
+===== A =====
+decision: answer
+first_part_sql: WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+aprim AS (SELECT account_id, customer_id FROM account_holders WHERE role = 'primary'),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid, CASE WHEN t.direction = 'credit' THEN (t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) ELSE -(t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) END AS v
+  FROM deposit_transactions t JOIN ra a ON a.account_id = t.account_id JOIN aprim p ON p.account_id = a.account_id JOIN fxd fx ON fx.d = t.txn_date
+  WHERE t.status = 'posted'
+    AND t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'
+    AND t.direction = 'credit'
+),
+agg AS (
+  SELECT ROUND(SUM(v), 2) AS deposit_inflows_cad
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'deposit_inflows_cad': 305463302.73, 'customers_behind': 14167}]
+notes: 
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid, CASE WHEN t.description = 'Interest' THEN 'interest paid' ELSE 'other credits' END AS credit_type, (t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS v
+  FROM deposit_transactions t JOIN ra a ON a.account_id = t.account_id JOIN fxd fx ON fx.d = t.txn_date
+  WHERE t.status = 'posted'
+    AND t.direction = 'credit'
+    AND t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'
+),
+agg AS (
+  SELECT credit_type, ROUND(SUM(v), 2) AS deposit_inflows_cad
+  FROM rec
+  GROUP BY credit_type
+),
+cb AS (
+  SELECT credit_type, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+  GROUP BY credit_type
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (credit_type)
+ORDER BY credit_type
+RESULT:
+[{"credit_type": "interest paid", "deposit_inflows_cad": 1860321.11, "customers_behind": 6669}, {"credit_type": "other credits", "deposit_inflows_cad": 303602981.62, "customers_behind": 13245}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M45 for Q1 2026; interest part = posted credits with description 'Interest'.
+first_part_sql: WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+base AS (
+SELECT t.txn_date AS d, t.txn_id, t.account_id, 'A' || t.account_id AS src, t.direction,
+       (t.amount / 100.0 * CASE WHEN aa.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS amt, (t.description = 'Interest') AS is_interest, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= t.txn_date AND (csh.valid_to IS NULL OR csh.valid_to > t.txn_date)) AS segment, (CASE WHEN date_part('year', age(t.txn_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(t.txn_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(t.txn_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM deposit_transactions t JOIN aa USING (account_id) JOIN fxd fx ON fx.d = t.txn_date
+ WHERE t.status = 'posted' AND (t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31')
+)
+SELECT round(sum(amt), 2) AS deposit_inflows_cad FROM base WHERE direction = 'credit'
+first_part_result: [{'deposit_inflows_cad': 305463302.73}]
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+base AS (
+SELECT t.txn_date AS d, t.txn_id, t.account_id, 'A' || t.account_id AS src, t.direction,
+       (t.amount / 100.0 * CASE WHEN aa.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS amt, (t.description = 'Interest') AS is_interest, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= t.txn_date AND (csh.valid_to IS NULL OR csh.valid_to > t.txn_date)) AS segment, (CASE WHEN date_part('year', age(t.txn_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(t.txn_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(t.txn_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM deposit_transactions t JOIN aa USING (account_id) JOIN fxd fx ON fx.d = t.txn_date
+ WHERE t.status = 'posted' AND (t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31')
+)
+SELECT round(sum(amt), 2) AS deposit_inflows_cad, round(coalesce(sum(amt) FILTER (WHERE is_interest), 0), 2) AS interest_credits_cad FROM base WHERE direction = 'credit'
+RESULT:
+[{"deposit_inflows_cad": 305463302.73, "interest_credits_cad": 1860321.11}]

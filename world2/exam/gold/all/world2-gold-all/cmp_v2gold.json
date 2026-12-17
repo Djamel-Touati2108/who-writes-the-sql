@@ -1,0 +1,548 @@
+[
+ {
+  "id": "Q001",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q002",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q004",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q006",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q007",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q008",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: values differ (2 rows unmatched)"
+ },
+ {
+  "id": "Q010",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q014",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q015",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q019",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q021",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q022",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q023",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q025",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q026",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q029",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q031",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q034",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q035",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q044",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q051",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q053",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ (2 rows unmatched)"
+ },
+ {
+  "id": "Q059",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q061",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q063",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q064",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q069",
+  "category": "uncovered",
+  "agree": false,
+  "why": "values differ (4 rows unmatched)"
+ },
+ {
+  "id": "Q071",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q072",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ (112 rows unmatched)"
+ },
+ {
+  "id": "Q074",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q075",
+  "category": "covered",
+  "agree": true,
+  "why": "both empty"
+ },
+ {
+  "id": "Q077",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q078",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q080",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q081",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q085",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q090",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q092",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q097",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q101",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q102",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q104",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q109",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q110",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q112",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q113",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q115",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ (6 rows unmatched)"
+ },
+ {
+  "id": "Q123",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q126",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q128",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q133",
+  "category": "covered",
+  "agree": false,
+  "why": "fewer columns"
+ },
+ {
+  "id": "Q134",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q135",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q138",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q139",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q140",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q144",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q145",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q148",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ (32 rows unmatched)"
+ },
+ {
+  "id": "Q150",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q151",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q152",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q153",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q158",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q162",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q169",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q170",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q174",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q176",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q178",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q181",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: values differ (3 rows unmatched)"
+ },
+ {
+  "id": "Q182",
+  "category": "uncovered",
+  "agree": false,
+  "why": "fewer columns"
+ },
+ {
+  "id": "Q184",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q185",
+  "category": "covered",
+  "agree": false,
+  "why": "fewer columns"
+ },
+ {
+  "id": "Q188",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q192",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q193",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q195",
+  "category": "uncovered",
+  "agree": false,
+  "why": "values differ (4 rows unmatched)"
+ },
+ {
+  "id": "Q202",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q203",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q204",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q205",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q206",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: values differ (3 rows unmatched)"
+ },
+ {
+  "id": "Q210",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q212",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q215",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q219",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q222",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: values differ (3 rows unmatched)"
+ },
+ {
+  "id": "Q225",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q233",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q234",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ }
+]

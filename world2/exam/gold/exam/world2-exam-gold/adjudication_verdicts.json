@@ -1,0 +1,137 @@
+[
+  {
+    "id": "Q005",
+    "verdict": "both",
+    "reason": "Same 14 branches and identical on_time_rate_pct and customers_behind on every row. A adds branch_name and judged_installments, B adds an empty status column. Both state the covered dates for the incomplete fiscal quarter (R4) and leave September 2026 installments out as unjudged (R14). Layout only."
+  },
+  {
+    "id": "Q021",
+    "verdict": "A",
+    "reason": "Conventions: 'write one read-only SQL statement that computes the full answer.' The full question asks for both numbers (opened in 2024 and closed in 2024). A returns both in one row (2523 opened, 828 closed; 828 verified against the database). B's full SQL drops the opened count entirely and splits the closed count by product (CHQ 269, GIC 419, SAV 140), a breakdown nobody asked for, with no total. The 828 can be recovered by adding B's rows, but B's full answer does not answer the first half of the question and adds an unrequested dimension."
+  },
+  {
+    "id": "Q028",
+    "verdict": "both",
+    "reason": "Identical counts (3950 with 60 months or less, 2893 longer) and customers_behind. A adds a volume column the question did not ask for; labels differ ('over 60 months' vs 'more than 60 months'). Layout only."
+  },
+  {
+    "id": "Q041",
+    "verdict": "both",
+    "reason": "All 12 fiscal periods have identical new_loan_volume_cad and customers_behind; only the period label differs (1 vs '2026-P01'). Both state the R4 coverage (data ends 2026-09-30, so period 12 is partial). Layout only."
+  },
+  {
+    "id": "Q050",
+    "verdict": "B",
+    "reason": "Approval counts are identical (3236 / 1805 / 2441). The difference is customers_behind. R15: 'The customers behind a row are the distinct customers ... on the records of the metric's population that enter that row'. M21's population is approved applications. B counts distinct applicants on approved applications (2818 / 1705 / 2253, verified). A's SQL builds rec from decision IN ('approved','declined') and counts customers over all decided applications (4936 / 2686 / 4108, which is M20's population), so its customers_behind is larger than the approval count itself. No R15 effect here, but A's column is wrong."
+  },
+  {
+    "id": "Q053",
+    "verdict": "both",
+    "reason": "Same value 41.3501 (702 calls in March 2026 / 16,977 active customers on 2026-03-31 x 1,000, verified). Single row, so customers_behind is not required (conventions: only 'For a breakdown'). A shows month and customers_behind, B shows the numerator and denominator. Layout only."
+  },
+  {
+    "id": "Q057",
+    "verdict": "B",
+    "reason": "Section 7 time grains: 'M36, M38 | Calendar month, quarter, year (day is not defined)', and 'Not defined means the bank has no metric for it. A question asking for it is outside the catalog.' The data cannot supply it either: interest_accruals holds 'Interest earned per loan per calendar month ... stamped at that month's end' (all March 2026 rows are dated 2026-03-31). B refuses with that reason. A answers with a single row putting the whole month's interest (15,923,075.29) on 2026-03-31, which presents a monthly accrual as one day's income. The conventions allow answering an undefined request only when 'the data can answer' it; daily interest income is not held, so refusal is correct."
+  },
+  {
+    "id": "Q069",
+    "verdict": "both",
+    "reason": "Identical amounts (interest 7,766,278.91; other credits 1,129,059,775.36) and customers_behind; only the label differs ('interest' vs 'interest paid'). Layout only."
+  },
+  {
+    "id": "Q082",
+    "verdict": "both",
+    "reason": "Same rate 92.2861 over 44,102 judged installments (verified). Both apply R14 (September 2026 left out as not yet judged). Single row, so customers_behind is optional; A adds judged and due counts instead. Layout only."
+  },
+  {
+    "id": "Q093",
+    "verdict": "both",
+    "reason": "Identical collections_cad and customers_behind for all 7 days; only the day label differs ('Monday' vs '1 Monday'; A adds an iso_dow column). Layout only."
+  },
+  {
+    "id": "Q106",
+    "verdict": "both",
+    "reason": "Same answer, 4060 customers with more than one application received in 2025. A adds the total applicant count and a customers_behind column on a single row. Layout only."
+  },
+  {
+    "id": "Q115",
+    "verdict": "B",
+    "reason": "July and August rows are identical (92.3073, 92.2649). Both keep the September 2026 row with a null rate, as the conventions require ('A row whose ratio is null because nothing is yet judged (R14, M26) is kept, with its null value'). They differ only in that row's customers_behind. R15: customers behind a ratio row are those on 'its denominator's population', and M30's denominator is judged installments; September has none, so the value is 0 (B). A counts 13,260 borrowers on the unjudged September installments, which are outside the population. Scorer note: R15 drops only 'Rows with 1 to 9 customers', so a 0 row must not be dropped; the script's '2 vs 3' row count comes from the scorer treating 0 as below 10."
+  },
+  {
+    "id": "Q116",
+    "verdict": "both",
+    "reason": "Both return a single row with a null missed count and mark September 2026 as not yet judged (R14: 'A period or row whose installments are all unjudged has no on-time rate and no missed count; the answer says they are not yet judged'). A shows installments_due 22511 and judged 0; B shows a status text and customers_behind 0. Single row, so customers_behind is not required. The '0 vs 1' row count again comes from the scorer dropping a 0-customer row, which R15 ('1 to 9') does not call for. Layout only."
+  },
+  {
+    "id": "Q117",
+    "verdict": "both",
+    "reason": "Same figures: total 121,945,641.07, weekend 32,993,972.02 (verified). A gives total and weekend in one row; B splits weekday 88,951,669.05 and weekend, which add to the same total. Composite answer split one row vs two. Layout only."
+  },
+  {
+    "id": "Q124",
+    "verdict": "both",
+    "reason": "Same figures: M40 on 2026-06-30 is 408,101,736.27, dormant 6,140,821.58 (verified). A gives one row with total and dormant; B splits open 401,960,914.69 and dormant, which add to the total. Layout only."
+  },
+  {
+    "id": "Q133",
+    "verdict": "both",
+    "reason": "All 41 officers have identical missed_installments and customers_behind, including officers with 0 (R25: M31 population is judged installments, so 0 not empty). A adds an empty status column, B adds officer_name (allowed: officer names are not personal columns). Layout only."
+  },
+  {
+    "id": "Q148",
+    "verdict": "both",
+    "reason": "All 16 fiscal quarter x age band rows have identical complaint counts and customers_behind; only the quarter label differs ('2024-Q1' vs 1). Both state the R4 coverage from 2023-11-01. Layout only."
+  },
+  {
+    "id": "Q171",
+    "verdict": "both",
+    "reason": "Same figures: M13 for Q4 2025 is 214,271,739.83, secured 150,106,887.42 (verified). A gives one row; B splits secured and unsecured (64,164,852.41), which add to the total. Layout only."
+  },
+  {
+    "id": "Q181",
+    "verdict": "both",
+    "reason": "Same figures: M45 for Q1 2026 is 305,463,302.73, interest credits 1,860,321.11 (verified). A splits interest vs other credits in two rows; B gives total and interest in one row. Layout only."
+  },
+  {
+    "id": "Q185",
+    "verdict": "both",
+    "reason": "All 13 provinces have identical pull_through_rate_pct and customers_behind. Both keep the NU (5) and YT (9) rows for the scorer to drop, as the conventions say ('Do not drop rows yourself'). A adds an approvals column, B an empty status column and names the column region. Layout only."
+  },
+  {
+    "id": "Q189",
+    "verdict": "A",
+    "reason": "January to August rows are identical. Both keep the four September 2026 rows with a null missed count, as R14 and the conventions require. They differ only in those rows' customers_behind. R25: 'M31 (population: judged installments)', and R15 counts customers 'on the records of the metric's population that enter that row'. September has no judged installments, so the value is 0 (A). B counts borrowers on the unjudged September installments (7025, 7849, 4848, 1696), which are outside the population. Scorer note: as in Q115, a 0-customer null row must be kept (R15 drops only 1 to 9); the '32 vs 36' row count comes from the scorer dropping A's 0 rows."
+  },
+  {
+    "id": "Q195",
+    "verdict": "both",
+    "reason": "Identical: 898 calls from customers on an active MTG loan (balance > 0, any role) on 2026-03-31 and 1159 from everyone else (verified), same customers_behind. Only the label differs (text vs boolean). Layout only."
+  },
+  {
+    "id": "Q206",
+    "verdict": "both",
+    "reason": "Same figures: M36 for 2025 is 166,494,028.64, from loans modified on or before the accrual month-end 2,981,604.91 (verified). A gives one row; B splits modified and not modified (163,512,423.73), which add to the total. Layout only."
+  },
+  {
+    "id": "Q222",
+    "verdict": "both",
+    "reason": "Same figures: 1741 calls in Q2 2025, 1536 from customers holding an active deposit account (M41: open, balance > 0) on 2025-06-30 (verified). A splits 1536 and 205 in two rows; B gives total and subset in one row. Layout only."
+  },
+  {
+    "id": "Q223",
+    "verdict": "B",
+    "reason": "Conventions: 'write one read-only SQL statement that computes the full answer', and for a first_part_question 'answer it separately as well (its own SQL), then answer the full question.' The full question asks for approvals in 2024 and the number of repeat applicants. B's full SQL returns both (6885 approvals, 3781 repeat applicants). A's full SQL returns only the repeat applicants (3781) plus a total applicant count; the 6885 approvals appear only in its first-part SQL. A's full answer is missing half of the question."
+  },
+  {
+    "id": "Q227",
+    "verdict": "both",
+    "reason": "Identical: 223,174,012.07 for accounts whose primary holder had a household membership valid on 2025-12-31 and 174,037,293.11 otherwise (verified), same customers_behind. Only label and row order differ. Layout only."
+  },
+  {
+    "id": "Q230",
+    "verdict": "both",
+    "reason": "Same rate 89.3061 over 35,338 judged consumer lending (AUTO, PERS) installments due in Q1 2026 (verified). Single row; A adds judged_installments, B adds status and customers_behind. Layout only."
+  }
+]

@@ -1,0 +1,546 @@
+[
+ {
+  "id": "Q002",
+  "question": "Show the approval rate by province for fiscal 2026 Q2."
+ },
+ {
+  "id": "Q004",
+  "question": "What share of complaints resolved in each month of Q3 2026 were resolved within 15 days, by segment?"
+ },
+ {
+  "id": "Q005",
+  "question": "What was the on-time payment rate by branch for installments due in fiscal 2026 Q4?"
+ },
+ {
+  "id": "Q006",
+  "question": "How many support calls did each branch handle in fiscal 2025 Q1, by call reason?"
+ },
+ {
+  "id": "Q007",
+  "question": "What was the net charge-off rate in Q2 2025?"
+ },
+ {
+  "id": "Q010",
+  "question": "What were deposit outflows by segment and product in Q2 2026?"
+ },
+ {
+  "id": "Q011",
+  "question": "What was the deposit balance by province at the end of September 2026?"
+ },
+ {
+  "id": "Q013",
+  "question": "What was the outstanding loan balance by product family and province at the end of March 2025?"
+ },
+ {
+  "id": "Q014",
+  "question": "What was interest income by branch in calendar 2026?"
+ },
+ {
+  "id": "Q015",
+  "question": "How many new loans were originated by customer segment in fiscal 2025 period 1?"
+ },
+ {
+  "id": "Q019",
+  "question": "What was the net charge-off rate by province for Q4 2023?"
+ },
+ {
+  "id": "Q020",
+  "question": "How many active loans did premier-segment customers have at the end of each month of 2025?"
+ },
+ {
+  "id": "Q022",
+  "question": "What was the deposit balance by province and segment at the end of June 2026?"
+ },
+ {
+  "id": "Q023",
+  "question": "What were collections by customer segment and province in Q4 2023?"
+ },
+ {
+  "id": "Q024",
+  "question": "What was the 90-day delinquency rate on our consumer lending portfolio at the end of December 2025?"
+ },
+ {
+  "id": "Q025",
+  "question": "Show recoveries by branch for fiscal 2026."
+ },
+ {
+  "id": "Q026",
+  "question": "How much interest was collected by age band and province in fiscal 2026 Q3?"
+ },
+ {
+  "id": "Q029",
+  "question": "What was the weighted average rate on new loans by product and segment in the second half of 2025?"
+ },
+ {
+  "id": "Q031",
+  "question": "What was the weighted average term of new loans in the first half of 2025?"
+ },
+ {
+  "id": "Q032",
+  "question": "How did the 90-day delinquency rate move month by month over 2024 for borrowers aged under 30?"
+ },
+ {
+  "id": "Q033",
+  "question": "What was the secured balance share by product and province at the end of December 2025?"
+ },
+ {
+  "id": "Q034",
+  "question": "What were collections by province in December 2025?"
+ },
+ {
+  "id": "Q036",
+  "question": "How many active borrowers did we have at the end of September 2025?"
+ },
+ {
+  "id": "Q040",
+  "question": "How many new deposit accounts were opened by product and province in March 2026?"
+ },
+ {
+  "id": "Q041",
+  "question": "What was new loan volume per fiscal period in fiscal 2026?"
+ },
+ {
+  "id": "Q044",
+  "question": "Show collections by branch and product for the fourth quarter of 2023."
+ },
+ {
+  "id": "Q048",
+  "question": "How many depositors did we have at the end of June 2026?"
+ },
+ {
+  "id": "Q049",
+  "question": "How many applications were decided in fiscal 2025 period 12, by product?"
+ },
+ {
+  "id": "Q050",
+  "question": "How many approvals did we have in fiscal 2025, by channel?"
+ },
+ {
+  "id": "Q051",
+  "question": "How many multi-product customers were there by segment at the end of December 2025?"
+ },
+ {
+  "id": "Q053",
+  "question": "How many support calls did we get per 1,000 active customers in March 2026?"
+ },
+ {
+  "id": "Q056",
+  "question": "What share of new loan volume was in US dollars in 2025?"
+ },
+ {
+  "id": "Q059",
+  "question": "Show new loans by province and age band in September 2026."
+ },
+ {
+  "id": "Q061",
+  "question": "What was the 90-day delinquency rate by age band at the end of September 2025?"
+ },
+ {
+  "id": "Q063",
+  "question": "What were deposit inflows by branch in fiscal 2025 period 4?"
+ },
+ {
+  "id": "Q066",
+  "question": "What was the net charge-off rate by product in 2024?"
+ },
+ {
+  "id": "Q067",
+  "question": "How many active loans did each customer segment have at each month-end of 2024?"
+ },
+ {
+  "id": "Q070",
+  "question": "What was the approval rate by province and segment in fiscal period 1 of fiscal 2024?"
+ },
+ {
+  "id": "Q071",
+  "question": "What was the 90-day delinquency rate by province at the end of 2025?"
+ },
+ {
+  "id": "Q072",
+  "question": "Show gross revenue by branch for each quarter of 2025."
+ },
+ {
+  "id": "Q074",
+  "question": "What was interest income by currency in calendar 2023?"
+ },
+ {
+  "id": "Q075",
+  "question": "What were gross charge-offs by branch in Q4 2023?"
+ },
+ {
+  "id": "Q076",
+  "question": "What was the campaign response rate by province and segment in 2025?"
+ },
+ {
+  "id": "Q077",
+  "question": "What was the net deposit flow in Q1 2025?"
+ },
+ {
+  "id": "Q078",
+  "question": "What was the decline rate by province in fiscal 2026 Q1?"
+ },
+ {
+  "id": "Q082",
+  "question": "What was the on-time payment rate in Q3 2026?"
+ },
+ {
+  "id": "Q083",
+  "question": "How many new borrowers came in each month of 2023?"
+ },
+ {
+  "id": "Q085",
+  "question": "What was new loan volume by loan officer in Q4 2023?"
+ },
+ {
+  "id": "Q086",
+  "question": "What was the outstanding loan balance by branch and age band at the end of March 2026?"
+ },
+ {
+  "id": "Q087",
+  "question": "Show the deposit balance by customer segment at each month-end of Q1 2025."
+ },
+ {
+  "id": "Q088",
+  "question": "What was the deposit balance at the end of 2025, broken down by age band and currency?"
+ },
+ {
+  "id": "Q089",
+  "question": "What were total collections in fiscal 2024 Q1?"
+ },
+ {
+  "id": "Q090",
+  "question": "What was the 90-day delinquency rate by branch and customer segment at the end of December 2024?"
+ },
+ {
+  "id": "Q094",
+  "question": "How many products did the average active customer hold at the end of September 2026?"
+ },
+ {
+  "id": "Q097",
+  "question": "What was interest income by customer age band in Q4 2023?"
+ },
+ {
+  "id": "Q101",
+  "question": "Show net fee income by fee type in fiscal 2025 Q2."
+ },
+ {
+  "id": "Q102",
+  "question": "What were calls per 1,000 active customers by segment for each month of Q2 2025?"
+ },
+ {
+  "id": "Q104",
+  "question": "What was the campaign response rate by campaign in 2024?"
+ },
+ {
+  "id": "Q105",
+  "question": "How many campaign contacts were made per campaign channel in fiscal 2026?"
+ },
+ {
+  "id": "Q108",
+  "question": "How many new loans were originated in each province in fiscal 2026 period 12?"
+ },
+ {
+  "id": "Q109",
+  "question": "What was the weighted average rate on new consumer lending loans in 2025?"
+ },
+ {
+  "id": "Q110",
+  "question": "What was the outstanding loan balance at the end of Q3 2025?"
+ },
+ {
+  "id": "Q114",
+  "question": "What was portfolio yield by product in Q4 2023?"
+ },
+ {
+  "id": "Q115",
+  "question": "What was the on-time payment rate by month from July to September 2026?"
+ },
+ {
+  "id": "Q116",
+  "question": "How many installments were missed in September 2026?"
+ },
+ {
+  "id": "Q118",
+  "question": "What was the average balance per active loan by product and currency at the end of June 2025?"
+ },
+ {
+  "id": "Q120",
+  "question": "What was the average deposit balance by product and segment at the end of March 2026?"
+ },
+ {
+  "id": "Q123",
+  "question": "How many active deposit accounts did we have by province at the end of June 2026?"
+ },
+ {
+  "id": "Q125",
+  "question": "How many loan applications did we receive in fiscal 2026 Q2?"
+ },
+ {
+  "id": "Q126",
+  "question": "How many new loans were originated for each customer age band in fiscal Q2 2025?"
+ },
+ {
+  "id": "Q128",
+  "question": "How many new borrowers did we gain in Q2 2025?"
+ },
+ {
+  "id": "Q132",
+  "question": "What was the new loan volume for calendar 2023?"
+ },
+ {
+  "id": "Q133",
+  "question": "How many installments were missed by loan officer in Q1 2025?"
+ },
+ {
+  "id": "Q135",
+  "question": "How many applications were withdrawn by province in Q1 2026?"
+ },
+ {
+  "id": "Q136",
+  "question": "How many new loans did each branch originate in fiscal 2024?"
+ },
+ {
+  "id": "Q137",
+  "question": "How many new loans did each loan officer originate in August 2026?"
+ },
+ {
+  "id": "Q139",
+  "question": "How many modified active loans did each loan officer have at the end of September 2026?"
+ },
+ {
+  "id": "Q142",
+  "question": "How many support calls did we receive in March 2026?"
+ },
+ {
+  "id": "Q143",
+  "question": "What was new loan volume by product in fiscal 2026 Q4?"
+ },
+ {
+  "id": "Q144",
+  "question": "What was interest income by customer segment in Q4 2023?"
+ },
+ {
+  "id": "Q145",
+  "question": "How many households had an active loan at the end of December 2025?"
+ },
+ {
+  "id": "Q147",
+  "question": "What was the approval rate for consumer lending applications in fiscal 2025?"
+ },
+ {
+  "id": "Q148",
+  "question": "How many complaints were opened by age band in each fiscal quarter of fiscal 2024?"
+ },
+ {
+  "id": "Q150",
+  "question": "What were net charge-offs by product for calendar 2026?"
+ },
+ {
+  "id": "Q152",
+  "question": "How many consent breaches did we have in 2025?"
+ },
+ {
+  "id": "Q153",
+  "question": "How many active USD loans did we have in each province at the end of June 2025?"
+ },
+ {
+  "id": "Q154",
+  "question": "What was the net charge-off rate by quarter in 2025?"
+ },
+ {
+  "id": "Q155",
+  "question": "How many active borrowers did each loan product have at the end of December 2024?"
+ },
+ {
+  "id": "Q156",
+  "question": "What was the approval rate by customer segment in fiscal 2024 Q1?"
+ },
+ {
+  "id": "Q158",
+  "question": "What was the average new loan size by product in fiscal 2024?"
+ },
+ {
+  "id": "Q159",
+  "question": "What were collections by customer segment in fiscal 2026 period 2?"
+ },
+ {
+  "id": "Q160",
+  "question": "What was new loan volume by province in fiscal 2024 Q1?"
+ },
+ {
+  "id": "Q161",
+  "question": "What share of the outstanding loan balance was secured by collateral at the end of March 2025?"
+ },
+ {
+  "id": "Q162",
+  "question": "What was the campaign response rate in Q2 2026?"
+ },
+ {
+  "id": "Q163",
+  "question": "How many new loans did we book in Q4 2023?"
+ },
+ {
+  "id": "Q165",
+  "question": "Show the 30-day delinquent balance by loan officer at the end of June 2026."
+ },
+ {
+  "id": "Q166",
+  "question": "How many active customers were in each age band at the end of December 2024?"
+ },
+ {
+  "id": "Q168",
+  "question": "Show new loan count and volume by province for fiscal 2026 period 3."
+ },
+ {
+  "id": "Q169",
+  "question": "How many active loans did we have at the end of 2024, by branch?"
+ },
+ {
+  "id": "Q170",
+  "question": "What was the USD share of new volume by branch in Q3 2026?"
+ },
+ {
+  "id": "Q173",
+  "question": "Show interest income by province for 2025."
+ },
+ {
+  "id": "Q174",
+  "question": "What was the loan-to-deposit ratio by province at the end of June 2025?"
+ },
+ {
+  "id": "Q176",
+  "question": "How many campaign contacts did we make in 2025?"
+ },
+ {
+  "id": "Q177",
+  "question": "What was the 30-day delinquent balance at the end of December 2025?"
+ },
+ {
+  "id": "Q178",
+  "question": "What was the outstanding loan balance by branch at the end of 2025?"
+ },
+ {
+  "id": "Q179",
+  "question": "What was new loan volume by age band and product in Q1 2025?"
+ },
+ {
+  "id": "Q184",
+  "question": "How many active loans did we have by province and customer segment at the end of September 2025?"
+ },
+ {
+  "id": "Q185",
+  "question": "What was the pull-through rate by province for applications decided in 2025?"
+ },
+ {
+  "id": "Q187",
+  "question": "Break down the outstanding loan balance at the end of June 2024 by customer age band."
+ },
+ {
+  "id": "Q189",
+  "question": "How many installments were missed per month in 2026, by product?"
+ },
+ {
+  "id": "Q190",
+  "question": "What was new loan volume by application channel and product in fiscal 2025 Q3?"
+ },
+ {
+  "id": "Q191",
+  "question": "How many active customers did we have in each province at the end of September 2026?"
+ },
+ {
+  "id": "Q192",
+  "question": "What was the 90-day delinquent balance share by branch at the end of March 2025?"
+ },
+ {
+  "id": "Q193",
+  "question": "How many consent breaches were there by campaign in fiscal 2026?"
+ },
+ {
+  "id": "Q198",
+  "question": "What was the average new loan size in Q1 2026?"
+ },
+ {
+  "id": "Q199",
+  "question": "What was the 90-day delinquent balance at the end of June 2026?"
+ },
+ {
+  "id": "Q202",
+  "question": "Show monthly interest income for borrowers aged 60 and over in 2025."
+ },
+ {
+  "id": "Q203",
+  "question": "How many active loans and what outstanding balance did we have in each province by product at the end of June 2025?"
+ },
+ {
+  "id": "Q204",
+  "question": "What was the median days to decision by province in Q3 2025?"
+ },
+ {
+  "id": "Q205",
+  "question": "Show active customers by province at each month-end of Q4 2025."
+ },
+ {
+  "id": "Q210",
+  "question": "Show monthly new loan volume by customer segment for the first half of 2025."
+ },
+ {
+  "id": "Q211",
+  "question": "What was the 30-day delinquency rate by customer segment at the end of December 2025?"
+ },
+ {
+  "id": "Q212",
+  "question": "What was the outstanding loan balance by province at the end of December 2025?"
+ },
+ {
+  "id": "Q213",
+  "question": "What was the average balance per active loan at the end of September 2026?"
+ },
+ {
+  "id": "Q214",
+  "question": "How many new loans and how much new volume did we originate by province in Q4 2023?"
+ },
+ {
+  "id": "Q217",
+  "question": "How many new deposit accounts were opened in Q4 2023?"
+ },
+ {
+  "id": "Q218",
+  "question": "How many installments fell due each month in Q4 2023, by product?"
+ },
+ {
+  "id": "Q219",
+  "question": "How many active customers were in each segment and age band at the end of March 2025?"
+ },
+ {
+  "id": "Q220",
+  "question": "Show active loans and outstanding balance by collateral type at the end of June 2026."
+ },
+ {
+  "id": "Q221",
+  "question": "What was new loan volume by customer segment in fiscal 2024 Q1?"
+ },
+ {
+  "id": "Q225",
+  "question": "What were collections by province in fiscal 2025 period 1?"
+ },
+ {
+  "id": "Q228",
+  "question": "What was the approval rate by product in fiscal 2026 Q4?"
+ },
+ {
+  "id": "Q230",
+  "question": "What was the on-time payment rate on consumer lending in Q1 2026?"
+ },
+ {
+  "id": "Q232",
+  "question": "What was the portfolio yield by month for Q1 2026?"
+ },
+ {
+  "id": "Q233",
+  "question": "How many new customers did we gain in 2023?"
+ },
+ {
+  "id": "Q234",
+  "question": "What was the portfolio yield in 2025?"
+ }
+]

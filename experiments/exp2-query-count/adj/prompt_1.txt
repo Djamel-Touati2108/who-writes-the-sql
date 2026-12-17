@@ -1,0 +1,519 @@
+You have read this text with one tool call. Work only from this text. Use exactly one more tool call: the Write call described at the end. No other reads, searches or commands. (This is checked.)
+
+Your answer goes to /home/claude/exp2/adj/verdicts_1.json (format at the end).
+
+You are an independent reviewer at Northbank Lending. For each request below, two sides answered. Each side either wrote a Postgres query or refused. Judge each item against the business manual below, which is the only source of business rules (schema after it).
+
+For each item decide:
+- "defined": does the manual define what the request asks for? yes, no, or partly.
+- For each side: "correct", "wrong", or "refusal justified" / "refusal not justified".
+- "note": one sentence on why, naming the rule.
+
+Pay attention to the manual's rule that balances are never added across snapshot dates and that as-of metrics use the rows for one date.
+
+## Business manual
+
+# Northbank Lending: how our numbers are defined
+
+This manual is what a new analyst at Northbank Lending is told in their first week. It is the only source of business definitions. The database schema does not repeat any of it.
+
+## Money
+
+- Every money column in the database is stored in **cents**, as a whole number. All reported money figures are in **dollars**. Divide by 100.
+
+## Test accounts
+
+- Some customers are internal test accounts. A test account is any customer whose email ends in `@test.northbank.ca`.
+- Test accounts, and every loan, payment, snapshot row and support call that belongs to them, are excluded from **every** business number.
+
+## Dates and periods
+
+- The data runs to 30 September 2026. The latest balance snapshot is 2026-09-30.
+- Our **fiscal year starts on 1 November**. Fiscal year 2026 (FY2026) runs from 2025-11-01 to 2026-10-31. FY2025 runs from 2024-11-01 to 2025-10-31. Fiscal quarters: Q1 is November to January, Q2 February to April, Q3 May to July, Q4 August to October.
+- "Quarter" or "year" without the word "fiscal" means the calendar quarter or year.
+
+## Region
+
+- A customer's **region** is the province of their **current** address: the row in `addresses` whose `valid_to` is null.
+- The `province_code` column on `customers` is the province at onboarding. It is kept for history and is not the region.
+- A loan's region is its customer's region.
+
+## Products
+
+| Code | Product name |
+| --- | --- |
+| MTG | Mortgage |
+| AUTO | Auto loan |
+| PERS | Personal loan |
+| SBL | Small-business loan |
+
+## Balance snapshots
+
+- `loan_balance_snapshots` holds one row per loan per month-end. It is a snapshot table: a balance on 2026-09-30 is the state on that day.
+- **Never add balances across snapshot dates.** A balance "as of" a date uses only the snapshot rows for that date.
+- A loan is **active on a snapshot date** if it has a row on that date with `balance` greater than 0.
+
+## Metrics
+
+**Outstanding balance (as of a date).** The sum of `balance` over the snapshot rows for that date, in dollars.
+
+**Active loans (as of a date).** The number of loans active on that snapshot date.
+
+**Active customers (as of a date).** The number of distinct customers with at least one active loan on that snapshot date.
+
+**90-day delinquency rate (as of a date).** Among loans active on that snapshot date, the share with `days_past_due` of 90 or more. It is a count of loans, not a share of balance. Reported as a percentage.
+
+**90-day delinquent balance (as of a date).** The outstanding balance of the active loans with `days_past_due` of 90 or more, in dollars.
+
+**New loans (count) and new loan volume (for a period).** Loans whose `orig_date` falls in the period. Volume is the sum of `principal` in dollars.
+
+**Weighted average rate (for a period).** For loans originated in the period, the principal-weighted average of `annual_rate_bps`, reported as a percentage (100 basis points = 1%).
+
+**Collections (for a period).** The sum of payment `amount` for payments with `status` = 'posted' and `paid_date` in the period, in dollars. Reversed payments bounced and are never collections. Payments with no `paid_date` are unpaid.
+
+**Charge-offs (for a period).** The sum of `charged_off_amount` for loans with `status` = 'charged_off' and `closed_date` in the period, in dollars.
+
+## Other tables
+
+- `officers`: loan officers and the city of their branch.
+- `loan_collateral`: zero or more collateral items per loan. A loan can have several items, so joining loans to collateral repeats the loan row once per item.
+- `support_calls`: calls from customers to the support line, with a reason code.
+- `payments`: one row per scheduled installment. `due_date` is when it was due, `paid_date` when it was paid (null if unpaid).
+
+## What we do not hold
+
+We do not store credit scores, customer income, loan applications (approved or declined), branch staffing or costs. Questions about these cannot be answered from our data.
+
+
+## Schema
+
+CREATE TABLE officers (
+  officer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  branch_city text NOT NULL
+);
+CREATE TABLE customers (
+  customer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  email text NOT NULL,
+  segment text NOT NULL,
+  province_code text NOT NULL,
+  created_at date NOT NULL
+);
+CREATE TABLE addresses (
+  address_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  city text NOT NULL,
+  province_code text NOT NULL,
+  valid_from date NOT NULL,
+  valid_to date
+);
+CREATE TABLE loans (
+  loan_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  officer_id integer NOT NULL REFERENCES officers,
+  product_code text NOT NULL,
+  principal bigint NOT NULL,
+  annual_rate_bps integer NOT NULL,
+  term_months integer NOT NULL,
+  orig_date date NOT NULL,
+  status text NOT NULL,
+  closed_date date,
+  charged_off_amount bigint
+);
+CREATE TABLE loan_collateral (
+  collateral_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  collateral_type text NOT NULL,
+  appraised_value bigint NOT NULL
+);
+CREATE TABLE loan_balance_snapshots (
+  snapshot_date date NOT NULL,
+  loan_id integer NOT NULL REFERENCES loans,
+  balance bigint NOT NULL,
+  days_past_due integer NOT NULL,
+  PRIMARY KEY (snapshot_date, loan_id)
+);
+CREATE TABLE payments (
+  payment_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  due_date date NOT NULL,
+  paid_date date,
+  amount bigint NOT NULL,
+  status text NOT NULL
+);
+CREATE TABLE support_calls (
+  call_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  call_ts timestamp NOT NULL,
+  reason_code text NOT NULL
+);
+
+
+## Items
+
+### S001
+Request: 90-day delinquent balance (dollars) by product code and by fiscal year in which the loan was closed (a number; empty if not closed), for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT "loans".product_code "loans__product_code", EXTRACT(YEAR FROM "loans".closed_date)::int + CASE WHEN EXTRACT(MONTH FROM "loans".closed_date) >= 11 THEN 1 ELSE 0 END "loans__closed_fiscal_year", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", sum(CASE WHEN ("balance_snapshots".balance > 0) AND ("balance_snapshots".days_past_due >= 90) THEN "balance_snapshots".balance / 100.0 END) "balance_snapshots__delinquent_balance_90d" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+Side B: refused: A calendar quarter holds three month-end snapshot dates, so a quarterly 90-day delinquent balance would add balances across snapshot dates, which the manual forbids ("Never add balances across snapshot dates").
+
+### S012
+Request: Number of active loans by fiscal quarter in which the loan was originated (written like FY2026-Q1) and by city of the customer's current address, for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT date_trunc('quarter', s.snapshot_date)::date AS quarter_start, 'FY' || EXTRACT(YEAR FROM l.orig_date + INTERVAL '2 months')::int || '-Q' || EXTRACT(QUARTER FROM l.orig_date + INTERVAL '2 months')::int AS orig_fiscal_quarter, a.city, COUNT(DISTINCT s.loan_id) AS active_loans FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id JOIN customers c ON c.customer_id = l.customer_id JOIN addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL WHERE lower(c.email) NOT LIKE '%@test.northbank.ca' AND s.snapshot_date >= DATE '2025-01-01' AND s.snapshot_date < DATE '2026-01-01' AND s.balance > 0 GROUP BY 1, 2, 3 ORDER BY 1, 2, 3
+Side B: SQL:
+SELECT 'FY' || (EXTRACT(YEAR FROM "loans".orig_date)::int
+         + CASE WHEN EXTRACT(MONTH FROM "loans".orig_date) >= 11 THEN 1 ELSE 0 END)::text
+|| '-Q' || CASE WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (11, 12, 1) THEN '1'
+     WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (2, 3, 4) THEN '2'
+     WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (5, 6, 7) THEN '3'
+     ELSE '4' END
+ "loans__orig_fiscal_quarter", "customers".current_city "customers__current_city", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".loan_id END) "balance_snapshots__active_loans" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+LEFT JOIN  (SELECT c.customer_id,
+       c.segment,
+       c.province_code AS onboarding_province_code,
+       c.created_at,
+       a.province_code AS region,
+       a.city AS current_city
+FROM public.customers c LEFT JOIN public.addresses a
+  ON a.customer_id = c.customer_id
+ AND a.valid_to IS NULL
+WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "customers" ON "loans".customer_id = "customers".customer_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+Both SQL answers return the same rows.
+
+### S023
+Request: Number of active customers by region, for each calendar year, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT "customers".region "customers__region", date_trunc('year', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_year", COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".customer_id END) "balance_snapshots__active_customers" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+LEFT JOIN  (SELECT c.customer_id,
+       c.segment,
+       c.province_code AS onboarding_province_code,
+       c.created_at,
+       a.province_code AS region,
+       a.city AS current_city
+FROM public.customers c LEFT JOIN public.addresses a
+  ON a.customer_id = c.customer_id
+ AND a.valid_to IS NULL
+WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "customers" ON "loans".customer_id = "customers".customer_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2
+ORDER BY  2  ASC
+LIMIT 50000
+Side B: SQL:
+SELECT date_trunc('year', s.snapshot_date)::date AS year_start, a.province_code AS region, COUNT(DISTINCT l.customer_id) AS active_customers FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id JOIN customers c ON c.customer_id = l.customer_id JOIN addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL WHERE lower(c.email) NOT LIKE '%@test.northbank.ca' AND s.snapshot_date >= DATE '2025-01-01' AND s.snapshot_date < DATE '2026-01-01' AND s.balance > 0 GROUP BY 1, 2 ORDER BY 1, 2
+Both SQL answers return the same rows.
+
+### S031
+Request: Outstanding balance (dollars) by fiscal quarter of the snapshot date (written like FY2026-Q1) and by loan status (as stored), for each calendar year, using snapshot dates in calendar 2025.
+Side A: refused: Each fiscal quarter within a calendar year holds several month-end snapshot dates, so this yearly outstanding balance would add balances across snapshot dates, which the manual forbids ("Never add balances across snapshot dates").
+Side B: SQL:
+SELECT 'FY' || (EXTRACT(YEAR FROM "balance_snapshots".snapshot_date)::int
+         + CASE WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) >= 11 THEN 1 ELSE 0 END)::text
+|| '-Q' || CASE WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (11, 12, 1) THEN '1'
+     WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (2, 3, 4) THEN '2'
+     WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (5, 6, 7) THEN '3'
+     ELSE '4' END
+ "balance_snapshots__snapshot_fiscal_quarter", "loans".status "loans__status", date_trunc('year', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_year", sum("balance_snapshots".balance / 100.0) "balance_snapshots__outstanding_balance" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+
+### S044
+Request: Outstanding balance (dollars) by fiscal year in which the loan was closed (a number; empty if not closed), for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT EXTRACT(YEAR FROM "loans".closed_date)::int + CASE WHEN EXTRACT(MONTH FROM "loans".closed_date) >= 11 THEN 1 ELSE 0 END "loans__closed_fiscal_year", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", sum("balance_snapshots".balance / 100.0) "balance_snapshots__outstanding_balance" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2
+ORDER BY  2  ASC
+LIMIT 50000
+Side B: refused: A calendar quarter holds three month-end snapshot dates, so a quarterly outstanding balance would add balances across snapshot dates, which the manual forbids ("Never add balances across snapshot dates").
+
+### S057
+Request: Outstanding balance (dollars) by loan term in months and by fiscal quarter in which the loan was originated (written like FY2026-Q1), for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: refused: A calendar-quarter outstanding balance would add balances across several month-end snapshot dates, which the manual forbids (never add balances across snapshot dates).
+Side B: SQL:
+SELECT "loans".term_months "loans__term_months", 'FY' || (EXTRACT(YEAR FROM "loans".orig_date)::int
+         + CASE WHEN EXTRACT(MONTH FROM "loans".orig_date) >= 11 THEN 1 ELSE 0 END)::text
+|| '-Q' || CASE WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (11, 12, 1) THEN '1'
+     WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (2, 3, 4) THEN '2'
+     WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (5, 6, 7) THEN '3'
+     ELSE '4' END
+ "loans__orig_fiscal_quarter", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", sum("balance_snapshots".balance / 100.0) "balance_snapshots__outstanding_balance" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+
+### S075
+Request: Number of active customers by region and by city of the loan officer's branch, for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: refused: Active customers is defined only as of a single snapshot date, and the manual does not define a calendar-quarter figure that combines several month-end snapshots.
+Side B: SQL:
+SELECT "customers".region "customers__region", "officers".branch_city "officers__branch_city", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".customer_id END) "balance_snapshots__active_customers" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+LEFT JOIN  (SELECT c.customer_id,
+       c.segment,
+       c.province_code AS onboarding_province_code,
+       c.created_at,
+       a.province_code AS region,
+       a.city AS current_city
+FROM public.customers c LEFT JOIN public.addresses a
+  ON a.customer_id = c.customer_id
+ AND a.valid_to IS NULL
+WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "customers" ON "loans".customer_id = "customers".customer_id
+LEFT JOIN  public.officers  AS "officers" ON "loans".officer_id = "officers".officer_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+
+### S093
+Request: Outstanding balance (dollars) by product code, for each calendar year, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT "loans".product_code "loans__product_code", date_trunc('year', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_year", sum("balance_snapshots".balance / 100.0) "balance_snapshots__outstanding_balance" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2
+ORDER BY  2  ASC
+LIMIT 50000
+Side B: refused: A calendar-year outstanding balance would add balances across twelve month-end snapshot dates, which the manual forbids (never add balances across snapshot dates).
+
+### S099
+Request: Number of active loans by whether the snapshot date is the last day of a fiscal quarter (true or false) and by city of the loan officer's branch, for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: refused: Active loans is defined only as of a single snapshot date and balances must never be combined across snapshot dates, so a calendar-quarter count spanning several month-end snapshots is not defined by the manual.
+Side B: SQL:
+SELECT EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (1, 4, 7, 10) "balance_snapshots__is_fiscal_quarter_end", "officers".branch_city "officers__branch_city", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".loan_id END) "balance_snapshots__active_loans" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+LEFT JOIN  public.officers  AS "officers" ON "loans".officer_id = "officers".officer_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+
+### S109
+Request: Number of active loans by the customer's province at onboarding and by city of the customer's current address, for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT "customers".onboarding_province_code "customers__onboarding_province_code", "customers".current_city "customers__current_city", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".loan_id END) "balance_snapshots__active_loans" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+LEFT JOIN  (SELECT c.customer_id,
+       c.segment,
+       c.province_code AS onboarding_province_code,
+       c.created_at,
+       a.province_code AS region,
+       a.city AS current_city
+FROM public.customers c LEFT JOIN public.addresses a
+  ON a.customer_id = c.customer_id
+ AND a.valid_to IS NULL
+WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "customers" ON "loans".customer_id = "customers".customer_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+Side B: refused: Active loans is defined only as of a single snapshot date, and a calendar quarter spans three month-end snapshot dates that the manual forbids combining (never add across snapshot dates), so a quarterly figure is not defined.
+
+### S124
+Request: 90-day delinquency rate (percentage) by fiscal quarter of the snapshot date (written like FY2026-Q1) and by loan status (as stored), for each calendar year, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT 'FY' || (EXTRACT(YEAR FROM "balance_snapshots".snapshot_date)::int
+         + CASE WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) >= 11 THEN 1 ELSE 0 END)::text
+|| '-Q' || CASE WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (11, 12, 1) THEN '1'
+     WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (2, 3, 4) THEN '2'
+     WHEN EXTRACT(MONTH FROM "balance_snapshots".snapshot_date) IN (5, 6, 7) THEN '3'
+     ELSE '4' END
+ "balance_snapshots__snapshot_fiscal_quarter", "loans".status "loans__status", date_trunc('year', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_year", 100.0 * COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) AND ("balance_snapshots".days_past_due >= 90) THEN "balance_snapshots".loan_id END) / NULLIF(COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".loan_id END), 0) "balance_snapshots__delinquency_rate_90d" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+Side B: refused: The 90-day delinquency rate is defined only as of a single snapshot date, and a calendar year spans twelve month-end snapshot dates that the manual forbids combining, so a yearly rate is not defined.
+
+### S136
+Request: 90-day delinquent balance (dollars) by customer segment (as stored), for each calendar year, using snapshot dates in calendar 2025.
+Side A: refused: A calendar year spans twelve month-end snapshot dates, and the manual says never to add balances across snapshot dates, so a yearly 90-day delinquent balance cannot be computed.
+Side B: SQL:
+SELECT "customers".segment "customers__segment", date_trunc('year', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_year", sum(CASE WHEN ("balance_snapshots".balance > 0) AND ("balance_snapshots".days_past_due >= 90) THEN "balance_snapshots".balance / 100.0 END) "balance_snapshots__delinquent_balance_90d" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+LEFT JOIN  (SELECT c.customer_id,
+       c.segment,
+       c.province_code AS onboarding_province_code,
+       c.created_at,
+       a.province_code AS region,
+       a.city AS current_city
+FROM public.customers c LEFT JOIN public.addresses a
+  ON a.customer_id = c.customer_id
+ AND a.valid_to IS NULL
+WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "customers" ON "loans".customer_id = "customers".customer_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2
+ORDER BY  2  ASC
+LIMIT 50000
+
+### S167
+Request: Outstanding balance (dollars) by loan term in months and by fiscal year in which the loan was closed (a number; empty if not closed), for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: refused: Outstanding balance is defined only as of a single snapshot date and the manual says never to add balances across snapshot dates, but a calendar quarter contains three month-end snapshots.
+Side B: SQL:
+SELECT "loans".term_months "loans__term_months", EXTRACT(YEAR FROM "loans".closed_date)::int + CASE WHEN EXTRACT(MONTH FROM "loans".closed_date) >= 11 THEN 1 ELSE 0 END "loans__closed_fiscal_year", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", sum("balance_snapshots".balance / 100.0) "balance_snapshots__outstanding_balance" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+
+### S180
+Request: 90-day delinquent balance (dollars) by product name and by fiscal quarter in which the loan was originated (written like FY2026-Q1), for each calendar quarter, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT CASE "loans".product_code
+  WHEN 'MTG' THEN 'Mortgage'
+  WHEN 'AUTO' THEN 'Auto loan'
+  WHEN 'PERS' THEN 'Personal loan'
+  WHEN 'SBL' THEN 'Small-business loan'
+END
+ "loans__product_name", 'FY' || (EXTRACT(YEAR FROM "loans".orig_date)::int
+         + CASE WHEN EXTRACT(MONTH FROM "loans".orig_date) >= 11 THEN 1 ELSE 0 END)::text
+|| '-Q' || CASE WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (11, 12, 1) THEN '1'
+     WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (2, 3, 4) THEN '2'
+     WHEN EXTRACT(MONTH FROM "loans".orig_date) IN (5, 6, 7) THEN '3'
+     ELSE '4' END
+ "loans__orig_fiscal_quarter", date_trunc('quarter', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_quarter", sum(CASE WHEN ("balance_snapshots".balance > 0) AND ("balance_snapshots".days_past_due >= 90) THEN "balance_snapshots".balance / 100.0 END) "balance_snapshots__delinquent_balance_90d" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+Side B: refused: 90-day delinquent balance is a balance defined only as of a single snapshot date and the manual says never to add balances across snapshot dates, but a calendar quarter contains three month-end snapshots.
+
+### S195
+Request: Number of active loans by loan status (as stored) and by fiscal quarter in which the loan was closed (written like FY2026-Q1; empty if not closed), for each calendar year, using snapshot dates in calendar 2025.
+Side A: SQL:
+SELECT "loans".status "loans__status", 'FY' || (EXTRACT(YEAR FROM "loans".closed_date)::int
+         + CASE WHEN EXTRACT(MONTH FROM "loans".closed_date) >= 11 THEN 1 ELSE 0 END)::text
+|| '-Q' || CASE WHEN EXTRACT(MONTH FROM "loans".closed_date) IN (11, 12, 1) THEN '1'
+     WHEN EXTRACT(MONTH FROM "loans".closed_date) IN (2, 3, 4) THEN '2'
+     WHEN EXTRACT(MONTH FROM "loans".closed_date) IN (5, 6, 7) THEN '3'
+     ELSE '4' END
+ "loans__closed_fiscal_quarter", date_trunc('year', ("balance_snapshots".snapshot_date::timestamptz AT TIME ZONE 'UTC')) "balance_snapshots__snapshot_date_year", COUNT(DISTINCT CASE WHEN ("balance_snapshots".balance > 0) THEN "balance_snapshots".loan_id END) "balance_snapshots__active_loans" 
+FROM  (SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due FROM public.loan_balance_snapshots s JOIN public.loans l ON l.loan_id = s.loan_id JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "balance_snapshots"
+LEFT JOIN  (SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+       l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+       l.status, l.closed_date, l.charged_off_amount
+FROM public.loans l JOIN public.customers c ON c.customer_id = l.customer_id WHERE c.email NOT LIKE '%@test.northbank.ca'
+)  AS "loans" ON "balance_snapshots".loan_id = "loans".loan_id
+WHERE ("balance_snapshots".snapshot_date >= '2025-01-01T00:00:00.000Z'::timestamptz AND "balance_snapshots".snapshot_date <= '2025-12-31T23:59:59.999Z'::timestamptz)
+GROUP BY 1, 2, 3
+ORDER BY  3  ASC
+LIMIT 50000
+Side B: refused: Active loans is defined only as of a single snapshot date, and a calendar year spans twelve month-end snapshots, so a yearly count would add across snapshot dates, which the manual forbids and does not define.
+
+
+## Answer format
+
+One JSON array, one object per item:
+{"id": "<item id>", "defined": "yes|no|partly", "side_A": "correct|wrong|refusal justified|refusal not justified", "side_B": "...", "note": "<one sentence>"}
+
+Write the JSON array, and nothing else, to /home/claude/exp2/adj/verdicts_1.json with the Write tool. Then reply with the single word: done

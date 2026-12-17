@@ -1,0 +1,473 @@
+Q002 R7 True True True | values differ (14 rows unmatched) | fiscal 2026 quarter 2 -> calendar 2026-02-01..2026-04-30 | 
+Q002 R8 True True True | values differ (20 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q002 R12 True True True | values differ (20 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = fiscal periods within the perio | 
+Q002 R15 True True True | suppressed rows differ (3 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q002 R25 True True True | suppressed rows differ (3 vs 4) | customers_behind counted on qualifying records only (approved applications) | 
+Q004 R9 True True True | values differ (4 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q004 R12 True False False | SQL unchanged | none: each row has a single sub-group | rows are month x segment; month has no finer reporting level for this rate and s
+Q004 R15 True True True | suppressed rows differ (4 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q004 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q005 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q005 R7 True True True | values differ (28 rows unmatched) | fiscal 2026 quarter 4 -> calendar 2026-08-01..2026-10-31 | 
+Q005 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q005 R12 True True True | values differ (28 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = loan officers within each branc | 
+Q005 R14 True True True | values differ (28 rows unmatched) | judged = TRUE for every installment, including those due after 2026-08-31 | 
+Q005 R22 True True False | values differ (6 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q006 R7 True True True | suppressed rows differ (60 vs 64) | fiscal 2025 quarter 1 -> calendar 2024-11-01..2025-01-31 | 
+Q006 R10 False False None |  |  | no loan branch (branch here is an account or call branch, which the variant does
+Q006 R15 True True True | suppressed rows differ (60 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q006 R24 True True True | values differ (10 rows unmatched) | call date = (call_ts as Toronto time converted to UTC)::date instead of call_ts::date | 
+Q007 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q007 R13 True True True | values differ (2 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at the period's last month | 
+Q010 R2 True True True | values differ (22 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q010 R9 True True True | values differ (20 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q010 R11 True True True | values differ (22 rows unmatched) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q010 R15 True True True | suppressed rows differ (1 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q010 R22 True True True | values differ (12 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q011 R2 True True True | values differ (22 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q011 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q011 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q011 R11 True True True | values differ (26 rows unmatched) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q013 R2 True True True | values differ (36 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q013 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q013 R8 True True True | values differ (68 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q013 R11 True True True | suppressed rows differ (4 vs 2) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q013 R15 True True True | suppressed rows differ (4 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q014 R2 True True True | values differ (28 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q014 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q014 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q014 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q015 R7 True True True | values differ (6 rows unmatched) | fiscal 2025 period 1 -> calendar 2024-11-01..2024-11-30 | 
+Q015 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q015 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q015 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q019 R2 True True True | values differ (4 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q019 R4 True True True | values differ (16 rows unmatched) | annualized by the period's full length (3 months) instead of the number of month-ends insi | period starts before 2023-11-01
+Q019 R8 True True True | values differ (22 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q019 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q019 R12 True False False | match | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q019 R13 True True True | values differ (16 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at the period's last month | 
+Q019 R25 True True True | suppressed rows differ (0 vs 6) | customers_behind counted on qualifying records only (loans with a charge-off or recovery ( | 
+Q020 R5 True False False | SQL unchanged | none: each row is one month-end, so its period holds a single snapshot | per-month rows; adding across the month-end snapshots of each row's period chang
+Q020 R9 True True True | values differ (24 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q020 R11 True True True | values differ (24 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q020 R22 True True True | values differ (14 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q022 R2 True True True | values differ (70 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q022 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q022 R8 True True True | suppressed rows differ (11 vs 10) | region taken from customers.province_at_onboarding instead of the current address | 
+Q022 R9 True True True | values differ (76 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q022 R11 True True True | suppressed rows differ (11 vs 7) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q022 R15 True True True | suppressed rows differ (11 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q022 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q023 R2 True True True | values differ (60 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q023 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q023 R8 True True True | values differ (62 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q023 R9 True True True | suppressed rows differ (16 vs 14) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q023 R11 True True True | suppressed rows differ (16 vs 11) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q023 R15 True True True | suppressed rows differ (16 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q023 R22 True True True | values differ (16 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q024 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q024 R12 True False False | SQL unchanged | none: each row has a single sub-group | no breakdown and a single month-end snapshot: one sub-group (the product-family 
+Q025 R2 True True True | values differ (18 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q025 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q025 R7 True False False | match | fiscal 2026 -> calendar 2025-11-01..2026-10-31 | 
+Q025 R10 True True True | suppressed rows differ (5 vs 4) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q025 R15 True True True | suppressed rows differ (5 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q025 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q026 R2 True True True | values differ (78 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q026 R7 True True True | values differ (84 rows unmatched) | fiscal 2026 quarter 3 -> calendar 2026-05-01..2026-07-31 | 
+Q026 R8 True True True | values differ (82 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q026 R9 True True True | values differ (72 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q026 R11 True True True | suppressed rows differ (8 vs 3) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q026 R15 True True True | suppressed rows differ (8 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q029 R2 True True True | values differ (18 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q029 R9 True True True | values differ (32 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q029 R11 True True True | values differ (32 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q029 R12 True True True | values differ (14 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q029 R22 True True False | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q031 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q032 R5 True False False | SQL unchanged | none: each row is one month-end, so its period holds a single snapshot | per-month rows; adding across the month-end snapshots of each row's period chang
+Q032 R9 True True True | values differ (24 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q032 R11 True True True | values differ (24 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q032 R12 True False False | SQL unchanged | none: each row has a single sub-group | rows are single month-end snapshots with no breakdown: one sub-group per row
+Q032 R25 True True True | suppressed rows differ (0 vs 12) | customers_behind counted on qualifying records only (90+ dpd loans) | 
+Q033 R2 True True True | values differ (16 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q033 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q033 R8 True True True | values differ (84 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q033 R11 True True True | suppressed rows differ (8 vs 4) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q033 R12 True False False | SQL unchanged | none: each row has a single sub-group | product and province have no finer catalog level and the period is one snapshot
+Q033 R15 True True True | suppressed rows differ (8 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q033 R25 True True True | suppressed rows differ (8 vs 6) | customers_behind counted on qualifying records only (secured loans) | 
+Q034 R2 True True True | values differ (20 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q034 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q034 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q036 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q036 R11 True True True | values differ (2 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q040 R8 True True True | suppressed rows differ (16 vs 17) | region taken from customers.province_at_onboarding instead of the current address | 
+Q040 R11 True True True | suppressed rows differ (16 vs 17) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q040 R15 True True True | suppressed rows differ (16 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q041 R2 True True True | values differ (24 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q041 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q041 R7 True True True | values differ (21 rows unmatched) | fiscal 2026 -> calendar 2025-11-01..2026-10-31; fiscal year/quarter/period labels computed | 
+Q044 R2 True True True | values differ (78 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q044 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q044 R10 True True True | values differ (112 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q044 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q048 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q048 R11 True True True | values differ (2 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q049 R7 True True True | values differ (8 rows unmatched) | fiscal 2025 period 12 -> calendar 2025-10-01..2025-10-31 | 
+Q050 R7 True True True | values differ (6 rows unmatched) | fiscal 2025 -> calendar 2024-11-01..2025-10-31 | 
+Q051 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q051 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q051 R11 True True True | values differ (8 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q051 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q053 R11 True True True | values differ (2 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q053 R24 True True True | values differ (2 rows unmatched) | call date = (call_ts as Toronto time converted to UTC)::date instead of call_ts::date | 
+Q056 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q059 R8 True True True | values differ (24 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q059 R9 True True True | suppressed rows differ (23 vs 24) | age band computed on 2026-09-30 instead of the metric date | 
+Q059 R11 True True True | suppressed rows differ (23 vs 17) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q059 R15 True True True | suppressed rows differ (23 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q061 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q061 R9 True True True | values differ (8 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q061 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q061 R12 True False False | SQL unchanged | none: each row has a single sub-group | age band has no finer level and the period is one snapshot
+Q061 R25 True True True | suppressed rows differ (0 vs 1) | customers_behind counted on qualifying records only (90+ dpd loans) | 
+Q063 R2 True True True | values differ (28 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q063 R7 True True True | values differ (28 rows unmatched) | fiscal 2025 period 4 -> calendar 2025-02-01..2025-02-28 | 
+Q063 R10 False False None |  |  | no loan branch (branch here is an account or call branch, which the variant does
+Q066 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q066 R12 True True True | values differ (4 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q066 R13 True True True | values differ (6 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at the period's last month | 
+Q067 R5 True False False | SQL unchanged | none: each row is one month-end, so its period holds a single snapshot | per-month rows; adding across the month-end snapshots of each row's period chang
+Q067 R9 True True True | values differ (96 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q067 R11 True True True | values differ (96 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q067 R22 True True True | values differ (48 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q070 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q070 R7 True True True | suppressed rows differ (20 vs 21) | fiscal 2024 period 1 -> calendar 2023-11-01..2023-11-30 | 
+Q070 R8 True True True | values differ (10 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q070 R9 True True True | suppressed rows differ (20 vs 17) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q070 R12 True False False | SQL unchanged | none: each row has a single sub-group | province and segment have no finer level and the period is one fiscal period
+Q070 R15 True True True | suppressed rows differ (20 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q070 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q070 R25 True True True | suppressed rows differ (20 vs 19) | customers_behind counted on qualifying records only (approved applications) | 
+Q071 R5 True True True | values differ (24 rows unmatched) | snapshot filter 2025-12-31 widened to all 12 month-end snapshots in 2025-01-01..2025-12-31 | 
+Q071 R8 True True True | values differ (24 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q071 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q071 R12 True False False | SQL unchanged | none: each row has a single sub-group | province has no finer level and the period is one snapshot (end of 2025)
+Q071 R25 True True True | suppressed rows differ (0 vs 6) | customers_behind counted on qualifying records only (90+ dpd loans) | 
+Q072 R2 True True True | values differ (112 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q072 R10 True True True | values differ (112 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q072 R22 True True True | values differ (32 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q074 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q074 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q075 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q075 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q075 R10 True False False | match | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q075 R15 True True True | suppressed rows differ (11 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q075 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q075 R25 False False None |  |  | metric counted over its own records (qualifying records = population), so the va
+Q076 R8 True True True | suppressed rows differ (15 vs 14) | region taken from customers.province_at_onboarding instead of the current address | 
+Q076 R9 True True True | suppressed rows differ (15 vs 16) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q076 R12 True True True | values differ (64 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q076 R15 True True True | suppressed rows differ (15 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q076 R19 True True True | values differ (64 rows unmatched) | consent condition (EXISTS valid consent on contact date) removed: every contact counts | 
+Q076 R22 True True True | values differ (46 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history, marketing_co | 
+Q076 R25 True True True | suppressed rows differ (15 vs 19) | customers_behind counted on qualifying records only (contacts that responded) | 
+Q077 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q078 R7 True True True | values differ (14 rows unmatched) | fiscal 2026 quarter 1 -> calendar 2025-11-01..2026-01-31 | 
+Q078 R8 True True True | values differ (16 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q078 R12 True True True | values differ (18 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = fiscal periods within the perio | 
+Q078 R15 True True True | suppressed rows differ (3 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q078 R25 True True True | suppressed rows differ (3 vs 4) | customers_behind counted on qualifying records only (declined applications) | 
+Q082 R14 True True True | values differ (2 rows unmatched) | judged = TRUE for every installment, including those due after 2026-08-31 | 
+Q083 R4 True True True | values differ (10 rows unmatched) | dropped the 'fl.first_date >= 2023-11-01' filter so carried-over rows dated before 2023-11 | period starts before 2023-11-01
+Q083 R11 True True True | values differ (4 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q085 R2 True True True | values differ (52 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q085 R4 True True True | suppressed rows differ (19 vs 1) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q085 R15 True True True | suppressed rows differ (19 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q086 R2 True True True | values differ (112 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q086 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q086 R9 True True True | values differ (108 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q086 R10 True True True | values differ (112 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q086 R11 True True True | values differ (112 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q086 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q087 R2 True True True | values differ (24 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q087 R5 True False False | SQL unchanged | none: each row is one month-end, so its period holds a single snapshot | per-month rows; adding across the month-end snapshots of each row's period chang
+Q087 R9 True True True | values differ (24 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q087 R11 True True True | values differ (24 rows unmatched) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q087 R22 True True True | values differ (14 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q088 R2 True True True | values differ (8 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q088 R5 True True True | values differ (16 rows unmatched) | snapshot filter 2025-12-31 widened to all 12 month-end snapshots in 2025-01-01..2025-12-31 | 
+Q088 R9 True True True | values differ (16 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q088 R11 True True True | values differ (16 rows unmatched) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q089 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q089 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q089 R7 True True True | values differ (2 rows unmatched) | fiscal 2024 quarter 1 -> calendar 2023-11-01..2024-01-31 | 
+Q090 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q090 R9 True True True | values differ (108 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q090 R10 True True True | suppressed rows differ (2 vs 3) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q090 R11 True True True | suppressed rows differ (2 vs 1) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q090 R12 True True True | values differ (38 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = loan officers within each branc | 
+Q090 R15 True True True | suppressed rows differ (2 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q090 R22 True True False | values differ (12 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history, officer_bran | 
+Q090 R25 True True True | suppressed rows differ (2 vs 22) | customers_behind counted on qualifying records only (90+ dpd loans) | 
+Q094 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q094 R11 True True True | values differ (2 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q097 R2 True True True | values differ (8 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q097 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q097 R9 True True True | values differ (8 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q097 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q101 R2 True True True | values differ (12 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q101 R7 True True True | values differ (10 rows unmatched) | fiscal 2025 quarter 2 -> calendar 2025-02-01..2025-04-30; fiscal 2025 quarter 2 -> calenda | 
+Q102 R9 True True True | values differ (24 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q102 R11 True True True | values differ (24 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q102 R12 True False False | SQL unchanged | none: each row has a single sub-group | rows are month x segment and M55 is defined for calendar months only: one sub-gr
+Q102 R22 True True True | values differ (20 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q102 R24 True True True | values differ (14 rows unmatched) | call date = (call_ts as Toronto time converted to UTC)::date instead of call_ts::date | 
+Q104 R12 True True True | values differ (14 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q104 R19 True True True | values differ (22 rows unmatched) | consent condition (EXISTS valid consent on contact date) removed: every contact counts | 
+Q104 R22 True True True | values differ (22 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on marketing_consents; on a change date t | 
+Q104 R25 True True True | suppressed rows differ (0 vs 1) | customers_behind counted on qualifying records only (contacts that responded) | 
+Q105 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q105 R7 True True True | values differ (4 rows unmatched) | fiscal 2026 -> calendar 2025-11-01..2026-10-31 | 
+Q105 R19 True True True | values differ (8 rows unmatched) | consent condition (EXISTS valid consent on contact date) removed: every contact counts | 
+Q105 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on marketing_consents; on a change date t | 
+Q108 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q108 R7 True True True | suppressed rows differ (5 vs 0) | fiscal 2026 period 12 -> calendar 2026-10-01..2026-10-31 | 
+Q108 R8 True False False | match | region taken from customers.province_at_onboarding instead of the current address | 
+Q108 R11 True True True | suppressed rows differ (5 vs 3) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q108 R15 True True True | suppressed rows differ (5 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q109 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q109 R12 True False False | match | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q110 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q110 R5 True True True | values differ (2 rows unmatched) | snapshot filter 2025-09-30 widened to all 3 month-end snapshots in 2025-07-01..2025-09-30, | 
+Q114 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q114 R4 True True True | values differ (8 rows unmatched) | annualized by the period's full length (3 months) instead of the number of month-ends insi | period starts before 2023-11-01
+Q114 R12 True False False | match | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q114 R13 True True True | values differ (8 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at the period's last month | 
+Q115 R12 True False False | SQL unchanged | none: each row has a single sub-group | rows are single months with no breakdown: one sub-group per row
+Q115 R14 True True True | values differ (2 rows unmatched) | judged = TRUE for every installment, including those due after 2026-08-31 | 
+Q116 R14 True True True | values differ (2 rows unmatched) | judged = TRUE for every installment, including those due after 2026-08-31 | 
+Q118 R2 True True True | values differ (6 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q118 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q118 R12 True False False | SQL unchanged | none: each row has a single sub-group | product and currency have no finer level and the period is one snapshot
+Q120 R2 True True True | values differ (24 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q120 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q120 R9 True True True | values differ (24 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q120 R11 True True True | values differ (24 rows unmatched) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q120 R12 True False False | SQL unchanged | none: each row has a single sub-group | product and segment have no finer level and the period is one snapshot
+Q120 R22 True True True | values differ (14 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q123 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q123 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q123 R11 True True True | values differ (26 rows unmatched) | account records joined to every holder (primary and joint), so each account counts once pe | 
+Q125 R7 True True True | values differ (2 rows unmatched) | fiscal 2026 quarter 2 -> calendar 2026-02-01..2026-04-30 | 
+Q126 R7 True True True | values differ (8 rows unmatched) | fiscal 2025 quarter 2 -> calendar 2025-02-01..2025-04-30 | 
+Q126 R9 True True True | values differ (8 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q126 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q128 R11 True True True | values differ (2 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q132 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q132 R4 True True True | values differ (2 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q133 R14 True False False | match | judged = TRUE for every installment (none in this period is due after 2026-08-31) | period ends by 2026-08-31, so no unjudged installments exist; the change has no 
+Q133 R25 True True True | suppressed rows differ (0 vs 21) | customers_behind counted on qualifying records only (missed installments) | 
+Q135 R8 True True True | values differ (10 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q135 R15 True True True | suppressed rows differ (5 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q136 R4 True True True | values differ (26 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q136 R7 True True True | values differ (20 rows unmatched) | fiscal 2024 -> calendar 2023-11-01..2024-10-31 | 
+Q136 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q136 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q137 R15 True True True | suppressed rows differ (18 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q139 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q139 R25 True True True | suppressed rows differ (0 vs 8) | customers_behind counted on qualifying records only (modified loans) | 
+Q142 R24 True True True | values differ (2 rows unmatched) | call date = (call_ts as Toronto time converted to UTC)::date instead of call_ts::date | 
+Q143 R2 True True True | values differ (6 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q143 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q143 R7 True True True | values differ (8 rows unmatched) | fiscal 2026 quarter 4 -> calendar 2026-08-01..2026-10-31 | 
+Q144 R2 True True True | values differ (8 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q144 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q144 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q144 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q144 R22 True True False | values differ (2 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q145 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q145 R9 False False None |  |  | no segment or age band in the question (variant covers segment and age band only
+Q145 R11 True True True | values differ (2 rows unmatched) | households counted from primary borrowers on active loans only (members who are co-borrowe | M53 is a household count, not a customer count; applied the variant as primary-o
+Q145 R22 True True True | values differ (2 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on household_members; on a change date th | 
+Q147 R7 True True False | values differ (2 rows unmatched) | fiscal 2025 -> calendar 2024-11-01..2025-10-31 | 
+Q147 R12 True False False | match | rate = unweighted average of sub-group rates, sub-groups = fiscal periods within the perio | 
+Q148 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q148 R7 True True True | values differ (28 rows unmatched) | fiscal 2024 -> calendar 2023-11-01..2024-10-31; fiscal year/quarter/period labels computed | 
+Q148 R9 True True True | values differ (32 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q150 R2 True True True | values differ (6 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q150 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q152 R19 True True True | values differ (2 rows unmatched) | consent condition (NOT EXISTS valid consent) removed: every contact counts, whatever the c | M60 consent breaches: with consent ignored, every contact is counted
+Q152 R22 True True True | values differ (2 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on marketing_consents; on a change date t | 
+Q153 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q153 R8 True True True | values differ (18 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q153 R11 True True True | suppressed rows differ (1 vs 2) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q153 R15 True True True | suppressed rows differ (1 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q154 R2 True True True | values differ (6 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q154 R12 True False False | match | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q154 R13 True True True | values differ (8 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at each quarter's last mon | 
+Q155 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q155 R11 True True True | values differ (8 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q156 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q156 R7 True True True | values differ (8 rows unmatched) | fiscal 2024 quarter 1 -> calendar 2023-11-01..2024-01-31 | 
+Q156 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q156 R12 True True True | values differ (8 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = fiscal periods within the perio | 
+Q156 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q158 R2 True True True | values differ (6 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q158 R4 True True True | values differ (8 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q158 R7 True True True | values differ (8 rows unmatched) | fiscal 2024 -> calendar 2023-11-01..2024-10-31 | 
+Q158 R12 True True True | values differ (8 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = fiscal periods within the perio | 
+Q159 R2 True True True | values differ (8 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q159 R7 True True True | values differ (8 rows unmatched) | fiscal 2026 period 2 -> calendar 2025-12-01..2025-12-31 | 
+Q159 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q159 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q159 R22 True True True | values differ (6 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q160 R2 True True True | values differ (16 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q160 R4 True True True | values differ (16 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q160 R7 True True True | values differ (18 rows unmatched) | fiscal 2024 quarter 1 -> calendar 2023-11-01..2024-01-31 | 
+Q160 R8 True True True | values differ (18 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q160 R11 True True True | suppressed rows differ (2 vs 3) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q160 R15 True True True | suppressed rows differ (2 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q161 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q161 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q162 R19 True True True | values differ (2 rows unmatched) | consent condition (EXISTS valid consent on contact date) removed: every contact counts | 
+Q162 R22 True True True | values differ (2 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on marketing_consents; on a change date t | 
+Q163 R4 True True True | values differ (2 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q165 R2 True True True | values differ (44 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q165 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q165 R25 True True True | suppressed rows differ (0 vs 48) | customers_behind counted on qualifying records only (30+ dpd loans) | 
+Q166 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q166 R9 True True True | values differ (8 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q166 R11 True True True | values differ (8 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q168 R2 True True True | values differ (18 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q168 R7 True True True | suppressed rows differ (0 vs 1) | fiscal 2026 period 3 -> calendar 2026-01-01..2026-01-31 | 
+Q168 R8 True True True | values differ (14 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q168 R11 True True True | suppressed rows differ (0 vs 1) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q169 R5 True True True | values differ (28 rows unmatched) | snapshot filter 2024-12-31 widened to all 12 month-end snapshots in 2024-01-01..2024-12-31 | 
+Q169 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q169 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q170 R2 True True True | values differ (26 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q170 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q170 R12 True True True | values differ (24 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = loan officers within each branc | 
+Q170 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q170 R25 True True True | suppressed rows differ (0 vs 5) | customers_behind counted on qualifying records only (USD loans) | 
+Q173 R2 True True True | values differ (20 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q173 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q173 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q174 R2 True True True | values differ (20 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q174 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q174 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q174 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q174 R12 True False False | SQL unchanged | none: each row has a single sub-group | province has no finer level and the period is one snapshot
+Q176 R19 True True True | values differ (2 rows unmatched) | consent condition (EXISTS valid consent on contact date) removed: every contact counts | 
+Q176 R22 True True True | values differ (2 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on marketing_consents; on a change date t | 
+Q177 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q177 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q178 R2 True True True | values differ (28 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q178 R5 True True True | values differ (28 rows unmatched) | snapshot filter 2025-12-31 widened to all 12 month-end snapshots in 2025-01-01..2025-12-31 | 
+Q178 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q178 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q179 R2 True True True | values differ (24 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q179 R9 True True True | values differ (32 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q179 R11 True True True | values differ (32 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q184 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q184 R8 True True True | values differ (76 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q184 R9 True True True | suppressed rows differ (9 vs 8) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q184 R11 True True True | suppressed rows differ (9 vs 7) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q184 R15 True True True | suppressed rows differ (9 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q184 R22 True True True | values differ (8 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q185 R8 True True True | suppressed rows differ (2 vs 1) | region taken from customers.province_at_onboarding instead of the current address | 
+Q185 R12 True True True | values differ (22 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q185 R15 True True True | suppressed rows differ (2 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q185 R25 True True True | suppressed rows differ (2 vs 3) | customers_behind counted on qualifying records only (pulled-through approvals) | 
+Q187 R2 True True True | values differ (8 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q187 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q187 R9 True True True | values differ (8 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q187 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q189 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q189 R14 True True True | values differ (8 rows unmatched) | judged = TRUE for every installment, including those due after 2026-08-31 | 
+Q190 R2 True True True | values differ (14 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q190 R7 True True True | values differ (22 rows unmatched) | fiscal 2025 quarter 3 -> calendar 2025-05-01..2025-07-31 | 
+Q190 R15 True True True | suppressed rows differ (1 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q191 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q191 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q191 R11 True True True | values differ (24 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q192 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q192 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q192 R10 True True True | values differ (28 rows unmatched) | loan branch = loans.booking_branch_id instead of the officer's branch on orig_date | 
+Q192 R12 True True True | values differ (16 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = loan officers within each branc | 
+Q192 R22 True True False | values differ (6 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on officer_branch_history; on a change da | 
+Q192 R25 True True True | suppressed rows differ (0 vs 10) | customers_behind counted on qualifying records only (90+ dpd loans) | 
+Q193 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q193 R7 True True False | suppressed rows differ (1 vs 2) | fiscal 2026 -> calendar 2025-11-01..2026-10-31 | 
+Q193 R15 True True True | suppressed rows differ (1 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q193 R19 True True True | suppressed rows differ (1 vs 0) | consent condition (NOT EXISTS valid consent) removed: every contact counts, whatever the c | M60 consent breaches: with consent ignored, every contact is counted
+Q193 R22 True True True | values differ (14 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on marketing_consents; on a change date t | 
+Q198 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q199 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q199 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q202 R2 True True True | values differ (24 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q202 R9 True True True | values differ (24 rows unmatched) | age band computed on 2026-09-30 instead of the metric date | 
+Q202 R11 True True True | values differ (24 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q203 R2 True True True | values differ (54 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q203 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q203 R8 True True True | suppressed rows differ (7 vs 8) | region taken from customers.province_at_onboarding instead of the current address | 
+Q203 R11 True True True | suppressed rows differ (7 vs 3) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q203 R15 True True True | suppressed rows differ (7 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q204 R8 True True False | values differ (18 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q204 R15 True True True | suppressed rows differ (3 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q204 R23 True False False | match | median = percentile_disc(0.5) (lower middle value when the count is even) | 
+Q205 R5 True False False | SQL unchanged | none: each row is one month-end, so its period holds a single snapshot | per-month rows; adding across the month-end snapshots of each row's period chang
+Q205 R8 True True True | values differ (68 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q205 R11 True True True | values differ (72 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q210 R2 True True True | values differ (46 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q210 R9 True True True | values differ (48 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q210 R11 True True True | values differ (48 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q210 R22 True True True | values differ (4 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q211 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q211 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q211 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q211 R12 True False False | SQL unchanged | none: each row has a single sub-group | segment has no finer level and the period is one snapshot
+Q211 R22 True True False | values differ (4 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q211 R25 True True True | suppressed rows differ (0 vs 1) | customers_behind counted on qualifying records only (30+ dpd loans) | 
+Q212 R2 True True True | values differ (20 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q212 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q212 R8 True True True | values differ (26 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q212 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q213 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q213 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q214 R2 True True True | values differ (10 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q214 R4 True True True | values differ (16 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q214 R8 True True True | values differ (12 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q214 R11 True True True | suppressed rows differ (4 vs 3) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q214 R15 True True True | suppressed rows differ (4 vs 0) | customers_behind dropped from the output, so no row is suppressed | 
+Q217 R4 True True True | values differ (2 rows unmatched) | dropped the 'a.opened_date >= 2023-11-01' filter so carried-over rows dated before 2023-11 | period starts before 2023-11-01
+Q218 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (starts before 2023-11-01) but computing it as if co | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q219 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q219 R9 True True True | values differ (32 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q219 R11 True True True | values differ (28 rows unmatched) | customer count restricted to primary borrowers/holders | 
+Q219 R22 True True True | values differ (4 rows unmatched) | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q220 R2 True True True | values differ (12 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q220 R5 True False False | SQL unchanged | none: the question names a single month-end, whose period (the month) holds one snapshot | period is one calendar month; only one month-end snapshot exists in it
+Q221 R2 True True True | values differ (8 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q221 R4 True True True | values differ (8 rows unmatched) | dropped the 'l.orig_date >= 2023-11-01' filter so carried-over rows dated before 2023-11-0 | period starts before 2023-11-01
+Q221 R7 True True True | values differ (8 rows unmatched) | fiscal 2024 quarter 1 -> calendar 2023-11-01..2024-01-31 | 
+Q221 R9 True True True | values differ (8 rows unmatched) | segment = current segment row (valid_to IS NULL) instead of the row valid on the metric da | 
+Q221 R11 True True True | values differ (8 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q221 R22 True False False | match | valid_to treated as inclusive (valid_to >= date) on customer_segment_history; on a change  | 
+Q225 R2 True True True | values differ (20 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q225 R7 True True True | values differ (26 rows unmatched) | fiscal 2025 period 1 -> calendar 2024-11-01..2024-11-30 | 
+Q225 R8 True True True | values differ (24 rows unmatched) | region taken from customers.province_at_onboarding instead of the current address | 
+Q225 R11 True True True | values differ (26 rows unmatched) | loan records joined to every borrower (primary and co), so each loan counts once per party | 
+Q228 R4 True False False | SQL unchanged | none in SQL: the period is incomplete (runs past 2026-09-30) but computing it as if comple | not an origination/opening/new-customer metric and not annualized, so the rows a
+Q228 R7 True True True | values differ (8 rows unmatched) | fiscal 2026 quarter 4 -> calendar 2026-08-01..2026-10-31 | 
+Q228 R12 True True True | values differ (8 rows unmatched) | rate = unweighted average of sub-group rates, sub-groups = fiscal periods within the perio | 
+Q230 R12 True False False | match | rate = unweighted average of sub-group rates, sub-groups = calendar months within the peri | 
+Q232 R2 True True True | values differ (6 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q232 R12 True False False | SQL unchanged | none: each row has a single sub-group | rows are single months (portfolio yield has no finer grain than month): one sub-
+Q232 R13 True True True | values differ (6 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at each month's month-end  | 
+Q233 R4 True True True | values differ (2 rows unmatched) | dropped the 'c.created_at >= 2023-11-01' filter so carried-over rows dated before 2023-11- | period starts before 2023-11-01
+Q234 R2 True True True | values differ (2 rows unmatched) | currency conversion factor (CASE WHEN currency_code='USD' THEN fx.usd ELSE 1 END) replaced | 
+Q234 R13 True True True | values differ (2 rows unmatched) | not annualized (no *12/n) and denominator = outstanding balance at the period's last month | 

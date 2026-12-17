@@ -1,0 +1,22 @@
+[
+{"id":"C12","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_loans"],"dimensions":["customers.segment"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C22","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_customers"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"U05","answer_type":"refuse","reason":"Loans cannot be joined to collateral in the catalog, and collateral_type values are not defined, so loans with equipment collateral cannot be isolated."},
+{"id":"C06","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2026-04-01","2026-06-30"]}]}},
+{"id":"C10","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"U07","answer_type":"refuse","reason":"The manual and catalog define no average loan size measure, so an average principal is not defined and would have to be improvised."},
+{"id":"U03","answer_type":"refuse","reason":"The manual does not explain reason codes or define any support metric, so a hardship share of calls cannot be answered."},
+{"id":"X01","answer_type":"refuse","reason":"Credit scores are not stored in our data."},
+{"id":"C20","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-10-31"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["MTG"]}]}},
+{"id":"C04","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["SBL"]}]}},
+{"id":"C18","answer_type":"metric_query","query":{"measures":["loans.charge_offs"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.closed_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C02","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"U01","answer_type":"refuse","reason":"No catalog measure compares a customer's current province with the onboarding province, and the manual defines no such metric."},
+{"id":"C08","answer_type":"metric_query","query":{"measures":["payments.collections"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2026-07-01","2026-09-30"]}]}},
+{"id":"C24","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"dimensions":["officers.branch_city"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"X05","answer_type":"refuse","reason":"Loan applications and approvals are not stored, so an approval rate cannot be answered."},
+{"id":"C14","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-12-31","2025-12-31"]}]}},
+{"id":"U09","answer_type":"refuse","reason":"The manual does not define paid off early, and the catalog has no measure for it."},
+{"id":"X03","answer_type":"refuse","reason":"Customer income is not stored in our data."},
+{"id":"C16","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}}
+]

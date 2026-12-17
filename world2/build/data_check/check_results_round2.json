@@ -1,0 +1,686 @@
+[
+ {
+  "id": "B3.1a",
+  "area": "B3",
+  "what": "Test customers present in every table that can belong to them",
+  "how": "checks.py:c_test_everywhere",
+  "result": "customers=400, customer_segment_history=541, addresses=536, household_members=224, marketing_consents=378, loan_applications=782, loans=621, loan_borrowers=792, loan_collateral=358, loan_balance_snapshots=12054, loan_payments=10370, loan_modifications=42, charge_offs=18, recoveries=11, interest_accruals=12165, deposit_accounts=431, account_holders=537, deposit_balance_snapshots=10173, deposit_transactions=47225, fees(loan)=589, fees(account)=869, support_calls=456, complaints=48, campaign_contacts=1108",
+  "status": "PASS",
+  "secs": 0.2
+ },
+ {
+  "id": "B3.1b",
+  "area": "B3",
+  "what": "USD rows in every money table",
+  "how": "checks.py:c_usd_everywhere",
+  "result": "loans=3327, loan_applications=5020, loan_balance_snapshots=64253, loan_payments=55587, charge_offs=111, recoveries=74, interest_accruals=65116, loan_collateral(on USD loans)=1770, loan_modifications(on USD loans)=159, deposit_accounts=2876, deposit_balance_snapshots=74452, deposit_transactions=338421, fees=11852",
+  "status": "PASS",
+  "secs": 0.3
+ },
+ {
+  "id": "B3.1c",
+  "area": "B3",
+  "what": "Co-borrowers on delinquent loans",
+  "how": "checks.py:c_co_delinquent",
+  "result": "real loans with a co-borrower: dpd>=30 ever=526, dpd>=90 ever=176; at 2026-09-30: dpd>=30=72, dpd>=90=28",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B3.1d",
+  "area": "B3",
+  "what": "Customers whose segment or region changed between onboarding and an event",
+  "how": "checks.py:c_changed_before_event",
+  "result": "customers with an event dated while in a segment other than onboarding segment=2499; customers with events whose current province differs from province_at_onboarding=910",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B3.1e",
+  "area": "B3",
+  "what": "Officers whose branch changed between two of their loans",
+  "how": "checks.py:c_officer_branch_change",
+  "result": "officers with loans in 2+ branches (R10), all loans=13; using only loans originated from 2023-11-01=10",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.1f",
+  "area": "B3",
+  "what": "Withdrawn applications in every month",
+  "how": "checks.py:c_withdrawn_monthly",
+  "result": "months without withdrawals by withdrawal date: none; by received_date: none; min/max per month 44/129",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.1g",
+  "area": "B3",
+  "what": "Late and reversed payments within five days of month ends and fiscal period ends",
+  "how": "checks.py:c_late_near_ends",
+  "result": "late posted payments due on/before a month-end and paid 1-5 days after it=11910 (of which still on time under M30's +5 days=5196); reversed within 5 days of a month-end=3266; late posted crossing a fiscal period end by 1-5 days=12200; reversed within 5 days of a fiscal period end=3350",
+  "status": "PASS",
+  "secs": 1.0
+ },
+ {
+  "id": "B3.1h",
+  "area": "B3",
+  "what": "Events falling exactly on history change dates",
+  "how": "checks.py:c_events_on_change_dates",
+  "result": "event rows on a segment change date=1552, on an address change date=1295, on a household join/leave date=1004 (event kinds on segment change dates=7); segment changes falling on a snapshot date=93",
+  "status": "PASS",
+  "secs": 1.1
+ },
+ {
+  "id": "B3.1i",
+  "area": "B3",
+  "what": "Calls between 23:00 and 01:00",
+  "how": "checks.py:c_late_calls",
+  "result": "calls 23:00-23:59=196, 00:00-00:59=105 (on the 1st of a month=2; late on a month's last day=6)",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.1j",
+  "area": "B3",
+  "what": "USD amounts and FX movements make wrong-date conversion exceed the C2 tolerance",
+  "how": "checks.py:c_fx_sensitivity",
+  "result": "M27 USD collections: 68 of 70 month x wrong-rate cases exceed tolerance, worst diff C$68659; USD rate range 1.3086-1.4630, max day-on-day move 0.98%",
+  "status": "PASS",
+  "secs": 24.0
+ },
+ {
+  "id": "B3.1k",
+  "area": "B3",
+  "what": "At least 30 product-by-region or segment-by-region cells with 1-9 customers for common metrics",
+  "how": "checks.py:c_small_cells",
+  "result": "cells with 1-9 customers at 2026-09-30: M01 product x region=7, M01 segment x region=7, M40 product x region=5, M40 segment x region=9 (snapshot total=28); calendar 2025: M12 product x region=12, M19 product x region=12, M54 segment x region=17; all=69",
+  "status": "CONCERN",
+  "secs": 0.5
+ },
+ {
+  "id": "B3.2a",
+  "area": "B3",
+  "what": "R22: valid_to after valid_from, no overlapping rows per key, at most one open row per key",
+  "how": "checks.py:c_hist_overlaps",
+  "result": "customer_segment_history: bad interval=0 overlap=0 multi-open=0; addresses: bad interval=0 overlap=0 multi-open=0; household_members: bad interval=0 overlap=0 multi-open=0; marketing_consents: bad interval=0 overlap=0 multi-open=0; officer_branch_history: bad interval=0 overlap=0 multi-open=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.2b",
+  "area": "B3",
+  "what": "R22: one current segment row and one current address per customer, contiguous from created_at",
+  "how": "checks.py:c_hist_contiguous",
+  "result": "customer_segment_history: customers without exactly one current row=0, first row not at created_at=0, gaps=0, last row closed=0; addresses: customers without exactly one current row=0, first row not at created_at=0, gaps=0, last row closed=0; consecutive segment rows with the same segment=0; consecutive address rows with same city and province=342 (moves within a city are allowed)",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B3.2c",
+  "area": "B3",
+  "what": "segment_at_onboarding = segment at created_at; province_at_onboarding = address at created_at",
+  "how": "checks.py:c_onboarding",
+  "result": "segment mismatch=0, province mismatch=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.2d",
+  "area": "B3",
+  "what": "Household and consent history: starts on/after created_at; officer rows start on/after hire_date; left officers have no current row",
+  "how": "checks.py:c_hist_misc",
+  "result": "household rows before created_at=0; consent rows before created_at=0; officer rows before hire_date=0; officers with no branch row=0; officers who left (no current row)=7; officers who changed branch=13; gaps in officer history=0; first officer row not at hire_date=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.2e",
+  "area": "B3",
+  "what": "Households: a customer in at most one household at a time; carried-over memberships/consents only for carried-over customers",
+  "how": "checks.py:c_household",
+  "result": "pre-2023-11 memberships of new customers=0; pre-2023-11 consents of new customers=0; empty households=0; names not like HH-nnnnnn=0; households with exactly one current member=4140; households with only one member ever=3961",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.3",
+  "area": "B3",
+  "what": "Every loan's officer has a branch row covering orig_date; hire_date before first loan",
+  "how": "checks.py:c_officers",
+  "result": "loans without covering officer branch row=0; loans on/before officer hire_date=0; null officer=0; booking branch not a branch=0; loans whose booking branch differs from R10 branch=2580",
+  "status": "PASS",
+  "secs": 0.2
+ },
+ {
+  "id": "B3.4",
+  "area": "B3",
+  "what": "Test customers share no loan, account, household or application with real customers",
+  "how": "checks.py:c_test_isolation",
+  "result": "mixed loans=0, mixed accounts=0, mixed households=0, applications whose test flag differs from the loan's=0; (info) test complaints naming an officer=22",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B3.5a",
+  "area": "B3",
+  "what": "Loan snapshots exist exactly for month-ends with orig_date <= d < closed_date",
+  "how": "checks.py:c_loan_snap_existence",
+  "result": "missing snapshot rows=0, extra rows=0, duplicates=0, active loans without a 2026-09-30 row=0",
+  "status": "PASS",
+  "secs": 1.5
+ },
+ {
+  "id": "B3.5b",
+  "area": "B3",
+  "what": "Status/closed_date/charge-off consistency",
+  "how": "checks.py:c_loan_status",
+  "result": "active with closed_date=0, closed without closed_date=0, charged_off without charge_off row=0, charge_off on non-charged_off loan=0, closed_date<>charge_off_date=0, closed before orig=0, closed_date outside data range=0, orig after data end=0; loans with 2+ charge-offs=0",
+  "status": "PASS",
+  "secs": 0.2
+ },
+ {
+  "id": "B3.5c",
+  "area": "B3",
+  "what": "Balances never negative; zero balances",
+  "how": "checks.py:c_loan_balance_sign",
+  "result": "negative=0, zero-balance rows=0, negative dpd=0, null dpd=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.5d",
+  "area": "B3",
+  "what": "Balance roll-forward: change between snapshots equals posted principal_part (reversed attempts net out)",
+  "how": "checks.py:c_loan_rollforward",
+  "result": "consecutive pairs=673248, mismatches=0 (max diff 0 cents); new loans: first snapshot = principal - posted principal to date: 19241 checked, 0 mismatches; paid_off ending at 0 after final payments: 5851 checked, 0 not 0; charge-off amount = remaining balance: 745 checked, 0 mismatches",
+  "status": "PASS",
+  "secs": 2.1
+ },
+ {
+  "id": "B3.5e",
+  "area": "B3",
+  "what": "days_past_due agrees with the oldest installment unpaid on the snapshot date (carried-over arrears allowed)",
+  "how": "checks.py:c_dpd",
+  "result": "snapshot rows=706408; rows where dpd differs from the held payments=214, of which not explained by a fixed pre-2023-11 arrears date on a carried-over loan=0; loans with pre-migration arrears=89 (implied due date changing=0, arrears that lapse and return=0), last such snapshot 2024-12-31",
+  "status": "PASS",
+  "secs": 7.4
+ },
+ {
+  "id": "B3.5f",
+  "area": "B3",
+  "what": "Payment rows: layout, parts, dates, one posted per installment, no payments after closure",
+  "how": "checks.py:c_payments",
+  "result": "bad status=0, posted/reversed without date or amount=0, unpaid with date or amount=0, parts mismatch=0, due_date out of range=0, paid_date out of range=0, paid before orig=0, posted after closed_date=0, due after closed_date and not attempted on or before it=0; installments with 2+ posted=0, inconsistent due_date/scheduled across attempts=0, attempts after a posted row=0, reversed with no posted follow-up=575, posted above scheduled=2212; installment_no gaps=0, due dates not increasing=0",
+  "status": "PASS",
+  "secs": 4.1
+ },
+ {
+  "id": "B3.5m",
+  "area": "A2",
+  "what": "Paid-off loans: closed_date is the date of the last posted payment; payoff carried in that row (A2 v5)",
+  "how": "checks.py:c_payoff",
+  "result": "paid-off loans=5903, without a posted payment=0, closed_date not the last posted paid_date=0, last row above scheduled (early payoff)=2212; posted rows above scheduled that are not the payoff row=0",
+  "status": "PASS",
+  "secs": 0.3
+ },
+ {
+  "id": "B3.5g",
+  "area": "B3",
+  "what": "Installments exist for every period a loan was active (monthly; SBL found to be quarterly)",
+  "how": "checks.py:c_installment_coverage",
+  "result": "median days between installments: AUTO=31.0, MTG=31.0, PERS=31.0, SBL=92.0; gaps longer than one period: non-SBL=247, SBL=49 (payment holidays from 2023-11=395); new loans whose first due date is not 25-95 days after orig=1; active loans with no installment rows although one was due by 2026-09-30 (no payment holiday)=0",
+  "status": "PASS",
+  "secs": 1.4
+ },
+ {
+  "id": "B3.5h",
+  "area": "B3",
+  "what": "Recoveries follow a charge-off on the same loan and do not exceed it",
+  "how": "checks.py:c_recoveries",
+  "result": "recoveries without charge-off=0, before charge-off=0, non-positive=0, recoveries above charge-off=0, non-positive charge-offs=0, charge-offs before data=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.5i",
+  "area": "A2",
+  "what": "Interest accruals: one per active month-end plus the closing month (A2), in range, positive",
+  "how": "checks.py:c_accruals",
+  "result": "missing accrual rows=0, unexpected rows=0, negative=0, zero=0; closing-month (partial) accruals=6678 (paid_off=5903, charged_off=775)",
+  "status": "PASS",
+  "secs": 1.1
+ },
+ {
+  "id": "B3.5j",
+  "area": "A2",
+  "what": "Interest accrual amount is consistent with balance x rate / 12 (incl. modifications)",
+  "how": "checks.py:c_accrual_size",
+  "result": "accrual rows matched to a snapshot=706408; total accrual / (balance x rate/12)=0.995; median row ratio=1.021; rows off by more than 25%=28669",
+  "status": "PASS",
+  "secs": 4.4
+ },
+ {
+  "id": "B3.5k",
+  "area": "A2",
+  "what": "Modifications: dates within loan life, chain of old/new values consistent, types consistent",
+  "how": "checks.py:c_mods",
+  "result": "before orig=0, after close=0, after data end=0, first mod old values differ from loan=0, chain breaks=0, rate_reduction inconsistent=0, term_extension inconsistent=0, payment_holiday inconsistent=0, pre-migration mods on new loans=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.5l",
+  "area": "A2",
+  "what": "Rate reductions and term changes show in scheduled_amount after the modification",
+  "how": "checks.py:c_mod_effect",
+  "result": "rate/term mods from 2023-11: 931, with payments on both sides=776; scheduled amount fell=776, unchanged=0, rose=0",
+  "status": "PASS",
+  "secs": 0.4
+ },
+ {
+  "id": "B3.6a",
+  "area": "B3",
+  "what": "Deposit snapshots exist exactly for month-ends with opened_date <= d < closed_date",
+  "how": "checks.py:c_dep_snap_existence",
+  "result": "missing rows=0, extra rows=0, closed_date out of range or before opened=0",
+  "status": "PASS",
+  "secs": 1.0
+ },
+ {
+  "id": "B3.6b",
+  "area": "B3",
+  "what": "Deposit month-end balance = previous + posted credits - posted debits",
+  "how": "checks.py:c_dep_reconcile",
+  "result": "consecutive pairs=621600, mismatches=0 (max diff 0 cents); accounts opened from 2023-11: first snapshot = flows since opening: 10237 checked, 0 mismatches; closed accounts ending at 0 after last flows: 3897 checked, 0 not 0",
+  "status": "PASS",
+  "secs": 4.9
+ },
+ {
+  "id": "B3.6c",
+  "area": "B3",
+  "what": "Deposit transactions within account life and data range; amounts positive; balances not negative",
+  "how": "checks.py:c_dep_txn",
+  "result": "txn before opened=0, after closed=0, out of range=0, non-positive=0, bad codes=0; negative balance rows=0, zero balance rows=2076 (open=1340)",
+  "status": "PASS",
+  "secs": 0.4
+ },
+ {
+  "id": "B3.6d",
+  "area": "A2",
+  "what": "Interest credits only on SAV and GIC, posted credits with description 'Interest'",
+  "how": "checks.py:c_interest_credits",
+  "result": "GIC CAD n=11875 sum=293261650; GIC USD n=707 sum=2496589; SAV CAD n=129476 sum=15295844; SAV USD n=22518 sum=1895899; non-credit interest rows=0",
+  "status": "PASS",
+  "secs": 0.2
+ },
+ {
+  "id": "B3.6e",
+  "area": "A2",
+  "what": "Exactly one primary holder per account; exactly one primary borrower per loan",
+  "how": "checks.py:c_primaries",
+  "result": "accounts without exactly one primary=0, loans without exactly one primary=0, duplicate holder rows=0, duplicate borrower rows=0, bad roles=0/0",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B3.6f",
+  "area": "A1",
+  "what": "Customers exist before their products and events (created_at <= opened/orig/event dates)",
+  "how": "checks.py:c_customer_dates",
+  "result": "borrowers created after orig=0, holders created after opening=0, applicants created after received=0, callers=0, complainants=0, contacts=0, created after data end=0; (info) customers with no loan and no account=874",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B3.7",
+  "area": "B3",
+  "what": "Loans from 2023-11-01 have an approved application decided on/before orig_date; links consistent",
+  "how": "checks.py:c_loan_app",
+  "result": "new loans without application=0, not approved=0, decided after orig=0, carried-over with application=0, product/currency differs=0, applicant not primary borrower=0, principal above requested=0, applications with 2+ loans=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.7b",
+  "area": "A2",
+  "what": "Application decision semantics (dates by decision type)",
+  "how": "checks.py:c_app_semantics",
+  "result": "decided/withdrawn without date=0, pending with date=0, date before received=0, out of range=0, bad codes=0, non-positive amount=0, pending received before 2026-08=289",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.8",
+  "area": "B3",
+  "what": "Collateral appraisal_date on or before orig_date; values positive; types fit products",
+  "how": "checks.py:c_collateral",
+  "result": "appraisal after orig=0, non-positive value=0, appraised more than a year before orig=0; types: AUTO/cash_deposit=1164, AUTO/vehicle=10312, MTG/cash_deposit=497, MTG/real_estate=8892, SBL/commercial_real_estate=349, SBL/equipment=357, SBL/receivables=347",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.9",
+  "area": "B3",
+  "what": "fiscal_calendar matches A5, recomputed independently (Sunday nearest 1 Nov, 4-4-5, week 53 in P12)",
+  "how": "checks.py:c_fiscal",
+  "result": "rows=1099 expected=1099 missing=0 extra=0 differing=0; years: FY2024 53 wks 2023-10-29..2024-11-02; FY2025 52 wks 2024-11-03..2025-11-01; FY2026 52 wks 2025-11-02..2026-10-31; FY2024 Q4 weeks=[14.0]",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B3.10",
+  "area": "B3",
+  "what": "No free text, planted text or IDs in value_domains.md",
+  "how": "checks.py:c_vd_planted",
+  "result": "free-text/name hits=none; suspicious words=none; numbers equal to an ID=none",
+  "status": "PASS",
+  "secs": 0.7
+ },
+ {
+  "id": "VD.1",
+  "area": "VD",
+  "what": "value_domains.md code-column values match the database exactly",
+  "how": "checks.py:c_vd_codes",
+  "result": "19 code columns compared; mismatches=none; required by B4 but absent=none; extra (not in B4 list)=['customers.segment_at_onboarding']",
+  "status": "PASS",
+  "secs": 0.5
+ },
+ {
+  "id": "VD.2",
+  "area": "VD",
+  "what": "value_domains.md date ranges and null flags match the database; every non-personal date column listed",
+  "how": "checks.py:c_vd_dates",
+  "result": "37 date columns compared, mismatches=none; non-personal date columns not listed=none; personal date columns listed=none; snapshot lists mismatching=none",
+  "status": "PASS",
+  "secs": 0.4
+ },
+ {
+  "id": "A1.1",
+  "area": "A1",
+  "what": "Carried-over records: loans/accounts open on 2023-11-01; no pre-migration closures; customers carried over",
+  "how": "checks.py:c_carried",
+  "result": "carried-over loans=14000 (closed before migration=0), carried-over accounts=15583 (closed before=0), customers created before 2023-11-01=12063, earliest MTG orig=2010-01-11, earliest non-MTG orig=2014-01-19; carried-over customers with no carried-over loan or account=318",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.R1",
+  "area": "A3",
+  "what": "R1: money columns are whole-number cents (integer types); positive where they must be",
+  "how": "checks.py:c_r1",
+  "result": "money columns=14, non-integer=none; non-positive principal=0, fees=0, collateral=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.R2",
+  "area": "A2",
+  "what": "fx_rates: USD only, on Bank of Canada publication days only, 2023-10-03 to 2026-09-30 (no publication on 2023-10-02)",
+  "how": "checks.py:c_fx",
+  "result": "rows=746, non-USD rows=0, missing publication days=none, extra (weekend/holiday) days=none, differences vs cached real BoC Valet calendar=0; first=2023-10-03 last=2026-09-29; snapshot dates without a same-day rate (R2 falls back)=14: 2023-12-31, 2024-03-31, 2024-06-30, 2024-08-31, 2024-09-30, 2024-11-30, 2025-05-31, 2025-08-31, 2025-09-30, 2025-11-30, 2026-01-31, 2026-02-28, 2026-05-31, 2026-09-30",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.R4",
+  "area": "A3",
+  "what": "R4: all events within 2023-11-01..2026-09-30",
+  "how": "checks.py:c_r4",
+  "result": "15 event columns checked; out of range: none",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.R10",
+  "area": "A3",
+  "what": "R10: every loan has a branch via its officer; every account and call has a valid branch",
+  "how": "checks.py:c_r10",
+  "result": "accounts without valid branch=0, calls without valid handling branch=0, complaints with unknown officer=0",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.R19",
+  "area": "A3",
+  "what": "R19: contacts within campaign window; consent breaches about 3%",
+  "how": "checks.py:c_r19",
+  "result": "contacts=61187, without valid consent=1981 (3.2%), breaches that responded=77, outside campaign window=0; consent rows with consent_given=false=5042; adjacent consent rows with same value=0",
+  "status": "PASS",
+  "secs": 0.5
+ },
+ {
+  "id": "A3.R24",
+  "area": "A3",
+  "what": "R24 / A2: complaints and calls sane (resolved >= opened, codes)",
+  "how": "checks.py:c_service",
+  "result": "resolved before opened=0, open complaints=313 (opened before 2026-06=165), complaints without officer=1338, calls 01:00-07:00=231",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.B1",
+  "area": "B1",
+  "what": "Personal data obviously fake: SIN starts with 0, email domains as in B1; test share",
+  "how": "checks.py:c_b1",
+  "result": "SIN not starting 0=0, other email domains=0, test customers=400, under 18 at onboarding=0, over 100 at 2026-09-30=0, duplicate SINs=False",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A3.FEES",
+  "area": "A2",
+  "what": "Fees: source exists, currency = source currency, date within source life, codes valid",
+  "how": "checks.py:c_fees",
+  "result": "unknown source=0, currency differs from source=0, before source start=0, after source closed=0, bad status=0, waived and reversed=0; origination fee not on orig_date=0, prepayment penalty not at payoff=0, late fee without a late/unpaid installment=0; deposit_account/CHQ/monthly_maintenance=39780, deposit_account/CHQ/nsf=6377, deposit_account/CHQ/wire_transfer=2093, loan/AUTO/late_payment=5476, loan/AUTO/nsf=2361, loan/MTG/late_payment=1000, loan/MTG/nsf=2123, loan/MTG/origination=1461, loan/MTG/prepayment_penalty=235, loan/PERS/late_payment=5182, loan/PERS/nsf=1846, loan/SBL/annual_review=7889, loan/SBL/late_payment=1297, loan/SBL/nsf=498, loan/SBL/origination=2759",
+  "status": "PASS",
+  "secs": 0.4
+ },
+ {
+  "id": "B2.1",
+  "area": "B2",
+  "what": "Customers ~20,000; ~2% test; ~60% created before 2023-11-01",
+  "how": "checks.py:v_customers",
+  "result": "customers=20000, test=2.0%, created before 2023-11-01=60.3%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.2",
+  "area": "B2",
+  "what": "Loans ~33,000; ~14,000 carried over; MTG orig back to 2010; ~10% USD on AUTO/PERS/SBL only; ~25% with co-borrowers",
+  "how": "checks.py:v_loans",
+  "result": "loans=33242, carried over=14000, USD=10.0%, USD on MTG=0, with co-borrower=25.0%, max co-borrowers=2, earliest orig=2010-01-11; by product (n, carried, USD%): AUTO 10312/3969/14.1; MTG 8394/5121/0.0; PERS 8364/2725/14.2; SBL 6172/2185/11.1",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B2.3",
+  "area": "B2",
+  "what": "Applications ~45,000 from 2023-11-01; ~8% withdrawn; ~2% pending",
+  "how": "checks.py:v_apps",
+  "result": "applications=45000, withdrawn=8.0%, pending=2.1%, approved=48.1%, declined=41.8%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.4",
+  "area": "B2",
+  "what": "Deposit accounts ~25,000; ~12% USD; ~20% joint",
+  "how": "checks.py:v_accounts",
+  "result": "accounts=25820, USD=11.1%, joint=19.6%; CHQ n=12638 USD%=13.2; GIC n=7714 USD%=4.3; SAV n=5468 USD%=15.9",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.5",
+  "area": "B2",
+  "what": "Loan snapshots 700k-750k; interest accruals about the same; deposit snapshots ~650k",
+  "how": "checks.py:v_snaps",
+  "result": "loan snapshots=706408, accruals=713086, deposit snapshots=647343",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "B2.6",
+  "area": "B2",
+  "what": "Loan payments ~600k; ~1.5% reversed, most followed by a new attempt; realistic share late",
+  "how": "checks.py:v_payments",
+  "result": "rows=624401, reversed=1.45%, posted paid after due=15.3%, >5 days late=6.9%, >30 days late=0.79%, unpaid rows=1.50%; installments with a reversal=9034, of which later posted=8459",
+  "status": "PASS",
+  "secs": 0.4
+ },
+ {
+  "id": "B2.7",
+  "area": "B2",
+  "what": "Deposit transactions ~2.5M, weighted toward chequing",
+  "how": "checks.py:v_txn",
+  "result": "transactions=2555568; CHQ=2253815, GIC=18875, SAV=282878; reversed=0.62%",
+  "status": "PASS",
+  "secs": 0.4
+ },
+ {
+  "id": "B2.8",
+  "area": "B2",
+  "what": "Fees ~80,000; ~10% waived; ~3% reversed",
+  "how": "checks.py:v_fees",
+  "result": "fees=80377, waived=10.2%, reversed=3.0%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.9",
+  "area": "B2",
+  "what": "Support calls ~40 per 1,000 active customers per month",
+  "how": "checks.py:v_calls",
+  "result": "calls per 1,000 active customers per month (M55, real customers): min 35.1, median 40.5, max 44.6; active customers 11594 to 18225",
+  "status": "PASS",
+  "secs": 1.0
+ },
+ {
+  "id": "B2.10",
+  "area": "B2",
+  "what": "Complaints ~3,000; campaigns 25; contacts ~60,000; households ~9,000 covering ~60% of customers",
+  "how": "checks.py:v_misc",
+  "result": "complaints=3000, campaigns=25, contacts=61187, households=8356, customers ever in a household=67.7%, currently in a household=64.9%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.11",
+  "area": "B2",
+  "what": "Collateral: >=1 item for every MTG and AUTO; ~15% of SBL; ~10% of secured loans with 2+ items",
+  "how": "checks.py:v_collateral",
+  "result": "AUTO loans=10312 secured=10312 multi=1017; MTG loans=8394 secured=8394 multi=854; PERS loans=8364 secured=0 multi=0; SBL loans=6172 secured=946 multi=94; multi-item share of secured=10.0%; SBL secured=15.3%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.12",
+  "area": "B2",
+  "what": "Moves ~12% of customers; segment changes ~15%; ~20% of officers change branch",
+  "how": "checks.py:v_changes",
+  "result": "customers with 2+ addresses=12.3%, with 2+ segments=14.6%, officers with 2+ branches=21.0%, customers who changed province=4.6%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.13",
+  "area": "B2",
+  "what": "Charge-offs ~2% of loans, about half with recoveries; modifications ~4% of loans",
+  "how": "checks.py:v_losses",
+  "result": "charged-off loans=2.33% of loans, with recoveries=45.5%, modified loans=4.18%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.14",
+  "area": "B2",
+  "what": "Provinces: most customers in ON, QC, BC, AB; NU, NT, YT, PE small",
+  "how": "checks.py:v_prov",
+  "result": "current province: ON=7729, QC=4152, BC=2836, AB=2575, MB=699, SK=576, NS=541, NB=427, NL=299, PE=91, NT=26, NU=25, YT=24; ON+QC+BC+AB=86.5%",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "B2.15",
+  "area": "B2",
+  "what": "Delinquency realistic by product, worse for PERS and SBL",
+  "how": "checks.py:v_delinq",
+  "result": "all snapshots, share of active loan rows dpd>=30 / >=90 (%): AUTO 1.04/0.14; MTG 0.26/0.17; PERS 2.38/0.57; SBL 1.11/0.36",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "A6.1",
+  "area": "A6",
+  "what": "Zero-balance loan snapshot rows (M02 'balance > 0' vs status active)",
+  "how": "checks.py:a_zero_loan",
+  "result": "zero-balance loan snapshot rows=0 on 0 loans",
+  "status": "PASS",
+  "secs": 0.1
+ },
+ {
+  "id": "A6.2",
+  "area": "A6",
+  "what": "Deposit snapshot rows with balance 0 or dormant with balance (M40 vs M41/M43 denominators)",
+  "how": "checks.py:a_zero_dep",
+  "result": "at 2026-09-30: zero-balance rows=133, dormant rows=815 (with balance=741), dormant share of balance=0.5%; zero rows by product: CHQ 133 of 11674, GIC 0 of 5107, SAV 0 of 5065",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A6.3",
+  "area": "A6",
+  "what": "Payment-row layout: unpaid rows followed by posted rows; reversed-only installments; posted above scheduled",
+  "how": "checks.py:a_payment_layout",
+  "result": "patterns per installment: posted=593162, reversed>posted=8459, unpaid=4915, unpaid>posted=4372, reversed=488, unpaid>reversed=80, reversed>unpaid=7; posted amount above scheduled=2212 (final payoff on closed_date=2212); follow-up attempt dated before the reversed attempt=0",
+  "status": "PASS",
+  "secs": 0.8
+ },
+ {
+  "id": "A6.4",
+  "area": "A6",
+  "what": "Collateral currency: documented as the loan's currency; values plausible in that currency",
+  "how": "checks.py:a_collateral_ccy",
+  "result": "collateral rows on USD loans=1770 (loans=1561), mean value/principal on USD loans=1.01 vs CAD loans=1.12; A2 states the currency: True",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A6.5",
+  "area": "A6",
+  "what": "Reversals carry no reversal date (fees, deposit transactions, loan payments)",
+  "how": "checks.py:a_reversal_dates",
+  "result": "reversed deposit txns=15854, reversed fees=2409 (no reversal date stored, so a reversal is treated as never posted); reversed loan payments whose re-payment lands in a later month=2271",
+  "status": "PASS",
+  "secs": 0.3
+ },
+ {
+  "id": "A6.6",
+  "area": "A6",
+  "what": "Closed loans that never appear in a snapshot; approved applications without a loan (M26)",
+  "how": "checks.py:a_misc",
+  "result": "closed loans with no snapshot at all=82 (of which originated from 2023-11=1); approved applications with no loan=2392 (decided by 2026-08-01=2027)",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A6.7",
+  "area": "A6",
+  "what": "M50 created_at vs first product date for customers created from 2023-11-01",
+  "how": "checks.py:a_m17",
+  "result": "customers created from 2023-11-01: with no product (applicants only)=766, first product date differs from created_at=1812 (by more than 30 days=899), total=7937; M50 counts created_at, so this is information, not a defect",
+  "status": "PASS",
+  "secs": 0.0
+ },
+ {
+  "id": "A6.8",
+  "area": "A6",
+  "what": "Complaint officer_id meaning; calls handled outside the caller's province",
+  "how": "checks.py:a_service_links",
+  "result": "complaints naming an officer who never served the customer's loans=676 of 1662; calls handled by a branch outside the caller's current province=17.5%",
+  "status": "PASS",
+  "secs": 0.0
+ }
+]

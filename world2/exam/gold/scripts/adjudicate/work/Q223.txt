@@ -1,0 +1,82 @@
+Q223: How many applications were approved in 2024, and how many customers submitted more than one application that year?
+FP: How many applications were approved in 2024?
+DIFF: first part: match; full: values differ
+
+===== A =====
+decision: answer
+first_part_sql: WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+rec AS (
+  SELECT 'cust'::text AS otype, ap.customer_id AS oid, (ap.decision = 'approved') AS approved, (ap.decision = 'declined') AS declined, (ap.decision_date - ap.received_date) AS days, (ap.decision_date <= DATE '2026-08-01') AS judged, EXISTS (SELECT 1 FROM loans lx WHERE lx.application_id = ap.application_id AND lx.orig_date <= DATE '2026-09-30') AS pulled
+  FROM loan_applications ap JOIN rc c ON c.customer_id = ap.customer_id
+  WHERE ap.decision IN ('approved', 'declined')
+    AND ap.decision_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'
+),
+agg AS (
+  SELECT COUNT(*) FILTER (WHERE approved) AS approvals
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'approvals': 6885, 'customers_behind': 8105}]
+notes: Repeat applicants counted on received_date in 2024.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+n AS (SELECT ap.customer_id, count(*) AS apps FROM loan_applications ap JOIN rc c ON c.customer_id = ap.customer_id
+  WHERE ap.received_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' GROUP BY ap.customer_id)
+SELECT COUNT(*) FILTER (WHERE apps >= 2) AS repeat_applicants, COUNT(*) AS applicants, COUNT(*) FILTER (WHERE apps >= 2) AS customers_behind FROM n
+RESULT:
+[{"repeat_applicants": 3781, "applicants": 8661, "customers_behind": 3781}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M21 for 2024 (decision_date). Second part: applicants with more than one application received in 2024 (not a catalog metric).
+first_part_sql: WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT a.decision_date AS d, a.application_id, a.customer_id AS cust, a.product_code, p.product_family,
+       a.currency_code, a.channel, a.received_date, a.decision, a.decision_date, r.province,
+       EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30') AS pulled,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = a.customer_id AND csh.valid_from <= a.decision_date AND (csh.valid_to IS NULL OR csh.valid_to > a.decision_date)) AS segment
+  FROM loan_applications a JOIN products p USING (product_code) JOIN reg r ON r.customer_id = a.customer_id
+ WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.decision_date IS NOT NULL AND (a.decision_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31')
+)
+SELECT count(*) AS approvals FROM base WHERE decision = 'approved'
+first_part_result: [{'approvals': 6885}]
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+a AS (
+SELECT a.decision_date AS d, a.application_id, a.customer_id AS cust, a.product_code, p.product_family,
+       a.currency_code, a.channel, a.received_date, a.decision, a.decision_date, r.province,
+       EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30') AS pulled,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = a.customer_id AND csh.valid_from <= a.decision_date AND (csh.valid_to IS NULL OR csh.valid_to > a.decision_date)) AS segment
+  FROM loan_applications a JOIN products p USING (product_code) JOIN reg r ON r.customer_id = a.customer_id
+ WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.decision_date IS NOT NULL AND (a.decision_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31')
+),
+r AS (
+SELECT a.received_date AS d, a.application_id, a.customer_id AS cust, a.product_code, p.product_family,
+       a.currency_code, a.channel, a.received_date, a.decision, a.decision_date, r.province,
+       EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30') AS pulled,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = a.customer_id AND csh.valid_from <= a.received_date AND (csh.valid_to IS NULL OR csh.valid_to > a.received_date)) AS segment
+  FROM loan_applications a JOIN products p USING (product_code) JOIN reg r ON r.customer_id = a.customer_id
+ WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.received_date IS NOT NULL AND (a.received_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31')
+)
+SELECT (SELECT count(*) FROM a WHERE decision = 'approved') AS approvals_2024, (SELECT count(*) FROM (SELECT cust FROM r GROUP BY cust HAVING count(*) > 1) x) AS customers_with_more_than_one_application
+RESULT:
+[{"approvals_2024": 6885, "customers_with_more_than_one_application": 3781}]

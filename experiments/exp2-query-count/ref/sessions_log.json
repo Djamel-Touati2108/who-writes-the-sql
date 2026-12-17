@@ -1,0 +1,1 @@
+{"batch1":{"tool_uses":2,"duration_ms":160094,"subagent_tokens":105314},"batch2":{"tool_uses":2,"duration_ms":133527,"subagent_tokens":100696},"batch3":{"tool_uses":2,"duration_ms":159352,"subagent_tokens":104442},"batch4":{"tool_uses":2,"duration_ms":157039,"subagent_tokens":104424}}

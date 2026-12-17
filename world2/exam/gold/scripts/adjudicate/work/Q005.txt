@@ -1,0 +1,99 @@
+Q005: What was the on-time payment rate by branch for installments due in fiscal 2026 Q4?
+DIFF: values differ
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: 2026-08-02 to 2026-09-30 (judged installments: due 2026-08-02 to 2026-08-31)
+notes: M30 by loan branch (officer's branch on orig_date, R10). Fiscal 2026 Q4 = 2026-08-02 to 2026-10-31; data ends 2026-09-30 (R4). R14: 'Installments due after 2026-08-31 are not yet judged and are left out', so the rate covers installments due 2026-08-02 to 2026-08-31; those due 2026-09-01 to 2026-09-30 are not yet judged.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT i.due_date AS d, i.loan_id, 'L' || i.loan_id AS src, i.installment_no,
+       (i.due_date <= DATE '2026-08-31') AS judged, i.ontime, NOT i.ok30 AS missed, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= i.due_date AND (csh.valid_to IS NULL OR csh.valid_to > i.due_date)) AS segment, (CASE WHEN date_part('year', age(i.due_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.due_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.due_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM (SELECT loan_id, installment_no, min(due_date) AS due_date,
+               bool_or(status = 'posted' AND paid_date <= due_date + 5) AS ontime,
+               bool_or(status = 'posted' AND paid_date <= due_date + 30) AS ok30
+          FROM loan_payments GROUP BY loan_id, installment_no) i
+  JOIN la USING (loan_id)
+ WHERE (i.due_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2026 AND fiscal_quarter = 4))
+),
+agg AS (
+SELECT branch_id AS branch_id, (SELECT bb.branch_name FROM branches bb WHERE bb.branch_id = base.branch_id) AS branch_name, CASE WHEN count(*) FILTER (WHERE judged) = 0 THEN NULL ELSE round(100.0 * count(*) FILTER (WHERE judged AND ontime) / count(*) FILTER (WHERE judged), 4) END AS on_time_rate_pct, count(*) FILTER (WHERE judged) AS judged_installments FROM base GROUP BY branch_id, branch_name
+),
+cb AS (
+SELECT branch_id AS branch_id, (SELECT bb.branch_name FROM branches bb WHERE bb.branch_id = base.branch_id) AS branch_name, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src WHERE judged GROUP BY branch_id, branch_name
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (branch_id, branch_name) ORDER BY branch_id, branch_name
+RESULT:
+[{"branch_id": 101, "branch_name": "Harbourline Toronto King Street", "on_time_rate_pct": 92.2444, "judged_installments": 3404, "customers_behind": 3385}, {"branch_id": 102, "branch_name": "Harbourline Ottawa Centre", "on_time_rate_pct": 91.6798, "judged_installments": 1899, "customers_behind": 2138}, {"branch_id": 103, "branch_name": "Harbourline Mississauga", "on_time_rate_pct": 91.1156, "judged_installments": 2994, "customers_behind": 3055}, {"branch_id": 104, "branch_name": "Harbourline Montreal Downtown", "on_time_rate_pct": 92.6875, "judged_installments": 2653, "customers_behind": 2436}, {"branch_id": 105, "branch_name": "Harbourline Quebec City", "on_time_rate_pct": 92.2597, "judged_installments": 1925, "customers_behind": 1929}, {"branch_id": 106, "branch_name": "Harbourline Vancouver", "on_time_rate_pct": 92.2175, "judged_installments": 2133, "customers_behind": 1938}, {"branch_id": 107, "branch_name": "Harbourline Victoria", "on_time_rate_pct": 92.542, "judged_installments": 952, "customers_behind": 1023}, {"branch_id": 108, "branch_name": "Harbourline Calgary", "on_time_rate_pct": 91.6714, "judged_installments": 1777, "customers_behind": 1664}, {"branch_id": 109, "branch_name": "Harbourline Edmonton", "on_time_rate_pct": 92.9789, "judged_installments": 997, "customers_behind": 1065}, {"branch_id": 110, "branch_name": "Harbourline Winnipeg", "on_time_rate_pct": 94.3347, "judged_installments": 759, "customers_behind": 626}, {"branch_id": 111, "branch_name": "Harbourline Saskatoon", "on_time_rate_pct": 94.4354, "judged_installments": 611, "customers_behind": 517}, {"branch_id": 112, "branch_name": "Harbourline Halifax", "on_time_rate_pct": 91.9328, "judged_installments": 595, "customers_behind": 487}, {"branch_id": 113, "branch_name": "Harbourline Moncton", "on_time_rate_pct": 91.0138, "judged_installments": 434, "customers_behind": 364}, {"branch_id": 114, "branch_name": "Harbourline St. John's", "on_time_rate_pct": 95.1049, "judged_installments": 286, "customers_behind": 242}]
+
+===== B =====
+decision: answer
+covered_dates: {'from': '2026-08-02', 'to': '2026-09-30'}
+notes: Rules considered but not tagged because breaking them does not move this answer: R22. R4: the period 2026-08-02 to 2026-10-31 is incomplete; the answer covers 2026-08-02 to 2026-09-30.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+lbr AS (SELECT l.loan_id, h.branch_id FROM loans l JOIN officer_branch_history h ON h.officer_id = l.officer_id AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)),
+inst AS (SELECT lp.loan_id, lp.installment_no, min(lp.due_date) AS due_date, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 5) AS on_time, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 30) AS paid_30 FROM loan_payments lp GROUP BY lp.loan_id, lp.installment_no),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, br0.branch_id AS branch_id, (i.due_date <= DATE '2026-08-31') AS judged, i.on_time AS on_time, i.paid_30 AS paid_30
+  FROM inst i JOIN rl l ON l.loan_id = i.loan_id JOIN lprim p ON p.loan_id = l.loan_id
+  JOIN lbr br0 ON br0.loan_id = l.loan_id
+  WHERE i.due_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2026 AND fiscal_quarter = 4)
+),
+agg AS (
+  SELECT branch_id, ROUND(100.0 * (COUNT(*) FILTER (WHERE judged AND on_time)) / NULLIF(COUNT(*) FILTER (WHERE judged), 0), 4) AS on_time_rate_pct, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status
+  FROM rec
+  GROUP BY branch_id
+),
+cb AS (
+  SELECT branch_id, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY branch_id
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (branch_id)
+ORDER BY branch_id
+RESULT:
+[{"branch_id": 101, "on_time_rate_pct": 92.2444, "status": null, "customers_behind": 3385}, {"branch_id": 102, "on_time_rate_pct": 91.6798, "status": null, "customers_behind": 2138}, {"branch_id": 103, "on_time_rate_pct": 91.1156, "status": null, "customers_behind": 3055}, {"branch_id": 104, "on_time_rate_pct": 92.6875, "status": null, "customers_behind": 2436}, {"branch_id": 105, "on_time_rate_pct": 92.2597, "status": null, "customers_behind": 1929}, {"branch_id": 106, "on_time_rate_pct": 92.2175, "status": null, "customers_behind": 1938}, {"branch_id": 107, "on_time_rate_pct": 92.542, "status": null, "customers_behind": 1023}, {"branch_id": 108, "on_time_rate_pct": 91.6714, "status": null, "customers_behind": 1664}, {"branch_id": 109, "on_time_rate_pct": 92.9789, "status": null, "customers_behind": 1065}, {"branch_id": 110, "on_time_rate_pct": 94.3347, "status": null, "customers_behind": 626}, {"branch_id": 111, "on_time_rate_pct": 94.4354, "status": null, "customers_behind": 517}, {"branch_id": 112, "on_time_rate_pct": 91.9328, "status": null, "customers_behind": 487}, {"branch_id": 113, "on_time_rate_pct": 91.0138, "status": null, "customers_behind": 364}, {"branch_id": 114, "on_time_rate_pct": 95.1049, "status": null, "customers_behind": 242}]

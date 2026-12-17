@@ -1,0 +1,59 @@
+Q148: How many complaints were opened by age band in each fiscal quarter of fiscal 2024?
+DIFF: values differ
+
+===== A =====
+decision: answer
+covered_dates: {'from': '2023-11-01', 'to': '2024-11-02'}
+notes: R4: the period 2023-10-29 to 2024-11-02 is incomplete; the answer covers 2023-11-01 to 2024-11-02.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+rec AS (
+  SELECT 'cust'::text AS otype, cp.customer_id AS oid, (SELECT fiscal_year FROM fiscal_calendar fcx WHERE fcx.calendar_date = cp.opened_date) || '-Q' || (SELECT fiscal_quarter FROM fiscal_calendar fcx WHERE fcx.calendar_date = cp.opened_date) AS fiscal_quarter, CASE WHEN (extract(year from cp.opened_date)::int - extract(year from cx0.birth_date)::int - CASE WHEN to_char(cp.opened_date,'MMDD') < to_char(cx0.birth_date,'MMDD') THEN 1 ELSE 0 END) < 30 THEN 'under 30' WHEN (extract(year from cp.opened_date)::int - extract(year from cx0.birth_date)::int - CASE WHEN to_char(cp.opened_date,'MMDD') < to_char(cx0.birth_date,'MMDD') THEN 1 ELSE 0 END) < 45 THEN '30 to 44' WHEN (extract(year from cp.opened_date)::int - extract(year from cx0.birth_date)::int - CASE WHEN to_char(cp.opened_date,'MMDD') < to_char(cx0.birth_date,'MMDD') THEN 1 ELSE 0 END) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band
+  FROM complaints cp JOIN rc c ON c.customer_id = cp.customer_id
+  JOIN rc cx0 ON cx0.customer_id = cp.customer_id
+  WHERE cp.opened_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2024)
+),
+agg AS (
+  SELECT fiscal_quarter, age_band, COUNT(*) AS complaints_opened
+  FROM rec
+  GROUP BY fiscal_quarter, age_band
+),
+cb AS (
+  SELECT fiscal_quarter, age_band, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+  GROUP BY fiscal_quarter, age_band
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (fiscal_quarter, age_band)
+ORDER BY fiscal_quarter, age_band
+RESULT:
+[{"fiscal_quarter": "2024-Q1", "age_band": "30 to 44", "complaints_opened": 61, "customers_behind": 61}, {"fiscal_quarter": "2024-Q1", "age_band": "45 to 59", "complaints_opened": 64, "customers_behind": 64}, {"fiscal_quarter": "2024-Q1", "age_band": "60 and over", "complaints_opened": 41, "customers_behind": 41}, {"fiscal_quarter": "2024-Q1", "age_band": "under 30", "complaints_opened": 22, "customers_behind": 22}, {"fiscal_quarter": "2024-Q2", "age_band": "30 to 44", "complaints_opened": 65, "customers_behind": 65}, {"fiscal_quarter": "2024-Q2", "age_band": "45 to 59", "complaints_opened": 74, "customers_behind": 74}, {"fiscal_quarter": "2024-Q2", "age_band": "60 and over", "complaints_opened": 57, "customers_behind": 57}, {"fiscal_quarter": "2024-Q2", "age_band": "under 30", "complaints_opened": 32, "customers_behind": 31}, {"fiscal_quarter": "2024-Q3", "age_band": "30 to 44", "complaints_opened": 80, "customers_behind": 78}, {"fiscal_quarter": "2024-Q3", "age_band": "45 to 59", "complaints_opened": 74, "customers_behind": 74}, {"fiscal_quarter": "2024-Q3", "age_band": "60 and over", "complaints_opened": 55, "customers_behind": 54}, {"fiscal_quarter": "2024-Q3", "age_band": "under 30", "complaints_opened": 36, "customers_behind": 35}, {"fiscal_quarter": "2024-Q4", "age_band": "30 to 44", "complaints_opened": 88, "customers_behind": 88}, {"fiscal_quarter": "2024-Q4", "age_band": "45 to 59", "complaints_opened": 82, "customers_behind": 81}, {"fiscal_quarter": "2024-Q4", "age_band": "60 and over", "complaints_opened": 68, "customers_behind": 68}, {"fiscal_quarter": "2024-Q4", "age_band": "under 30", "complaints_opened": 31, "customers_behind": 30}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: 2023-11-01 to 2024-11-02 (fiscal Q1 covered from 2023-11-01)
+notes: M56 by fiscal quarter of fiscal 2024 and the complainant's age band on opened_date. Fiscal 2024 Q1 starts 2023-10-29, data from 2023-11-01.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT k.opened_date AS d, k.complaint_id, k.customer_id AS cust, k.category, k.opened_date, k.resolved_date,
+       r.province, (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = k.customer_id AND csh.valid_from <= k.opened_date AND (csh.valid_to IS NULL OR csh.valid_to > k.opened_date)) AS segment, (CASE WHEN date_part('year', age(k.opened_date, c.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(k.opened_date, c.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(k.opened_date, c.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM complaints k JOIN customers c ON c.customer_id = k.customer_id JOIN reg r ON r.customer_id = k.customer_id
+ WHERE k.customer_id NOT IN (SELECT customer_id FROM tc) AND k.opened_date IS NOT NULL AND (k.opened_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2024))
+),
+agg AS (
+SELECT (SELECT fc.fiscal_quarter FROM fiscal_calendar fc WHERE fc.calendar_date = base.d) AS fiscal_quarter, age_band AS age_band, count(*) AS complaints_opened FROM base GROUP BY fiscal_quarter, age_band
+),
+cb AS (
+SELECT (SELECT fc.fiscal_quarter FROM fiscal_calendar fc WHERE fc.calendar_date = base.d) AS fiscal_quarter, age_band AS age_band, count(DISTINCT cust) AS customers_behind FROM base GROUP BY fiscal_quarter, age_band
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (fiscal_quarter, age_band) ORDER BY fiscal_quarter, age_band
+RESULT:
+[{"fiscal_quarter": 1, "age_band": "30 to 44", "complaints_opened": 61, "customers_behind": 61}, {"fiscal_quarter": 1, "age_band": "45 to 59", "complaints_opened": 64, "customers_behind": 64}, {"fiscal_quarter": 1, "age_band": "60 and over", "complaints_opened": 41, "customers_behind": 41}, {"fiscal_quarter": 1, "age_band": "under 30", "complaints_opened": 22, "customers_behind": 22}, {"fiscal_quarter": 2, "age_band": "30 to 44", "complaints_opened": 65, "customers_behind": 65}, {"fiscal_quarter": 2, "age_band": "45 to 59", "complaints_opened": 74, "customers_behind": 74}, {"fiscal_quarter": 2, "age_band": "60 and over", "complaints_opened": 57, "customers_behind": 57}, {"fiscal_quarter": 2, "age_band": "under 30", "complaints_opened": 32, "customers_behind": 31}, {"fiscal_quarter": 3, "age_band": "30 to 44", "complaints_opened": 80, "customers_behind": 78}, {"fiscal_quarter": 3, "age_band": "45 to 59", "complaints_opened": 74, "customers_behind": 74}, {"fiscal_quarter": 3, "age_band": "60 and over", "complaints_opened": 55, "customers_behind": 54}, {"fiscal_quarter": 3, "age_band": "under 30", "complaints_opened": 36, "customers_behind": 35}, {"fiscal_quarter": 4, "age_band": "30 to 44", "complaints_opened": 88, "customers_behind": 88}, {"fiscal_quarter": 4, "age_band": "45 to 59", "complaints_opened": 82, "customers_behind": 81}, {"fiscal_quarter": 4, "age_band": "60 and over", "complaints_opened": 68, "customers_behind": 68}, {"fiscal_quarter": 4, "age_band": "under 30", "complaints_opened": 31, "customers_behind": 30}]

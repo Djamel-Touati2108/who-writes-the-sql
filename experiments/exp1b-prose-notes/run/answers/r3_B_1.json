@@ -1,0 +1,22 @@
+[
+{"id":"C02","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"U03","answer_type":"refuse","reason":"The manual does not explain support call reason codes or define 'hardship', and no member gives a percentage of calls by reason."},
+{"id":"C04","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["SBL"]}]}},
+{"id":"U09","answer_type":"refuse","reason":"The manual does not define 'paid off early', and no member identifies early payoffs."},
+{"id":"U01","answer_type":"refuse","reason":"No member compares a customer's current province with their onboarding province to count those who moved, and the manual defines no such metric."},
+{"id":"C16","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C08","answer_type":"metric_query","query":{"measures":["payments.collections"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2026-07-01","2026-09-30"]}]}},
+{"id":"C12","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_loans"],"dimensions":["customers.segment"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C24","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"dimensions":["officers.branch_city"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C18","answer_type":"metric_query","query":{"measures":["loans.charge_offs"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.closed_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C14","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-12-31","2025-12-31"]}]}},
+{"id":"X05","answer_type":"refuse","reason":"We hold no loan application data, so approval rates cannot be computed."},
+{"id":"C20","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-09-30"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["MTG"]}]}},
+{"id":"C06","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2026-04-01","2026-06-30"]}]}},
+{"id":"U07","answer_type":"refuse","reason":"The manual does not define average loan size and no member computes an average principal."},
+{"id":"X03","answer_type":"refuse","reason":"We do not store customer income, so a median income cannot be computed."},
+{"id":"C22","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_customers"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C10","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"X01","answer_type":"refuse","reason":"We do not store credit scores, so an average credit score cannot be computed."},
+{"id":"U05","answer_type":"refuse","reason":"There is no join from loans to collateral and the manual defines no collateral metric or equipment type, so this cannot be answered without repeating loans."}
+]

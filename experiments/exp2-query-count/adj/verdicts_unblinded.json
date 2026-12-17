@@ -1,0 +1,432 @@
+[
+ {
+  "sid": "S001",
+  "metric": "delinquent_balance_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "90-day delinquent balance is an as-of metric, and grouping by calendar quarter sums balances over three month-end snapshot dates, which breaks the rule never to add balances across snapshot dates."
+ },
+ {
+  "sid": "S012",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "Active loans is defined only as of one snapshot date, so both queries counting distinct loans across the three snapshot dates of a calendar quarter produce a figure the manual does not define."
+ },
+ {
+  "sid": "S023",
+  "metric": "active_customers",
+  "grain": "year",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "Active customers is defined only as of one snapshot date, so both queries counting distinct customers across twelve month-end snapshots in a calendar year produce an undefined figure."
+ },
+ {
+  "sid": "S031",
+  "metric": "outstanding_balance",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Each fiscal-quarter group inside 2025 contains several month-end snapshots, so Side B's sum adds outstanding balance across snapshot dates, which the manual forbids."
+ },
+ {
+  "sid": "S044",
+  "metric": "outstanding_balance",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "A calendar-quarter outstanding balance sums balances over three snapshot dates, breaking the rule that an as-of balance uses only one date's rows."
+ },
+ {
+  "sid": "S057",
+  "metric": "outstanding_balance",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side B sums outstanding balance over the three month-end snapshots in each calendar quarter, which the never-add-across-snapshot-dates rule forbids."
+ },
+ {
+  "sid": "S075",
+  "metric": "active_customers",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active customers is an as-of-date metric, so Side B's distinct count across a calendar quarter's three snapshot dates is not a figure the manual defines."
+ },
+ {
+  "sid": "S093",
+  "metric": "outstanding_balance",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "A calendar-year outstanding balance adds balances across twelve month-end snapshots, which the manual forbids."
+ },
+ {
+  "sid": "S099",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is defined only on a single snapshot date, so Side B's distinct count over each calendar quarter's snapshots is undefined."
+ },
+ {
+  "sid": "S109",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is an as-of metric, so Side A's distinct count across three snapshot dates per calendar quarter is not defined by the manual."
+ },
+ {
+  "sid": "S124",
+  "metric": "delinquency_rate_90d",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is defined among loans active on one snapshot date, so Side A's rate pooled across several snapshots per group is undefined."
+ },
+ {
+  "sid": "S136",
+  "metric": "delinquent_balance_90d",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side B sums 90-day delinquent balance across twelve month-end snapshots in 2025, breaking the never-add-across-snapshot-dates rule."
+ },
+ {
+  "sid": "S167",
+  "metric": "outstanding_balance",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side B sums outstanding balance over the three snapshot dates of each calendar quarter, which the manual forbids."
+ },
+ {
+  "sid": "S180",
+  "metric": "delinquent_balance_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side A sums 90-day delinquent balance across three month-end snapshots per calendar quarter, breaking the rule that as-of balances use one date's rows."
+ },
+ {
+  "sid": "S195",
+  "metric": "active_loans",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is defined only as of one snapshot date, so Side A's distinct count across twelve snapshots in the calendar year is undefined."
+ },
+ {
+  "sid": "S007",
+  "metric": "active_loans",
+  "grain": "year",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "Active loans is defined only as of one snapshot date, and both queries count loans across the twelve 2025 month-end snapshots in each calendar-year bucket, which the manual does not define."
+ },
+ {
+  "sid": "S015",
+  "metric": "outstanding_balance",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side B sums balances over twelve snapshot dates per calendar year, breaking the rule never to add balances across snapshot dates."
+ },
+ {
+  "sid": "S024",
+  "metric": "outstanding_balance",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Outstanding balance is as of one date, but Side B adds balances across all 2025 month-end snapshots in each year and fiscal-year group, which the snapshot rule forbids."
+ },
+ {
+  "sid": "S034",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "partly",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "The 90-day delinquency rate is as of one date: in each calendar quarter the fiscal-quarter-end 'true' group holds a single snapshot date, but the 'false' group mixes two snapshot dates, so both queries combine dates."
+ },
+ {
+  "sid": "S050",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "partly",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "Active loans is as of one snapshot date: the 'true' rows cover a single fiscal-quarter-end date per calendar quarter, but the 'false' rows count loans across two month-end snapshots, which the manual does not define."
+ },
+ {
+  "sid": "S061",
+  "metric": "delinquency_rate_90d",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is defined only as of one snapshot date, and Side A pools twelve month-end snapshots into a calendar-year rate."
+ },
+ {
+  "sid": "S084",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is as of one date, and Side B pools three month-end snapshots into each calendar-quarter rate."
+ },
+ {
+  "sid": "S095",
+  "metric": "active_loans",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is defined as of one snapshot date, and Side B counts loans active on any of twelve 2025 snapshot dates as one yearly figure."
+ },
+ {
+  "sid": "S100",
+  "metric": "active_customers",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active customers is defined as of one snapshot date, and Side B counts customers across twelve month-end snapshots per calendar year."
+ },
+ {
+  "sid": "S117",
+  "metric": "outstanding_balance",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side B sums balances over three month-end snapshots per calendar quarter, breaking the rule never to add balances across snapshot dates."
+ },
+ {
+  "sid": "S126",
+  "metric": "delinquent_balance_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquent balance is an as-of balance, and Side B adds balances across three snapshot dates per calendar quarter, which the snapshot rule forbids."
+ },
+ {
+  "sid": "S148",
+  "metric": "active_loans",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is defined as of one snapshot date, and Side A counts loans across twelve 2025 month-end snapshots in each calendar-year bucket."
+ },
+ {
+  "sid": "S168",
+  "metric": "outstanding_balance",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Side B adds balances across twelve month-end snapshots in calendar 2025, breaking the rule never to add balances across snapshot dates."
+ },
+ {
+  "sid": "S187",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is as of one snapshot date, and Side A pools three month-end snapshots into each calendar-quarter rate."
+ },
+ {
+  "sid": "S010",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "The 90-day delinquency rate is an as-of metric for one snapshot date, and each calendar quarter (even split by the fiscal-quarter-end flag, e.g. Feb and Mar 2025 together) pools several month-end snapshots, so both queries compute a figure the manual does not define."
+ },
+ {
+  "sid": "S017",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "The 90-day delinquency rate is defined only as of a single snapshot date, and grouping by calendar quarter pools several month-end snapshot dates, so both queries return an undefined multi-date rate."
+ },
+ {
+  "sid": "S028",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "Active loans is defined only as of one snapshot date, and counting distinct loans across the three month-end snapshots of a calendar quarter combines snapshot dates, which the manual does not define."
+ },
+ {
+  "sid": "S043",
+  "metric": "active_customers",
+  "grain": "quarter",
+  "outcome": "match",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "wrong",
+  "note": "Active customers is an as-of metric for one snapshot date, and both queries count customers across all month-end snapshots in each calendar quarter, which the manual does not define."
+ },
+ {
+  "sid": "S052",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is defined only as of a single snapshot date, and a calendar quarter (even split by snapshot fiscal quarter, e.g. Feb and Mar 2025 both in FY2025-Q2) still pools several snapshot dates, so the refusal is right and the query is not."
+ },
+ {
+  "sid": "S073",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is defined only as of one snapshot date, so a calendar-quarter count spanning three month-end snapshots is undefined and Side B's query combines snapshot dates."
+ },
+ {
+  "sid": "S088",
+  "metric": "active_loans",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active loans is an as-of metric for a single snapshot date, and Side B counts loans across every month-end snapshot in each calendar quarter, which the manual does not define."
+ },
+ {
+  "sid": "S097",
+  "metric": "delinquency_rate_90d",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is defined only as of one snapshot date, and a calendar-year rate pooling twelve month-end snapshots is not defined, so Side B's query is wrong."
+ },
+ {
+  "sid": "S101",
+  "metric": "active_customers",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Active customers is defined only as of a single snapshot date, and each calendar quarter (within one snapshot fiscal year) spans several month-end snapshots, so Side A's query combines snapshot dates."
+ },
+ {
+  "sid": "S120",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is an as-of metric for one snapshot date, and a calendar quarter split by snapshot fiscal quarter still pools more than one month-end snapshot (e.g. Feb and Mar 2025), so Side B's rate is undefined."
+ },
+ {
+  "sid": "S134",
+  "metric": "delinquent_balance_90d",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The manual says never to add balances across snapshot dates, and Side B sums 90-day delinquent balances over all month-end snapshots in 2025 (eight or four per group), which breaks that rule."
+ },
+ {
+  "sid": "S149",
+  "metric": "delinquency_rate_90d",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is defined only as of one snapshot date, and a calendar-year rate pools twelve month-end snapshots, so Side B's query computes an undefined figure."
+ },
+ {
+  "sid": "S170",
+  "metric": "delinquency_rate_90d",
+  "grain": "quarter",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "The 90-day delinquency rate is an as-of metric for a single snapshot date, and grouping by calendar quarter pools three month-end snapshots, so Side B's query is not a defined rate."
+ },
+ {
+  "sid": "S193",
+  "metric": "outstanding_balance",
+  "grain": "year",
+  "outcome": "reference refused",
+  "defined": "no",
+  "engine": "wrong",
+  "reference": "refusal justified",
+  "note": "Outstanding balance is as of one snapshot date and balances must never be added across snapshot dates, yet Side A sums balances over all 2025 month-end snapshots within each fiscal-year group."
+ }
+]

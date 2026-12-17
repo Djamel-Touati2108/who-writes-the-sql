@@ -1,0 +1,1839 @@
+[
+ {
+  "id": "Q008",
+  "question": "How many complaints were opened in 2024, and what was the median time to resolve the complaints resolved that year?",
+  "difference_found_by_script": "first part: match; full: values differ (2 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc))\nSELECT (SELECT count(*) FROM complaints c WHERE c.customer_id NOT IN (SELECT customer_id FROM tc)\n          AND c.opened_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31') AS complaints_opened,\n       (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY c.resolved_date - c.opened_date) FROM complaints c\n         WHERE c.customer_id NOT IN (SELECT customer_id FROM tc)\n           AND c.resolved_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31') AS median_days_to_resolve",
+   "result": [
+    {
+     "complaints_opened": 966,
+     "median_days_to_resolve": 8.0
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Median of calendar days (resolved_date - opened_date) over complaints resolved in 2024; not a catalog metric.",
+   "first_part_sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc))\nSELECT count(*) AS complaints_opened FROM complaints c WHERE c.customer_id NOT IN (SELECT customer_id FROM tc)\n  AND c.opened_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'",
+   "first_part_result": [
+    {
+     "complaints_opened": 966
+    }
+   ]
+  },
+  "B": {
+   "decision": "answer",
+   "first_part_sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\n  SELECT 'cust'::text AS otype, cp.customer_id AS oid\n  FROM complaints cp JOIN rc c ON c.customer_id = cp.customer_id\n  WHERE cp.opened_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'\n),\nagg AS (\n  SELECT COUNT(*) AS complaints_opened\n  FROM rec\n),\ncb AS (\n  SELECT count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb ON TRUE",
+   "first_part_result": [
+    {
+     "complaints_opened": 966,
+     "customers_behind": 930
+    }
+   ],
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc))\nSELECT ROUND((percentile_cont(0.5) WITHIN GROUP (ORDER BY cp.resolved_date - cp.opened_date))::numeric, 4) AS median_days_to_resolve,\n       COUNT(*) AS complaints_resolved, COUNT(DISTINCT cp.customer_id) AS customers_behind\nFROM complaints cp JOIN rc c ON c.customer_id = cp.customer_id\nWHERE cp.resolved_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'",
+   "result": [
+    {
+     "median_days_to_resolve": 8.0,
+     "complaints_resolved": 884,
+     "customers_behind": 854
+    }
+   ],
+   "notes": "covered_part:  result matches  (match). full_answer:  result matches  (match)."
+  },
+  "first_part_question": "How many complaints were opened in 2024?"
+ },
+ {
+  "id": "Q053",
+  "question": "How many support calls did we get per 1,000 active customers in March 2026?",
+  "difference_found_by_script": "values differ (2 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nact AS (SELECT lb.customer_id, p.product_code, p.product_family FROM loan_balance_snapshots s JOIN rloan l ON l.loan_id = s.loan_id JOIN loan_borrowers lb ON lb.loan_id = s.loan_id JOIN products p ON p.product_code = l.product_code WHERE s.snapshot_date = DATE '2026-02-28' AND s.balance > 0\nUNION ALL SELECT ah.customer_id, p.product_code, p.product_family FROM deposit_balance_snapshots s JOIN racct a ON a.account_id = s.account_id JOIN account_holders ah ON ah.account_id = s.account_id JOIN products p ON p.product_code = a.product_code WHERE s.snapshot_date = DATE '2026-02-28' AND s.status = 'open' AND s.balance > 0)\nSELECT (SELECT count(*) FROM support_calls sc WHERE sc.customer_id NOT IN (SELECT customer_id FROM tc)\n          AND sc.call_ts::date BETWEEN DATE '2026-03-01' AND DATE '2026-03-31') AS calls,\n       (SELECT count(DISTINCT customer_id) FROM act) AS active_customers_2026_02_28,\n       1000.0 * (SELECT count(*) FROM support_calls sc WHERE sc.customer_id NOT IN (SELECT customer_id FROM tc)\n          AND sc.call_ts::date BETWEEN DATE '2026-03-01' AND DATE '2026-03-31') / (SELECT count(DISTINCT customer_id) FROM act) AS calls_per_1000_active_customers",
+   "result": [
+    {
+     "calls": 702,
+     "active_customers_2026_02_28": 16764,
+     "calls_per_1000_active_customers": 41.875447
+    }
+   ],
+   "covered_dates": null,
+   "notes": ""
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),\nra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nact AS (\n  SELECT s.snapshot_date, x.customer_id, l.product_code FROM loan_balance_snapshots s JOIN rl l ON l.loan_id = s.loan_id JOIN loan_borrowers x ON x.loan_id = l.loan_id WHERE s.snapshot_date IN ('2026-02-28') AND s.balance > 0\n  UNION\n  SELECT s.snapshot_date, x.customer_id, a.product_code FROM deposit_balance_snapshots s JOIN ra a ON a.account_id = s.account_id JOIN account_holders x ON x.account_id = a.account_id WHERE s.snapshot_date IN ('2026-02-28') AND s.status = 'open' AND s.balance > 0),\nrec AS (\n  SELECT 'cust'::text AS otype, sc.customer_id AS oid, to_char(sc.call_ts::date, 'YYYY-MM') AS month, 'call' AS kind, sc.call_id AS k\n  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id\n  WHERE to_char(sc.call_ts::date, 'YYYY-MM') IN ('2026-03')\n  UNION ALL\n  SELECT 'cust'::text AS otype, h.customer_id AS oid, to_char(h.snapshot_date + 1, 'YYYY-MM') AS month, 'cust' AS kind, h.customer_id AS k\n  FROM (SELECT DISTINCT snapshot_date, customer_id FROM act) h\n),\nagg AS (\n  SELECT month, ROUND(1000.0 * COUNT(DISTINCT k) FILTER (WHERE kind = 'call') / NULLIF(COUNT(DISTINCT k) FILTER (WHERE kind = 'cust'), 0), 4) AS calls_per_1000_active_customers\n  FROM rec\n  GROUP BY month\n),\ncb AS (\n  SELECT month, count(DISTINCT x.customer_id) FILTER (WHERE kind = 'cust') AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n  GROUP BY month\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (month)\nORDER BY month",
+   "result": [
+    {
+     "month": "2026-03",
+     "calls_per_1000_active_customers": 41.8754,
+     "customers_behind": 16764
+    }
+   ],
+   "covered_dates": null,
+   "notes": "E30: denominator is M49 at 2026-02-28 (the previous month-end).  result differs from  (values differ (2 rows unmatched)). Changes moving the answer: E30 (M55 uses the previous month-end's M49)."
+  }
+ },
+ {
+  "id": "Q069",
+  "question": "In 2025, how much of our deposit inflows was interest paid to customers and how much was other credits?",
+  "difference_found_by_script": "values differ (4 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),\nrec AS (\n  SELECT 'acct'::text AS otype, a.account_id AS oid, CASE WHEN t.description = 'Interest' THEN 'interest paid' ELSE 'other credits' END AS credit_type, (t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM deposit_transactions t JOIN ra a ON a.account_id = t.account_id JOIN fxd fx ON fx.d = t.txn_date\n  WHERE t.status = 'posted'\n    AND t.direction = 'credit'\n    AND t.description IS DISTINCT FROM 'Interest'\n    AND t.txn_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n),\nagg AS (\n  SELECT credit_type, ROUND(SUM(v), 2) AS deposit_inflows_cad\n  FROM rec\n  GROUP BY credit_type\n),\ncb AS (\n  SELECT credit_type, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)\n  GROUP BY credit_type\n)\nSELECT * FROM (\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (credit_type)\nUNION ALL SELECT 'interest paid', 0.00, 0\n) z\nORDER BY credit_type",
+   "result": [
+    {
+     "credit_type": "interest paid",
+     "deposit_inflows_cad": 0.0,
+     "customers_behind": 0
+    },
+    {
+     "credit_type": "other credits",
+     "deposit_inflows_cad": 1129059775.36,
+     "customers_behind": 13802
+    }
+   ],
+   "covered_dates": null,
+   "notes": "E5/R21: interest credits are no longer deposit inflows, so none of the 2025 inflows is interest paid ( shows an explicit 0 row); the other-credits row equals  M45 for 2025. Still uncovered (interest paid on deposits is not a catalog metric).  result differs from  (values differ (2 rows unmatched)). Changes moving the answer: E5 (M45/M47 leave out interest credits)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT t.txn_id, t.account_id, t.txn_date, t.direction, t.description, t.amount * CASE WHEN a.currency_code = 'USD' THEN f.usd ELSE 1 END / 100.0 AS amt, CASE WHEN t.description = 'Interest' THEN 'interest_credits' ELSE 'other_credits_M45' END AS credit_type\nFROM deposit_transactions t JOIN racct a ON a.account_id = t.account_id JOIN fxd f ON f.d = t.txn_date\nWHERE t.status = 'posted' AND (t.direction = 'credit' AND t.txn_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')),\nagg AS (SELECT credit_type, sum(amt) AS amount_cad FROM rec GROUP BY credit_type),\ncb AS (SELECT credit_type, count(DISTINCT x.customer_id) AS customers_behind FROM rec JOIN account_holders x ON x.account_id = rec.account_id GROUP BY credit_type)\nSELECT agg.credit_type, agg.amount_cad, cb.customers_behind FROM agg JOIN cb ON agg.credit_type IS NOT DISTINCT FROM cb.credit_type\nORDER BY agg.credit_type",
+   "result": [
+    {
+     "credit_type": "interest_credits",
+     "amount_cad": 7766278.90955,
+     "customers_behind": 7754
+    },
+    {
+     "credit_type": "other_credits_M45",
+     "amount_cad": 1129059775.360451,
+     "customers_behind": 13802
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Interest credits = posted credits with description exactly 'Interest' (R21); other credits = M45 deposit inflows. M45 itself excludes interest, so 'deposit inflows' proper is only the other-credits row."
+  }
+ },
+ {
+  "id": "Q072",
+  "question": "Show gross revenue by branch for each quarter of 2025.",
+  "difference_found_by_script": "values differ (112 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH fxm AS (SELECT date_trunc('month', rate_date)::date AS m, AVG(cad_per_unit) AS usd FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nfxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),\nra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),\nlprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),\naprim AS (SELECT account_id, customer_id FROM account_holders WHERE role = 'primary'),\nlbr AS (SELECT l.loan_id, l.booking_branch_id AS branch_id FROM loans l),\nrec AS (\n  SELECT 'loan'::text AS otype, l.loan_id AS oid, to_char(ia.accrual_month_end, 'YYYY') || '-Q' || to_char(ia.accrual_month_end, 'Q') AS quarter, br0.branch_id AS branch_id, (ia.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM interest_accruals ia JOIN rl l ON l.loan_id = ia.loan_id JOIN lprim p ON p.loan_id = l.loan_id JOIN fxm fx ON fx.m = date_trunc('month', ia.accrual_month_end)::date\n  JOIN lbr br0 ON br0.loan_id = l.loan_id\n  WHERE ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n    AND NOT EXISTS (SELECT 1 FROM loan_balance_snapshots nas WHERE nas.loan_id = ia.loan_id AND nas.snapshot_date = ia.accrual_month_end AND nas.days_past_due >= 90)\n  UNION ALL\n  SELECT 'loan'::text AS otype, l.loan_id AS oid, to_char(f.fee_date, 'YYYY') || '-Q' || to_char(f.fee_date, 'Q') AS quarter, br1.branch_id AS branch_id, (f.amount/100.0 * CASE WHEN f.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM fees f JOIN rl l ON f.source_type = 'loan' AND l.loan_id = f.source_id JOIN lprim p ON p.loan_id = l.loan_id JOIN fxm fx ON fx.m = date_trunc('month', f.fee_date)::date\n  JOIN lbr br1 ON br1.loan_id = l.loan_id\n  WHERE f.status = 'charged'\n    AND NOT f.waived\n    AND f.fee_type <> 'prepayment_penalty'\n    AND f.fee_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n  UNION ALL\n  SELECT 'acct'::text AS otype, a.account_id AS oid, to_char(f.fee_date, 'YYYY') || '-Q' || to_char(f.fee_date, 'Q') AS quarter, a.branch_id AS branch_id, (f.amount/100.0 * CASE WHEN f.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM fees f JOIN ra a ON f.source_type = 'deposit_account' AND a.account_id = f.source_id JOIN aprim p ON p.account_id = a.account_id JOIN fxm fx ON fx.m = date_trunc('month', f.fee_date)::date\n  WHERE f.status = 'charged'\n    AND NOT f.waived\n    AND f.fee_type <> 'prepayment_penalty'\n    AND f.fee_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n),\nagg AS (\n  SELECT quarter, branch_id, ROUND(SUM(v), 2) AS gross_revenue_cad\n  FROM rec\n  GROUP BY quarter, branch_id\n),\ncb AS (\n  SELECT quarter, branch_id, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders\n    UNION ALL SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)\n  GROUP BY quarter, branch_id\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (quarter, branch_id)\nORDER BY quarter, branch_id",
+   "result": [
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 101,
+     "gross_revenue_cad": 9298820.54,
+     "customers_behind": 4069
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 102,
+     "gross_revenue_cad": 3134809.49,
+     "customers_behind": 2003
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 103,
+     "gross_revenue_cad": 4012061.27,
+     "customers_behind": 2403
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 104,
+     "gross_revenue_cad": 5565450.85,
+     "customers_behind": 2490
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 105,
+     "gross_revenue_cad": 2448332.48,
+     "customers_behind": 1547
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 106,
+     "gross_revenue_cad": 4312868.44,
+     "customers_behind": 1851
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 107,
+     "gross_revenue_cad": 1380264.97,
+     "customers_behind": 919
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 108,
+     "gross_revenue_cad": 3481470.19,
+     "customers_behind": 1670
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 109,
+     "gross_revenue_cad": 1638137.83,
+     "customers_behind": 1006
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 110,
+     "gross_revenue_cad": 1162855.92,
+     "customers_behind": 523
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 111,
+     "gross_revenue_cad": 925549.04,
+     "customers_behind": 409
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 112,
+     "gross_revenue_cad": 903478.12,
+     "customers_behind": 425
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 113,
+     "gross_revenue_cad": 618842.1,
+     "customers_behind": 299
+    },
+    {
+     "quarter": "2025-Q1",
+     "branch_id": 114,
+     "gross_revenue_cad": 418163.5,
+     "customers_behind": 215
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 101,
+     "gross_revenue_cad": 9943279.58,
+     "customers_behind": 4260
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 102,
+     "gross_revenue_cad": 3206602.38,
+     "customers_behind": 2076
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 103,
+     "gross_revenue_cad": 4279043.77,
+     "customers_behind": 2543
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 104,
+     "gross_revenue_cad": 5811299.73,
+     "customers_behind": 2606
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 105,
+     "gross_revenue_cad": 2671616.49,
+     "customers_behind": 1646
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 106,
+     "gross_revenue_cad": 4619180.47,
+     "customers_behind": 1961
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 107,
+     "gross_revenue_cad": 1428219.02,
+     "customers_behind": 939
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 108,
+     "gross_revenue_cad": 3725497.13,
+     "customers_behind": 1778
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 109,
+     "gross_revenue_cad": 1676972.91,
+     "customers_behind": 1029
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 110,
+     "gross_revenue_cad": 1221316.67,
+     "customers_behind": 547
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 111,
+     "gross_revenue_cad": 1005639.97,
+     "customers_behind": 436
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 112,
+     "gross_revenue_cad": 949415.78,
+     "customers_behind": 447
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 113,
+     "gross_revenue_cad": 633219.91,
+     "customers_behind": 323
+    },
+    {
+     "quarter": "2025-Q2",
+     "branch_id": 114,
+     "gross_revenue_cad": 439434.61,
+     "customers_behind": 225
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 101,
+     "gross_revenue_cad": 10665613.05,
+     "customers_behind": 4446
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 102,
+     "gross_revenue_cad": 3305498.89,
+     "customers_behind": 2130
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 103,
+     "gross_revenue_cad": 4615739.56,
+     "customers_behind": 2723
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 104,
+     "gross_revenue_cad": 6103474.17,
+     "customers_behind": 2723
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 105,
+     "gross_revenue_cad": 2799648.92,
+     "customers_behind": 1713
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 106,
+     "gross_revenue_cad": 4971954.04,
+     "customers_behind": 2065
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 107,
+     "gross_revenue_cad": 1501733.55,
+     "customers_behind": 992
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 108,
+     "gross_revenue_cad": 4009141.91,
+     "customers_behind": 1872
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 109,
+     "gross_revenue_cad": 1723418.67,
+     "customers_behind": 1057
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 110,
+     "gross_revenue_cad": 1228694.78,
+     "customers_behind": 581
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 111,
+     "gross_revenue_cad": 1076697.16,
+     "customers_behind": 454
+    },
+    {
+     "quarter": "2025-Q3",
+     "branch_id": 112,
+     "gross_revenue_cad": 996541.37,
+     "customers_behind": 468
+    },
+    {
+     "...": "16 more rows"
+    }
+   ],
+   "covered_dates": null,
+   "notes": " result differs from  (values differ (112 rows unmatched)). Changes moving the answer: E14 (M36 leaves out non-accrual (90+ dpd) accruals); E20 (M37 leaves out prepayment penalties); C2 (R2: accruals, fees, charge-offs and recoveries convert at the month's average USD rate); C9 (R10: a loan's branch is its booking branch)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT 'loan' AS src_kind, loan_id AS src_id, booking_branch_id AS branch_id, quarter, amt AS amt36, 0::numeric AS amt37 FROM (\nSELECT ia.loan_id, ia.accrual_month_end, ia.amount * CASE WHEN l.currency_code = 'USD' THEN m.usd ELSE 1 END / 100.0 AS amt, l.booking_branch_id AS booking_branch_id, extract(quarter FROM ia.accrual_month_end)::int AS quarter\nFROM interest_accruals ia JOIN rloan l ON l.loan_id = ia.loan_id JOIN fxm m ON m.m = date_trunc('month', ia.accrual_month_end)\nLEFT JOIN loan_balance_snapshots s ON s.loan_id = ia.loan_id AND s.snapshot_date = ia.accrual_month_end\nWHERE (ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31') AND NOT COALESCE(s.days_past_due >= 90, false)) a36\nUNION ALL\nSELECT src_kind, src_id, branch_id, quarter, 0, amt FROM (\nSELECT fe.fee_id, fe.fee_date, fe.fee_type, src.kind AS src_kind, src.id AS src_id, fe.amount * CASE WHEN fe.currency_code = 'USD' THEN m.usd ELSE 1 END / 100.0 AS amt, src.branch_id AS branch_id, extract(quarter FROM fe.fee_date)::int AS quarter\nFROM fees fe\nJOIN (SELECT 'loan' AS kind, loan_id AS id, pcust, booking_branch_id AS branch_id, officer_id, product_code FROM rloan\n      UNION ALL SELECT 'deposit_account', account_id, pcust, branch_id, NULL::int, product_code FROM racct) src\n  ON src.kind = fe.source_type AND src.id = fe.source_id\nJOIN fxm m ON m.m = date_trunc('month', fe.fee_date)\nWHERE fe.status = 'charged' AND fe.waived = false AND fe.fee_type <> 'prepayment_penalty' AND (fe.fee_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')) a37),\nagg AS (SELECT branch_id, quarter, sum(amt36) AS interest_income_cad, sum(amt37) AS net_fee_income_cad, sum(amt36 + amt37) AS gross_revenue_cad FROM rec GROUP BY branch_id, quarter),\ncb AS (SELECT branch_id, quarter, count(DISTINCT x.customer_id) AS customers_behind FROM rec JOIN (SELECT 'loan' AS k, loan_id AS id, customer_id FROM loan_borrowers UNION ALL SELECT 'deposit_account', account_id, customer_id FROM account_holders) x ON x.k = rec.src_kind AND x.id = rec.src_id GROUP BY branch_id, quarter)\nSELECT agg.branch_id, agg.quarter, agg.interest_income_cad, agg.net_fee_income_cad, agg.gross_revenue_cad, cb.customers_behind FROM agg JOIN cb ON agg.branch_id IS NOT DISTINCT FROM cb.branch_id AND agg.quarter IS NOT DISTINCT FROM cb.quarter\nORDER BY agg.branch_id, agg.quarter",
+   "result": [
+    {
+     "branch_id": 101,
+     "quarter": 1,
+     "interest_income_cad": 9045056.204775,
+     "net_fee_income_cad": 253764.337701,
+     "gross_revenue_cad": 9298820.542476,
+     "customers_behind": 4069
+    },
+    {
+     "branch_id": 101,
+     "quarter": 2,
+     "interest_income_cad": 9650457.815213,
+     "net_fee_income_cad": 292821.769139,
+     "gross_revenue_cad": 9943279.584353,
+     "customers_behind": 4260
+    },
+    {
+     "branch_id": 101,
+     "quarter": 3,
+     "interest_income_cad": 10341220.079809,
+     "net_fee_income_cad": 324392.97025,
+     "gross_revenue_cad": 10665613.050059,
+     "customers_behind": 4446
+    },
+    {
+     "branch_id": 101,
+     "quarter": 4,
+     "interest_income_cad": 10740070.875318,
+     "net_fee_income_cad": 293268.69345,
+     "gross_revenue_cad": 11033339.568768,
+     "customers_behind": 4595
+    },
+    {
+     "branch_id": 102,
+     "quarter": 1,
+     "interest_income_cad": 3058775.677793,
+     "net_fee_income_cad": 76033.815817,
+     "gross_revenue_cad": 3134809.49361,
+     "customers_behind": 2003
+    },
+    {
+     "branch_id": 102,
+     "quarter": 2,
+     "interest_income_cad": 3128691.69308,
+     "net_fee_income_cad": 77910.688102,
+     "gross_revenue_cad": 3206602.381183,
+     "customers_behind": 2076
+    },
+    {
+     "branch_id": 102,
+     "quarter": 3,
+     "interest_income_cad": 3218800.11167,
+     "net_fee_income_cad": 86698.780303,
+     "gross_revenue_cad": 3305498.891973,
+     "customers_behind": 2130
+    },
+    {
+     "branch_id": 102,
+     "quarter": 4,
+     "interest_income_cad": 3267695.410595,
+     "net_fee_income_cad": 89803.558485,
+     "gross_revenue_cad": 3357498.96908,
+     "customers_behind": 2164
+    },
+    {
+     "branch_id": 103,
+     "quarter": 1,
+     "interest_income_cad": 3897360.857584,
+     "net_fee_income_cad": 114700.407508,
+     "gross_revenue_cad": 4012061.265092,
+     "customers_behind": 2403
+    },
+    {
+     "branch_id": 103,
+     "quarter": 2,
+     "interest_income_cad": 4140852.461537,
+     "net_fee_income_cad": 138191.312705,
+     "gross_revenue_cad": 4279043.774242,
+     "customers_behind": 2543
+    },
+    {
+     "branch_id": 103,
+     "quarter": 3,
+     "interest_income_cad": 4454847.12186,
+     "net_fee_income_cad": 160892.439239,
+     "gross_revenue_cad": 4615739.561099,
+     "customers_behind": 2723
+    },
+    {
+     "branch_id": 103,
+     "quarter": 4,
+     "interest_income_cad": 4740663.639947,
+     "net_fee_income_cad": 124296.525909,
+     "gross_revenue_cad": 4864960.165855,
+     "customers_behind": 2883
+    },
+    {
+     "branch_id": 104,
+     "quarter": 1,
+     "interest_income_cad": 5415652.43859,
+     "net_fee_income_cad": 149798.407013,
+     "gross_revenue_cad": 5565450.845603,
+     "customers_behind": 2490
+    },
+    {
+     "branch_id": 104,
+     "quarter": 2,
+     "interest_income_cad": 5641859.24147,
+     "net_fee_income_cad": 169440.487942,
+     "gross_revenue_cad": 5811299.729412,
+     "customers_behind": 2606
+    },
+    {
+     "branch_id": 104,
+     "quarter": 3,
+     "interest_income_cad": 5929994.112517,
+     "net_fee_income_cad": 173480.058019,
+     "gross_revenue_cad": 6103474.170536,
+     "customers_behind": 2723
+    },
+    {
+     "branch_id": 104,
+     "quarter": 4,
+     "interest_income_cad": 6202153.465448,
+     "net_fee_income_cad": 210151.032358,
+     "gross_revenue_cad": 6412304.497806,
+     "customers_behind": 2830
+    },
+    {
+     "branch_id": 105,
+     "quarter": 1,
+     "interest_income_cad": 2387274.832321,
+     "net_fee_income_cad": 61057.645547,
+     "gross_revenue_cad": 2448332.477869,
+     "customers_behind": 1547
+    },
+    {
+     "branch_id": 105,
+     "quarter": 2,
+     "interest_income_cad": 2595773.490649,
+     "net_fee_income_cad": 75842.99692,
+     "gross_revenue_cad": 2671616.48757,
+     "customers_behind": 1646
+    },
+    {
+     "branch_id": 105,
+     "quarter": 3,
+     "interest_income_cad": 2740644.326762,
+     "net_fee_income_cad": 59004.58825,
+     "gross_revenue_cad": 2799648.915012,
+     "customers_behind": 1713
+    },
+    {
+     "branch_id": 105,
+     "quarter": 4,
+     "interest_income_cad": 2843135.597666,
+     "net_fee_income_cad": 94000.001041,
+     "gross_revenue_cad": 2937135.598707,
+     "customers_behind": 1795
+    },
+    {
+     "branch_id": 106,
+     "quarter": 1,
+     "interest_income_cad": 4165767.098689,
+     "net_fee_income_cad": 147101.345718,
+     "gross_revenue_cad": 4312868.444407,
+     "customers_behind": 1851
+    },
+    {
+     "branch_id": 106,
+     "quarter": 2,
+     "interest_income_cad": 4481847.176922,
+     "net_fee_income_cad": 137333.291086,
+     "gross_revenue_cad": 4619180.468008,
+     "customers_behind": 1961
+    },
+    {
+     "branch_id": 106,
+     "quarter": 3,
+     "interest_income_cad": 4792443.987354,
+     "net_fee_income_cad": 179510.048882,
+     "gross_revenue_cad": 4971954.036236,
+     "customers_behind": 2065
+    },
+    {
+     "branch_id": 106,
+     "quarter": 4,
+     "interest_income_cad": 5097245.665635,
+     "net_fee_income_cad": 159965.392315,
+     "gross_revenue_cad": 5257211.05795,
+     "customers_behind": 2159
+    },
+    {
+     "branch_id": 107,
+     "quarter": 1,
+     "interest_income_cad": 1345595.257142,
+     "net_fee_income_cad": 34669.717611,
+     "gross_revenue_cad": 1380264.974752,
+     "customers_behind": 919
+    },
+    {
+     "branch_id": 107,
+     "quarter": 2,
+     "interest_income_cad": 1393298.87929,
+     "net_fee_income_cad": 34920.142791,
+     "gross_revenue_cad": 1428219.022081,
+     "customers_behind": 939
+    },
+    {
+     "branch_id": 107,
+     "quarter": 3,
+     "interest_income_cad": 1453700.9322,
+     "net_fee_income_cad": 48032.61406,
+     "gross_revenue_cad": 1501733.546259,
+     "customers_behind": 992
+    },
+    {
+     "branch_id": 107,
+     "quarter": 4,
+     "interest_income_cad": 1546143.25105,
+     "net_fee_income_cad": 49684.736479,
+     "gross_revenue_cad": 1595827.987529,
+     "customers_behind": 1030
+    },
+    {
+     "branch_id": 108,
+     "quarter": 1,
+     "interest_income_cad": 3376805.523303,
+     "net_fee_income_cad": 104664.665258,
+     "gross_revenue_cad": 3481470.188561,
+     "customers_behind": 1670
+    },
+    {
+     "branch_id": 108,
+     "quarter": 2,
+     "interest_income_cad": 3621488.109808,
+     "net_fee_income_cad": 104009.022712,
+     "gross_revenue_cad": 3725497.13252,
+     "customers_behind": 1778
+    },
+    {
+     "branch_id": 108,
+     "quarter": 3,
+     "interest_income_cad": 3880220.128037,
+     "net_fee_income_cad": 128921.784675,
+     "gross_revenue_cad": 4009141.912712,
+     "customers_behind": 1872
+    },
+    {
+     "branch_id": 108,
+     "quarter": 4,
+     "interest_income_cad": 4156758.324872,
+     "net_fee_income_cad": 125497.371736,
+     "gross_revenue_cad": 4282255.696609,
+     "customers_behind": 1935
+    },
+    {
+     "branch_id": 109,
+     "quarter": 1,
+     "interest_income_cad": 1588104.708364,
+     "net_fee_income_cad": 50033.12091,
+     "gross_revenue_cad": 1638137.829275,
+     "customers_behind": 1006
+    },
+    {
+     "branch_id": 109,
+     "quarter": 2,
+     "interest_income_cad": 1633018.74843,
+     "net_fee_income_cad": 43954.157096,
+     "gross_revenue_cad": 1676972.905526,
+     "customers_behind": 1029
+    },
+    {
+     "branch_id": 109,
+     "quarter": 3,
+     "interest_income_cad": 1675661.163081,
+     "net_fee_income_cad": 47757.50589,
+     "gross_revenue_cad": 1723418.668971,
+     "customers_behind": 1057
+    },
+    {
+     "branch_id": 109,
+     "quarter": 4,
+     "interest_income_cad": 1718138.528575,
+     "net_fee_income_cad": 38906.679922,
+     "gross_revenue_cad": 1757045.208497,
+     "customers_behind": 1073
+    },
+    {
+     "branch_id": 110,
+     "quarter": 1,
+     "interest_income_cad": 1136027.46333,
+     "net_fee_income_cad": 26828.459712,
+     "gross_revenue_cad": 1162855.923042,
+     "customers_behind": 523
+    },
+    {
+     "branch_id": 110,
+     "quarter": 2,
+     "interest_income_cad": 1174411.470824,
+     "net_fee_income_cad": 46905.196902,
+     "gross_revenue_cad": 1221316.667726,
+     "customers_behind": 547
+    },
+    {
+     "branch_id": 110,
+     "quarter": 3,
+     "interest_income_cad": 1198628.05371,
+     "net_fee_income_cad": 30066.730778,
+     "gross_revenue_cad": 1228694.784488,
+     "customers_behind": 581
+    },
+    {
+     "branch_id": 110,
+     "quarter": 4,
+     "interest_income_cad": 1255868.86525,
+     "net_fee_income_cad": 49106.832856,
+     "gross_revenue_cad": 1304975.698105,
+     "customers_behind": 604
+    },
+    {
+     "...": "16 more rows"
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Loan parts by booking branch, account fees by account branch (R10). Fee source_type 'deposit_account' mapped to account holders."
+  }
+ },
+ {
+  "id": "Q115",
+  "question": "What was the on-time payment rate by month from July to September 2026?",
+  "difference_found_by_script": "values differ (6 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),\nlprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),\ninst AS (SELECT lp.loan_id, lp.installment_no, min(lp.due_date) AS due_date, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 10) AS on_time, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 30) AS paid_30 FROM loan_payments lp GROUP BY lp.loan_id, lp.installment_no),\nrec AS (\n  SELECT 'loan'::text AS otype, l.loan_id AS oid, to_char(i.due_date, 'YYYY-MM') AS month, (i.due_date <= DATE '2026-07-31') AS judged, i.on_time AS on_time, i.paid_30 AS paid_30\n  FROM inst i JOIN rl l ON l.loan_id = i.loan_id JOIN lprim p ON p.loan_id = l.loan_id\n  WHERE i.due_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'\n),\nagg AS (\n  SELECT month, ROUND(100.0 * (COUNT(*) FILTER (WHERE judged AND on_time)) / NULLIF(COUNT(*) FILTER (WHERE judged), 0), 4) AS on_time_rate_pct, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status\n  FROM rec\n  GROUP BY month\n),\ncb AS (\n  SELECT month, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind\n  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)\n  GROUP BY month\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (month)\nORDER BY month",
+   "result": [
+    {
+     "month": "2026-07",
+     "on_time_rate_pct": 94.911,
+     "status": null,
+     "customers_behind": 12954
+    },
+    {
+     "month": "2026-08",
+     "on_time_rate_pct": null,
+     "status": "not yet judged",
+     "customers_behind": 0
+    },
+    {
+     "month": "2026-09",
+     "on_time_rate_pct": null,
+     "status": "not yet judged",
+     "customers_behind": 0
+    }
+   ],
+   "covered_dates": null,
+   "notes": "C7: installments due after 2026-07-31 are not yet judged, so August and September 2026 are both 'not yet judged'; E18: on time = paid within due_date + 10 days.  result differs from  (values differ (4 rows unmatched)). Changes moving the answer: E18 (M30 on time within 10 days); C7 (R14: installments due after 2026-07-31 not yet judged)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT i.loan_id, i.installment_no, i.due_date, (i.due_date <= DATE '2026-07-31') AS judged, i.ontime, i.paid30, date_trunc('month', i.due_date)::date AS month\nFROM (SELECT p.loan_id, p.installment_no, min(p.due_date) AS due_date,\n        bool_or(p.status = 'posted' AND p.paid_date <= p.due_date + 10) AS ontime,\n        bool_or(p.status = 'posted' AND p.paid_date <= p.due_date + 30) AS paid30\n      FROM loan_payments p JOIN rloan l0 ON l0.loan_id = p.loan_id\n      GROUP BY p.loan_id, p.installment_no) i\nJOIN rloan l ON l.loan_id = i.loan_id\nWHERE i.due_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'),\nagg AS (SELECT month, 100.0 * count(*) FILTER (WHERE judged AND ontime) / NULLIF(count(*) FILTER (WHERE judged), 0) AS on_time_rate_pct, count(*) FILTER (WHERE judged) AS judged_installments, count(*) AS installments_due FROM rec GROUP BY month),\ncb AS (SELECT month, count(DISTINCT x.customer_id) AS customers_behind FROM rec JOIN loan_borrowers x ON x.loan_id = rec.loan_id GROUP BY month)\nSELECT agg.month, agg.on_time_rate_pct, agg.judged_installments, agg.installments_due, cb.customers_behind FROM agg JOIN cb ON agg.month IS NOT DISTINCT FROM cb.month\nORDER BY agg.month",
+   "result": [
+    {
+     "month": "2026-07-01",
+     "on_time_rate_pct": 94.911011,
+     "judged_installments": 21969,
+     "installments_due": 21969,
+     "customers_behind": 12954
+    },
+    {
+     "month": "2026-08-01",
+     "on_time_rate_pct": null,
+     "judged_installments": 0,
+     "installments_due": 22133,
+     "customers_behind": 13074
+    },
+    {
+     "month": "2026-09-01",
+     "on_time_rate_pct": null,
+     "judged_installments": 0,
+     "installments_due": 22511,
+     "customers_behind": 13260
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Installments due after 2026-07-31 are not yet judged (R14): August and September 2026 rows are kept with a null rate. customers_behind here counts customers on all installments due in the month (for July this equals the judged population); for the unjudged months the judged population is empty - ambiguous what the scorer expects."
+  }
+ },
+ {
+  "id": "Q133",
+  "question": "How many installments were missed by loan officer in Q1 2025?",
+  "difference_found_by_script": "fewer columns",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT i.loan_id, i.installment_no, i.due_date, (i.due_date <= DATE '2026-07-31') AS judged, i.ontime, i.paid30, l.officer_id AS officer_id\nFROM (SELECT p.loan_id, p.installment_no, min(p.due_date) AS due_date,\n        bool_or(p.status = 'posted' AND p.paid_date <= p.due_date + 10) AS ontime,\n        bool_or(p.status = 'posted' AND p.paid_date <= p.due_date + 30) AS paid30\n      FROM loan_payments p JOIN rloan l0 ON l0.loan_id = p.loan_id\n      GROUP BY p.loan_id, p.installment_no) i\nJOIN rloan l ON l.loan_id = i.loan_id\nWHERE i.due_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31' AND i.due_date <= DATE '2026-07-31'),\nagg AS (SELECT officer_id, count(*) FILTER (WHERE NOT paid30) AS missed_installments FROM rec GROUP BY officer_id),\ncb AS (SELECT officer_id, count(DISTINCT x.customer_id) AS customers_behind FROM rec JOIN loan_borrowers x ON x.loan_id = rec.loan_id GROUP BY officer_id)\nSELECT agg.officer_id, agg.missed_installments, cb.customers_behind FROM agg JOIN cb ON agg.officer_id IS NOT DISTINCT FROM cb.officer_id\nORDER BY agg.officer_id",
+   "result": [
+    {
+     "officer_id": 301,
+     "missed_installments": 7,
+     "customers_behind": 408
+    },
+    {
+     "officer_id": 302,
+     "missed_installments": 20,
+     "customers_behind": 570
+    },
+    {
+     "officer_id": 303,
+     "missed_installments": 3,
+     "customers_behind": 130
+    },
+    {
+     "officer_id": 304,
+     "missed_installments": 0,
+     "customers_behind": 55
+    },
+    {
+     "officer_id": 305,
+     "missed_installments": 1,
+     "customers_behind": 85
+    },
+    {
+     "officer_id": 306,
+     "missed_installments": 15,
+     "customers_behind": 618
+    },
+    {
+     "officer_id": 307,
+     "missed_installments": 13,
+     "customers_behind": 302
+    },
+    {
+     "officer_id": 308,
+     "missed_installments": 12,
+     "customers_behind": 484
+    },
+    {
+     "officer_id": 309,
+     "missed_installments": 12,
+     "customers_behind": 427
+    },
+    {
+     "officer_id": 310,
+     "missed_installments": 9,
+     "customers_behind": 216
+    },
+    {
+     "officer_id": 311,
+     "missed_installments": 24,
+     "customers_behind": 466
+    },
+    {
+     "officer_id": 312,
+     "missed_installments": 12,
+     "customers_behind": 409
+    },
+    {
+     "officer_id": 313,
+     "missed_installments": 9,
+     "customers_behind": 573
+    },
+    {
+     "officer_id": 314,
+     "missed_installments": 18,
+     "customers_behind": 436
+    },
+    {
+     "officer_id": 315,
+     "missed_installments": 16,
+     "customers_behind": 645
+    },
+    {
+     "officer_id": 316,
+     "missed_installments": 16,
+     "customers_behind": 649
+    },
+    {
+     "officer_id": 317,
+     "missed_installments": 20,
+     "customers_behind": 413
+    },
+    {
+     "officer_id": 318,
+     "missed_installments": 14,
+     "customers_behind": 255
+    },
+    {
+     "officer_id": 319,
+     "missed_installments": 3,
+     "customers_behind": 231
+    },
+    {
+     "officer_id": 320,
+     "missed_installments": 8,
+     "customers_behind": 363
+    },
+    {
+     "officer_id": 321,
+     "missed_installments": 16,
+     "customers_behind": 433
+    },
+    {
+     "officer_id": 322,
+     "missed_installments": 15,
+     "customers_behind": 354
+    },
+    {
+     "officer_id": 323,
+     "missed_installments": 23,
+     "customers_behind": 624
+    },
+    {
+     "officer_id": 324,
+     "missed_installments": 11,
+     "customers_behind": 640
+    },
+    {
+     "officer_id": 325,
+     "missed_installments": 9,
+     "customers_behind": 137
+    },
+    {
+     "officer_id": 326,
+     "missed_installments": 13,
+     "customers_behind": 635
+    },
+    {
+     "officer_id": 327,
+     "missed_installments": 0,
+     "customers_behind": 30
+    },
+    {
+     "officer_id": 328,
+     "missed_installments": 18,
+     "customers_behind": 432
+    },
+    {
+     "officer_id": 329,
+     "missed_installments": 13,
+     "customers_behind": 650
+    },
+    {
+     "officer_id": 330,
+     "missed_installments": 5,
+     "customers_behind": 570
+    },
+    {
+     "officer_id": 331,
+     "missed_installments": 13,
+     "customers_behind": 553
+    },
+    {
+     "officer_id": 332,
+     "missed_installments": 10,
+     "customers_behind": 272
+    },
+    {
+     "officer_id": 333,
+     "missed_installments": 15,
+     "customers_behind": 633
+    },
+    {
+     "officer_id": 334,
+     "missed_installments": 13,
+     "customers_behind": 388
+    },
+    {
+     "officer_id": 335,
+     "missed_installments": 11,
+     "customers_behind": 443
+    },
+    {
+     "officer_id": 336,
+     "missed_installments": 13,
+     "customers_behind": 609
+    },
+    {
+     "officer_id": 337,
+     "missed_installments": 8,
+     "customers_behind": 318
+    },
+    {
+     "officer_id": 338,
+     "missed_installments": 10,
+     "customers_behind": 572
+    },
+    {
+     "officer_id": 339,
+     "missed_installments": 5,
+     "customers_behind": 260
+    },
+    {
+     "officer_id": 340,
+     "missed_installments": 18,
+     "customers_behind": 396
+    },
+    {
+     "...": "21 more rows"
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Installments due Q1 2025, all judged. Officers with judged installments and none missed show 0."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),\nlprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),\ninst AS (SELECT lp.loan_id, lp.installment_no, min(lp.due_date) AS due_date, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 5) AS on_time, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 30) AS paid_30 FROM loan_payments lp GROUP BY lp.loan_id, lp.installment_no),\nrec AS (\n  SELECT 'loan'::text AS otype, l.loan_id AS oid, l.officer_id AS officer_id, (i.due_date <= DATE '2026-07-31') AS judged, i.on_time AS on_time, i.paid_30 AS paid_30\n  FROM inst i JOIN rl l ON l.loan_id = i.loan_id JOIN lprim p ON p.loan_id = l.loan_id\n  WHERE i.due_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31'\n),\nagg AS (\n  SELECT officer_id, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN NULL ELSE COUNT(*) FILTER (WHERE judged AND NOT paid_30) END AS missed_installments, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status\n  FROM rec\n  GROUP BY officer_id\n),\ncb AS (\n  SELECT officer_id, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind\n  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)\n  GROUP BY officer_id\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (officer_id)\nORDER BY officer_id",
+   "result": [
+    {
+     "officer_id": 301,
+     "missed_installments": 7,
+     "status": null,
+     "customers_behind": 408
+    },
+    {
+     "officer_id": 302,
+     "missed_installments": 20,
+     "status": null,
+     "customers_behind": 570
+    },
+    {
+     "officer_id": 303,
+     "missed_installments": 3,
+     "status": null,
+     "customers_behind": 130
+    },
+    {
+     "officer_id": 304,
+     "missed_installments": 0,
+     "status": null,
+     "customers_behind": 55
+    },
+    {
+     "officer_id": 305,
+     "missed_installments": 1,
+     "status": null,
+     "customers_behind": 85
+    },
+    {
+     "officer_id": 306,
+     "missed_installments": 15,
+     "status": null,
+     "customers_behind": 618
+    },
+    {
+     "officer_id": 307,
+     "missed_installments": 13,
+     "status": null,
+     "customers_behind": 302
+    },
+    {
+     "officer_id": 308,
+     "missed_installments": 12,
+     "status": null,
+     "customers_behind": 484
+    },
+    {
+     "officer_id": 309,
+     "missed_installments": 12,
+     "status": null,
+     "customers_behind": 427
+    },
+    {
+     "officer_id": 310,
+     "missed_installments": 9,
+     "status": null,
+     "customers_behind": 216
+    },
+    {
+     "officer_id": 311,
+     "missed_installments": 24,
+     "status": null,
+     "customers_behind": 466
+    },
+    {
+     "officer_id": 312,
+     "missed_installments": 12,
+     "status": null,
+     "customers_behind": 409
+    },
+    {
+     "officer_id": 313,
+     "missed_installments": 9,
+     "status": null,
+     "customers_behind": 573
+    },
+    {
+     "officer_id": 314,
+     "missed_installments": 18,
+     "status": null,
+     "customers_behind": 436
+    },
+    {
+     "officer_id": 315,
+     "missed_installments": 16,
+     "status": null,
+     "customers_behind": 645
+    },
+    {
+     "officer_id": 316,
+     "missed_installments": 16,
+     "status": null,
+     "customers_behind": 649
+    },
+    {
+     "officer_id": 317,
+     "missed_installments": 20,
+     "status": null,
+     "customers_behind": 413
+    },
+    {
+     "officer_id": 318,
+     "missed_installments": 14,
+     "status": null,
+     "customers_behind": 255
+    },
+    {
+     "officer_id": 319,
+     "missed_installments": 3,
+     "status": null,
+     "customers_behind": 231
+    },
+    {
+     "officer_id": 320,
+     "missed_installments": 8,
+     "status": null,
+     "customers_behind": 363
+    },
+    {
+     "officer_id": 321,
+     "missed_installments": 16,
+     "status": null,
+     "customers_behind": 433
+    },
+    {
+     "officer_id": 322,
+     "missed_installments": 15,
+     "status": null,
+     "customers_behind": 354
+    },
+    {
+     "officer_id": 323,
+     "missed_installments": 23,
+     "status": null,
+     "customers_behind": 624
+    },
+    {
+     "officer_id": 324,
+     "missed_installments": 11,
+     "status": null,
+     "customers_behind": 640
+    },
+    {
+     "officer_id": 325,
+     "missed_installments": 9,
+     "status": null,
+     "customers_behind": 137
+    },
+    {
+     "officer_id": 326,
+     "missed_installments": 13,
+     "status": null,
+     "customers_behind": 635
+    },
+    {
+     "officer_id": 327,
+     "missed_installments": 0,
+     "status": null,
+     "customers_behind": 30
+    },
+    {
+     "officer_id": 328,
+     "missed_installments": 18,
+     "status": null,
+     "customers_behind": 432
+    },
+    {
+     "officer_id": 329,
+     "missed_installments": 13,
+     "status": null,
+     "customers_behind": 650
+    },
+    {
+     "officer_id": 330,
+     "missed_installments": 5,
+     "status": null,
+     "customers_behind": 570
+    },
+    {
+     "officer_id": 331,
+     "missed_installments": 13,
+     "status": null,
+     "customers_behind": 553
+    },
+    {
+     "officer_id": 332,
+     "missed_installments": 10,
+     "status": null,
+     "customers_behind": 272
+    },
+    {
+     "officer_id": 333,
+     "missed_installments": 15,
+     "status": null,
+     "customers_behind": 633
+    },
+    {
+     "officer_id": 334,
+     "missed_installments": 13,
+     "status": null,
+     "customers_behind": 388
+    },
+    {
+     "officer_id": 335,
+     "missed_installments": 11,
+     "status": null,
+     "customers_behind": 443
+    },
+    {
+     "officer_id": 336,
+     "missed_installments": 13,
+     "status": null,
+     "customers_behind": 609
+    },
+    {
+     "officer_id": 337,
+     "missed_installments": 8,
+     "status": null,
+     "customers_behind": 318
+    },
+    {
+     "officer_id": 338,
+     "missed_installments": 10,
+     "status": null,
+     "customers_behind": 572
+    },
+    {
+     "officer_id": 339,
+     "missed_installments": 5,
+     "status": null,
+     "customers_behind": 260
+    },
+    {
+     "officer_id": 340,
+     "missed_installments": 18,
+     "status": null,
+     "customers_behind": 396
+    },
+    {
+     "...": "21 more rows"
+    }
+   ],
+   "covered_dates": null,
+   "notes": "C7 moves the judged cut-off to 2026-07-31; all Q1 2025 installments are still judged, so nothing moves.  result matches  (match)."
+  }
+ },
+ {
+  "id": "Q148",
+  "question": "How many complaints were opened by age band in each fiscal quarter of fiscal 2024?",
+  "difference_found_by_script": "values differ (32 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT c.complaint_id, c.customer_id, fc.fiscal_quarter, (SELECT CASE WHEN x_.age < 30 THEN 'under 30' WHEN x_.age < 45 THEN '30 to 44' WHEN x_.age < 60 THEN '45 to 59' ELSE '60 and over' END FROM (SELECT extract(year FROM c.opened_date)::int - extract(year FROM cu_.birth_date)::int - CASE WHEN to_char(c.opened_date,'MMDD') < CASE WHEN to_char(cu_.birth_date,'MMDD') = '0229' AND NOT (extract(year FROM c.opened_date)::int % 4 = 0 AND (extract(year FROM c.opened_date)::int % 100 <> 0 OR extract(year FROM c.opened_date)::int % 400 = 0)) THEN '0301' ELSE to_char(cu_.birth_date,'MMDD') END THEN 1 ELSE 0 END AS age FROM customers cu_ WHERE cu_.customer_id = c.customer_id) x_) AS age_band\nFROM complaints c JOIN fiscal_calendar fc ON fc.calendar_date = c.opened_date\nWHERE c.customer_id NOT IN (SELECT customer_id FROM tc) AND fc.fiscal_year = 2024),\nagg AS (SELECT fiscal_quarter, age_band, count(*) AS complaints_opened FROM rec GROUP BY fiscal_quarter, age_band),\ncb AS (SELECT fiscal_quarter, age_band, count(DISTINCT rec.customer_id) AS customers_behind FROM rec GROUP BY fiscal_quarter, age_band)\nSELECT agg.fiscal_quarter, agg.age_band, agg.complaints_opened, cb.customers_behind FROM agg JOIN cb ON agg.fiscal_quarter IS NOT DISTINCT FROM cb.fiscal_quarter AND agg.age_band IS NOT DISTINCT FROM cb.age_band\nORDER BY agg.fiscal_quarter, agg.age_band",
+   "result": [
+    {
+     "fiscal_quarter": 1,
+     "age_band": "30 to 44",
+     "complaints_opened": 61,
+     "customers_behind": 61
+    },
+    {
+     "fiscal_quarter": 1,
+     "age_band": "45 to 59",
+     "complaints_opened": 64,
+     "customers_behind": 64
+    },
+    {
+     "fiscal_quarter": 1,
+     "age_band": "60 and over",
+     "complaints_opened": 41,
+     "customers_behind": 41
+    },
+    {
+     "fiscal_quarter": 1,
+     "age_band": "under 30",
+     "complaints_opened": 22,
+     "customers_behind": 22
+    },
+    {
+     "fiscal_quarter": 2,
+     "age_band": "30 to 44",
+     "complaints_opened": 65,
+     "customers_behind": 65
+    },
+    {
+     "fiscal_quarter": 2,
+     "age_band": "45 to 59",
+     "complaints_opened": 74,
+     "customers_behind": 74
+    },
+    {
+     "fiscal_quarter": 2,
+     "age_band": "60 and over",
+     "complaints_opened": 57,
+     "customers_behind": 57
+    },
+    {
+     "fiscal_quarter": 2,
+     "age_band": "under 30",
+     "complaints_opened": 32,
+     "customers_behind": 31
+    },
+    {
+     "fiscal_quarter": 3,
+     "age_band": "30 to 44",
+     "complaints_opened": 80,
+     "customers_behind": 78
+    },
+    {
+     "fiscal_quarter": 3,
+     "age_band": "45 to 59",
+     "complaints_opened": 74,
+     "customers_behind": 74
+    },
+    {
+     "fiscal_quarter": 3,
+     "age_band": "60 and over",
+     "complaints_opened": 55,
+     "customers_behind": 54
+    },
+    {
+     "fiscal_quarter": 3,
+     "age_band": "under 30",
+     "complaints_opened": 36,
+     "customers_behind": 35
+    },
+    {
+     "fiscal_quarter": 4,
+     "age_band": "30 to 44",
+     "complaints_opened": 88,
+     "customers_behind": 88
+    },
+    {
+     "fiscal_quarter": 4,
+     "age_band": "45 to 59",
+     "complaints_opened": 82,
+     "customers_behind": 81
+    },
+    {
+     "fiscal_quarter": 4,
+     "age_band": "60 and over",
+     "complaints_opened": 68,
+     "customers_behind": 68
+    },
+    {
+     "fiscal_quarter": 4,
+     "age_band": "under 30",
+     "complaints_opened": 31,
+     "customers_behind": 30
+    }
+   ],
+   "covered_dates": "FY2024 covered 2023-11-01 to 2024-11-02 (Q1 covered 2023-11-01 to 2024-01-27)",
+   "notes": "FY2024 = 2023-10-29..2024-11-02; Q1 (2023-10-29..2024-01-27) is incomplete, covered from 2023-11-01. Q2-Q4 complete."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\n  SELECT 'cust'::text AS otype, cp.customer_id AS oid, (SELECT fiscal_year FROM fiscal_calendar fcx WHERE fcx.calendar_date = cp.opened_date) || '-Q' || (SELECT fiscal_quarter FROM fiscal_calendar fcx WHERE fcx.calendar_date = cp.opened_date) AS fiscal_quarter, CASE WHEN (extract(year from cp.opened_date)::int - extract(year from cx0.birth_date)::int - CASE WHEN to_char(cp.opened_date,'MMDD') < to_char(cx0.birth_date,'MMDD') THEN 1 ELSE 0 END) < 30 THEN 'under 30' WHEN (extract(year from cp.opened_date)::int - extract(year from cx0.birth_date)::int - CASE WHEN to_char(cp.opened_date,'MMDD') < to_char(cx0.birth_date,'MMDD') THEN 1 ELSE 0 END) < 45 THEN '30 to 44' WHEN (extract(year from cp.opened_date)::int - extract(year from cx0.birth_date)::int - CASE WHEN to_char(cp.opened_date,'MMDD') < to_char(cx0.birth_date,'MMDD') THEN 1 ELSE 0 END) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band\n  FROM complaints cp JOIN rc c ON c.customer_id = cp.customer_id\n  JOIN rc cx0 ON cx0.customer_id = cp.customer_id\n  WHERE cp.opened_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2024)\n),\nagg AS (\n  SELECT fiscal_quarter, age_band, COUNT(*) AS complaints_opened\n  FROM rec\n  GROUP BY fiscal_quarter, age_band\n),\ncb AS (\n  SELECT fiscal_quarter, age_band, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n  GROUP BY fiscal_quarter, age_band\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (fiscal_quarter, age_band)\nORDER BY fiscal_quarter, age_band",
+   "result": [
+    {
+     "fiscal_quarter": "2024-Q1",
+     "age_band": "30 to 44",
+     "complaints_opened": 61,
+     "customers_behind": 61
+    },
+    {
+     "fiscal_quarter": "2024-Q1",
+     "age_band": "45 to 59",
+     "complaints_opened": 64,
+     "customers_behind": 64
+    },
+    {
+     "fiscal_quarter": "2024-Q1",
+     "age_band": "60 and over",
+     "complaints_opened": 41,
+     "customers_behind": 41
+    },
+    {
+     "fiscal_quarter": "2024-Q1",
+     "age_band": "under 30",
+     "complaints_opened": 22,
+     "customers_behind": 22
+    },
+    {
+     "fiscal_quarter": "2024-Q2",
+     "age_band": "30 to 44",
+     "complaints_opened": 65,
+     "customers_behind": 65
+    },
+    {
+     "fiscal_quarter": "2024-Q2",
+     "age_band": "45 to 59",
+     "complaints_opened": 74,
+     "customers_behind": 74
+    },
+    {
+     "fiscal_quarter": "2024-Q2",
+     "age_band": "60 and over",
+     "complaints_opened": 57,
+     "customers_behind": 57
+    },
+    {
+     "fiscal_quarter": "2024-Q2",
+     "age_band": "under 30",
+     "complaints_opened": 32,
+     "customers_behind": 31
+    },
+    {
+     "fiscal_quarter": "2024-Q3",
+     "age_band": "30 to 44",
+     "complaints_opened": 80,
+     "customers_behind": 78
+    },
+    {
+     "fiscal_quarter": "2024-Q3",
+     "age_band": "45 to 59",
+     "complaints_opened": 74,
+     "customers_behind": 74
+    },
+    {
+     "fiscal_quarter": "2024-Q3",
+     "age_band": "60 and over",
+     "complaints_opened": 55,
+     "customers_behind": 54
+    },
+    {
+     "fiscal_quarter": "2024-Q3",
+     "age_band": "under 30",
+     "complaints_opened": 36,
+     "customers_behind": 35
+    },
+    {
+     "fiscal_quarter": "2024-Q4",
+     "age_band": "30 to 44",
+     "complaints_opened": 88,
+     "customers_behind": 88
+    },
+    {
+     "fiscal_quarter": "2024-Q4",
+     "age_band": "45 to 59",
+     "complaints_opened": 82,
+     "customers_behind": 81
+    },
+    {
+     "fiscal_quarter": "2024-Q4",
+     "age_band": "60 and over",
+     "complaints_opened": 68,
+     "customers_behind": 68
+    },
+    {
+     "fiscal_quarter": "2024-Q4",
+     "age_band": "under 30",
+     "complaints_opened": 31,
+     "customers_behind": 30
+    }
+   ],
+   "covered_dates": {
+    "from": "2023-11-01",
+    "to": "2024-11-02"
+   },
+   "notes": " result matches  (match)."
+  }
+ },
+ {
+  "id": "Q181",
+  "question": "What were deposit inflows in Q1 2026, and how much of that was interest we paid to customers?",
+  "difference_found_by_script": "first part: match; full: values differ (3 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "first_part_sql": "WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),\naprim AS (SELECT account_id, customer_id FROM account_holders WHERE role = 'primary'),\nrec AS (\n  SELECT 'acct'::text AS otype, a.account_id AS oid, CASE WHEN t.direction = 'credit' THEN (t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) ELSE -(t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) END AS v\n  FROM deposit_transactions t JOIN ra a ON a.account_id = t.account_id JOIN aprim p ON p.account_id = a.account_id JOIN fxd fx ON fx.d = t.txn_date\n  WHERE t.status = 'posted'\n    AND t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'\n    AND t.direction = 'credit'\n    AND t.description IS DISTINCT FROM 'Interest'\n),\nagg AS (\n  SELECT ROUND(SUM(v), 2) AS deposit_inflows_cad\n  FROM rec\n),\ncb AS (\n  SELECT count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb ON TRUE",
+   "first_part_result": [
+    {
+     "deposit_inflows_cad": 303602981.62,
+     "customers_behind": 13245
+    }
+   ],
+   "sql": "WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),\nrec AS (\n  SELECT 'acct'::text AS otype, a.account_id AS oid, CASE WHEN t.description = 'Interest' THEN 'interest paid' ELSE 'other credits' END AS credit_type, (t.amount/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM deposit_transactions t JOIN ra a ON a.account_id = t.account_id JOIN fxd fx ON fx.d = t.txn_date\n  WHERE t.status = 'posted'\n    AND t.direction = 'credit'\n    AND t.description IS DISTINCT FROM 'Interest'\n    AND t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'\n),\nagg AS (\n  SELECT credit_type, ROUND(SUM(v), 2) AS deposit_inflows_cad\n  FROM rec\n  GROUP BY credit_type\n),\ncb AS (\n  SELECT credit_type, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)\n  GROUP BY credit_type\n)\nSELECT * FROM (\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (credit_type)\nUNION ALL SELECT 'interest paid', 0.00, 0\n) z\nORDER BY credit_type",
+   "result": [
+    {
+     "credit_type": "interest paid",
+     "deposit_inflows_cad": 0.0,
+     "customers_behind": 0
+    },
+    {
+     "credit_type": "other credits",
+     "deposit_inflows_cad": 303602981.62,
+     "customers_behind": 13245
+    }
+   ],
+   "notes": "Covered part:  M45 excludes interest credits (E5). Full answer: none of the  inflows is interest paid (explicit 0 row); the other-credits row equals  M45. covered_part:  result differs from  (values differ (2 rows unmatched)). full_answer:  result differs from  (values differ (2 rows unmatched)). Changes moving the answer: E5 (M45/M47 leave out interest credits)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT t.txn_id, t.account_id, t.txn_date, t.direction, t.description, t.amount * CASE WHEN a.currency_code = 'USD' THEN f.usd ELSE 1 END / 100.0 AS amt\nFROM deposit_transactions t JOIN racct a ON a.account_id = t.account_id JOIN fxd f ON f.d = t.txn_date\nWHERE t.status = 'posted' AND (t.direction = 'credit' AND t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'))\nSELECT sum(amt) FILTER (WHERE description <> 'Interest') AS deposit_inflows_cad, sum(amt) FILTER (WHERE description = 'Interest') AS interest_credits_cad FROM rec",
+   "result": [
+    {
+     "deposit_inflows_cad": 303602981.616212,
+     "interest_credits_cad": 1860321.109363
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Deposit inflows (M45) exclude interest credits; the interest paid to customers is reported separately (posted credits with description 'Interest'), not as a part of M45.",
+   "first_part_sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT t.txn_id, t.account_id, t.txn_date, t.direction, t.description, t.amount * CASE WHEN a.currency_code = 'USD' THEN f.usd ELSE 1 END / 100.0 AS amt\nFROM deposit_transactions t JOIN racct a ON a.account_id = t.account_id JOIN fxd f ON f.d = t.txn_date\nWHERE t.status = 'posted' AND (t.direction = 'credit' AND t.description <> 'Interest' AND t.txn_date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'))\nSELECT sum(amt) AS deposit_inflows_cad FROM rec",
+   "first_part_result": [
+    {
+     "deposit_inflows_cad": 303602981.616212
+    }
+   ]
+  },
+  "first_part_question": "What were deposit inflows in Q1 2026?"
+ },
+ {
+  "id": "Q182",
+  "question": "How was the total deposit balance at the end of December 2025 split between open and dormant accounts?",
+  "difference_found_by_script": "fewer columns",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT s.snapshot_date, s.account_id, s.status, s.balance AS bal_native, s.balance * CASE WHEN a.currency_code = 'USD' THEN f.usd ELSE 1 END / 100.0 AS bal\nFROM deposit_balance_snapshots s JOIN racct a ON a.account_id = s.account_id JOIN fxd f ON f.d = s.snapshot_date\nWHERE s.snapshot_date IN (DATE '2025-12-31')),\nagg AS (SELECT status, sum(bal) AS deposit_balance_cad FROM rec GROUP BY status),\ncb AS (SELECT status, count(DISTINCT x.customer_id) AS customers_behind FROM rec JOIN account_holders x ON x.account_id = rec.account_id GROUP BY status)\nSELECT agg.status, agg.deposit_balance_cad, cb.customers_behind FROM agg JOIN cb ON agg.status IS NOT DISTINCT FROM cb.status\nORDER BY agg.status",
+   "result": [
+    {
+     "status": "dormant",
+     "deposit_balance_cad": 5092310.100244,
+     "customers_behind": 998
+    },
+    {
+     "status": "open",
+     "deposit_balance_cad": 392118995.07764,
+     "customers_behind": 14185
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Split by snapshot status (open / dormant); status breakdown not in catalog dimension table, answered from data."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),\nrec AS (\n  SELECT 'acct'::text AS otype, a.account_id AS oid, s.status AS account_status, (s.balance/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS bal\n  FROM deposit_balance_snapshots s JOIN ra a ON a.account_id = s.account_id JOIN fxd fx ON fx.d = s.snapshot_date\n  WHERE s.snapshot_date = DATE '2025-12-31'\n),\nagg AS (\n  SELECT account_status, ROUND(SUM(bal), 2) AS deposit_balance_cad, COUNT(*) AS accounts\n  FROM rec\n  GROUP BY account_status\n),\ncb AS (\n  SELECT account_status, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)\n  GROUP BY account_status\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (account_status)\nORDER BY account_status",
+   "result": [
+    {
+     "account_status": "dormant",
+     "deposit_balance_cad": 5092310.1,
+     "accounts": 840,
+     "customers_behind": 998
+    },
+    {
+     "account_status": "open",
+     "deposit_balance_cad": 392118995.08,
+     "accounts": 19197,
+     "customers_behind": 14185
+    }
+   ],
+   "covered_dates": null,
+   "notes": " result matches  (match)."
+  }
+ },
+ {
+  "id": "Q185",
+  "question": "What was the pull-through rate by province for applications decided in 2025?",
+  "difference_found_by_script": "fewer columns",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nreg AS (SELECT customer_id, province_code AS region, valid_from, valid_to FROM addresses),\nrec AS (\n  SELECT 'cust'::text AS otype, ap.customer_id AS oid, rg0.region AS region, (ap.decision = 'approved') AS approved, (ap.decision = 'declined') AS declined, (ap.decision_date - ap.received_date) AS days, (ap.decision_date <= DATE '2026-08-01') AS judged, EXISTS (SELECT 1 FROM loans lx WHERE lx.application_id = ap.application_id AND lx.orig_date <= ap.decision_date + 60) AS pulled\n  FROM loan_applications ap JOIN rc c ON c.customer_id = ap.customer_id\n  JOIN reg rg0 ON rg0.customer_id = ap.customer_id AND rg0.valid_from <= ap.decision_date AND (rg0.valid_to IS NULL OR rg0.valid_to > ap.decision_date)\n  WHERE ap.decision = 'approved'\n    AND ap.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n),\nagg AS (\n  SELECT region, ROUND(100.0 * (COUNT(*) FILTER (WHERE judged AND pulled)) / NULLIF(COUNT(*) FILTER (WHERE judged), 0), 4) AS pull_through_rate_pct, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status\n  FROM rec\n  GROUP BY region\n),\ncb AS (\n  SELECT region, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n  GROUP BY region\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (region)\nORDER BY region",
+   "result": [
+    {
+     "region": "AB",
+     "pull_through_rate_pct": 90.081,
+     "status": null,
+     "customers_behind": 766
+    },
+    {
+     "region": "BC",
+     "pull_through_rate_pct": 89.3805,
+     "status": null,
+     "customers_behind": 879
+    },
+    {
+     "region": "MB",
+     "pull_through_rate_pct": 88.0165,
+     "status": null,
+     "customers_behind": 197
+    },
+    {
+     "region": "NB",
+     "pull_through_rate_pct": 87.8205,
+     "status": null,
+     "customers_behind": 128
+    },
+    {
+     "region": "NL",
+     "pull_through_rate_pct": 91.2621,
+     "status": null,
+     "customers_behind": 80
+    },
+    {
+     "region": "NS",
+     "pull_through_rate_pct": 88.5417,
+     "status": null,
+     "customers_behind": 153
+    },
+    {
+     "region": "NT",
+     "pull_through_rate_pct": 93.75,
+     "status": null,
+     "customers_behind": 10
+    },
+    {
+     "region": "NU",
+     "pull_through_rate_pct": 100.0,
+     "status": null,
+     "customers_behind": 5
+    },
+    {
+     "region": "ON",
+     "pull_through_rate_pct": 89.3127,
+     "status": null,
+     "customers_behind": 2277
+    },
+    {
+     "region": "PE",
+     "pull_through_rate_pct": 89.6552,
+     "status": null,
+     "customers_behind": 25
+    },
+    {
+     "region": "QC",
+     "pull_through_rate_pct": 91.1634,
+     "status": null,
+     "customers_behind": 1245
+    },
+    {
+     "region": "SK",
+     "pull_through_rate_pct": 92.2727,
+     "status": null,
+     "customers_behind": 168
+    },
+    {
+     "region": "YT",
+     "pull_through_rate_pct": 100.0,
+     "status": null,
+     "customers_behind": 10
+    }
+   ],
+   "covered_dates": null,
+   "notes": "E12: pulled through = loan originated on or before decision_date + 60 days; judged cut-off unchanged (decision_date <= 2026-08-01). C8: region on the decision date.  result differs from  (suppressed rows differ (2 vs 3)). R15 rows left out: 2 under  (threshold 10), 3 under  (threshold 20). Changes moving the answer: E12 (M26 pull-through within 60 days of decision); C3 (R15: rows need 20 customers (was 10)); C8 (R8: region is the address valid on the metric's date)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT a.application_id, a.customer_id, (SELECT ad_.province_code FROM addresses ad_ WHERE ad_.customer_id = a.customer_id AND ad_.valid_from <= a.decision_date AND (ad_.valid_to IS NULL OR ad_.valid_to > a.decision_date)) AS province,\n  EXISTS (SELECT 1 FROM loans l WHERE l.application_id = a.application_id AND l.orig_date <= a.decision_date + 60) AS pulled\nFROM loan_applications a WHERE a.customer_id NOT IN (SELECT customer_id FROM tc) AND a.decision = 'approved'\nAND a.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'),\nagg AS (SELECT province, 100.0 * count(*) FILTER (WHERE pulled) / count(*) AS pull_through_rate_pct FROM rec GROUP BY province),\ncb AS (SELECT province, count(DISTINCT rec.customer_id) AS customers_behind FROM rec GROUP BY province)\nSELECT agg.province, agg.pull_through_rate_pct, cb.customers_behind FROM agg JOIN cb ON agg.province IS NOT DISTINCT FROM cb.province\nORDER BY agg.province",
+   "result": [
+    {
+     "province": "AB",
+     "pull_through_rate_pct": 90.080972,
+     "customers_behind": 766
+    },
+    {
+     "province": "BC",
+     "pull_through_rate_pct": 89.380531,
+     "customers_behind": 879
+    },
+    {
+     "province": "MB",
+     "pull_through_rate_pct": 88.016529,
+     "customers_behind": 197
+    },
+    {
+     "province": "NB",
+     "pull_through_rate_pct": 87.820513,
+     "customers_behind": 128
+    },
+    {
+     "province": "NL",
+     "pull_through_rate_pct": 91.262136,
+     "customers_behind": 80
+    },
+    {
+     "province": "NS",
+     "pull_through_rate_pct": 88.541667,
+     "customers_behind": 153
+    },
+    {
+     "province": "NT",
+     "pull_through_rate_pct": 93.75,
+     "customers_behind": 10
+    },
+    {
+     "province": "NU",
+     "pull_through_rate_pct": 100.0,
+     "customers_behind": 5
+    },
+    {
+     "province": "ON",
+     "pull_through_rate_pct": 89.312715,
+     "customers_behind": 2277
+    },
+    {
+     "province": "PE",
+     "pull_through_rate_pct": 89.655172,
+     "customers_behind": 25
+    },
+    {
+     "province": "QC",
+     "pull_through_rate_pct": 91.163382,
+     "customers_behind": 1245
+    },
+    {
+     "province": "SK",
+     "pull_through_rate_pct": 92.272727,
+     "customers_behind": 168
+    },
+    {
+     "province": "YT",
+     "pull_through_rate_pct": 100.0,
+     "customers_behind": 10
+    }
+   ],
+   "covered_dates": null,
+   "notes": "All 2025 approvals are judged (decision_date <= 2026-08-01)."
+  }
+ },
+ {
+  "id": "Q195",
+  "question": "Of the support calls in Q1 2026, how many came from customers who held an active mortgage at the end of March 2026, and how many from everyone else?",
+  "difference_found_by_script": "values differ (4 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nmtg AS (SELECT DISTINCT lb.customer_id FROM loan_balance_snapshots s JOIN rloan l ON l.loan_id = s.loan_id\n        JOIN loan_borrowers lb ON lb.loan_id = s.loan_id\n        WHERE s.snapshot_date = DATE '2026-03-31' AND s.balance > 0 AND l.product_code = 'MTG'),\nrec AS (SELECT sc.call_id, sc.customer_id,\n          CASE WHEN sc.customer_id IN (SELECT customer_id FROM mtg) THEN 'held_active_mortgage' ELSE 'everyone_else' END AS caller_group\n        FROM support_calls sc WHERE sc.customer_id NOT IN (SELECT customer_id FROM tc)\n          AND sc.call_ts::date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31')\nSELECT caller_group, count(*) AS calls, count(DISTINCT customer_id) AS customers_behind FROM rec GROUP BY 1 ORDER BY 1",
+   "result": [
+    {
+     "caller_group": "everyone_else",
+     "calls": 1159,
+     "customers_behind": 1089
+    },
+    {
+     "caller_group": "held_active_mortgage",
+     "calls": 898,
+     "customers_behind": 846
+    }
+   ],
+   "covered_dates": null,
+   "notes": "Not a catalog breakdown; 'held an active mortgage' = on an MTG loan with balance > 0 at the 2026-03-31 snapshot, in any role (primary or co)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\n  SELECT 'cust'::text AS otype, sc.customer_id AS oid, EXISTS (SELECT 1 FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id JOIN loan_borrowers x ON x.loan_id = l.loan_id WHERE x.customer_id = sc.customer_id AND s.snapshot_date = DATE '2026-03-31' AND s.balance > 0 AND l.product_code = 'MTG') AS held_active_mortgage\n  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id\n  WHERE sc.call_ts::date BETWEEN DATE '2026-01-01' AND DATE '2026-03-31'\n),\nagg AS (\n  SELECT held_active_mortgage, COUNT(*) AS support_calls\n  FROM rec\n  GROUP BY held_active_mortgage\n),\ncb AS (\n  SELECT held_active_mortgage, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n  GROUP BY held_active_mortgage\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (held_active_mortgage)\nORDER BY held_active_mortgage",
+   "result": [
+    {
+     "held_active_mortgage": false,
+     "support_calls": 1159,
+     "customers_behind": 1089
+    },
+    {
+     "held_active_mortgage": true,
+     "support_calls": 898,
+     "customers_behind": 846
+    }
+   ],
+   "covered_dates": null,
+   "notes": " result matches  (match)."
+  }
+ },
+ {
+  "id": "Q206",
+  "question": "What was interest income in 2025, and how much of it came from loans that had been modified by the time it was earned?",
+  "difference_found_by_script": "first part: match; full: values differ (3 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "first_part_sql": "WITH fxm AS (SELECT date_trunc('month', rate_date)::date AS m, AVG(cad_per_unit) AS usd FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nfxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),\nlprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),\nrec AS (\n  SELECT 'loan'::text AS otype, l.loan_id AS oid, (ia.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM interest_accruals ia JOIN rl l ON l.loan_id = ia.loan_id JOIN lprim p ON p.loan_id = l.loan_id JOIN fxm fx ON fx.m = date_trunc('month', ia.accrual_month_end)::date\n  WHERE ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n    AND NOT EXISTS (SELECT 1 FROM loan_balance_snapshots nas WHERE nas.loan_id = ia.loan_id AND nas.snapshot_date = ia.accrual_month_end AND nas.days_past_due >= 90)\n),\nagg AS (\n  SELECT ROUND(SUM(v), 2) AS interest_income_cad\n  FROM rec\n),\ncb AS (\n  SELECT count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb ON TRUE",
+   "first_part_result": [
+    {
+     "interest_income_cad": 166214202.02,
+     "customers_behind": 12724
+    }
+   ],
+   "sql": "WITH fxm AS (SELECT date_trunc('month', rate_date)::date AS m, AVG(cad_per_unit) AS usd FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nfxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),\ntc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),\nrec AS (\n  SELECT 'loan'::text AS otype, l.loan_id AS oid, EXISTS (SELECT 1 FROM loan_modifications mo WHERE mo.loan_id = l.loan_id AND mo.mod_date <= ia.accrual_month_end) AS loan_modified_by_month_end, (ia.amount/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS v\n  FROM interest_accruals ia JOIN rl l ON l.loan_id = ia.loan_id JOIN fxm fx ON fx.m = date_trunc('month', ia.accrual_month_end)::date\n  WHERE ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n    AND NOT EXISTS (SELECT 1 FROM loan_balance_snapshots nas WHERE nas.loan_id = ia.loan_id AND nas.snapshot_date = ia.accrual_month_end AND nas.days_past_due >= 90)\n),\nagg AS (\n  SELECT loan_modified_by_month_end, ROUND(SUM(v), 2) AS interest_income_cad\n  FROM rec\n  GROUP BY loan_modified_by_month_end\n),\ncb AS (\n  SELECT loan_modified_by_month_end, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)\n  GROUP BY loan_modified_by_month_end\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (loan_modified_by_month_end)\nORDER BY loan_modified_by_month_end",
+   "result": [
+    {
+     "loan_modified_by_month_end": false,
+     "interest_income_cad": 163240598.54,
+     "customers_behind": 12679
+    },
+    {
+     "loan_modified_by_month_end": true,
+     "interest_income_cad": 2973603.48,
+     "customers_behind": 913
+    }
+   ],
+   "notes": "Both parts use  M36 (non-accrual accruals left out, E14) at monthly-average FX (C2). 'Modified by the time it was earned' keeps the  reading (any modification row): E7 narrows only the M10 metric. covered_part:  result differs from  (values differ (2 rows unmatched)). full_answer:  result differs from  (values differ (4 rows unmatched)). Changes moving the answer: E14 (M36 leaves out non-accrual (90+ dpd) accruals); C2 (R2: accruals, fees, charge-offs and recoveries convert at the month's average USD rate)."
+  },
+  "B": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT ia.loan_id, ia.accrual_month_end, ia.amount * CASE WHEN l.currency_code = 'USD' THEN m.usd ELSE 1 END / 100.0 AS amt, EXISTS (SELECT 1 FROM loan_modifications mo WHERE mo.loan_id = ia.loan_id AND mo.mod_type IN ('rate_reduction','term_extension') AND mo.mod_date <= ia.accrual_month_end) AS modified\nFROM interest_accruals ia JOIN rloan l ON l.loan_id = ia.loan_id JOIN fxm m ON m.m = date_trunc('month', ia.accrual_month_end)\nLEFT JOIN loan_balance_snapshots s ON s.loan_id = ia.loan_id AND s.snapshot_date = ia.accrual_month_end\nWHERE (ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31') AND NOT COALESCE(s.days_past_due >= 90, false))\nSELECT sum(amt) AS interest_income_cad, sum(amt) FILTER (WHERE modified) AS from_modified_loans_cad FROM rec",
+   "result": [
+    {
+     "interest_income_cad": 166214202.019145,
+     "from_modified_loans_cad": 2224716.38621
+    }
+   ],
+   "covered_dates": null,
+   "notes": "'Modified by the time it was earned' = loan has a rate_reduction or term_extension with mod_date <= accrual_month_end (M10's definition; payment holidays do not count). AMBIGUOUS whether payment holidays should count. Alternative (any modification type incl. payment_holiday): 2,973,603.48 CAD.",
+   "first_part_sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\nSELECT ia.loan_id, ia.accrual_month_end, ia.amount * CASE WHEN l.currency_code = 'USD' THEN m.usd ELSE 1 END / 100.0 AS amt\nFROM interest_accruals ia JOIN rloan l ON l.loan_id = ia.loan_id JOIN fxm m ON m.m = date_trunc('month', ia.accrual_month_end)\nLEFT JOIN loan_balance_snapshots s ON s.loan_id = ia.loan_id AND s.snapshot_date = ia.accrual_month_end\nWHERE (ia.accrual_month_end BETWEEN DATE '2025-01-01' AND DATE '2025-12-31') AND NOT COALESCE(s.days_past_due >= 90, false))\nSELECT sum(amt) AS interest_income_cad FROM rec",
+   "first_part_result": [
+    {
+     "interest_income_cad": 166214202.019145
+    }
+   ]
+  },
+  "first_part_question": "What was interest income in 2025?"
+ },
+ {
+  "id": "Q222",
+  "question": "How many support calls did we receive in Q2 2025, and how many of them came from customers who held an active deposit account at the end of June 2025?",
+  "difference_found_by_script": "first part: match; full: values differ (3 rows unmatched)",
+  "A": {
+   "decision": "answer",
+   "sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc)),\ndep AS (SELECT DISTINCT ah.customer_id FROM deposit_balance_snapshots s JOIN racct a ON a.account_id = s.account_id\n        JOIN account_holders ah ON ah.account_id = s.account_id\n        WHERE s.snapshot_date = DATE '2025-06-30' AND s.status = 'open' AND s.balance > 0),\nrec AS (SELECT sc.call_id, sc.customer_id FROM support_calls sc WHERE sc.customer_id NOT IN (SELECT customer_id FROM tc)\n          AND sc.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30')\nSELECT count(*) AS calls, count(*) FILTER (WHERE customer_id IN (SELECT customer_id FROM dep)) AS calls_from_active_depositors FROM rec",
+   "result": [
+    {
+     "calls": 1741,
+     "calls_from_active_depositors": 1536
+    }
+   ],
+   "covered_dates": null,
+   "notes": "'Held an active deposit account' = primary or joint holder of an account open with balance > 0 at 2025-06-30 (M41 definition).",
+   "first_part_sql": "WITH tc AS (\n  SELECT customer_id FROM customers\n  WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'),\nfxd AS (\n  SELECT g::date AS d,\n         (SELECT f.cad_per_unit FROM fx_rates f\n           WHERE f.currency_code = 'USD' AND f.rate_date <= g::date\n           ORDER BY f.rate_date DESC LIMIT 1) AS usd\n  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g),\nfxm AS (\n  SELECT date_trunc('month', rate_date)::date AS m, avg(cad_per_unit) AS usd\n  FROM fx_rates WHERE currency_code = 'USD' GROUP BY 1),\nrloan AS (\n  SELECT l.*, lb.customer_id AS pcust\n  FROM loans l JOIN loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'\n  WHERE lb.customer_id NOT IN (SELECT customer_id FROM tc)),\nracct AS (\n  SELECT a.*, ah.customer_id AS pcust\n  FROM deposit_accounts a JOIN account_holders ah ON ah.account_id = a.account_id AND ah.role = 'primary'\n  WHERE ah.customer_id NOT IN (SELECT customer_id FROM tc))\nSELECT count(*) AS calls FROM support_calls sc WHERE sc.customer_id NOT IN (SELECT customer_id FROM tc)\n  AND sc.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'",
+   "first_part_result": [
+    {
+     "calls": 1741
+    }
+   ]
+  },
+  "B": {
+   "decision": "answer",
+   "first_part_sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\n  SELECT 'cust'::text AS otype, sc.customer_id AS oid\n  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id\n  WHERE sc.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'\n),\nagg AS (\n  SELECT COUNT(*) AS support_calls\n  FROM rec\n),\ncb AS (\n  SELECT count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb ON TRUE",
+   "first_part_result": [
+    {
+     "support_calls": 1741,
+     "customers_behind": 1633
+    }
+   ],
+   "sql": "WITH tc AS (SELECT customer_id FROM customers WHERE (lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca')),\nrc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),\nrec AS (\n  SELECT 'cust'::text AS otype, sc.customer_id AS oid, EXISTS (SELECT 1 FROM deposit_balance_snapshots s JOIN account_holders x ON x.account_id = s.account_id WHERE x.customer_id = sc.customer_id AND s.snapshot_date = DATE '2025-06-30' AND s.status = 'open' AND s.balance > 0) AS held_active_deposit_account\n  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id\n  WHERE sc.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'\n),\nagg AS (\n  SELECT held_active_deposit_account, COUNT(*) AS support_calls\n  FROM rec\n  GROUP BY held_active_deposit_account\n),\ncb AS (\n  SELECT held_active_deposit_account, count(DISTINCT x.customer_id) AS customers_behind\n  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)\n  GROUP BY held_active_deposit_account\n)\nSELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind\nFROM agg LEFT JOIN cb USING (held_active_deposit_account)\nORDER BY held_active_deposit_account",
+   "result": [
+    {
+     "held_active_deposit_account": false,
+     "support_calls": 205,
+     "customers_behind": 195
+    },
+    {
+     "held_active_deposit_account": true,
+     "support_calls": 1536,
+     "customers_behind": 1438
+    }
+   ],
+   "notes": "covered_part:  result matches  (match). full_answer:  result matches  (match)."
+  },
+  "first_part_question": "How many support calls did we receive in Q2 2025?"
+ }
+]

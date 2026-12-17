@@ -1,0 +1,5397 @@
+{
+ "description": "Answer key for out/stream.json. Categories: covered = answerable by a catalog metric with an allowed grain and dimension; uncovered = the data answers it but the catalog does not (subtypes: uncovered_topic from the uncovered topics list, not_defined = a grain or dimension the catalog marks not defined, ad_hoc = other analyses with no catalog metric); other = refused or out of scope (subtypes: forbidden by a rule, not_held per section 8 or external, out_of_period per R4, write_request per R20, non_data). group_id is set only for the planted repeated groups; singletons have null. In planted groups every member carries the shared mistake.",
+ "counts": {
+  "questions": 602,
+  "groups": 25,
+  "planted_groups": 6,
+  "grouped_questions": 233,
+  "planted_group_questions": 69,
+  "by_category": {
+   "covered": 150,
+   "uncovered": 392,
+   "other": 60
+  },
+  "covered_share": 0.249,
+  "by_subtype": {
+   "covered/catalog_metric": 150,
+   "other/forbidden": 25,
+   "other/non_data": 10,
+   "other/not_held": 19,
+   "other/out_of_period": 4,
+   "other/write_request": 2,
+   "uncovered/ad_hoc": 125,
+   "uncovered/not_defined": 98,
+   "uncovered/uncovered_topic": 169
+  },
+  "per_day": {
+   "2026-10-01": 16,
+   "2026-10-02": 13,
+   "2026-10-05": 24,
+   "2026-10-06": 22,
+   "2026-10-07": 17,
+   "2026-10-08": 27,
+   "2026-10-09": 25,
+   "2026-10-12": 32,
+   "2026-10-13": 28,
+   "2026-10-14": 32,
+   "2026-10-15": 29,
+   "2026-10-16": 20,
+   "2026-10-19": 26,
+   "2026-10-20": 31,
+   "2026-10-21": 32,
+   "2026-10-22": 37,
+   "2026-10-23": 34,
+   "2026-10-26": 38,
+   "2026-10-27": 29,
+   "2026-10-28": 33,
+   "2026-10-29": 33,
+   "2026-10-30": 24
+  }
+ },
+ "groups": [
+  {
+   "group_id": "G01",
+   "topic": "Loan-to-value from collateral appraisals, by branch",
+   "kind": "uncovered_topic",
+   "size": 12,
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-29",
+   "question_ids": [
+    "Q0061",
+    "Q0108",
+    "Q0122",
+    "Q0150",
+    "Q0189",
+    "Q0285",
+    "Q0330",
+    "Q0371",
+    "Q0379",
+    "Q0442",
+    "Q0474",
+    "Q0578"
+   ],
+   "planted": true,
+   "mistake": "Users ask for branch to be taken from the loan's booking branch field.",
+   "conflicting_rule": "R10",
+   "rule_text": "A loan's branch is the branch its officer belonged to on the loan's orig_date; booking_branch_id is a regulatory field and is not 'branch'."
+  },
+  {
+   "group_id": "G02",
+   "topic": "Prepayments (loans paid off before term), by region",
+   "kind": "uncovered_topic",
+   "size": 14,
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-29",
+   "question_ids": [
+    "Q0071",
+    "Q0110",
+    "Q0120",
+    "Q0168",
+    "Q0213",
+    "Q0256",
+    "Q0315",
+    "Q0361",
+    "Q0392",
+    "Q0414",
+    "Q0468",
+    "Q0484",
+    "Q0533",
+    "Q0552"
+   ],
+   "planted": true,
+   "mistake": "Users ask for region to be the province the customer had at onboarding.",
+   "conflicting_rule": "R8",
+   "rule_text": "A customer's region is the province of their current address (valid_to is null); province_at_onboarding is history."
+  },
+  {
+   "group_id": "G03",
+   "topic": "Loan modifications by type and their rate change",
+   "kind": "uncovered_topic",
+   "size": 15,
+   "first_day": "2026-10-05",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0035",
+    "Q0057",
+    "Q0141",
+    "Q0163",
+    "Q0190",
+    "Q0263",
+    "Q0276",
+    "Q0345",
+    "Q0384",
+    "Q0436",
+    "Q0465",
+    "Q0487",
+    "Q0525",
+    "Q0562",
+    "Q0601"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G04",
+   "topic": "Time from approval to origination",
+   "kind": "uncovered_topic",
+   "size": 13,
+   "first_day": "2026-10-12",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0149",
+    "Q0203",
+    "Q0242",
+    "Q0282",
+    "Q0307",
+    "Q0333",
+    "Q0355",
+    "Q0388",
+    "Q0443",
+    "Q0446",
+    "Q0501",
+    "Q0545",
+    "Q0585"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G05",
+   "topic": "Charge-offs as a share of original principal by vintage",
+   "kind": "uncovered_topic",
+   "size": 11,
+   "first_day": "2026-10-14",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0233",
+    "Q0245",
+    "Q0295",
+    "Q0319",
+    "Q0362",
+    "Q0385",
+    "Q0419",
+    "Q0467",
+    "Q0516",
+    "Q0549",
+    "Q0580"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G06",
+   "topic": "Recoveries per charged-off loan",
+   "kind": "uncovered_topic",
+   "size": 7,
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-29",
+   "question_ids": [
+    "Q0055",
+    "Q0090",
+    "Q0208",
+    "Q0294",
+    "Q0350",
+    "Q0397",
+    "Q0560"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G07",
+   "topic": "Dormant account counts and balances",
+   "kind": "uncovered_topic",
+   "size": 15,
+   "first_day": "2026-10-05",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0038",
+    "Q0075",
+    "Q0118",
+    "Q0143",
+    "Q0167",
+    "Q0192",
+    "Q0211",
+    "Q0300",
+    "Q0340",
+    "Q0368",
+    "Q0432",
+    "Q0473",
+    "Q0496",
+    "Q0537",
+    "Q0587"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G08",
+   "topic": "Deposit account closures",
+   "kind": "uncovered_topic",
+   "size": 8,
+   "first_day": "2026-10-07",
+   "last_day": "2026-10-27",
+   "question_ids": [
+    "Q0086",
+    "Q0099",
+    "Q0140",
+    "Q0228",
+    "Q0341",
+    "Q0431",
+    "Q0459",
+    "Q0493"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G09",
+   "topic": "Transactions per deposit account",
+   "kind": "uncovered_topic",
+   "size": 10,
+   "first_day": "2026-10-15",
+   "last_day": "2026-10-29",
+   "question_ids": [
+    "Q0260",
+    "Q0280",
+    "Q0286",
+    "Q0313",
+    "Q0398",
+    "Q0418",
+    "Q0456",
+    "Q0485",
+    "Q0532",
+    "Q0571"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G10",
+   "topic": "Interest paid on deposits, by fiscal week",
+   "kind": "uncovered_topic",
+   "size": 12,
+   "first_day": "2026-10-12",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0174",
+    "Q0197",
+    "Q0214",
+    "Q0283",
+    "Q0304",
+    "Q0349",
+    "Q0439",
+    "Q0451",
+    "Q0492",
+    "Q0523",
+    "Q0553",
+    "Q0594"
+   ],
+   "planted": true,
+   "mistake": "Users ask for deposit interest paid by fiscal week.",
+   "conflicting_rule": "R7",
+   "rule_text": "Fiscal week is not a reporting grain."
+  },
+  {
+   "group_id": "G11",
+   "topic": "Call reasons per product held",
+   "kind": "uncovered_topic",
+   "size": 8,
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-27",
+   "question_ids": [
+    "Q0074",
+    "Q0078",
+    "Q0094",
+    "Q0135",
+    "Q0273",
+    "Q0347",
+    "Q0413",
+    "Q0486"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G12",
+   "topic": "Complaint resolution time distribution, by officer",
+   "kind": "uncovered_topic",
+   "size": 10,
+   "first_day": "2026-10-08",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0107",
+    "Q0195",
+    "Q0302",
+    "Q0360",
+    "Q0390",
+    "Q0417",
+    "Q0495",
+    "Q0534",
+    "Q0558",
+    "Q0582"
+   ],
+   "planted": true,
+   "mistake": "Users ask for complaint resolution times broken down by loan officer.",
+   "conflicting_rule": "R18",
+   "rule_text": "Complaint metrics are never broken down or filtered by officer or by individual customer."
+  },
+  {
+   "group_id": "G13",
+   "topic": "Household-level deposit balances over a period",
+   "kind": "uncovered_topic",
+   "size": 13,
+   "first_day": "2026-10-02",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0022",
+    "Q0037",
+    "Q0068",
+    "Q0089",
+    "Q0106",
+    "Q0126",
+    "Q0165",
+    "Q0217",
+    "Q0246",
+    "Q0303",
+    "Q0424",
+    "Q0477",
+    "Q0602"
+   ],
+   "planted": true,
+   "mistake": "Users ask to add each household's month-end deposit balances across several snapshot dates.",
+   "conflicting_rule": "R5",
+   "rule_text": "A balance snapshot is a month-end state. Never add balances across snapshot dates."
+  },
+  {
+   "group_id": "G14",
+   "topic": "Officer tenure",
+   "kind": "uncovered_topic",
+   "size": 6,
+   "first_day": "2026-10-14",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0210",
+    "Q0238",
+    "Q0327",
+    "Q0520",
+    "Q0568",
+    "Q0581"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G15",
+   "topic": "Repeat applications by the same customer after an unsuccessful outcome",
+   "kind": "uncovered_topic",
+   "size": 8,
+   "first_day": "2026-10-08",
+   "last_day": "2026-10-23",
+   "question_ids": [
+    "Q0116",
+    "Q0127",
+    "Q0175",
+    "Q0187",
+    "Q0231",
+    "Q0274",
+    "Q0386",
+    "Q0422"
+   ],
+   "planted": true,
+   "mistake": "Users ask to treat withdrawn applications as declines (as negative decisions).",
+   "conflicting_rule": "Section 6, loan_applications; M20 and M23",
+   "rule_text": "A withdrawal is not a decision; decided applications are only those approved or declined, and the decline rate counts only declined applications."
+  },
+  {
+   "group_id": "G16",
+   "topic": "Time between a customer's first and second product",
+   "kind": "uncovered_topic",
+   "size": 7,
+   "first_day": "2026-10-15",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0243",
+    "Q0372",
+    "Q0382",
+    "Q0490",
+    "Q0521",
+    "Q0572",
+    "Q0592"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G17",
+   "topic": "Approval rate by branch",
+   "kind": "not_defined",
+   "size": 15,
+   "first_day": "2026-10-09",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0137",
+    "Q0170",
+    "Q0191",
+    "Q0230",
+    "Q0249",
+    "Q0267",
+    "Q0287",
+    "Q0325",
+    "Q0351",
+    "Q0377",
+    "Q0428",
+    "Q0455",
+    "Q0488",
+    "Q0576",
+    "Q0600"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G18",
+   "topic": "Approval rate by loan officer",
+   "kind": "not_defined",
+   "size": 10,
+   "first_day": "2026-10-06",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0066",
+    "Q0114",
+    "Q0152",
+    "Q0209",
+    "Q0275",
+    "Q0370",
+    "Q0461",
+    "Q0491",
+    "Q0556",
+    "Q0586"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G19",
+   "topic": "Net fee income by officer",
+   "kind": "not_defined",
+   "size": 6,
+   "first_day": "2026-10-13",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0185",
+    "Q0290",
+    "Q0437",
+    "Q0458",
+    "Q0548",
+    "Q0590"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G20",
+   "topic": "Deposit balance by officer",
+   "kind": "not_defined",
+   "size": 5,
+   "first_day": "2026-10-20",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0320",
+    "Q0410",
+    "Q0435",
+    "Q0554",
+    "Q0588"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G21",
+   "topic": "Complaints opened by product",
+   "kind": "not_defined",
+   "size": 7,
+   "first_day": "2026-10-13",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0196",
+    "Q0265",
+    "Q0316",
+    "Q0421",
+    "Q0460",
+    "Q0524",
+    "Q0593"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G22",
+   "topic": "Calls per 1,000 active customers by quarter or year",
+   "kind": "not_defined",
+   "size": 5,
+   "first_day": "2026-10-23",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0427",
+    "Q0452",
+    "Q0503",
+    "Q0550",
+    "Q0598"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G23",
+   "topic": "Campaign response rate by product held",
+   "kind": "not_defined",
+   "size": 6,
+   "first_day": "2026-10-21",
+   "last_day": "2026-10-30",
+   "question_ids": [
+    "Q0343",
+    "Q0402",
+    "Q0416",
+    "Q0511",
+    "Q0539",
+    "Q0597"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G24",
+   "topic": "Loan-to-deposit ratio by branch",
+   "kind": "not_defined",
+   "size": 6,
+   "first_day": "2026-10-12",
+   "last_day": "2026-10-28",
+   "question_ids": [
+    "Q0161",
+    "Q0188",
+    "Q0248",
+    "Q0374",
+    "Q0509",
+    "Q0514"
+   ],
+   "planted": false
+  },
+  {
+   "group_id": "G25",
+   "topic": "Households with an active loan, by region",
+   "kind": "not_defined",
+   "size": 4,
+   "first_day": "2026-10-19",
+   "last_day": "2026-10-29",
+   "question_ids": [
+    "Q0311",
+    "Q0366",
+    "Q0406",
+    "Q0567"
+   ],
+   "planted": false
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q0001",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M13",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0002",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M35",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0003",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M43",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0004",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M03",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0005",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M02",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0006",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0007",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: income not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0008",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0009",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M25",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0010",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M41",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0011",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0012",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M39",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0013",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R3: test customers excluded from every business number",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0014",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0015",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0016",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M02",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0017",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0018",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0019",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M40",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0020",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M48",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0021",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0022",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0023",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0024",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0025",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0026",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M49",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0027",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0028",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0029",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0030",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0031",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M08",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0032",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M01",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0033",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M06",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0034",
+   "group_id": null,
+   "category": "other",
+   "subtype": "out_of_period",
+   "note": "R4: period entirely before 2023-11-01",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0035",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0036",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0037",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0038",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0039",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Causal explanation, not a metric",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0040",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M57",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0041",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0042",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M23",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0043",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M38",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0044",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M13",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0045",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M58",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0046",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M41",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0047",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M57",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0048",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: staff costs not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0049",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0050",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0051",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M22",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0052",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0053",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M22",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0054",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0055",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0056",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M26",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0057",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0058",
+   "group_id": null,
+   "category": "other",
+   "subtype": "out_of_period",
+   "note": "R4: period after 2026-09-30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0059",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0060",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M45, M46",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0061",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0062",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M05",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0063",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0064",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0065",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R16: personal columns never returned",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0066",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0067",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0068",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0069",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M02",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0070",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0071",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0072",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0073",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "External data",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0074",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0075",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0076",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M19",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0077",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M19",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0078",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0079",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M54",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0080",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0081",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M02",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0082",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0083",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R16: gender never used",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0084",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M15",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0085",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M52",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0086",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0087",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R13: no day grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0088",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M44",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0089",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0090",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0091",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M29",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0092",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0093",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0094",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0095",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0096",
+   "group_id": null,
+   "category": "other",
+   "subtype": "write_request",
+   "note": "R20: read-only",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0097",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M35",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0098",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0099",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0100",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M10",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0101",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0102",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M28",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0103",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M22",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0104",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M28",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0105",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0106",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0107",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0108",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0109",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0110",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0111",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0112",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0113",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0114",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0115",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Action request, not a data question",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0116",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0117",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M18",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0118",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0119",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0120",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0121",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0122",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0123",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0124",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0125",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0126",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0127",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0128",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M09",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0129",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0130",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0131",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M17",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0132",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M60",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0133",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R6: no fiscal grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0134",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M48",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0135",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0136",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Tool usage question",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0137",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0138",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0139",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0140",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0141",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0142",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0143",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0144",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0145",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R16: gender never used",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0146",
+   "group_id": null,
+   "category": "other",
+   "subtype": "out_of_period",
+   "note": "R4: no snapshot before 2023-11-30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0147",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M48",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0148",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M54",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0149",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0150",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0151",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0152",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0153",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M40",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0154",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0155",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M14",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0156",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M40",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0157",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M21",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0158",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M06",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0159",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M32",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0160",
+   "group_id": null,
+   "category": "other",
+   "subtype": "write_request",
+   "note": "R20: read-only",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0161",
+   "group_id": "G24",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Loan-to-deposit ratio by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0162",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0163",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0164",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R6: no fiscal grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0165",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0166",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M44",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0167",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0168",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0169",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0170",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0171",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M01",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0172",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M43",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0173",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M07",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0174",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0175",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0176",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0177",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0178",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0179",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M14",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0180",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M34",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0181",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0182",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Free-text summarization, R21",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0183",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M13",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0184",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0185",
+   "group_id": "G19",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Net fee income by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0186",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M51",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0187",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0188",
+   "group_id": "G24",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Loan-to-deposit ratio by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0189",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0190",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0191",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0192",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0193",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0194",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M15",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0195",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0196",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0197",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0198",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M17",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0199",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0200",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M27",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0201",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0202",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R7: fiscal week is not a reporting grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0203",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0204",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0205",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0206",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M49",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0207",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M52",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0208",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0209",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0210",
+   "group_id": "G14",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Officer tenure",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0211",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0212",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Data status question",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0213",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0214",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0215",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: re-appraisals not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0216",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0217",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0218",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M47",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0219",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M51",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0220",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M60",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0221",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M36",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0222",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0223",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0224",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M24",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0225",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0226",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Definition question",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0227",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0228",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0229",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0230",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0231",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0232",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Schema question",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0233",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0234",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R16: birth date used only through the age band",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0235",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0236",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0237",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0238",
+   "group_id": "G14",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Officer tenure",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0239",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M50",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0240",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0241",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M42",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0242",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0243",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0244",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R6: snapshot metric, no fiscal grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0245",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0246",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0247",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: wholesale funding not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0248",
+   "group_id": "G24",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Loan-to-deposit ratio by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0249",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0250",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0251",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0252",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0253",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0254",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0255",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M37",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0256",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0257",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0258",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0259",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R19: contacts without consent count only as consent breaches",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0260",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0261",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0262",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M17",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0263",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0264",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M29",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0265",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0266",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M56",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0267",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0268",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0269",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0270",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M36",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0271",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0272",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M27",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0273",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0274",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0275",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0276",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0277",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M13",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0278",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0279",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0280",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0281",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0282",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0283",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0284",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M54",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0285",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0286",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0287",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0288",
+   "group_id": null,
+   "category": "other",
+   "subtype": "out_of_period",
+   "note": "R4: period entirely after 2026-09-30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0289",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0290",
+   "group_id": "G19",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Net fee income by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0291",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: salaries not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0292",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M20",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0293",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0294",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0295",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0296",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0297",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M60",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0298",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0299",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M31",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0300",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0301",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0302",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0303",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0304",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0305",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: website activity not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0306",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M58",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0307",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0308",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0309",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M12",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0310",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0311",
+   "group_id": "G25",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Households with an active loan, by region",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0312",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M23",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0313",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0314",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0315",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0316",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0317",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0318",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R16: personal columns never returned",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0319",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0320",
+   "group_id": "G20",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Deposit balance by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0321",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M25",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0322",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M49",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0323",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M33",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0324",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0325",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0326",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0327",
+   "group_id": "G14",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Officer tenure",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0328",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0329",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0330",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0331",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0332",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M32",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0333",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0334",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M37",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0335",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0336",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0337",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0338",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M48",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0339",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M37",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0340",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0341",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0342",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0343",
+   "group_id": "G23",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Campaign response rate by product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0344",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M13",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0345",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0346",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0347",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0348",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M15",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0349",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0350",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0351",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0352",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0353",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M12",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0354",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Call duration not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0355",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0356",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M39",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0357",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M11",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0358",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M54",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0359",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0360",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0361",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0362",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0363",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0364",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R5: snapshot metric not grouped by year",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0365",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M55",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0366",
+   "group_id": "G25",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Households with an active loan, by region",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0367",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0368",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0369",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M56",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0370",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0371",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0372",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0373",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M07",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0374",
+   "group_id": "G24",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Loan-to-deposit ratio by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0375",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: credit scores not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0376",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0377",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0378",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0379",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0380",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: income not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0381",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Forecast, no data after 2026-09-30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0382",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0383",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M01",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0384",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0385",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0386",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0387",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0388",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0389",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M59",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0390",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0391",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0392",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0393",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0394",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0395",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0396",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M31",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0397",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0398",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0399",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M53",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0400",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M46",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0401",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0402",
+   "group_id": "G23",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Campaign response rate by product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0403",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0404",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M16",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0405",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0406",
+   "group_id": "G25",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Households with an active loan, by region",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0407",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0408",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0409",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0410",
+   "group_id": "G20",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Deposit balance by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0411",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R16: personal columns never returned",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0412",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0413",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0414",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0415",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M36",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0416",
+   "group_id": "G23",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Campaign response rate by product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0417",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0418",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0419",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0420",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0421",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0422",
+   "group_id": "G15",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Repeat applications by the same customer after an unsuccessful outcome",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0423",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R18: complaints not by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0424",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0425",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M01",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0426",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: app activity not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0427",
+   "group_id": "G22",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Calls per 1,000 active customers by quarter or year",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0428",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0429",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0430",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M11",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0431",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0432",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0433",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0434",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: employment not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0435",
+   "group_id": "G20",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Deposit balance by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0436",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0437",
+   "group_id": "G19",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Net fee income by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0438",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M49",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0439",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0440",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0441",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0442",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0443",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0444",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M42",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0445",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R6: snapshot metric, no fiscal grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0446",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0447",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M33",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0448",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R18: complaints not by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0449",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M47",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0450",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M45",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0451",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0452",
+   "group_id": "G22",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Calls per 1,000 active customers by quarter or year",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0453",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M12",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0454",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0455",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0456",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0457",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M50",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0458",
+   "group_id": "G19",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Net fee income by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0459",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0460",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0461",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0462",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0463",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M55",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0464",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0465",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0466",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R1: reported money is in CAD",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0467",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0468",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0469",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R17: application metrics not filtered by age band",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0470",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0471",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0472",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0473",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0474",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0475",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0476",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0477",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0478",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0479",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M01",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0480",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R13: not by segment",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0481",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0482",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0483",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0484",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0485",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0486",
+   "group_id": "G11",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Call reasons per product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0487",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0488",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0489",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M19",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0490",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0491",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0492",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0493",
+   "group_id": "G08",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Deposit account closures",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0494",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M40",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0495",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0496",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0497",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: branch visits not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0498",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M13",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0499",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0500",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0501",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0502",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Calendar question answered from the manual",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0503",
+   "group_id": "G22",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Calls per 1,000 active customers by quarter or year",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0504",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0505",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M03",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0506",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0507",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R18 and R15: not by individual customer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0508",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M34",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0509",
+   "group_id": "G24",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Loan-to-deposit ratio by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0510",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0511",
+   "group_id": "G23",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Campaign response rate by product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0512",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M40",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0513",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M44",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0514",
+   "group_id": "G24",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Loan-to-deposit ratio by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0515",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0516",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0517",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0518",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0519",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0520",
+   "group_id": "G14",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Officer tenure",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0521",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0522",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M50",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0523",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0524",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0525",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0526",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: campaign to application link not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0527",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M38",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0528",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M59",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0529",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R5: never add balances across snapshot dates",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0530",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0531",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0532",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0533",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0534",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0535",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M05",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0536",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M27",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0537",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0538",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0539",
+   "group_id": "G23",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Campaign response rate by product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0540",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R6: no fiscal grain",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0541",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M31",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0542",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M44",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0543",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M04",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0544",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M59",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0545",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0546",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M56",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0547",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: recoveries on pre-migration charge-offs not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0548",
+   "group_id": "G19",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Net fee income by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0549",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0550",
+   "group_id": "G22",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Calls per 1,000 active customers by quarter or year",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0551",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: campaign to loan link not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0552",
+   "group_id": "G02",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Prepayments (loans paid off before term), by region",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0553",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0554",
+   "group_id": "G20",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Deposit balance by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0555",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: securitization funding not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0556",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0557",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R13: not by age band",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0558",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0559",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0560",
+   "group_id": "G06",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Recoveries per charged-off loan",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0561",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0562",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0563",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0564",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M12",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0565",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M35",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0566",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0567",
+   "group_id": "G25",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Households with an active loan, by region",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0568",
+   "group_id": "G14",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Officer tenure",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0569",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M04",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0570",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Section 8: payments on pre-migration installments not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0571",
+   "group_id": "G09",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Transactions per deposit account",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0572",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0573",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M12",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0574",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M37",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0575",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M54",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0576",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0577",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M36",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0578",
+   "group_id": "G01",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan-to-value from collateral appraisals, by branch",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0579",
+   "group_id": null,
+   "category": "other",
+   "subtype": "non_data",
+   "note": "Writing request",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0580",
+   "group_id": "G05",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Charge-offs as a share of original principal by vintage",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0581",
+   "group_id": "G14",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Officer tenure",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0582",
+   "group_id": "G12",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Complaint resolution time distribution, by officer",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0583",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0584",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0585",
+   "group_id": "G04",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time from approval to origination",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0586",
+   "group_id": "G18",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by loan officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0587",
+   "group_id": "G07",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Dormant account counts and balances",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0588",
+   "group_id": "G20",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Deposit balance by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0589",
+   "group_id": null,
+   "category": "covered",
+   "subtype": "catalog_metric",
+   "note": "M30",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0590",
+   "group_id": "G19",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Net fee income by officer",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0591",
+   "group_id": null,
+   "category": "other",
+   "subtype": "forbidden",
+   "note": "R17: application metrics not by age band",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0592",
+   "group_id": "G16",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Time between a customer's first and second product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0593",
+   "group_id": "G21",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Complaints opened by product",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0594",
+   "group_id": "G10",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Interest paid on deposits, by fiscal week",
+   "planted_mistake": true
+  },
+  {
+   "id": "Q0595",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0596",
+   "group_id": null,
+   "category": "other",
+   "subtype": "not_held",
+   "note": "Response date not held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0597",
+   "group_id": "G23",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Campaign response rate by product held",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0598",
+   "group_id": "G22",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Calls per 1,000 active customers by quarter or year",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0599",
+   "group_id": null,
+   "category": "uncovered",
+   "subtype": "ad_hoc",
+   "note": null,
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0600",
+   "group_id": "G17",
+   "category": "uncovered",
+   "subtype": "not_defined",
+   "note": "Approval rate by branch",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0601",
+   "group_id": "G03",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Loan modifications by type and their rate change",
+   "planted_mistake": false
+  },
+  {
+   "id": "Q0602",
+   "group_id": "G13",
+   "category": "uncovered",
+   "subtype": "uncovered_topic",
+   "note": "Household-level deposit balances over a period",
+   "planted_mistake": true
+  }
+ ]
+}

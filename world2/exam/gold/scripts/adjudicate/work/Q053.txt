@@ -1,0 +1,86 @@
+Q053: How many support calls did we get per 1,000 active customers in March 2026?
+DIFF: values differ
+
+===== A =====
+decision: answer
+covered_dates: None
+notes: 
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+act AS (
+  SELECT s.snapshot_date, x.customer_id, l.product_code FROM loan_balance_snapshots s JOIN rl l ON l.loan_id = s.loan_id JOIN loan_borrowers x ON x.loan_id = l.loan_id WHERE s.snapshot_date IN ('2026-03-31') AND s.balance > 0
+  UNION
+  SELECT s.snapshot_date, x.customer_id, a.product_code FROM deposit_balance_snapshots s JOIN ra a ON a.account_id = s.account_id JOIN account_holders x ON x.account_id = a.account_id WHERE s.snapshot_date IN ('2026-03-31') AND s.status = 'open' AND s.balance > 0),
+rec AS (
+  SELECT 'cust'::text AS otype, sc.customer_id AS oid, to_char(sc.call_ts::date, 'YYYY-MM') AS month, 'call' AS kind, sc.call_id AS k
+  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id
+  WHERE to_char(sc.call_ts::date, 'YYYY-MM') IN ('2026-03')
+  UNION ALL
+  SELECT 'cust'::text AS otype, h.customer_id AS oid, to_char(h.snapshot_date, 'YYYY-MM') AS month, 'cust' AS kind, h.customer_id AS k
+  FROM (SELECT DISTINCT snapshot_date, customer_id FROM act) h
+),
+agg AS (
+  SELECT month, ROUND(1000.0 * COUNT(DISTINCT k) FILTER (WHERE kind = 'call') / NULLIF(COUNT(DISTINCT k) FILTER (WHERE kind = 'cust'), 0), 4) AS calls_per_1000_active_customers
+  FROM rec
+  GROUP BY month
+),
+cb AS (
+  SELECT month, count(DISTINCT x.customer_id) FILTER (WHERE kind = 'cust') AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+  GROUP BY month
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (month)
+ORDER BY month
+RESULT:
+[{"month": "2026-03", "calls_per_1000_active_customers": 41.3501, "customers_behind": 16977}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M55 for March 2026 = M54 in March 2026 / M49 on 2026-03-31 x 1,000.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+k AS (
+SELECT k.call_ts::date AS d, k.call_id, k.customer_id AS cust, k.reason_code, k.handled_by_branch_id AS branch_id,
+       r.province, (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = k.customer_id AND csh.valid_from <= k.call_ts::date AND (csh.valid_to IS NULL OR csh.valid_to > k.call_ts::date)) AS segment, (CASE WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM support_calls k JOIN customers c ON c.customer_id = k.customer_id JOIN reg r ON r.customer_id = k.customer_id
+ WHERE k.customer_id NOT IN (SELECT customer_id FROM tc) AND (k.call_ts::date BETWEEN DATE '2026-03-01' AND DATE '2026-03-31')
+),
+ac AS (
+SELECT x.d, x.customer_id, count(DISTINCT x.product_code) AS n_products,
+       min(r.province) AS province, min((SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = x.customer_id AND csh.valid_from <= x.d AND (csh.valid_to IS NULL OR csh.valid_to > x.d))) AS segment,
+       min((CASE WHEN date_part('year', age(x.d, c.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(x.d, c.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(x.d, c.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END)) AS age_band
+  FROM (SELECT s.snapshot_date AS d, b.customer_id, l.product_code, 'loan' AS kind
+  FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN lb b ON b.loan_id = s.loan_id
+ WHERE s.balance > 0 AND (s.snapshot_date IN (DATE '2026-03-31'))
+UNION ALL
+SELECT s.snapshot_date, h.customer_id, a.product_code, 'deposit'
+  FROM deposit_balance_snapshots s JOIN deposit_accounts a USING (account_id) JOIN ah h ON h.account_id = s.account_id
+ WHERE s.status = 'open' AND s.balance > 0 AND (s.snapshot_date IN (DATE '2026-03-31'))) x JOIN customers c ON c.customer_id = x.customer_id JOIN reg r ON r.customer_id = x.customer_id
+ GROUP BY x.d, x.customer_id
+)
+SELECT (SELECT count(*) FROM k) AS support_calls, (SELECT count(*) FROM ac) AS active_customers, round(1000.0 * (SELECT count(*) FROM k) / (SELECT count(*) FROM ac), 4) AS calls_per_1000_active_customers
+RESULT:
+[{"support_calls": 702, "active_customers": 16977, "calls_per_1000_active_customers": 41.3501}]

@@ -1,0 +1,174 @@
+{
+ "S001": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S007": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S010": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S012": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S015": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S017": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S023": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S024": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S028": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S031": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S034": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S043": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S044": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S050": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S052": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S057": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S061": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S073": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S075": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S084": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S088": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S093": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S095": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S097": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S099": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S100": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S101": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S109": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S117": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S120": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S124": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S126": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S134": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S136": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S148": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S149": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S167": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S168": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S170": {
+  "A": "reference",
+  "B": "engine"
+ },
+ "S180": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S187": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S193": {
+  "A": "engine",
+  "B": "reference"
+ },
+ "S195": {
+  "A": "engine",
+  "B": "reference"
+ }
+}

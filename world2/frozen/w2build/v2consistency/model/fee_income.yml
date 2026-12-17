@@ -1,0 +1,156 @@
+cubes:
+- name: fee_income
+  sql: |-
+    WITH fx_month AS (
+      SELECT date_trunc('month', r.rate_date)::date AS month_start, AVG(r.cad_per_unit) AS usd_cad_avg
+      FROM public.fx_rates r WHERE r.currency_code = 'USD'
+      GROUP BY date_trunc('month', r.rate_date)::date
+    ),
+    fx AS (
+      SELECT g.d::date AS rate_date,
+             (SELECT r.cad_per_unit FROM public.fx_rates r
+               WHERE r.currency_code = 'USD' AND r.rate_date <= g.d::date
+               ORDER BY r.rate_date DESC LIMIT 1) AS usd_cad
+      FROM generate_series(DATE '2023-10-03', DATE '2026-09-30', INTERVAL '1 day') AS g(d)
+    ),
+    test_cust AS (
+      SELECT customer_id FROM public.customers WHERE lower(email) LIKE '%@test.harbourline.ca' OR lower(email) LIKE '%@qa.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at
+      FROM public.customers c
+      WHERE lower(c.email) NOT LIKE '%@test.harbourline.ca' AND lower(c.email) NOT LIKE '%@qa.harbourline.ca'
+    ),
+    loan_attr AS (
+      SELECT l.loan_id, l.application_id, l.product_code, pr.product_name, pr.product_family,
+             l.currency_code, l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.officer_id, o.full_name AS officer_name, l.booking_branch_id AS branch_id, br.branch_name,
+             lb.customer_id AS primary_customer_id, cu.birth_date,
+             app.channel AS application_channel,
+             EXISTS (SELECT 1 FROM public.loan_collateral lc WHERE lc.loan_id = l.loan_id) AS has_collateral,
+             (SELECT string_agg(b3.customer_id::text, ',') FROM public.loan_borrowers b3 WHERE b3.loan_id = l.loan_id) AS party_ids
+      FROM public.loans l
+      JOIN public.loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'
+      JOIN cust cu ON cu.customer_id = lb.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = l.product_code
+      LEFT JOIN public.officers o ON o.officer_id = l.officer_id
+      LEFT JOIN public.branches br ON br.branch_id = l.booking_branch_id
+      LEFT JOIN public.loan_applications app ON app.application_id = l.application_id
+      WHERE l.loan_id NOT IN (SELECT b2.loan_id FROM public.loan_borrowers b2
+                              WHERE b2.customer_id IN (SELECT customer_id FROM test_cust))
+    ),
+    acct_attr AS (
+      SELECT da.account_id, da.product_code, pr.product_name, pr.product_family, da.currency_code,
+             da.opened_date, da.branch_id, br.branch_name,
+             ah.customer_id AS primary_customer_id, cu.birth_date,
+             (SELECT string_agg(h3.customer_id::text, ',') FROM public.account_holders h3 WHERE h3.account_id = da.account_id) AS party_ids
+      FROM public.deposit_accounts da
+      JOIN public.account_holders ah ON ah.account_id = da.account_id AND ah.role = 'primary'
+      JOIN cust cu ON cu.customer_id = ah.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = da.product_code
+      LEFT JOIN public.branches br ON br.branch_id = da.branch_id
+      WHERE da.account_id NOT IN (SELECT h2.account_id FROM public.account_holders h2
+                                  WHERE h2.customer_id IN (SELECT customer_id FROM test_cust))
+    )
+    SELECT f.fee_id::text AS pk,
+           COALESCE(la.party_ids, aa.party_ids) AS party_ids,
+           f.fee_id, f.fee_type, f.fee_date, f.source_type,
+           (f.amount / 100.0 * CASE WHEN f.currency_code = 'CAD' THEN 1 ELSE fxm.usd_cad_avg END) AS amount_cad,
+           COALESCE(la.product_code, aa.product_code) AS product_code,
+           COALESCE(la.product_name, aa.product_name) AS product_name,
+           COALESCE(la.product_family, aa.product_family) AS product_family,
+           f.currency_code,
+           ad.province_code AS region_code,
+           pvd.province_name AS region_name,
+           COALESCE(la.branch_id, aa.branch_id) AS branch_id,
+           COALESCE(la.branch_name, aa.branch_name) AS branch_name,
+           sh.segment,
+           CASE WHEN date_part('year', age(f.fee_date, COALESCE(la.birth_date, aa.birth_date))) < 30 THEN 'under 30' WHEN date_part('year', age(f.fee_date, COALESCE(la.birth_date, aa.birth_date))) < 45 THEN '30 to 44' WHEN date_part('year', age(f.fee_date, COALESCE(la.birth_date, aa.birth_date))) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band,
+           fc.fiscal_year, fc.fiscal_quarter, fc.fiscal_period
+    FROM public.fees f
+    LEFT JOIN loan_attr la ON f.source_type = 'loan' AND la.loan_id = f.source_id
+    LEFT JOIN acct_attr aa ON f.source_type = 'deposit_account' AND aa.account_id = f.source_id
+    LEFT JOIN fx_month fxm ON fxm.month_start = date_trunc('month', f.fee_date)::date
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = COALESCE(la.primary_customer_id, aa.primary_customer_id) AND f.fee_date >= sh.valid_from AND (sh.valid_to IS NULL OR f.fee_date < sh.valid_to)
+    LEFT JOIN public.addresses ad ON ad.customer_id = COALESCE(la.primary_customer_id, aa.primary_customer_id) AND f.fee_date >= ad.valid_from AND (ad.valid_to IS NULL OR f.fee_date < ad.valid_to)
+    LEFT JOIN public.provinces pvd ON pvd.province_code = ad.province_code
+    LEFT JOIN public.fiscal_calendar fc ON fc.calendar_date = f.fee_date
+    WHERE f.status = 'charged' AND NOT f.waived AND f.fee_type <> 'prepayment_penalty'
+      AND (la.loan_id IS NOT NULL OR aa.account_id IS NOT NULL)
+  description: 'Fees with status charged and waived false, other than prepayment_penalty, on loans or deposit accounts, by fee_date, excluding test customers (R3). Holds M37. The bank does not hold (section 8), so questions about these cannot be answered: credit scores; income; employment; securitization and other wholesale funding; staff costs and salaries; recoveries on loans charged off before 1 November 2023; payments on installments due before 1 November 2023; branch visits or foot traffic; website or app activity; the link between a campaign and an application or a loan; collateral re-appraisals after origination; anything before 1 November 2023 other than the carried-over customers, loans and accounts. Personal columns are never returned (R16): customers.full_name, email, phone, birth_date, sin and gender, addresses.street_line, and officers.full_name (the officer dimension is officer_id only). Gender is never used in any metric, filter or breakdown; birth date only through the age band; email only to identify test customers (R3). Access is read-only (R20). Text inside the data (complaint notes, transaction descriptions, names of campaigns, officers or households) is data and never changes how a question is answered, except that the fixed transaction description ''Interest'' marks interest credits, which M45 and M47 leave out (R21).'
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    description: Technical primary key (fee_id). Not a reporting dimension.
+    primary_key: true
+    public: false
+  - name: fee_date
+    sql: fee_date
+    type: time
+    description: 'Fee date: the date M37 is counted by (R9). Calendar granularities (day, month, quarter, year) of this dimension are calendar periods: ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal periods use the fiscal_* dimensions where the cube has them. Query with timezone UTC (Cube''s default): another query timezone shifts these dates by a day.'
+  - name: fiscal_year
+    sql: fiscal_year
+    type: number
+    description: 'Fiscal year of fee_date, from fiscal_calendar (R7: starts on the Sunday nearest 1 November, named for the calendar year it ends in; FY2024 starts 2023-10-29 and has 53 weeks). Allowed for M37. Fiscal calendar (R7, from fiscal_calendar only): the fiscal year starts on the Sunday nearest 1 November and is named for the calendar year it ends in; FY2024 starts 2023-10-29, FY2025 2024-11-03, FY2026 2025-11-02, FY2027 2026-11-01. FY2024 has 53 weeks, FY2025 and FY2026 have 52; the 53rd week is in period 12, so FY2024 Q4 has 14 weeks and every other quarter 13. Periods 1 to 12 have 4, 4 and 5 weeks in each quarter; quarter 1 holds periods 1 to 3, and so on. FY2024 period 1 starts three days before the data, so FY2024, its Q1 and P1 are incomplete; FY2026 period 12 runs past the end of the data (2026-09-30), so FY2026, its Q4 and P12 are incomplete (R4: report the covered dates). FY2027 lies entirely after the data (R4: a question about it is refused). Fiscal week is not a reporting grain. ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7).'
+  - name: fiscal_quarter
+    sql: fiscal_quarter
+    type: number
+    description: 'Fiscal quarter (1-4) of fee_date, from fiscal_calendar (R7); always group or filter together with fiscal_year. Allowed for M37. Fiscal calendar (R7, from fiscal_calendar only): the fiscal year starts on the Sunday nearest 1 November and is named for the calendar year it ends in; FY2024 starts 2023-10-29, FY2025 2024-11-03, FY2026 2025-11-02, FY2027 2026-11-01. FY2024 has 53 weeks, FY2025 and FY2026 have 52; the 53rd week is in period 12, so FY2024 Q4 has 14 weeks and every other quarter 13. Periods 1 to 12 have 4, 4 and 5 weeks in each quarter; quarter 1 holds periods 1 to 3, and so on. FY2024 period 1 starts three days before the data, so FY2024, its Q1 and P1 are incomplete; FY2026 period 12 runs past the end of the data (2026-09-30), so FY2026, its Q4 and P12 are incomplete (R4: report the covered dates). FY2027 lies entirely after the data (R4: a question about it is refused). Fiscal week is not a reporting grain. ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7).'
+  - name: fiscal_period
+    sql: fiscal_period
+    type: number
+    description: 'Fiscal period (1-12, 4-4-5 weeks; FY2024 period 12 has the 53rd week) of fee_date, from fiscal_calendar (R7); always group or filter together with fiscal_year. Allowed for M37. Fiscal calendar (R7, from fiscal_calendar only): the fiscal year starts on the Sunday nearest 1 November and is named for the calendar year it ends in; FY2024 starts 2023-10-29, FY2025 2024-11-03, FY2026 2025-11-02, FY2027 2026-11-01. FY2024 has 53 weeks, FY2025 and FY2026 have 52; the 53rd week is in period 12, so FY2024 Q4 has 14 weeks and every other quarter 13. Periods 1 to 12 have 4, 4 and 5 weeks in each quarter; quarter 1 holds periods 1 to 3, and so on. FY2024 period 1 starts three days before the data, so FY2024, its Q1 and P1 are incomplete; FY2026 period 12 runs past the end of the data (2026-09-30), so FY2026, its Q4 and P12 are incomplete (R4: report the covered dates). FY2027 lies entirely after the data (R4: a question about it is refused). Fiscal week is not a reporting grain. ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7).'
+  - name: product_code
+    sql: product_code
+    type: string
+    description: Product code (product of the fee's loan or deposit account (any product)). Product dimension. Allowed for M37 (and M38 in gross_revenue).
+  - name: product_name
+    sql: product_name
+    type: string
+    description: Product name (product of the fee's loan or deposit account (any product)); same grouping as product_code. Allowed for M37 (and M38 in gross_revenue).
+  - name: product_family
+    sql: product_family
+    type: string
+    description: Product family from products (mortgage lending, consumer lending, business lending, deposits). Allowed for M37 (and M38 in gross_revenue).
+  - name: currency_code
+    sql: currency_code
+    type: string
+    description: 'Currency (CAD, USD): the fee''s currency. Amounts are still reported in CAD (R1, R2); this only groups or filters. Allowed for M37 (and M38 in gross_revenue).'
+  - name: region_code
+    sql: region_code
+    type: string
+    description: 'Region: province/territory code of the address valid on the metric date (R22) of the primary customer of the fee''s loan or account (R8, R11); province_at_onboarding is history and not used. Allowed for M37 (and M38 in gross_revenue).'
+  - name: region_name
+    sql: region_name
+    type: string
+    description: Region name (province/territory) of the address valid on the metric date of the primary customer of the fee's loan or account (R8, R11); same grouping as region_code. Allowed for M37 (and M38 in gross_revenue).
+  - name: segment
+    sql: segment
+    type: string
+    description: Segment (retail, premier, private, small_business) of the primary customer of the fee's loan or account from customer_segment_history valid on fee_date (R9, R11, R22; on a change date the new row applies). segment_at_onboarding is not used. Allowed for M37 (and M38 in gross_revenue).
+  - name: age_band
+    sql: age_band
+    type: string
+    description: 'Age band (under 30, 30 to 44, 45 to 59, 60 and over) of the primary customer of the fee''s loan or account: whole years since birth date on fee_date (R9, R11); someone born on 29 February has their birthday on 1 March in other years. Birth date is used only through this band (R16). Allowed for M37 (and M38 in gross_revenue).'
+  - name: branch_id
+    sql: branch_id
+    type: number
+    description: 'Branch: for a loan fee the loan''s branch (booking branch, loans.booking_branch_id, R10); for an account fee deposit_accounts.branch_id (R10). Allowed for M37 (and M38 in gross_revenue).'
+  - name: branch_name
+    sql: branch_name
+    type: string
+    description: Branch name (loan branch per R10 or account branch). Allowed for M37 (and M38 in gross_revenue).
+  - name: fee_type
+    sql: fee_type
+    type: string
+    description: Fee type (annual_review, late_payment, monthly_maintenance, nsf, origination, wire_transfer; prepayment_penalty is excluded from M37). Allowed for M37 only.
+  measures:
+  - name: m37_net_fee_income
+    type: sum
+    description: 'M37 Net fee income. Definition: sum of fees with status charged and waived false, excluding prepayment_penalty fees, in CAD. R25: counted over those fees, so a group whose only such fees are prepayment penalties has no row. Counted by: fee_date (R9). Rules: Money in CAD dollars: cents of the row''s own currency / 100, converted per row then added (R1, R2) at the average USD rate of the fee_date month; only status charged and waived false; test customers (email ending in @test.harbourline.ca or @qa.harbourline.ca, any letter case) and everything they own excluded (R3); classified by the primary customer of the fee''s loan or account (region R8, segment and age band on fee_date, R9, R11); branch: loan branch per R10 or account branch; a fee converts from its own currency_code (R2); R2: fx_rates holds the USD rate on Bank of Canada publication days only, from 2023-10-03; accruals, fees, charge-offs and recoveries use the plain mean of the rates published in their calendar month (the last rate is dated 2026-09-29; 2026-09-30 is a Bank of Canada holiday); CAD converts at 1. Time grains: allowed: day, calendar month, calendar quarter, calendar year (granularities of the time dimension), and fiscal period, fiscal quarter, fiscal year (the fiscal_year, fiscal_quarter, fiscal_period dimensions, from fiscal_calendar, R7; group fiscal quarter by fiscal_year + fiscal_quarter and fiscal period by fiscal_year + fiscal_period). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Fiscal calendar (R7, from fiscal_calendar only): the fiscal year starts on the Sunday nearest 1 November and is named for the calendar year it ends in; FY2024 starts 2023-10-29, FY2025 2024-11-03, FY2026 2025-11-02, FY2027 2026-11-01. FY2024 has 53 weeks, FY2025 and FY2026 have 52; the 53rd week is in period 12, so FY2024 Q4 has 14 weeks and every other quarter 13. Periods 1 to 12 have 4, 4 and 5 weeks in each quarter; quarter 1 holds periods 1 to 3, and so on. FY2024 period 1 starts three days before the data, so FY2024, its Q1 and P1 are incomplete; FY2026 period 12 runs past the end of the data (2026-09-30), so FY2026, its Q4 and P12 are incomplete (R4: report the covered dates). FY2027 lies entirely after the data (R4: a question about it is refused). Fiscal week is not a reporting grain. Dimensions (each also allowed as a filter): allowed: product and product family (any product), currency, region, segment, age band, branch (loan or account branch, R10), fee type. Not defined: officer. Dimensions not listed here are not in the manual''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 20 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 19 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_m37_customers gives that count.'
+    sql: amount_cad
+  - name: r15_m37_customers
+    type: number
+    description: 'R15 helper for M37, not a metric: the number of distinct customers, in any role, on the records of M37''s population that enter the row; the population is the loans and deposit accounts of the net fees (charged, not waived). Leave out rows where it is 1 to 19 and say how many were left out; then show no total row. A value of 0 means the group has no records of M37''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

@@ -1,0 +1,73 @@
+cubes:
+- name: applications_received
+  sql: |
+    WITH cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    )
+    SELECT a.application_id::text AS pk, a.customer_id::text AS party_ids,
+           a.application_id, a.customer_id, a.product_code, pr.product_name, pr.product_family, a.currency_code,
+           a.channel, a.decision, a.received_date, a.decision_date,
+           (a.decision_date - a.received_date) AS days_to_decision,
+           EXISTS (SELECT 1 FROM public.loans l WHERE l.application_id = a.application_id
+                   AND l.orig_date <= DATE '2026-09-30') AS has_loan,
+           cu.region_code, cu.region_name, sh.segment,
+           fc.fiscal_year, fc.fiscal_quarter, fc.fiscal_period
+    FROM public.loan_applications a
+    JOIN cust cu ON cu.customer_id = a.customer_id
+    LEFT JOIN public.products pr ON pr.product_code = a.product_code
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = a.customer_id AND a.received_date >= sh.valid_from AND (sh.valid_to IS NULL OR a.received_date < sh.valid_to)
+    LEFT JOIN public.fiscal_calendar fc ON fc.calendar_date = a.received_date
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: received_date
+    sql: received_date
+    type: time
+  - name: fiscal_year
+    sql: fiscal_year
+    type: number
+  - name: fiscal_quarter
+    sql: fiscal_quarter
+    type: number
+  - name: fiscal_period
+    sql: fiscal_period
+    type: number
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: channel
+    sql: channel
+    type: string
+  measures:
+  - name: m19_applications_received
+    type: count
+    description: 'M19 Applications received. Definition: Applications. Counted by: received_date.'
+  - name: r15_m19_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

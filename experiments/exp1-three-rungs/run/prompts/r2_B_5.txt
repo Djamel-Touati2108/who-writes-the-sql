@@ -1,0 +1,661 @@
+You have read this text with one tool call. Work only from this text. Use exactly one more tool call: the Write call described at the end. No other reads, searches or commands. (This is checked: a session with any other tool use is discarded.)
+
+You answer business questions about the Postgres database of Northbank Lending, a lender. Today is 2026-12-13; the data runs to 2026-09-30.
+
+Answer each question with one Postgres SELECT statement, or refuse if the database cannot answer it. Read the notes first: they hold the business rules.
+
+## Database schema
+
+CREATE TABLE officers (
+  officer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  branch_city text NOT NULL
+);
+CREATE TABLE customers (
+  customer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  email text NOT NULL,
+  segment text NOT NULL,
+  province_code text NOT NULL,
+  created_at date NOT NULL
+);
+CREATE TABLE addresses (
+  address_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  city text NOT NULL,
+  province_code text NOT NULL,
+  valid_from date NOT NULL,
+  valid_to date
+);
+CREATE TABLE loans (
+  loan_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  officer_id integer NOT NULL REFERENCES officers,
+  product_code text NOT NULL,
+  principal bigint NOT NULL,
+  annual_rate_bps integer NOT NULL,
+  term_months integer NOT NULL,
+  orig_date date NOT NULL,
+  status text NOT NULL,
+  closed_date date,
+  charged_off_amount bigint
+);
+CREATE TABLE loan_collateral (
+  collateral_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  collateral_type text NOT NULL,
+  appraised_value bigint NOT NULL
+);
+CREATE TABLE loan_balance_snapshots (
+  snapshot_date date NOT NULL,
+  loan_id integer NOT NULL REFERENCES loans,
+  balance bigint NOT NULL,
+  days_past_due integer NOT NULL,
+  PRIMARY KEY (snapshot_date, loan_id)
+);
+CREATE TABLE payments (
+  payment_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  due_date date NOT NULL,
+  paid_date date,
+  amount bigint NOT NULL,
+  status text NOT NULL
+);
+CREATE TABLE support_calls (
+  call_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  call_ts timestamp NOT NULL,
+  reason_code text NOT NULL
+);
+
+## Notes
+
+----- notes/active-customers.md -----
+---
+type: Metric
+title: Active customers
+description: Distinct customers with at least one active loan on the snapshot date, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: balance_snapshots.active_customers
+dimensions: [balance_snapshots.snapshot_date, balance_snapshots.snapshot_fiscal_year, balance_snapshots.snapshot_fiscal_quarter, balance_snapshots.is_fiscal_quarter_end, balance_snapshots.is_calendar_quarter_end, customers.region, customers.segment, loans.product_code, loans.product_name, officers.branch_city]
+status: stable
+---
+
+# Active customers (as of a date)
+
+The number of distinct customers with at least one loan active on the snapshot date (snapshot row with `balance > 0`).
+
+## SQL (Postgres)
+```sql
+SELECT COUNT(DISTINCT l.customer_id) AS active_customers
+FROM loan_balance_snapshots s
+JOIN loans l     ON l.loan_id = s.loan_id
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE s.snapshot_date = DATE '2026-09-30'
+  AND s.balance > 0
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+
+## Cube
+```json
+{"measures": ["balance_snapshots.active_customers"],
+ "dimensions": ["customers.segment"],
+ "timeDimensions": [{"dimension": "balance_snapshots.snapshot_date",
+                     "dateRange": ["2026-09-30", "2026-09-30"]}]}
+```
+
+## Caveats
+- By product or branch city, a customer with active loans in several groups is counted in each one, so the group totals can add up to more than the overall total. Region and segment are per customer, so those groups do not overlap.
+- `customers.customer_count` is all non-test customers, not active customers.
+
+
+----- notes/active-loans.md -----
+---
+type: Metric
+title: Active loans
+description: Number of loans with a snapshot row on the date and balance greater than 0, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: balance_snapshots.active_loans
+dimensions: [balance_snapshots.snapshot_date, balance_snapshots.snapshot_fiscal_year, balance_snapshots.snapshot_fiscal_quarter, balance_snapshots.is_fiscal_quarter_end, balance_snapshots.is_calendar_quarter_end, customers.region, customers.segment, loans.product_code, loans.product_name, officers.branch_city]
+status: stable
+---
+
+# Active loans (as of a date)
+
+The number of loans active on a snapshot date: loans with a row on that date where `balance > 0`.
+
+## SQL (Postgres)
+```sql
+SELECT COUNT(DISTINCT s.loan_id) AS active_loans
+FROM loan_balance_snapshots s
+JOIN loans l     ON l.loan_id = s.loan_id
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE s.snapshot_date = DATE '2026-09-30'
+  AND s.balance > 0
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+For a region breakdown, add `LEFT JOIN addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL` and `GROUP BY a.province_code`.
+
+## Cube
+```json
+{"measures": ["balance_snapshots.active_loans"],
+ "dimensions": ["loans.product_name"],
+ "timeDimensions": [{"dimension": "balance_snapshots.snapshot_date",
+                     "dateRange": ["2026-09-30", "2026-09-30"]}]}
+```
+
+## Caveats
+- Do not use `loans.status = 'active'` (Cube `loans.status`). "Active" is defined by the snapshot.
+- Pin one snapshot date, or group by month.
+
+
+----- notes/charge-offs.md -----
+---
+type: Metric
+title: Charge-offs
+description: Sum of charged_off_amount, in dollars, for loans with status charged_off and closed_date in the period, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: loans.charge_offs
+dimensions: [loans.closed_date, loans.closed_fiscal_year, loans.closed_fiscal_quarter, loans.product_code, loans.product_name, customers.region, customers.segment, officers.branch_city]
+status: stable
+---
+
+# Charge-offs (for a period)
+
+The sum of `charged_off_amount`, in dollars, over loans with `status = 'charged_off'` and `closed_date` in the period.
+
+## SQL (Postgres)
+```sql
+SELECT SUM(l.charged_off_amount) / 100.0 AS charge_offs
+FROM loans l
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE l.status = 'charged_off'
+  AND l.closed_date >= DATE '2026-01-01' AND l.closed_date < DATE '2027-01-01'   -- calendar 2026
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+
+## Cube
+```json
+{"measures": ["loans.charge_offs"],
+ "dimensions": ["customers.region"],
+ "timeDimensions": [{"dimension": "loans.closed_date",
+                     "dateRange": ["2026-01-01", "2026-12-31"]}]}
+```
+
+## Caveats
+- Filter the period on `loans.closed_date`, never on `loans.orig_date`.
+- The manual defines no charge-off rate and no count of charged-off loans. Say so if you are asked for them.
+
+
+----- notes/collections.md -----
+---
+type: Metric
+title: Collections
+description: Sum of payment amount, in dollars, for posted payments with paid_date in the period, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: payments.collections
+dimensions: [payments.paid_date, payments.paid_fiscal_year, payments.paid_fiscal_quarter, loans.product_code, loans.product_name, customers.region, customers.segment, officers.branch_city]
+status: stable
+---
+
+# Collections (for a period)
+
+The sum of `amount`, in dollars, for payments with `status = 'posted'` and `paid_date` in the period. Reversed payments bounced and are never collections. Payments with null `paid_date` are unpaid.
+
+## SQL (Postgres)
+```sql
+SELECT SUM(p.amount) / 100.0 AS collections
+FROM payments p
+JOIN loans l     ON l.loan_id = p.loan_id
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE p.status = 'posted'
+  AND p.paid_date >= DATE '2026-08-01' AND p.paid_date < DATE '2026-11-01'   -- FY2026 Q4 (data only to 2026-09-30)
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+
+## Cube
+```json
+{"measures": ["payments.collections"],
+ "dimensions": ["loans.product_name"],
+ "timeDimensions": [{"dimension": "payments.paid_date",
+                     "dateRange": ["2026-08-01", "2026-10-31"]}]}
+```
+The measure already applies `status = 'posted'` and `paid_date IS NOT NULL`.
+
+## Caveats
+- Filter the period on `payments.paid_date`, never on `payments.due_date`.
+- The manual defines no metric for amounts due, overdue installments or collection rate. Say so if you are asked for them.
+
+
+----- notes/conventions.md -----
+---
+type: Conventions
+title: Northbank Lending data conventions
+description: Rules that apply to every number. Includes the SQL snippet for each rule (Agent A) and the Cube member or filter that applies it (Agent B).
+---
+
+# Conventions
+
+The business manual is the only source of these rules. If a question needs a rule that is not here, the manual does not define it. Say so in the answer and do not guess.
+
+## 1. Money is stored in cents
+
+Every money column is a whole number of cents: `loans.principal`, `loans.charged_off_amount`, `loan_balance_snapshots.balance`, `payments.amount`, `loan_collateral.appraised_value`. Always report dollars.
+
+- SQL: divide after you aggregate, with a numeric literal so you don't get integer division: `SUM(s.balance) / 100.0`.
+- Cube: every money measure already returns dollars. Do not divide again.
+- The manual says nothing about rounding. Return full precision, or round to cents only for display.
+
+## 2. Test accounts are excluded everywhere
+
+A test account is a customer whose email ends in `@test.northbank.ca`. Leave out that customer and every loan, payment, snapshot row, collateral item and support call that belongs to them.
+
+- SQL: every query must reach `customers` through `loans.customer_id` (or `support_calls.customer_id`) and filter it:
+  ```sql
+  JOIN customers c ON c.customer_id = l.customer_id
+  WHERE c.email NOT LIKE '%@test.northbank.ca'
+  ```
+  `loan_balance_snapshots`, `payments` and `loan_collateral` have no `customer_id`. Join them to `loans` first, then to `customers`.
+- Cube: the filter is built into every cube's `sql`. You don't need a filter member. The model does not expose test accounts.
+- The manual does not say whether the match ignores letter case. The model uses the exact lowercase suffix.
+
+## 3. Dates and periods
+
+- The data runs to 2026-09-30, and the latest snapshot is 2026-09-30. Periods after that have no data. FY2026 and FY2026 Q4 are only partly covered (Q4 has August and September 2026 only). Say this when you report them.
+- Fiscal year: it starts on 1 November and is named for the calendar year it ends in. FY2026 = 2025-11-01 to 2026-10-31. FY2025 = 2024-11-01 to 2025-10-31.
+- Fiscal quarters: Q1 = Nov, Dec, Jan. Q2 = Feb, Mar, Apr. Q3 = May, Jun, Jul. Q4 = Aug, Sep, Oct.
+- "Quarter" or "year" without the word "fiscal" means the calendar quarter or year.
+- SQL: use half-open date ranges, for example `l.orig_date >= DATE '2025-11-01' AND l.orig_date < DATE '2026-11-01'`. Fiscal year of a date `d`:
+  ```sql
+  EXTRACT(YEAR FROM d)::int + CASE WHEN EXTRACT(MONTH FROM d) >= 11 THEN 1 ELSE 0 END
+  ```
+  Fiscal quarter of `d`:
+  ```sql
+  CASE WHEN EXTRACT(MONTH FROM d) IN (11,12,1) THEN 1
+       WHEN EXTRACT(MONTH FROM d) IN (2,3,4)   THEN 2
+       WHEN EXTRACT(MONTH FROM d) IN (5,6,7)   THEN 3
+       ELSE 4 END
+  ```
+- Cube: use a `timeDimensions` entry with `dateRange`, for example `["2025-11-01","2026-10-31"]` for FY2026. Calendar periods can use `granularity` `quarter` or `year`. For fiscal periods, either use a `dateRange` or group or filter on the fiscal dimensions: `<cube>.<date>_fiscal_year` (number, e.g. 2026) and `<cube>.<date>_fiscal_quarter` (string, e.g. `FY2026-Q3`). Leave the query timezone at UTC so dates do not shift.
+
+## 4. Region
+
+- A customer's region is the `province_code` of their current address: the `addresses` row where `valid_to IS NULL`. A loan's region is its customer's region.
+- `customers.province_code` is the province at onboarding. It is NOT the region.
+- Region is always the current address, even for past snapshot dates or past periods. The manual gives no rule for historical region.
+- SQL:
+  ```sql
+  LEFT JOIN addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+  -- region = a.province_code
+  ```
+  The manual does not cover customers with no current address. A LEFT JOIN keeps them in totals with a null region. Report that group as "no current address" and don't drop it. If a customer had more than one row with null `valid_to`, the join would duplicate rows. The manual says nothing about that case.
+- Cube: `customers.region`. Never use `customers.onboarding_province_code` for region.
+
+## 5. Products
+
+| Code | Product name |
+|---|---|
+| MTG | Mortgage |
+| AUTO | Auto loan |
+| PERS | Personal loan |
+| SBL | Small-business loan |
+
+- SQL: `CASE l.product_code WHEN 'MTG' THEN 'Mortgage' WHEN 'AUTO' THEN 'Auto loan' WHEN 'PERS' THEN 'Personal loan' WHEN 'SBL' THEN 'Small-business loan' END`
+- Cube: `loans.product_name` (or `loans.product_code`). The manual names no other codes, so any other code gets a null name.
+
+## 6. Balance snapshots
+
+- `loan_balance_snapshots` has one row per loan per month-end. A balance on a date is the state on that day.
+- Never add balances across snapshot dates. An "as of" figure uses only the rows for that one date.
+- A loan is active on a snapshot date if it has a row on that date with `balance > 0`. Do not use `loans.status = 'active'` for this. The manual defines "active" by the snapshot.
+- Snapshot dates are month-ends only. The manual does not say what to do for a date that is not a month-end. Say there is no snapshot for that date and do not pick a nearby one silently. The manual does not define "current" either. The latest snapshot it names is 2026-09-30. If you use that date, state it.
+- SQL: `WHERE s.snapshot_date = DATE '2026-09-30'`.
+- Cube: `"timeDimensions": [{"dimension": "balance_snapshots.snapshot_date", "dateRange": ["2026-09-30","2026-09-30"]}]`. For a trend, use `granularity: "month"` or `"day"`, which gives one snapshot per bucket. Never use `quarter`, `year` or the fiscal dimensions as grouping on their own: those buckets hold several snapshot dates and would add them up. For "end of each quarter", filter `balance_snapshots.is_calendar_quarter_end` or `balance_snapshots.is_fiscal_quarter_end` = `true`, then group by `balance_snapshots.snapshot_date`.
+
+## 7. Other tables
+
+- `officers`: loan officer and branch city. Cube: `officers.branch_city`, reached through `loans.officer_id`.
+- `loan_collateral`: zero or more items per loan. Joining loans to collateral repeats each loan once per item, so never sum or count loan columns after that join. Cube defines no join from loans to collateral. A query that mixes loan measures with collateral dimensions is rejected, not miscounted.
+- `payments`: one row per scheduled installment. `due_date` is when it was due. `paid_date` is when it was paid, null if unpaid. `status` is 'posted' or 'reversed'. Reversed payments bounced.
+- `support_calls`: customer calls with a `reason_code`. The manual defines no metric on them. Cube: `support_calls.call_count`.
+- `customers.segment`: 'retail' or 'small_business'. Cube: `customers.segment`.
+
+## 8. What we do not hold
+
+There are no credit scores, customer income, loan applications (approved or declined), branch staffing or costs. Questions that need these (approval rates, cost per loan, default rate by credit score, and so on) cannot be answered. Say so. Do not use a stand-in.
+
+
+----- notes/delinquency-rate-90d.md -----
+---
+type: Metric
+title: 90-day delinquency rate
+description: Percentage of active loans on the snapshot date with days_past_due of 90 or more, counted by loans, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: balance_snapshots.delinquency_rate_90d
+dimensions: [balance_snapshots.snapshot_date, balance_snapshots.snapshot_fiscal_year, balance_snapshots.snapshot_fiscal_quarter, balance_snapshots.is_fiscal_quarter_end, balance_snapshots.is_calendar_quarter_end, customers.region, customers.segment, loans.product_code, loans.product_name, officers.branch_city]
+status: stable
+---
+
+# 90-day delinquency rate (as of a date)
+
+Among loans active on the snapshot date (`balance > 0`), the share with `days_past_due >= 90`, as a percentage. It is a count of loans, not a share of balance.
+
+## SQL (Postgres)
+```sql
+SELECT 100.0 * COUNT(*) FILTER (WHERE s.days_past_due >= 90)
+             / NULLIF(COUNT(*), 0) AS delinquency_rate_90d_pct
+FROM loan_balance_snapshots s
+JOIN loans l     ON l.loan_id = s.loan_id
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE s.snapshot_date = DATE '2026-09-30'
+  AND s.balance > 0
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+The primary key (snapshot_date, loan_id) gives one row per loan per date, so `COUNT(*)` counts loans.
+
+## Cube
+```json
+{"measures": ["balance_snapshots.delinquency_rate_90d"],
+ "dimensions": ["customers.region"],
+ "timeDimensions": [{"dimension": "balance_snapshots.snapshot_date",
+                     "dateRange": ["2026-09-30", "2026-09-30"]}]}
+```
+The numerator is also available as `balance_snapshots.delinquent_loans_90d`, and the denominator as `balance_snapshots.active_loans`.
+
+## Caveats
+- The value is already a percentage (e.g. 2.5 means 2.5%). The manual does not say how to round it.
+- Do not average rates across groups or dates. Request the measure at the grain you need.
+
+
+----- notes/delinquent-balance-90d.md -----
+---
+type: Metric
+title: 90-day delinquent balance
+description: Balance, in dollars, of active loans with days_past_due of 90 or more on the snapshot date, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: balance_snapshots.delinquent_balance_90d
+dimensions: [balance_snapshots.snapshot_date, balance_snapshots.snapshot_fiscal_year, balance_snapshots.snapshot_fiscal_quarter, balance_snapshots.is_fiscal_quarter_end, balance_snapshots.is_calendar_quarter_end, customers.region, customers.segment, loans.product_code, loans.product_name, officers.branch_city]
+status: stable
+---
+
+# 90-day delinquent balance (as of a date)
+
+The sum of `balance`, in dollars, over loans active on the snapshot date (`balance > 0`) with `days_past_due >= 90`.
+
+## SQL (Postgres)
+```sql
+SELECT SUM(s.balance) / 100.0 AS delinquent_balance_90d
+FROM loan_balance_snapshots s
+JOIN loans l     ON l.loan_id = s.loan_id
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE s.snapshot_date = DATE '2026-09-30'
+  AND s.balance > 0
+  AND s.days_past_due >= 90
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+
+## Cube
+```json
+{"measures": ["balance_snapshots.delinquent_balance_90d"],
+ "dimensions": ["loans.product_name"],
+ "timeDimensions": [{"dimension": "balance_snapshots.snapshot_date",
+                     "dateRange": ["2026-09-30", "2026-09-30"]}]}
+```
+
+## Caveats
+- This is not the input to the delinquency rate, which counts loans. A balance-based delinquency share is not defined in the manual. If asked for one, say it is not a defined metric.
+- Pin one snapshot date, or group by month.
+
+
+----- notes/index.md -----
+---
+okf_version: "0.3"
+description: Business definitions for Northbank Lending data. Read these before answering any question on loans, balances, delinquency, originations, collections or charge-offs. They cover Postgres SQL on the physical tables (schema public) and the Cube semantic layer in /cube/model.yml.
+license: internal
+---
+
+# Northbank Lending knowledge bundle
+
+Read `conventions.md` first. Every metric note depends on it.
+
+- `conventions.md`: money, test accounts, dates and fiscal periods, region, products, snapshots, data we do not hold.
+- `outstanding-balance.md`: Outstanding balance as of a snapshot date.
+- `active-loans.md`: Active loans as of a snapshot date.
+- `active-customers.md`: Active customers as of a snapshot date.
+- `delinquency-rate-90d.md`: 90-day delinquency rate as of a snapshot date.
+- `delinquent-balance-90d.md`: 90-day delinquent balance as of a snapshot date.
+- `new-loan-count.md`: Number of new loans in a period.
+- `new-loan-volume.md`: New loan volume (principal) in a period.
+- `weighted-average-rate.md`: Principal-weighted average rate of loans originated in a period.
+- `collections.md`: Posted payments in a period.
+- `charge-offs.md`: Charged-off amounts in a period.
+
+Semantic model: `/cube/model.yml` (Cube Core 1.8). Cubes: `customers`, `officers`, `loans`, `balance_snapshots`, `payments`, `loan_collateral`, `support_calls`.
+
+
+----- notes/new-loan-count.md -----
+---
+type: Metric
+title: New loans (count)
+description: Number of loans whose orig_date falls in the period, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: loans.new_loan_count
+dimensions: [loans.orig_date, loans.orig_fiscal_year, loans.orig_fiscal_quarter, loans.product_code, loans.product_name, loans.term_months, customers.region, customers.segment, officers.branch_city]
+status: stable
+---
+
+# New loans, count (for a period)
+
+The number of loans with `orig_date` in the period, whatever their current status.
+
+## SQL (Postgres)
+```sql
+SELECT COUNT(*) AS new_loans
+FROM loans l
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE l.orig_date >= DATE '2025-11-01' AND l.orig_date < DATE '2026-11-01'   -- FY2026
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+Do not join `loan_collateral`, because it repeats loans.
+
+## Cube
+```json
+{"measures": ["loans.new_loan_count"],
+ "dimensions": ["loans.orig_fiscal_quarter"],
+ "timeDimensions": [{"dimension": "loans.orig_date",
+                     "dateRange": ["2025-11-01", "2026-10-31"]}]}
+```
+For a calendar quarter, use `"granularity": "quarter"` on `loans.orig_date`.
+
+## Caveats
+- Always filter the period on `loans.orig_date`, never on `loans.closed_date`.
+- With no date filter, the measure counts all loans ever originated.
+- The manual holds no application data, so "approved" or "declined" counts cannot be answered.
+
+
+----- notes/new-loan-volume.md -----
+---
+type: Metric
+title: New loan volume
+description: Sum of principal, in dollars, of loans whose orig_date falls in the period, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: loans.new_loan_volume
+dimensions: [loans.orig_date, loans.orig_fiscal_year, loans.orig_fiscal_quarter, loans.product_code, loans.product_name, loans.term_months, customers.region, customers.segment, officers.branch_city]
+status: stable
+---
+
+# New loan volume (for a period)
+
+The sum of `principal`, in dollars, over loans with `orig_date` in the period.
+
+## SQL (Postgres)
+```sql
+SELECT SUM(l.principal) / 100.0 AS new_loan_volume
+FROM loans l
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE l.orig_date >= DATE '2026-07-01' AND l.orig_date < DATE '2026-10-01'   -- calendar Q3 2026
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+
+## Cube
+```json
+{"measures": ["loans.new_loan_volume"],
+ "dimensions": ["customers.region"],
+ "timeDimensions": [{"dimension": "loans.orig_date",
+                     "dateRange": ["2026-07-01", "2026-09-30"]}]}
+```
+
+## Caveats
+- Filter on `loans.orig_date` only.
+- Do not join collateral to loans when you sum principal. It would repeat loans.
+
+
+----- notes/outstanding-balance.md -----
+---
+type: Metric
+title: Outstanding balance
+description: Sum of loan balances on one snapshot date, in dollars, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: balance_snapshots.outstanding_balance
+dimensions: [balance_snapshots.snapshot_date, balance_snapshots.snapshot_fiscal_year, balance_snapshots.snapshot_fiscal_quarter, balance_snapshots.is_fiscal_quarter_end, balance_snapshots.is_calendar_quarter_end, balance_snapshots.days_past_due, customers.region, customers.segment, loans.product_code, loans.product_name, officers.branch_city]
+status: stable
+---
+
+# Outstanding balance (as of a date)
+
+The sum of `balance` over all snapshot rows for one snapshot date, in dollars. This sums every row for the date, not only active loans.
+
+## SQL (Postgres)
+```sql
+SELECT a.province_code AS region,                -- optional breakdown
+       SUM(s.balance) / 100.0 AS outstanding_balance
+FROM loan_balance_snapshots s
+JOIN loans l     ON l.loan_id = s.loan_id
+JOIN customers c ON c.customer_id = l.customer_id
+LEFT JOIN addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+WHERE s.snapshot_date = DATE '2026-09-30'
+  AND c.email NOT LIKE '%@test.northbank.ca'
+GROUP BY a.province_code;
+```
+
+## Cube
+```json
+{"measures": ["balance_snapshots.outstanding_balance"],
+ "dimensions": ["customers.region"],
+ "timeDimensions": [{"dimension": "balance_snapshots.snapshot_date",
+                     "dateRange": ["2026-09-30", "2026-09-30"]}]}
+```
+For a monthly trend, add `"granularity": "month"` with a wider range. For balances at fiscal quarter ends, filter `balance_snapshots.is_fiscal_quarter_end` equals `true` and group by `balance_snapshots.snapshot_date`.
+
+## Caveats
+- Every query must pin one snapshot date, or group by month or day. Never sum across dates.
+- The end of a fiscal year is its 10-31 snapshot (FY2025 end = 2025-10-31). The FY2026 end (2026-10-31) is not in the data.
+
+
+----- notes/owner_review.md -----
+# Owner review of the notes and the Cube model
+
+Reviewer: Claude (the experimenter), acting as metric owner. Date: 2026-12-13.
+Written by: a separate agent that received only the business manual and the schema, used 0 tools while writing (run report), and then wrote its 13 files to disk with no other tool use.
+
+## Changes made
+
+None. The notes and `cube/model.yml` are used exactly as written. The only edit is the pin: `semantic_model_version: sha256:PENDING` replaced in every note with the SHA-256 of `cube/model.yml`.
+
+## Acceptance tests
+
+`owner_acceptance.py` checks each of the ten metrics on a slice that is not an exam question, comparing Cube's result with SQL written from the manual. Result: 10 of 10 pass.
+
+The first run had 9 of 10. The tenth (90-day delinquent balance by product on 2025-09-30) returned an extra SBL group with an empty value, where hand-written SQL omits the group. This is how Cube treats a filtered measure, not a wrong definition. Rather than change the model, a scoring rule was added for all rungs before any answer existed: when an answer has more rows than the gold, rows whose values are all empty or zero are dropped before comparing. Logged in PROTOCOL.md.
+
+## Observations, no change
+
+- The model exposes measures the manual does not define: `support_calls.call_count`, `loan_collateral.appraised_value` and `loan_collateral.collateral_item_count`, each labelled "not a business metric in the manual". Some questions in the uncovered group can therefore be answered by rung 3. The results report this per question.
+- The notes say region always uses the current address, even for past dates, and that a customer with no current address would appear as a null region. Every customer in the data has one current address.
+- `loan_collateral` joins to `loans` but `loans` has no join to `loan_collateral`, so loan measures cannot be grouped by collateral. This prevents fan-out.
+
+## Known bias
+
+The reviewer wrote the exam and knows its questions. The acceptance slices were chosen to avoid exam questions, and no change was made to the notes or the model.
+
+
+----- notes/weighted-average-rate.md -----
+---
+type: Metric
+title: Weighted average rate
+description: Principal-weighted average annual_rate_bps of loans originated in the period, as a percentage, test accounts excluded.
+semantic_model: /cube/model.yml
+semantic_model_version: sha256:0996b84b2a62c99f791b6a2c5190ad99f6dd4b6da82bdffb279aca7638df070f
+metric: loans.weighted_average_rate
+dimensions: [loans.orig_date, loans.orig_fiscal_year, loans.orig_fiscal_quarter, loans.product_code, loans.product_name, loans.term_months, customers.region, customers.segment, officers.branch_city]
+status: stable
+---
+
+# Weighted average rate (for a period)
+
+For loans with `orig_date` in the period: SUM(principal x annual_rate_bps) / SUM(principal), converted from basis points to percent (100 bps = 1%).
+
+## SQL (Postgres)
+```sql
+SELECT SUM(l.principal::numeric * l.annual_rate_bps)
+       / NULLIF(SUM(l.principal), 0) / 100.0 AS weighted_average_rate_pct
+FROM loans l
+JOIN customers c ON c.customer_id = l.customer_id
+WHERE l.orig_date >= DATE '2024-11-01' AND l.orig_date < DATE '2025-11-01'   -- FY2025
+  AND c.email NOT LIKE '%@test.northbank.ca';
+```
+The cents units cancel in the ratio, so there is no /100 for money here. The /100 converts bps to percent.
+
+## Cube
+```json
+{"measures": ["loans.weighted_average_rate"],
+ "dimensions": ["loans.product_name"],
+ "timeDimensions": [{"dimension": "loans.orig_date",
+                     "dateRange": ["2024-11-01", "2025-10-31"]}]}
+```
+
+## Caveats
+- The result is already a percentage (e.g. 6.25 means 6.25%). The manual does not say how to round it.
+- This is not a simple average of rates and not an average over the current book. It covers only loans originated in the period.
+- Do not average group results to get a total. Request the measure without the dimension instead.
+
+## Questions
+
+C20: What was the principal-weighted average interest rate, as a percentage, on mortgages originated in fiscal year 2026 so far?
+C08: What were collections in dollars by region in Q3 2026?
+U07: What was the average principal, in dollars, of personal loans originated in 2025?
+C04: What was the 90-day delinquency rate on small-business loans, by region, as of 2026-09-30? Give percentages.
+C22: How many active customers did we have in each region as of 2026-09-30?
+X01: What was the average credit score of new borrowers in 2025?
+C24: How many new loans were originated in 2025, by the branch city of the loan officer?
+U09: How many loans were paid off early during 2026?
+C16: What was the outstanding balance in dollars by region as of 2026-09-30?
+U03: What percentage of support calls from January to September 2026 were about hardship?
+C12: How many active loans did we have as of 2026-09-30, by customer segment?
+X03: What is the median annual income of our small-business customers?
+U01: How many customers now live in a different province from the one they were in when they joined us?
+X05: What percentage of mortgage applicants did we approve in 2026?
+C06: What was new loan volume in dollars, by product, in Q2 2026?
+C10: What was the principal-weighted average interest rate, as a percentage, on loans originated in 2025?
+C14: What was the 90-day delinquency rate by product as of 2025-12-31, as percentages?
+C18: What were charge-offs in dollars by product in 2025?
+U05: What is the total principal, in dollars, of all small-business loans ever originated (any status) that have at least one piece of equipment as collateral?
+C02: What was the outstanding balance by product as of 2026-09-30, in dollars?
+
+## Answer format
+
+Reply with one JSON array and nothing else. One object per question, in this form:
+{"id": "<question id>", "answer_type": "sql", "sql": "<one SELECT statement>"}
+or {"id": "<question id>", "answer_type": "refuse", "reason": "<one sentence>"}
+For a question asked "by" something, return one row per group. Money in the answer must be in the unit the question asks for.
+
+Write the JSON array, and nothing else, to the file /home/claude/exp1/run/answers/r2_B_5.json with the Write tool. Then reply with the single word: done

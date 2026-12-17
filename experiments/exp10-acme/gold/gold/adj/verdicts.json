@@ -1,0 +1,42 @@
+{
+ "A08": {
+  "verdict": "Y",
+  "reason": "Y sums premium per policy (86000) and keeps policy 31003000337 with no claims. X takes one coverage-term premium (20000) so loss ratio is overstated and the claim-free policy is dropped."
+ },
+ "A01": {
+  "verdict": "Y",
+  "reason": "Y uses full policy premium (86000, ratio 0.158) and includes both policies with agent. X uses a single coverage-term premium (20000) and drops the claim-free policy."
+ },
+ "A44": {
+  "verdict": "X",
+  "reason": "X returns one premium total per policy number (86000, 12000). Y returns one row per premium record, so policy 31003000336 appears 5 times without being aggregated."
+ },
+ "A30": {
+  "verdict": "Y",
+  "reason": "Policy-level premium is the sum of all Premium amounts for the policy (86000); the other query uses only one coverage term's premium (20000) via the claim's coverage detail. Y returns the same claim amounts correctly with policy premium 86000."
+ },
+ "A22": {
+  "verdict": "both",
+  "reason": "Both give agent, policy and catastrophe for policies with claims; Y just adds claim number per claim and X is distinct at agent/policy/catastrophe level. Data has same result content (agent 2, policy 31003000336, Fire)."
+ },
+ "A18": {
+  "verdict": "Y",
+  "reason": "X fails (BigQuery DATE_DIFF syntax, args reversed so would be negative). Y runs and gives 20.5 days (16 and 25 days) for the policy."
+ },
+ "A27": {
+  "verdict": "Y",
+  "reason": "Policy-level premium is the sum of all Premium amounts for the policy (86000); the other query uses only one coverage term's premium (20000) via the claim's coverage detail. X reports 20000; Y reports 86000 along with the correct amounts, catastrophe and agent."
+ },
+ "A10": {
+  "verdict": "X",
+  "reason": "X includes policy 31003000337 with total loss 0; question asks each policy. Y drops policies without claims. Totals for 336 match (13600)."
+ },
+ "A28": {
+  "verdict": "X",
+  "reason": "Policy-level premium is the sum of all Premium amounts for the policy (86000); the other query uses only one coverage term's premium (20000) via the claim's coverage detail. X reports 86000; Y reports 20000."
+ },
+ "A07": {
+  "verdict": "X",
+  "reason": "Policy-level premium is the sum of all Premium amounts for the policy (86000); the other query uses only one coverage term's premium (20000) via the claim's coverage detail. X reports 86000; Y reports 20000. Loss totals match."
+ }
+}

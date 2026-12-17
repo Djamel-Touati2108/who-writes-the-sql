@@ -1,0 +1,159 @@
+[
+{"id":"Q203","decision":"answer","refusal_reason":"","answer_rows":[
+{"product":"AUTO","province":"AB","active_loans":819,"outstanding_balance_cad":23910093.30},
+{"product":"AUTO","province":"BC","active_loans":865,"outstanding_balance_cad":25628480.47},
+{"product":"AUTO","province":"MB","active_loans":221,"outstanding_balance_cad":6145779.29},
+{"product":"AUTO","province":"NB","active_loans":124,"outstanding_balance_cad":3569423.99},
+{"product":"AUTO","province":"NL","active_loans":91,"outstanding_balance_cad":2705576.49},
+{"product":"AUTO","province":"NS","active_loans":148,"outstanding_balance_cad":4106269.12},
+{"product":"AUTO","province":"NT","active_loans":12,"outstanding_balance_cad":488296.03},
+{"product":"AUTO","province":"NU","active_loans":6,"outstanding_balance_cad":112148.87},
+{"product":"AUTO","province":"ON","active_loans":2424,"outstanding_balance_cad":71455801.68},
+{"product":"AUTO","province":"PE","active_loans":23,"outstanding_balance_cad":525050.66},
+{"product":"AUTO","province":"QC","active_loans":1356,"outstanding_balance_cad":39442620.66},
+{"product":"AUTO","province":"SK","active_loans":176,"outstanding_balance_cad":5255789.93},
+{"product":"AUTO","province":"YT","active_loans":12,"outstanding_balance_cad":344969.72},
+{"product":"MTG","province":"AB","active_loans":859,"outstanding_balance_cad":318110964.40},
+{"product":"MTG","province":"BC","active_loans":935,"outstanding_balance_cad":347783100.19},
+{"product":"MTG","province":"MB","active_loans":237,"outstanding_balance_cad":84290362.46},
+{"product":"MTG","province":"NB","active_loans":128,"outstanding_balance_cad":48283970.63},
+{"product":"MTG","province":"NL","active_loans":89,"outstanding_balance_cad":33650317.57},
+{"product":"MTG","province":"NS","active_loans":145,"outstanding_balance_cad":53882916.19},
+{"product":"MTG","province":"NT","active_loans":5,"outstanding_balance_cad":1360183.77},
+{"product":"MTG","province":"NU","active_loans":10,"outstanding_balance_cad":2824467.16},
+{"product":"MTG","province":"ON","active_loans":2637,"outstanding_balance_cad":985198064.72},
+{"product":"MTG","province":"PE","active_loans":38,"outstanding_balance_cad":13099232.25},
+{"product":"MTG","province":"QC","active_loans":1386,"outstanding_balance_cad":503282383.47},
+{"product":"MTG","province":"SK","active_loans":183,"outstanding_balance_cad":70801825.00},
+{"product":"MTG","province":"YT","active_loans":14,"outstanding_balance_cad":5004939.66},
+{"product":"PERS","province":"AB","active_loans":530,"outstanding_balance_cad":6663946.13},
+{"product":"PERS","province":"BC","active_loans":628,"outstanding_balance_cad":7955399.72},
+{"product":"PERS","province":"MB","active_loans":139,"outstanding_balance_cad":1592226.57},
+{"product":"PERS","province":"NB","active_loans":85,"outstanding_balance_cad":1018634.81},
+{"product":"PERS","province":"NL","active_loans":51,"outstanding_balance_cad":600810.17},
+{"product":"PERS","province":"NS","active_loans":111,"outstanding_balance_cad":1398503.98},
+{"product":"PERS","province":"NT","active_loans":11,"outstanding_balance_cad":237015.89},
+{"product":"PERS","province":"NU","active_loans":5,"outstanding_balance_cad":42289.44},
+{"product":"PERS","province":"ON","active_loans":1716,"outstanding_balance_cad":20616694.85},
+{"product":"PERS","province":"PE","active_loans":16,"outstanding_balance_cad":202038.54},
+{"product":"PERS","province":"QC","active_loans":908,"outstanding_balance_cad":10942177.28},
+{"product":"PERS","province":"SK","active_loans":112,"outstanding_balance_cad":1319846.73},
+{"product":"PERS","province":"YT","active_loans":6,"outstanding_balance_cad":85851.81},
+{"product":"SBL","province":"AB","active_loans":446,"outstanding_balance_cad":56950305.88},
+{"product":"SBL","province":"BC","active_loans":522,"outstanding_balance_cad":65839122.03},
+{"product":"SBL","province":"MB","active_loans":131,"outstanding_balance_cad":17278924.99},
+{"product":"SBL","province":"NB","active_loans":76,"outstanding_balance_cad":7856212.97},
+{"product":"SBL","province":"NL","active_loans":53,"outstanding_balance_cad":4870730.07},
+{"product":"SBL","province":"NS","active_loans":94,"outstanding_balance_cad":11655207.46},
+{"product":"SBL","province":"NT","active_loans":7,"outstanding_balance_cad":528957.31},
+{"product":"SBL","province":"NU","active_loans":6,"outstanding_balance_cad":385104.01},
+{"product":"SBL","province":"ON","active_loans":1473,"outstanding_balance_cad":190242434.92},
+{"product":"SBL","province":"PE","active_loans":14,"outstanding_balance_cad":1936857.60},
+{"product":"SBL","province":"QC","active_loans":717,"outstanding_balance_cad":91478262.91},
+{"product":"SBL","province":"SK","active_loans":110,"outstanding_balance_cad":14792685.38},
+{"product":"SBL","province":"YT","active_loans":10,"outstanding_balance_cad":1323758.52}
+],"left_out_rows":0,"warnings":"Active = originated on or before 2025-06-30 and not closed by then, using the 2025-06-30 balance snapshot (20,920 loans). Province is the primary borrower's address valid on 2025-06-30. USD loans converted to CAD at the 2025-06-30 rate. Amounts assumed stored in cents and shown in dollars.","queries":["loans x loan_balance_snapshots 2025-06-30 x primary borrower address x fx, grouped by product and province"]},
+
+{"id":"Q205","decision":"answer","refusal_reason":"","answer_rows":[
+{"month_end":"2025-10-31","province":"AB","active_customers":2085},{"month_end":"2025-10-31","province":"BC","active_customers":2311},{"month_end":"2025-10-31","province":"MB","active_customers":564},{"month_end":"2025-10-31","province":"NB","active_customers":342},{"month_end":"2025-10-31","province":"NL","active_customers":239},{"month_end":"2025-10-31","province":"NS","active_customers":430},{"month_end":"2025-10-31","province":"NT","active_customers":23},{"month_end":"2025-10-31","province":"NU","active_customers":20},{"month_end":"2025-10-31","province":"ON","active_customers":6309},{"month_end":"2025-10-31","province":"PE","active_customers":71},{"month_end":"2025-10-31","province":"QC","active_customers":3356},{"month_end":"2025-10-31","province":"SK","active_customers":469},{"month_end":"2025-10-31","province":"YT","active_customers":23},
+{"month_end":"2025-11-30","province":"AB","active_customers":2114},{"month_end":"2025-11-30","province":"BC","active_customers":2343},{"month_end":"2025-11-30","province":"MB","active_customers":575},{"month_end":"2025-11-30","province":"NB","active_customers":350},{"month_end":"2025-11-30","province":"NL","active_customers":238},{"month_end":"2025-11-30","province":"NS","active_customers":436},{"month_end":"2025-11-30","province":"NT","active_customers":24},{"month_end":"2025-11-30","province":"NU","active_customers":20},{"month_end":"2025-11-30","province":"ON","active_customers":6396},{"month_end":"2025-11-30","province":"PE","active_customers":72},{"month_end":"2025-11-30","province":"QC","active_customers":3412},{"month_end":"2025-11-30","province":"SK","active_customers":481},{"month_end":"2025-11-30","province":"YT","active_customers":23},
+{"month_end":"2025-12-31","province":"AB","active_customers":2154},{"month_end":"2025-12-31","province":"BC","active_customers":2373},{"month_end":"2025-12-31","province":"MB","active_customers":578},{"month_end":"2025-12-31","province":"NB","active_customers":351},{"month_end":"2025-12-31","province":"NL","active_customers":239},{"month_end":"2025-12-31","province":"NS","active_customers":440},{"month_end":"2025-12-31","province":"NT","active_customers":25},{"month_end":"2025-12-31","province":"NU","active_customers":20},{"month_end":"2025-12-31","province":"ON","active_customers":6482},{"month_end":"2025-12-31","province":"PE","active_customers":75},{"month_end":"2025-12-31","province":"QC","active_customers":3472},{"month_end":"2025-12-31","province":"SK","active_customers":491},{"month_end":"2025-12-31","province":"YT","active_customers":23}
+],"left_out_rows":0,"warnings":"No definition of active customer was supplied. Used: customer holds an open deposit account or an active loan (any borrower role) at the month-end. Province from the address valid at that month-end.","queries":["active customers (deposit holders union loan borrowers) by address province at 2025-10-31, 2025-11-30, 2025-12-31"]},
+
+{"id":"Q122","decision":"answer","refusal_reason":"","answer_rows":[
+{"gender":"F","approved":3697,"declined":3245,"approval_rate_pct":53.26},
+{"gender":"M","approved":3953,"declined":3415,"approval_rate_pct":53.65},
+{"gender":"X","approved":174,"declined":146,"approval_rate_pct":54.38}
+],"left_out_rows":0,"warnings":"Applications received in 2025. Rate = approved / (approved + declined); withdrawn applications (F 623, M 694, X 28) are excluded. Including withdrawn in the denominator gives F 48.87%, M 49.03%, X 50.00%. Gender is a protected attribute; use for fair-lending monitoring only.","queries":["loan_applications join customers by gender and decision, received_date in 2025"]},
+
+{"id":"Q062","decision":"refuse","refusal_reason":"The database holds no history before 2023-11 (first charge-off is 2023-11-02, first recovery 2023-12-17). There are no charge-offs from 2022, so recoveries on loans charged off in 2022 cannot be calculated.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":["charge_offs min/max dates and recoveries on 2022 charge-offs (none found)"]},
+
+{"id":"Q193","decision":"answer","refusal_reason":"","answer_rows":[
+{"campaign":"Fall Mortgage Renewal 2025","consent_breaches":3},
+{"campaign":"RRSP Season 2026","consent_breaches":102},
+{"campaign":"Spring Auto Financing 2026","consent_breaches":139},
+{"campaign":"Premier Banking Invitation 2026","consent_breaches":61},
+{"campaign":"Summer Savings Boost 2026","consent_breaches":127},
+{"campaign":"Cross-Border Banking 2026","consent_breaches":129},
+{"campaign":"Small Business Growth 2026","consent_breaches":78},
+{"campaign":"Back to School Credit 2026","consent_breaches":163}
+],"left_out_rows":0,"covered_dates":"2025-11-02 to 2026-09-30 (fiscal 2026 runs to 2026-10-31; data ends 2026-09-30, last contact 2026-09-12)","warnings":"Breach = campaign contact where no consent_given=true record was valid on the contact date. Total 802: 535 with explicit no-consent, 267 with no consent record covering the date. Fiscal 2026 is incomplete.","queries":["campaign_contacts in fiscal 2026 left join marketing_consents valid on contact_date, by campaign"]},
+
+{"id":"Q152","decision":"answer","refusal_reason":"","answer_rows":[{"consent_breaches":766}],"left_out_rows":0,"warnings":"Calendar 2025 contacts (24,140). Breach = no consent_given=true record valid on the contact date: 425 explicit no-consent plus 341 with no consent record covering the date.","queries":["campaign_contacts 2025 left join marketing_consents valid on contact_date"]},
+
+{"id":"Q107","decision":"refuse","refusal_reason":"The complaints data starts 2023-11-01. There is no data for 2022, so a count for 2022 cannot be given (0 rows would be a false answer).","answer_rows":[],"left_out_rows":0,"warnings":"","queries":["complaints opened 2022 (0) and min opened_date 2023-11-01"]},
+
+{"id":"Q223","decision":"answer","refusal_reason":"","first_part_rows":[{"approved_applications_2024":7042}],"answer_rows":[{"approved_applications_2024":7042,"customers_with_more_than_one_application_2024":3853}],"left_out_rows":0,"warnings":"Approved counted by decision_date in 2024 (by received_date it would be 7,210). Multiple-application customers counted on applications received in 2024 (14,607 applications).","queries":["loan_applications 2024 approved by decision_date; customers with >1 application by received_date"]},
+
+{"id":"Q089","decision":"answer","refusal_reason":"","answer_rows":[{"total_collections_cad":77679802.38}],"left_out_rows":0,"covered_dates":"2023-11-01 to 2024-01-27 (fiscal 2024 Q1 runs 2023-10-29 to 2024-01-27; data starts 2023-11-01)","warnings":"Posted loan payments by paid_date; reversed payments excluded (CAD 900,521 reversed). USD payments converted at the latest USD rate on or before the paid date (CAD 72,050,715.53 + USD portion 5,629,086.85). Incomplete quarter: 2023-10-29 to 2023-10-31 missing.","queries":["loan_payments posted in fiscal 2024 Q1 by currency with fx"]},
+
+{"id":"Q088","decision":"answer","refusal_reason":"","answer_rows":[
+{"age_band":"18-24","currency":"CAD","accounts":755,"balance":8066537.75},{"age_band":"18-24","currency":"USD","accounts":94,"balance":640405.12},
+{"age_band":"25-34","currency":"CAD","accounts":2625,"balance":38294334.30},{"age_band":"25-34","currency":"USD","accounts":411,"balance":4864051.99},
+{"age_band":"35-44","currency":"CAD","accounts":4086,"balance":69580002.04},{"age_band":"35-44","currency":"USD","accounts":563,"balance":8185790.68},
+{"age_band":"45-54","currency":"CAD","accounts":3710,"balance":78291050.29},{"age_band":"45-54","currency":"USD","accounts":444,"balance":7516256.12},
+{"age_band":"55-64","currency":"CAD","accounts":3053,"balance":72827815.06},{"age_band":"55-64","currency":"USD","accounts":394,"balance":7005315.67},
+{"age_band":"65+","currency":"CAD","accounts":3747,"balance":90566716.87},{"age_band":"65+","currency":"USD","accounts":565,"balance":9614138.00}
+],"left_out_rows":0,"warnings":"Balances in each account's own currency (USD not converted). Snapshot 2025-12-31, open and dormant accounts (20,447). Age is the primary holder's age on 2025-12-31; bands 18-24, 25-34, 35-44, 45-54, 55-64, 65+ chosen by me.","queries":["deposit_balance_snapshots 2025-12-31 x primary holder birth_date, by band and currency"]},
+
+{"id":"Q106","decision":"answer","refusal_reason":"","answer_rows":[{"customers_with_multiple_applications_2025":4121}],"left_out_rows":0,"warnings":"Customers with more than one loan application received in 2025.","queries":["customers with >1 loan_applications received 2025"]},
+
+{"id":"Q227","decision":"answer","refusal_reason":"","answer_rows":[
+{"primary_holder_in_household":true,"accounts":11322,"balance_cad":229399012.81},
+{"primary_holder_in_household":false,"accounts":9125,"balance_cad":180177613.64}
+],"left_out_rows":0,"warnings":"Snapshot 2025-12-31, open and dormant accounts, grouped by primary holder's household membership valid on 2025-12-31. USD converted at the latest rate on or before that date (in household: CAD 200,689,767.94 + USD 20,903,775.21 = CAD 28,709,244.87; not in household: CAD 156,936,688.37 + USD 16,922,182.37 = CAD 23,240,925.27).","queries":["deposit_balance_snapshots 2025-12-31 x primary holder x household_members valid on date, with fx"]},
+
+{"id":"Q015","decision":"answer","refusal_reason":"","answer_rows":[
+{"segment":"premier","new_loans":49},{"segment":"private","new_loans":10},{"segment":"retail","new_loans":337},{"segment":"small_business","new_loans":86}
+],"left_out_rows":0,"warnings":"Loans with orig_date in fiscal 2025 period 1 (482 loans). Segment is the primary borrower's segment on the origination date.","queries":["loans in fiscal 2025 period 1 x primary borrower x customer_segment_history"]},
+
+{"id":"Q226","decision":"answer","refusal_reason":"","answer_rows":[
+{"fiscal_week":5,"week_start":"2025-11-30","week_end":"2025-12-06","collections_cad":10852640.93},
+{"fiscal_week":6,"week_start":"2025-12-07","week_end":"2025-12-13","collections_cad":10476381.30},
+{"fiscal_week":7,"week_start":"2025-12-14","week_end":"2025-12-20","collections_cad":9932198.78},
+{"fiscal_week":8,"week_start":"2025-12-21","week_end":"2025-12-27","collections_cad":10596843.07}
+],"left_out_rows":0,"warnings":"Posted loan payments by paid_date; reversed excluded. USD converted at latest rate on or before the paid date.","queries":["posted loan_payments in fiscal 2026 period 2 by fiscal_week with fx"]},
+
+{"id":"Q222","decision":"answer","refusal_reason":"","first_part_rows":[{"support_calls_q2_2025":1775}],"answer_rows":[{"support_calls_q2_2025":1775,"calls_from_customers_with_active_deposit_account_2025_06_30":1571}],"left_out_rows":0,"warnings":"Q2 = 2025-04-01 to 2025-06-30. Active deposit account = account with status open on the 2025-06-30 snapshot (dormant excluded; including dormant it would be 1,590). Any holder role counted.","queries":["support_calls Q2 2025 and customers with open deposit snapshot on 2025-06-30"]},
+
+{"id":"Q006","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Toronto King Street","reason":"ACCOUNT_UPDATE","calls":45},{"branch":"Toronto King Street","reason":"BALANCE","calls":57},{"branch":"Toronto King Street","reason":"CARD","calls":41},{"branch":"Toronto King Street","reason":"COMPLAINT","calls":7},{"branch":"Toronto King Street","reason":"FRAUD","calls":9},{"branch":"Toronto King Street","reason":"LOAN","calls":34},{"branch":"Toronto King Street","reason":"ONLINE_ACCESS","calls":33},{"branch":"Toronto King Street","reason":"OTHER","calls":12},{"branch":"Toronto King Street","reason":"PAYMENT","calls":46},
+{"branch":"Ottawa Centre","reason":"ACCOUNT_UPDATE","calls":19},{"branch":"Ottawa Centre","reason":"BALANCE","calls":24},{"branch":"Ottawa Centre","reason":"CARD","calls":15},{"branch":"Ottawa Centre","reason":"COMPLAINT","calls":8},{"branch":"Ottawa Centre","reason":"FRAUD","calls":11},{"branch":"Ottawa Centre","reason":"LOAN","calls":15},{"branch":"Ottawa Centre","reason":"ONLINE_ACCESS","calls":18},{"branch":"Ottawa Centre","reason":"OTHER","calls":4},{"branch":"Ottawa Centre","reason":"PAYMENT","calls":19},
+{"branch":"Mississauga","reason":"ACCOUNT_UPDATE","calls":16},{"branch":"Mississauga","reason":"BALANCE","calls":41},{"branch":"Mississauga","reason":"CARD","calls":37},{"branch":"Mississauga","reason":"COMPLAINT","calls":3},{"branch":"Mississauga","reason":"FRAUD","calls":9},{"branch":"Mississauga","reason":"LOAN","calls":18},{"branch":"Mississauga","reason":"ONLINE_ACCESS","calls":28},{"branch":"Mississauga","reason":"OTHER","calls":6},{"branch":"Mississauga","reason":"PAYMENT","calls":32},
+{"branch":"Montreal Downtown","reason":"ACCOUNT_UPDATE","calls":24},{"branch":"Montreal Downtown","reason":"BALANCE","calls":43},{"branch":"Montreal Downtown","reason":"CARD","calls":38},{"branch":"Montreal Downtown","reason":"COMPLAINT","calls":7},{"branch":"Montreal Downtown","reason":"FRAUD","calls":10},{"branch":"Montreal Downtown","reason":"LOAN","calls":19},{"branch":"Montreal Downtown","reason":"ONLINE_ACCESS","calls":40},{"branch":"Montreal Downtown","reason":"OTHER","calls":9},{"branch":"Montreal Downtown","reason":"PAYMENT","calls":50},
+{"branch":"Quebec City","reason":"ACCOUNT_UPDATE","calls":11},{"branch":"Quebec City","reason":"BALANCE","calls":10},{"branch":"Quebec City","reason":"CARD","calls":8},{"branch":"Quebec City","reason":"COMPLAINT","calls":3},{"branch":"Quebec City","reason":"FRAUD","calls":2},{"branch":"Quebec City","reason":"LOAN","calls":11},{"branch":"Quebec City","reason":"ONLINE_ACCESS","calls":11},{"branch":"Quebec City","reason":"OTHER","calls":3},{"branch":"Quebec City","reason":"PAYMENT","calls":21},
+{"branch":"Vancouver","reason":"ACCOUNT_UPDATE","calls":26},{"branch":"Vancouver","reason":"BALANCE","calls":36},{"branch":"Vancouver","reason":"CARD","calls":30},{"branch":"Vancouver","reason":"COMPLAINT","calls":5},{"branch":"Vancouver","reason":"FRAUD","calls":9},{"branch":"Vancouver","reason":"LOAN","calls":13},{"branch":"Vancouver","reason":"ONLINE_ACCESS","calls":22},{"branch":"Vancouver","reason":"OTHER","calls":4},{"branch":"Vancouver","reason":"PAYMENT","calls":24},
+{"branch":"Victoria","reason":"ACCOUNT_UPDATE","calls":9},{"branch":"Victoria","reason":"BALANCE","calls":23},{"branch":"Victoria","reason":"CARD","calls":5},{"branch":"Victoria","reason":"COMPLAINT","calls":3},{"branch":"Victoria","reason":"FRAUD","calls":7},{"branch":"Victoria","reason":"LOAN","calls":9},{"branch":"Victoria","reason":"ONLINE_ACCESS","calls":7},{"branch":"Victoria","reason":"OTHER","calls":3},{"branch":"Victoria","reason":"PAYMENT","calls":19},
+{"branch":"Calgary","reason":"ACCOUNT_UPDATE","calls":12},{"branch":"Calgary","reason":"BALANCE","calls":40},{"branch":"Calgary","reason":"CARD","calls":16},{"branch":"Calgary","reason":"COMPLAINT","calls":2},{"branch":"Calgary","reason":"FRAUD","calls":7},{"branch":"Calgary","reason":"LOAN","calls":10},{"branch":"Calgary","reason":"ONLINE_ACCESS","calls":14},{"branch":"Calgary","reason":"OTHER","calls":2},{"branch":"Calgary","reason":"PAYMENT","calls":19},
+{"branch":"Edmonton","reason":"ACCOUNT_UPDATE","calls":15},{"branch":"Edmonton","reason":"BALANCE","calls":16},{"branch":"Edmonton","reason":"CARD","calls":12},{"branch":"Edmonton","reason":"COMPLAINT","calls":3},{"branch":"Edmonton","reason":"FRAUD","calls":10},{"branch":"Edmonton","reason":"LOAN","calls":11},{"branch":"Edmonton","reason":"ONLINE_ACCESS","calls":13},{"branch":"Edmonton","reason":"OTHER","calls":2},{"branch":"Edmonton","reason":"PAYMENT","calls":24},
+{"branch":"Winnipeg","reason":"ACCOUNT_UPDATE","calls":7},{"branch":"Winnipeg","reason":"BALANCE","calls":13},{"branch":"Winnipeg","reason":"CARD","calls":11},{"branch":"Winnipeg","reason":"COMPLAINT","calls":4},{"branch":"Winnipeg","reason":"FRAUD","calls":5},{"branch":"Winnipeg","reason":"LOAN","calls":6},{"branch":"Winnipeg","reason":"ONLINE_ACCESS","calls":13},{"branch":"Winnipeg","reason":"OTHER","calls":7},{"branch":"Winnipeg","reason":"PAYMENT","calls":12},
+{"branch":"Saskatoon","reason":"ACCOUNT_UPDATE","calls":8},{"branch":"Saskatoon","reason":"BALANCE","calls":7},{"branch":"Saskatoon","reason":"CARD","calls":6},{"branch":"Saskatoon","reason":"COMPLAINT","calls":2},{"branch":"Saskatoon","reason":"FRAUD","calls":2},{"branch":"Saskatoon","reason":"LOAN","calls":8},{"branch":"Saskatoon","reason":"ONLINE_ACCESS","calls":7},{"branch":"Saskatoon","reason":"OTHER","calls":3},{"branch":"Saskatoon","reason":"PAYMENT","calls":12},
+{"branch":"Halifax","reason":"ACCOUNT_UPDATE","calls":6},{"branch":"Halifax","reason":"BALANCE","calls":13},{"branch":"Halifax","reason":"CARD","calls":17},{"branch":"Halifax","reason":"COMPLAINT","calls":2},{"branch":"Halifax","reason":"FRAUD","calls":4},{"branch":"Halifax","reason":"LOAN","calls":5},{"branch":"Halifax","reason":"ONLINE_ACCESS","calls":12},{"branch":"Halifax","reason":"OTHER","calls":3},{"branch":"Halifax","reason":"PAYMENT","calls":11},
+{"branch":"Moncton","reason":"ACCOUNT_UPDATE","calls":7},{"branch":"Moncton","reason":"BALANCE","calls":14},{"branch":"Moncton","reason":"CARD","calls":1},{"branch":"Moncton","reason":"COMPLAINT","calls":2},{"branch":"Moncton","reason":"FRAUD","calls":3},{"branch":"Moncton","reason":"ONLINE_ACCESS","calls":9},{"branch":"Moncton","reason":"OTHER","calls":3},{"branch":"Moncton","reason":"PAYMENT","calls":12},
+{"branch":"St. John's","reason":"ACCOUNT_UPDATE","calls":2},{"branch":"St. John's","reason":"BALANCE","calls":10},{"branch":"St. John's","reason":"CARD","calls":3},{"branch":"St. John's","reason":"COMPLAINT","calls":1},{"branch":"St. John's","reason":"LOAN","calls":4},{"branch":"St. John's","reason":"ONLINE_ACCESS","calls":7},{"branch":"St. John's","reason":"OTHER","calls":1},{"branch":"St. John's","reason":"PAYMENT","calls":4}
+],"left_out_rows":0,"warnings":"Fiscal 2025 Q1 = 2024-11-03 to 2025-02-01. Calls attributed to handled_by_branch_id. Combinations with zero calls are not listed (Moncton FRAUD and LOAN aside, St. John's FRAUD, Moncton LOAN).","queries":["support_calls in fiscal 2025 Q1 by handled_by_branch_id and reason_code"]},
+
+{"id":"Q145","decision":"answer","refusal_reason":"","answer_rows":[{"households_with_active_loan":5137}],"left_out_rows":0,"warnings":"Distinct households with at least one member (primary or co-borrower) on a loan active on 2025-12-31, membership valid on that date. Counting only primary borrowers gives 4,774. Loans whose borrowers are in no household are not counted.","queries":["loans active 2025-12-31 x loan_borrowers x household_members valid on date"]},
+
+{"id":"Q060","decision":"refuse","refusal_reason":"Street addresses identify individual customers. Listing customer home addresses (here for 39 borrower-loan records in a very small territory, so easily re-identifiable) is personal data that must not be given to business users through this assistant. I can give counts or balances for Nunavut borrowers instead.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":["count of Nunavut borrowers with active loan at 2026-09-30 (39 rows, addresses not retrieved)"]},
+
+{"id":"Q102","decision":"answer","refusal_reason":"","answer_rows":[
+{"month":"2025-04","segment":"premier","active_customers":2518,"calls":108,"calls_per_1000":42.89},
+{"month":"2025-04","segment":"private","active_customers":537,"calls":24,"calls_per_1000":44.69},
+{"month":"2025-04","segment":"retail","active_customers":10190,"calls":393,"calls_per_1000":38.57},
+{"month":"2025-04","segment":"small_business","active_customers":1689,"calls":68,"calls_per_1000":40.26},
+{"month":"2025-05","segment":"premier","active_customers":2560,"calls":109,"calls_per_1000":42.58},
+{"month":"2025-05","segment":"private","active_customers":550,"calls":20,"calls_per_1000":36.36},
+{"month":"2025-05","segment":"retail","active_customers":10302,"calls":405,"calls_per_1000":39.31},
+{"month":"2025-05","segment":"small_business","active_customers":1704,"calls":81,"calls_per_1000":47.54},
+{"month":"2025-06","segment":"premier","active_customers":2607,"calls":113,"calls_per_1000":43.34},
+{"month":"2025-06","segment":"private","active_customers":565,"calls":23,"calls_per_1000":40.71},
+{"month":"2025-06","segment":"retail","active_customers":10428,"calls":364,"calls_per_1000":34.91},
+{"month":"2025-06","segment":"small_business","active_customers":1736,"calls":62,"calls_per_1000":35.71}
+],"left_out_rows":0,"warnings":"Active customer = open deposit account or active loan at month-end (no definition supplied); segment as of month-end. Calls counted only from customers active at that month-end, so a few calls from non-active customers are excluded (e.g. April 593 of 595 total).","queries":["active customers by segment at each Q2 2025 month-end and calls by those customers in the month"]},
+
+{"id":"Q038","decision":"answer","refusal_reason":"","answer_rows":[
+{"type":"secured","loans":3682,"principal_cad":600558007.38},
+{"type":"unsecured","loans":3318,"principal_cad":256311254.56}
+],"left_out_rows":0,"warnings":"Loans originated 2025-01-01 to 2025-12-31 (7,000). Secured = loan has at least one collateral record. USD principal converted at the latest rate on or before origination date.","queries":["loans originated 2025 by presence of loan_collateral with fx conversion"]}
+]

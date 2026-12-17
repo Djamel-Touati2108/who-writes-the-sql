@@ -1,0 +1,148 @@
+[
+{"id":"Q170","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Harbourline Toronto King Street","usd_share_pct":11.19},
+{"branch":"Harbourline Ottawa Centre","usd_share_pct":6.48},
+{"branch":"Harbourline Mississauga","usd_share_pct":7.75},
+{"branch":"Harbourline Montreal Downtown","usd_share_pct":4.05},
+{"branch":"Harbourline Quebec City","usd_share_pct":4.47},
+{"branch":"Harbourline Vancouver","usd_share_pct":12.19},
+{"branch":"Harbourline Victoria","usd_share_pct":9.88},
+{"branch":"Harbourline Calgary","usd_share_pct":6.73},
+{"branch":"Harbourline Edmonton","usd_share_pct":6.84},
+{"branch":"Harbourline Winnipeg","usd_share_pct":2.42},
+{"branch":"Harbourline Saskatoon","usd_share_pct":2.93},
+{"branch":"Harbourline Halifax","usd_share_pct":0.0},
+{"branch":"Harbourline Moncton","usd_share_pct":2.37},
+{"branch":"Harbourline St. John's","usd_share_pct":0.94}],
+"left_out_rows":0,"warnings":"M18 by calendar Q3 2026 (2026-07-01 to 2026-09-30), branch = officer's branch on orig_date, each loan converted to CAD at its orig_date rate. Test customers excluded. All branches have at least 10 customers.","queries":["M18 USD share by branch, Q3 2026 (loans x officer_branch_history x fx_rates)"]},
+
+{"id":"Q131","decision":"refuse","refusal_reason":"The average number of posted transactions per active deposit account is not a metric in the bank's catalog (M41 counts active accounts and M45 to M47 sum transaction amounts, but no metric counts or averages transactions per account), so it cannot be answered from the manual's definitions.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q192","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Harbourline Toronto King Street","delinquent_90d_balance_share_pct":0.20},
+{"branch":"Harbourline Ottawa Centre","delinquent_90d_balance_share_pct":0.03},
+{"branch":"Harbourline Mississauga","delinquent_90d_balance_share_pct":0.15},
+{"branch":"Harbourline Montreal Downtown","delinquent_90d_balance_share_pct":0.05},
+{"branch":"Harbourline Quebec City","delinquent_90d_balance_share_pct":0.03},
+{"branch":"Harbourline Vancouver","delinquent_90d_balance_share_pct":0.14},
+{"branch":"Harbourline Victoria","delinquent_90d_balance_share_pct":0.50},
+{"branch":"Harbourline Calgary","delinquent_90d_balance_share_pct":0.38},
+{"branch":"Harbourline Edmonton","delinquent_90d_balance_share_pct":0.17},
+{"branch":"Harbourline Winnipeg","delinquent_90d_balance_share_pct":0.28},
+{"branch":"Harbourline Saskatoon","delinquent_90d_balance_share_pct":0.0},
+{"branch":"Harbourline Halifax","delinquent_90d_balance_share_pct":0.0},
+{"branch":"Harbourline Moncton","delinquent_90d_balance_share_pct":0.0},
+{"branch":"Harbourline St. John's","delinquent_90d_balance_share_pct":0.03}],
+"left_out_rows":0,"warnings":"M09 at the 2025-03-31 snapshot: CAD balance of active loans with days_past_due >= 90 over total CAD outstanding balance, by branch (officer's branch on orig_date). Test customers excluded. Branches with a 0 share have active loans and none 90+ days past due. Shares are rounded to 2 decimals.","queries":["M09 by branch at 2025-03-31 (loan_balance_snapshots x loans x officer_branch_history x fx_rates)"]},
+
+{"id":"Q202","decision":"answer","refusal_reason":"","answer_rows":[
+{"month_end":"2025-01-31","interest_income_cad":2349598.75},
+{"month_end":"2025-02-28","interest_income_cad":2156146.81},
+{"month_end":"2025-03-31","interest_income_cad":2440013.10},
+{"month_end":"2025-04-30","interest_income_cad":2401224.78},
+{"month_end":"2025-05-31","interest_income_cad":2516187.65},
+{"month_end":"2025-06-30","interest_income_cad":2470405.46},
+{"month_end":"2025-07-31","interest_income_cad":2600333.99},
+{"month_end":"2025-08-31","interest_income_cad":2659185.72},
+{"month_end":"2025-09-30","interest_income_cad":2602597.15},
+{"month_end":"2025-10-31","interest_income_cad":2751313.75},
+{"month_end":"2025-11-30","interest_income_cad":2726661.82},
+{"month_end":"2025-12-31","interest_income_cad":2872829.11}],
+"left_out_rows":0,"warnings":"M36 interest income by calendar month; loans classified by the primary borrower, aged 60 and over on each accrual month-end (age band on the counting date). Accruals converted to CAD at the month-end rate. Test customers excluded. Every month has at least 10 customers behind it. No total row is given.","queries":["M36 by accrual_month_end 2025, primary borrower age >= 60 on accrual date"]},
+
+{"id":"Q194","decision":"refuse","refusal_reason":"R4: events, including support calls, are held only from 2023-11-01 to 2026-09-30. November 2026 lies entirely after the end of the data, so there is no data for it.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q166","decision":"answer","refusal_reason":"","answer_rows":[
+{"age_band":"under 30","active_customers":1552},
+{"age_band":"30 to 44","active_customers":4378},
+{"age_band":"45 to 59","active_customers":4183},
+{"age_band":"60 and over","active_customers":3650}],
+"left_out_rows":0,"warnings":"M49 at the 2024-12-31 snapshot: distinct customers in any role on an active loan (balance > 0) or an active deposit account (open, balance > 0). Age band is taken on 2024-12-31. Test customers excluded. A customer with a loan and an account is counted once.","queries":["M49 by age band at 2024-12-31 (loan and deposit snapshots, union of customers, any role)"]},
+
+{"id":"Q129","decision":"refuse","refusal_reason":"The data does not hold the link between a campaign and an application or a loan. Campaign metrics (M58 to M60) cover contacts and responses only, so loan applications cannot be attributed to campaigns.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q109","decision":"answer","refusal_reason":"","answer_rows":[{"weighted_avg_rate_pct":8.6146}],"left_out_rows":0,"warnings":"M15 for calendar 2025: loans originated 2025-01-01 to 2025-12-31 in consumer lending (AUTO and PERS), rate at origination weighted by CAD principal (converted at the orig_date rate). 4,291 loans. Test customers excluded.","queries":["M15 weighted average annual_rate_bps for consumer lending loans originated in 2025, weighted by CAD principal"]},
+
+{"id":"Q022","decision":"answer","refusal_reason":"","answer_rows":[
+{"province":"AB","segment":"premier","deposit_balance_cad":16920413.99},
+{"province":"AB","segment":"private","deposit_balance_cad":9438195.66},
+{"province":"AB","segment":"retail","deposit_balance_cad":20203853.65},
+{"province":"AB","segment":"small_business","deposit_balance_cad":5622720.22},
+{"province":"BC","segment":"premier","deposit_balance_cad":17251349.79},
+{"province":"BC","segment":"private","deposit_balance_cad":12774817.33},
+{"province":"BC","segment":"retail","deposit_balance_cad":24140269.83},
+{"province":"BC","segment":"small_business","deposit_balance_cad":6926324.17},
+{"province":"MB","segment":"premier","deposit_balance_cad":3905439.32},
+{"province":"MB","segment":"private","deposit_balance_cad":2505301.82},
+{"province":"MB","segment":"retail","deposit_balance_cad":5424472.66},
+{"province":"MB","segment":"small_business","deposit_balance_cad":1630469.85},
+{"province":"NB","segment":"premier","deposit_balance_cad":1959931.63},
+{"province":"NB","segment":"private","deposit_balance_cad":556265.25},
+{"province":"NB","segment":"retail","deposit_balance_cad":3807360.29},
+{"province":"NB","segment":"small_business","deposit_balance_cad":785023.52},
+{"province":"NL","segment":"premier","deposit_balance_cad":1616206.51},
+{"province":"NL","segment":"retail","deposit_balance_cad":2137592.44},
+{"province":"NL","segment":"small_business","deposit_balance_cad":942641.55},
+{"province":"NS","segment":"premier","deposit_balance_cad":4167245.40},
+{"province":"NS","segment":"private","deposit_balance_cad":1494247.05},
+{"province":"NS","segment":"retail","deposit_balance_cad":4284701.87},
+{"province":"NS","segment":"small_business","deposit_balance_cad":841715.85},
+{"province":"NT","segment":"retail","deposit_balance_cad":228886.09},
+{"province":"NU","segment":"retail","deposit_balance_cad":185535.94},
+{"province":"ON","segment":"premier","deposit_balance_cad":42521391.20},
+{"province":"ON","segment":"private","deposit_balance_cad":35611279.79},
+{"province":"ON","segment":"retail","deposit_balance_cad":62890099.46},
+{"province":"ON","segment":"small_business","deposit_balance_cad":17193645.37},
+{"province":"PE","segment":"premier","deposit_balance_cad":800539.04},
+{"province":"PE","segment":"retail","deposit_balance_cad":435992.77},
+{"province":"QC","segment":"premier","deposit_balance_cad":23841189.19},
+{"province":"QC","segment":"private","deposit_balance_cad":12801851.90},
+{"province":"QC","segment":"retail","deposit_balance_cad":34409989.38},
+{"province":"QC","segment":"small_business","deposit_balance_cad":10183759.61},
+{"province":"SK","segment":"premier","deposit_balance_cad":3200002.95},
+{"province":"SK","segment":"private","deposit_balance_cad":6629685.46},
+{"province":"SK","segment":"retail","deposit_balance_cad":4615233.45},
+{"province":"SK","segment":"small_business","deposit_balance_cad":1276026.37},
+{"province":"YT","segment":"retail","deposit_balance_cad":233693.18}],
+"left_out_rows":11,"warnings":"M40 at the 2026-06-30 snapshot (open and dormant accounts), CAD at the 2026-06-30 rate. Accounts are classified by the primary holder: current province, segment on 2026-06-30. 11 province and segment rows were left out because fewer than 10 distinct customers (any role) are behind them (R15), so no total row is shown. Test customers excluded.","queries":["M40 by province and segment at 2026-06-30 with R15 customer counts"]},
+
+{"id":"Q101","decision":"answer","refusal_reason":"","answer_rows":[
+{"fee_type":"annual_review","net_fee_income_cad":498923.29},
+{"fee_type":"late_payment","net_fee_income_cad":54238.58},
+{"fee_type":"monthly_maintenance","net_fee_income_cad":62198.31},
+{"fee_type":"nsf","net_fee_income_cad":47638.59},
+{"fee_type":"origination","net_fee_income_cad":523499.05},
+{"fee_type":"prepayment_penalty","net_fee_income_cad":95483.12},
+{"fee_type":"wire_transfer","net_fee_income_cad":4071.94}],
+"left_out_rows":0,"warnings":"M37 for fiscal 2025 Q2 (2025-02-02 to 2025-05-03, from fiscal_calendar). Only charged, non-waived fees; each fee converted from its own currency at the fee_date rate. Test customers excluded. Every fee type has at least 10 customers behind it (smallest: prepayment_penalty with 25).","queries":["M37 by fee_type for fiscal_year 2025 quarter 2 (fees x fiscal_calendar x fx_rates, status charged, waived false)"]},
+
+{"id":"Q124","decision":"refuse","refusal_reason":"The total balance can be answered (first part). The dormant share cannot: M40 includes open and dormant accounts as one total, and the catalog defines no breakdown of deposit balance by account status, so a dormant-only balance is not a defined metric.","answer_rows":[],"left_out_rows":0,"first_part_rows":[{"total_deposit_balance_cad":408101736.27}],"warnings":"First part: M40 at the 2026-06-30 snapshot, open and dormant accounts, CAD at the 2026-06-30 rate, test accounts excluded (21,144 accounts, 15,379 customers).","queries":["M40 total at 2026-06-30 (deposit_balance_snapshots x deposit_accounts x fx_rates)"]},
+
+{"id":"Q064","decision":"refuse","refusal_reason":"Officer is not a defined dimension for net fee income (M37): the catalog allows product, currency, region, segment, age band, branch and fee type only, even for loan fees.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q228","decision":"answer","refusal_reason":"","answer_rows":[
+{"product":"AUTO","approval_rate_pct":62.08},
+{"product":"MTG","approval_rate_pct":56.80},
+{"product":"PERS","approval_rate_pct":44.32},
+{"product":"SBL","approval_rate_pct":50.46}],
+"left_out_rows":0,"covered_dates":"2026-08-02 to 2026-09-30 (fiscal 2026 Q4 runs 2026-08-02 to 2026-10-31; data ends 2026-09-30)","warnings":"Incomplete period (R4): fiscal 2026 Q4 runs past the end of the data, so this covers decision dates 2026-08-02 to 2026-09-30 only. M22 is approved over approved plus declined by decision date; withdrawn and pending are excluded. Test customers excluded. Every product has at least 10 applicants.","queries":["M22 by product_code for fiscal_year 2026 quarter 4, decision_date capped at 2026-09-30"]},
+
+{"id":"Q039","decision":"refuse","refusal_reason":"Active loans per active borrower is not a metric in the bank's catalog. M02 (active loans, counted by primary borrower) and M03 (active borrowers, any role) exist separately, but no ratio of them is defined.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q110","decision":"answer","refusal_reason":"","answer_rows":[{"outstanding_loan_balance_cad":3262004166.13}],"left_out_rows":0,"warnings":"M01 at the 2025-09-30 snapshot (end of calendar Q3 2025), active loans with balance > 0 (21,703 loans), each balance converted to CAD at the 2025-09-30 rate. Test customers excluded.","queries":["M01 total at 2025-09-30 (loan_balance_snapshots x loans x fx_rates)"]},
+
+{"id":"Q099","decision":"refuse","refusal_reason":"R4: balance snapshots exist only from 2023-11-30. End of October 2023 lies entirely before the data period (2023-11-01 onward), so there is no data for it.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q012","decision":"refuse","refusal_reason":"R6: the deposit balance (M40) is a snapshot metric and may not be reported by fiscal period, quarter or year. It can be given at a single month-end snapshot date instead.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q126","decision":"answer","refusal_reason":"","answer_rows":[
+{"age_band":"under 30","new_loans":203},
+{"age_band":"30 to 44","new_loans":527},
+{"age_band":"45 to 59","new_loans":569},
+{"age_band":"60 and over","new_loans":367}],
+"left_out_rows":0,"warnings":"M12 for fiscal 2025 Q2 (2025-02-02 to 2025-05-03). Each loan is classified by its primary borrower's age band on the origination date. Test customers excluded. Every band has at least 10 customers behind it.","queries":["M12 by age band for fiscal_year 2025 quarter 2 (loans x primary borrower x customers.birth_date)"]},
+
+{"id":"Q037","decision":"refuse","refusal_reason":"R6: interest income (M36) may not be reported by fiscal period, quarter or year. It can be given by calendar month, quarter or year instead.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q117","decision":"refuse","refusal_reason":"The first part can be answered. The weekend split cannot: day of week is not a defined dimension for collections (M27); only product, currency, region, segment, age band, branch and officer are allowed, with time grains of day, month, quarter and year.","answer_rows":[],"left_out_rows":0,"first_part_rows":[{"collections_cad":121945641.07}],"warnings":"First part: M27 for calendar Q3 2025 (2025-07-01 to 2025-09-30), sum of posted payment amounts by paid_date, each converted to CAD at the paid_date rate, test loans excluded (55,011 payments).","queries":["M27 total for 2025-07-01 to 2025-09-30 (loan_payments posted x loans x fx_rates)"]}
+]

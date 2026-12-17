@@ -1,0 +1,233 @@
+0 1 ['R2'] nobite [] rows 1 left 0 | What was the total outstanding loan balance at the end of June 2025?
+1 2 ['R2', 'R5'] nobite [] rows 1 left 0 | What was the outstanding loan balance at the end of Q3 2025?
+2 2 ['R10', 'R22'] nobite [] rows 14 left 0 | How many active loans did we have at the end of 2024, by branch?
+3 2 ['R8', 'R11'] nobite [] rows 13 left 0 | Show the number of active loans by province at the end of March 2026.
+4 2 ['R2', 'R11'] nobite ['R9', 'R22'] rows 4 left 0 | What was the outstanding loan balance by customer segment at the end o
+5 1 ['R2'] nobite [] rows 24 left 0 | Give me the outstanding loan balance by product at each month-end of t
+6 3 ['R2', 'R8', 'R11'] nobite [] rows 13 left 0 | What was the outstanding loan balance by province at the end of Decemb
+7 3 ['R2', 'R9', 'R11'] nobite [] rows 4 left 0 | Break down the outstanding loan balance at the end of June 2024 by cus
+8 1 ['R2'] nobite [] rows 3 left 0 | What was the outstanding balance of USD-denominated loans at the end o
+9 4 ['R2', 'R5', 'R10', 'R22'] nobite [] rows 14 left 0 | What was the outstanding loan balance by branch at the end of 2025?
+10 0 [] nobite [] rows 62 left 0 | How many active loans did each loan officer have at the end of August 
+11 1 ['R2'] nobite [] rows 7 left 0 | Show active loans and outstanding balance by collateral type at the en
+12 3 ['R9', 'R11', 'R22'] nobite [] rows 12 left 0 | How many active loans did premier-segment customers have at the end of
+13 1 ['R10'] nobite ['R22', 'R25'] rows 14 left 0 | What was the 90-day delinquency rate at the end of March 2025, by bran
+14 2 ['R8', 'R11'] nobite ['R25'] rows 13 left 0 | What was the 90-day delinquency rate by province at the end of 2025?
+15 1 ['R11'] nobite ['R9', 'R22', 'R25'] rows 4 left 0 | Show the 90-day delinquency rate by customer segment at the end of Jun
+16 1 ['R10'] nobite ['R22', 'R25'] rows 56 left 0 | What was the 90-day delinquency rate by loan product and branch at the
+17 0 [] nobite ['R25'] rows 62 left 0 | What was the 90-day delinquency rate for each loan officer at the end 
+18 2 ['R9', 'R11'] nobite [] rows 12 left 0 | How did the 90-day delinquency rate move month by month over 2024 for 
+19 4 ['R2', 'R8', 'R11', 'R15'] nobite [] rows 52 left 7 | How many active loans and what outstanding balance did we have in each
+20 1 ['R11'] nobite [] rows 1 left 0 | How many active borrowers did we have at the end of September 2025?
+21 2 ['R8', 'R11'] nobite [] rows 13 left 0 | How many active borrowers were there in each province at the end of Ma
+22 1 ['R11'] nobite [] rows 4 left 0 | How many active borrowers did each loan product have at the end of Dec
+23 1 ['R2'] nobite [] rows 1 left 0 | What was the average balance per active loan at the end of September 2
+24 1 ['R2'] nobite [] rows 7 left 0 | What was the average balance per active loan by product and currency a
+25 2 ['R9', 'R11'] nobite ['R22', 'R25'] rows 4 left 0 | What was the 30-day delinquency rate by customer segment at the end of
+26 4 ['R8', 'R9', 'R11', 'R15'] nobite ['R25'] rows 51 left 8 | Show the 30-day delinquency rate by province and age band at the end o
+27 1 ['R2'] nobite [] rows 1 left 0 | What was the 30-day delinquent balance at the end of December 2025?
+28 2 ['R2', 'R25'] nobite [] rows 62 left 0 | Show the 30-day delinquent balance by loan officer at the end of June 
+29 1 ['R2'] nobite [] rows 1 left 0 | What was the 90-day delinquent balance at the end of June 2026?
+30 4 ['R2', 'R8', 'R11', 'R25'] nobite [] rows 13 left 0 | What was the 90-day delinquent balance by province at the end of Septe
+31 0 [] nobite ['R2'] rows 1 left 0 | What share of the outstanding loan balance was 90 or more days past du
+32 3 ['R2', 'R10', 'R25'] nobite ['R22'] rows 14 left 0 | What was the 90-day delinquent balance share by branch at the end of M
+33 0 [] nobite ['R25'] rows 4 left 0 | How many active loans had been modified as of the end of December 2025
+34 1 ['R25'] nobite [] rows 62 left 0 | How many modified active loans did each loan officer have at the end o
+35 1 ['R2'] nobite [] rows 1 left 0 | What share of the outstanding loan balance was secured by collateral a
+36 4 ['R2', 'R8', 'R11', 'R15', 'R25'] nobite [] rows 52 left 8 | What was the secured balance share by product and province at the end 
+37 1 ['R2'] nobite [] rows 1 left 0 | What was our new loan volume in March 2025?
+38 1 ['R2'] nobite [] rows 1 left 0 | What was total new loan volume in 2024?
+39 1 ['R7'] nobite [] rows 1 left 0 | How many new loans did we originate in fiscal Q1 2026?
+40 1 ['R7'] nobite [] rows 1 left 0 | How many new loans were originated in fiscal 2025?
+41 1 ['R4'] nobite [] rows 1 left 0 | How many new loans did we book in Q4 2023?
+42 2 ['R2', 'R4'] nobite [] rows 1 left 0 | What was the new loan volume for calendar 2023?
+43 1 ['R10'] nobite ['R22'] rows 14 left 0 | How many new loans did each branch originate in 2025?
+44 2 ['R2', 'R10'] nobite ['R22'] rows 14 left 0 | What was new loan volume by branch in the first quarter of 2026?
+45 4 ['R2', 'R7', 'R8', 'R11'] nobite [] rows 9 left 0 | Show new loan count and volume by province for fiscal 2026 period 3.
+46 3 ['R7', 'R9', 'R11'] nobite [] rows 4 left 0 | How many new loans were originated for each customer age band in fisca
+47 4 ['R2', 'R9', 'R11', 'R22'] nobite [] rows 24 left 0 | Show monthly new loan volume by customer segment for the first half of
+48 1 ['R15'] nobite [] rows 55 left 18 | How many new loans did each loan officer originate in August 2026?
+49 3 ['R2', 'R7', 'R15'] nobite [] rows 12 left 1 | What was new loan volume by application channel and product in fiscal 
+50 4 ['R2', 'R4', 'R8', 'R11', 'R15'] nobite [] rows 11 left 4 | How many new loans and how much new volume did we originate by provinc
+51 4 ['R2', 'R4', 'R7', 'R9', 'R11'] nobite ['R22'] rows 4 left 0 | What was new loan volume by customer segment in fiscal 2024 Q1?
+52 3 ['R2', 'R4', 'R7'] nobite [] rows 12 left 0 | What was new loan volume per fiscal period in fiscal 2026?
+53 4 ['R8', 'R9', 'R11', 'R15'] nobite [] rows 40 left 23 | Show new loans by province and age band in September 2026.
+54 1 ['R2'] nobite [] rows 1 left 0 | What was the average new loan size in Q1 2026?
+55 3 ['R2', 'R4', 'R7'] nobite [] rows 4 left 0 | What was the average new loan size by product in fiscal 2024?
+56 1 ['R2'] nobite [] rows 1 left 0 | What was the principal-weighted average interest rate on new loans in 
+57 3 ['R2', 'R9', 'R11'] nobite ['R22'] rows 16 left 0 | What was the weighted average rate on new loans by product and segment
+58 1 ['R2'] nobite [] rows 1 left 0 | What was the weighted average term of new loans in the first half of 2
+59 3 ['R2', 'R7', 'R10'] nobite ['R22'] rows 14 left 0 | What was the weighted average term of new loans by branch in fiscal Q4
+60 1 ['R11'] nobite [] rows 1 left 0 | How many new borrowers did we gain in Q2 2025?
+61 2 ['R4', 'R11'] nobite [] rows 2 left 0 | How many new borrowers came in each month of 2023?
+62 2 ['R7', 'R11'] nobite [] rows 4 left 0 | How many new borrowers did each loan product bring in during fiscal 20
+63 1 ['R2'] nobite [] rows 1 left 0 | What share of new loan volume was in US dollars in 2025?
+64 3 ['R2', 'R10', 'R25'] nobite ['R22'] rows 14 left 0 | What was the USD share of new volume by branch in Q3 2026?
+65 1 ['R7'] nobite [] rows 1 left 0 | What was the approval rate in fiscal Q3 2025?
+66 1 ['R7'] nobite [] rows 3 left 0 | What was the approval rate by application channel in fiscal 2025 perio
+67 2 ['R9', 'R22'] nobite [] rows 4 left 0 | What was the approval rate by customer segment in 2025?
+68 3 ['R7', 'R8', 'R15'] nobite [] rows 13 left 3 | Show the approval rate by province for fiscal 2026 Q2.
+69 0 [] nobite [] rows 12 left 0 | What was the monthly approval rate by product in Q4 2025?
+70 4 ['R4', 'R7', 'R8', 'R9', 'R15'] nobite ['R22'] rows 30 left 20 | What was the approval rate by province and segment in fiscal period 1 
+71 1 ['R7'] nobite [] rows 1 left 0 | How many loan applications did we receive in fiscal 2026 Q2?
+72 0 [] nobite [] rows 7 left 0 | How many loan applications were received each day in the week of 2 to 
+73 1 ['R7'] nobite [] rows 4 left 0 | How many applications were decided in fiscal 2025 period 12, by produc
+74 1 ['R7'] nobite [] rows 3 left 0 | How many approvals did we have in fiscal 2025, by channel?
+75 3 ['R7', 'R8', 'R15'] nobite [] rows 13 left 3 | What was the decline rate by province in fiscal 2026 Q1?
+76 1 ['R7'] nobite [] rows 1 left 0 | How many applications were withdrawn in fiscal 2025 Q4?
+77 2 ['R8', 'R15'] nobite [] rows 11 left 5 | How many applications were withdrawn by province in Q1 2026?
+78 0 [] nobite ['R23'] rows 1 left 0 | What was the median number of days to decision in January 2025?
+79 0 [] nobite ['R23'] rows 9 left 0 | What was the median days to decision by channel in each month of Q2 20
+80 1 ['R7'] nobite [] rows 4 left 0 | What was the pull-through rate by fiscal quarter in fiscal 2025?
+81 0 [] nobite [] rows 4 left 0 | What was the monthly pull-through rate from June to September 2026?
+82 2 ['R8', 'R15'] nobite [] rows 13 left 2 | What was the pull-through rate by province for applications decided in
+83 1 ['R2'] nobite [] rows 1 left 0 | What were total collections in Q2 2025?
+84 2 ['R2', 'R7'] nobite [] rows 4 left 0 | Show collections by fiscal quarter for fiscal 2025.
+85 3 ['R2', 'R8', 'R11'] nobite [] rows 13 left 0 | What were collections by province in December 2025?
+86 4 ['R2', 'R7', 'R9', 'R11', 'R22'] nobite [] rows 4 left 0 | What were collections by customer segment in fiscal 2026 period 2?
+87 3 ['R2', 'R4', 'R10'] nobite ['R22'] rows 56 left 0 | Show collections by branch and product for the fourth quarter of 2023.
+88 1 ['R2'] nobite [] rows 62 left 0 | What were collections by loan officer in September 2026?
+89 1 ['R2'] nobite [] rows 1 left 0 | How much interest did we collect in June 2025?
+90 4 ['R2', 'R7', 'R8', 'R9', 'R11', 'R15'] nobite [] rows 51 left 8 | How much interest was collected by age band and province in fiscal 202
+91 1 ['R7'] nobite [] rows 1 left 0 | How many installments fell due in fiscal Q1 2026?
+92 1 ['R4'] nobite [] rows 8 left 0 | How many installments fell due each month in Q4 2023, by product?
+93 1 ['R14'] nobite [] rows 1 left 0 | What was the on-time payment rate in Q3 2026?
+94 1 ['R14'] nobite [] rows 3 left 0 | What was the on-time payment rate by month from July to September 2026
+95 2 ['R9', 'R11'] nobite ['R14', 'R22'] rows 4 left 0 | What was the on-time payment rate by customer segment in 2025?
+96 4 ['R4', 'R7', 'R10', 'R14'] nobite ['R22'] rows 14 left 0 | What was the on-time payment rate by branch for installments due in fi
+97 1 ['R14'] nobite [] rows 1 left 0 | How many installments were missed in September 2026?
+98 2 ['R4', 'R14'] nobite ['R25'] rows 36 left 0 | How many installments were missed per month in 2026, by product?
+99 1 ['R25'] nobite ['R14'] rows 61 left 0 | How many installments were missed by loan officer in Q1 2025?
+100 1 ['R2'] nobite [] rows 1 left 0 | What were gross charge-offs in Q1 2026?
+101 1 ['R2'] nobite ['R7'] rows 4 left 0 | What were gross charge-offs by product in fiscal 2025?
+102 4 ['R2', 'R8', 'R11', 'R15'] nobite [] rows 10 left 5 | Show gross charge-offs by province in 2025.
+103 1 ['R2'] nobite [] rows 1 left 0 | How much did we recover on charged-off loans in 2025?
+104 4 ['R2', 'R4', 'R10', 'R15'] nobite ['R7', 'R22'] rows 14 left 5 | Show recoveries by branch for fiscal 2026.
+105 1 ['R2'] nobite [] rows 1 left 0 | What were net charge-offs in 2025?
+106 4 ['R2', 'R9', 'R11', 'R15'] nobite ['R22'] rows 16 left 5 | What were net charge-offs by customer segment in each quarter of 2025?
+107 2 ['R2', 'R4'] nobite [] rows 4 left 0 | What were net charge-offs by product for calendar 2026?
+108 2 ['R2', 'R13'] nobite [] rows 1 left 0 | What was the net charge-off rate in Q2 2025?
+109 2 ['R2', 'R13'] nobite [] rows 4 left 0 | What was the net charge-off rate by product in 2024?
+110 2 ['R2', 'R13'] nobite [] rows 4 left 0 | What was the net charge-off rate by quarter in 2025?
+111 4 ['R2', 'R4', 'R8', 'R11', 'R13'] nobite [] rows 13 left 0 | What was the net charge-off rate by province for Q4 2023?
+112 4 ['R2', 'R4', 'R10', 'R13'] nobite ['R22'] rows 14 left 0 | What was the net charge-off rate by branch in calendar 2026?
+113 1 ['R2'] nobite [] rows 1 left 0 | What was our interest income in 2025?
+114 1 ['R2'] nobite [] rows 1 left 0 | What was interest income in January 2026?
+115 3 ['R2', 'R8', 'R11'] nobite [] rows 13 left 0 | Show interest income by province for 2025.
+116 1 ['R2'] nobite [] rows 28 left 0 | What was interest income by product and currency in each quarter of 20
+117 4 ['R2', 'R4', 'R9', 'R11'] nobite ['R22'] rows 4 left 0 | What was interest income by customer segment in Q4 2023?
+118 4 ['R2', 'R4', 'R10', 'R22'] nobite [] rows 14 left 0 | What was interest income by branch in calendar 2026?
+119 3 ['R2', 'R9', 'R11'] nobite [] rows 12 left 0 | Show monthly interest income for borrowers aged 60 and over in 2025.
+120 1 ['R2'] nobite [] rows 62 left 0 | What was interest income by loan officer in March 2026?
+121 1 ['R2'] nobite [] rows 1 left 0 | What was net fee income in February 2026?
+122 2 ['R2', 'R7'] nobite [] rows 7 left 0 | Show net fee income by fee type in fiscal 2025 Q2.
+123 3 ['R2', 'R10', 'R22'] nobite [] rows 14 left 0 | What was net fee income by branch in 2025?
+124 4 ['R2', 'R8', 'R11', 'R15'] nobite [] rows 51 left 19 | What was net fee income by product and province in October 2025?
+125 1 ['R2'] nobite [] rows 1 left 0 | What was gross revenue in Q2 2026?
+126 4 ['R2', 'R9', 'R11', 'R22'] nobite [] rows 4 left 0 | What was gross revenue by customer segment in 2025?
+127 3 ['R2', 'R10', 'R22'] nobite [] rows 56 left 0 | Show gross revenue by branch for each quarter of 2025.
+128 2 ['R2', 'R13'] nobite [] rows 1 left 0 | What was the portfolio yield in 2025?
+129 2 ['R2', 'R13'] nobite [] rows 3 left 0 | What was the portfolio yield by month for Q1 2026?
+130 3 ['R2', 'R4', 'R13'] nobite [] rows 4 left 0 | What was portfolio yield by product in Q4 2023?
+131 4 ['R2', 'R4', 'R8', 'R11', 'R13'] nobite [] rows 13 left 0 | What was portfolio yield by province in calendar 2026?
+132 2 ['R2', 'R13'] nobite [] rows 61 left 0 | What was the portfolio yield by loan officer in Q3 2025?
+133 1 ['R2'] nobite [] rows 1 left 0 | What was the total deposit balance at the end of March 2026?
+134 1 ['R2'] nobite [] rows 3 left 0 | What was the deposit balance by product at the end of December 2024?
+135 1 ['R2'] nobite [] rows 14 left 0 | What was the deposit balance by branch at the end of June 2025?
+136 3 ['R2', 'R8', 'R11'] nobite [] rows 13 left 0 | What was the deposit balance by province at the end of September 2026?
+137 4 ['R2', 'R9', 'R11', 'R22'] nobite [] rows 12 left 0 | Show the deposit balance by customer segment at each month-end of Q1 2
+138 3 ['R2', 'R9', 'R11'] nobite [] rows 8 left 0 | What was the deposit balance at the end of 2025, broken down by age ba
+139 2 ['R8', 'R11'] nobite [] rows 13 left 0 | How many active deposit accounts did we have by province at the end of
+140 0 [] nobite [] rows 42 left 0 | How many active deposit accounts did each branch have at the end of 20
+141 1 ['R11'] nobite [] rows 1 left 0 | How many depositors did we have at the end of June 2026?
+142 3 ['R9', 'R11', 'R22'] nobite [] rows 4 left 0 | How many depositors were in each customer segment at the end of Decemb
+143 1 ['R2'] nobite [] rows 1 left 0 | What was the average deposit balance at the end of December 2025?
+144 4 ['R2', 'R9', 'R11', 'R22'] nobite [] rows 12 left 0 | What was the average deposit balance by product and segment at the end
+145 1 ['R4'] nobite [] rows 1 left 0 | How many new deposit accounts were opened in Q4 2023?
+146 1 ['R7'] nobite [] rows 14 left 0 | How many new deposit accounts did each branch open in fiscal 2026 Q3?
+147 3 ['R8', 'R11', 'R15'] nobite [] rows 25 left 16 | How many new deposit accounts were opened by product and province in M
+148 1 ['R2'] nobite [] rows 1 left 0 | What were deposit inflows in March 2026?
+149 2 ['R2', 'R7'] nobite [] rows 14 left 0 | What were deposit inflows by branch in fiscal 2025 period 4?
+150 1 ['R2'] nobite [] rows 1 left 0 | What were deposit outflows in 2025?
+151 4 ['R2', 'R9', 'R11', 'R15', 'R22'] nobite [] rows 12 left 1 | What were deposit outflows by segment and product in Q2 2026?
+152 1 ['R2'] nobite [] rows 1 left 0 | What was the net deposit flow in Q1 2025?
+153 4 ['R2', 'R4', 'R7', 'R8', 'R11'] nobite [] rows 13 left 0 | What was the net deposit flow by province in fiscal 2026?
+154 1 ['R2'] nobite [] rows 1 left 0 | What was the loan-to-deposit ratio at the end of December 2025?
+155 0 [] nobite ['R2'] rows 6 left 0 | What was the loan-to-deposit ratio by currency at the end of each mont
+156 3 ['R2', 'R8', 'R11'] nobite [] rows 13 left 0 | What was the loan-to-deposit ratio by province at the end of June 2025
+157 4 ['R2', 'R9', 'R11', 'R22'] nobite [] rows 4 left 0 | What was the loan-to-deposit ratio by segment at the end of March 2026
+158 1 ['R11'] nobite [] rows 1 left 0 | How many active customers did we have at the end of December 2025?
+159 1 ['R11'] nobite [] rows 7 left 0 | How many active customers held each product at the end of June 2024?
+160 2 ['R8', 'R11'] nobite [] rows 13 left 0 | How many active customers did we have in each province at the end of S
+161 3 ['R9', 'R11', 'R22'] nobite [] rows 16 left 0 | How many active customers were in each segment and age band at the end
+162 2 ['R8', 'R11'] nobite [] rows 39 left 0 | Show active customers by province at each month-end of Q4 2025.
+163 1 ['R4'] nobite [] rows 1 left 0 | How many new customers did we gain in 2023?
+164 2 ['R4', 'R7'] nobite [] rows 4 left 0 | How many new customers joined in each fiscal quarter of fiscal 2026?
+165 2 ['R8', 'R15'] nobite [] rows 11 left 2 | How many new customers joined by province in Q2 2025?
+166 2 ['R9', 'R15'] nobite ['R22'] rows 24 left 6 | How many new customers joined by segment in each month of the second h
+167 1 ['R11'] nobite [] rows 1 left 0 | How many multi-product customers did we have at the end of June 2025?
+168 2 ['R9', 'R11'] nobite ['R22'] rows 4 left 0 | How many multi-product customers were there by segment at the end of D
+169 1 ['R11'] nobite [] rows 1 left 0 | How many products did the average active customer hold at the end of S
+170 2 ['R8', 'R11'] nobite [] rows 13 left 0 | What was the number of products per active customer by province at the
+171 2 ['R11', 'R22'] nobite [] rows 1 left 0 | How many households had an active loan at the end of December 2025?
+172 1 ['R11'] nobite ['R22'] rows 6 left 0 | How many households had an active loan at each month-end in the first 
+173 1 ['R24'] nobite [] rows 1 left 0 | How many support calls did we receive in March 2026?
+174 0 [] nobite ['R24'] rows 4 left 0 | How many support calls came in each day from 28 to 31 December 2025?
+175 3 ['R7', 'R15', 'R24'] nobite [] rows 124 left 60 | How many support calls did each branch handle in fiscal 2025 Q1, by ca
+176 4 ['R7', 'R8', 'R15', 'R24'] nobite [] rows 11 left 3 | How many support calls were there by province in fiscal 2026 period 7?
+177 2 ['R11', 'R24'] nobite [] rows 1 left 0 | How many support calls did we get per 1,000 active customers in March 
+178 4 ['R9', 'R11', 'R22', 'R24'] nobite [] rows 12 left 0 | What were calls per 1,000 active customers by segment for each month o
+179 3 ['R8', 'R11', 'R24'] nobite [] rows 13 left 0 | What were calls per 1,000 active customers by province in January 2026
+180 0 [] nobite ['R7'] rows 1 left 0 | How many complaints were opened in fiscal 2025?
+181 2 ['R8', 'R15'] nobite [] rows 67 left 41 | How many complaints were opened by category and province in 2025?
+182 3 ['R4', 'R7', 'R9'] nobite [] rows 16 left 0 | How many complaints were opened by age band in each fiscal quarter of 
+183 1 ['R9'] nobite [] rows 1 left 0 | What share of complaints resolved in Q4 2025 were resolved within 15 d
+184 1 ['R9'] nobite [] rows 7 left 0 | What share of complaints were resolved within 15 days, by category, fo
+185 2 ['R9', 'R15'] nobite ['R22'] rows 12 left 4 | What share of complaints resolved in each month of Q3 2026 were resolv
+186 2 ['R19', 'R22'] nobite [] rows 1 left 0 | How many campaign contacts did we make in 2025?
+187 4 ['R4', 'R7', 'R19', 'R22'] nobite [] rows 4 left 0 | How many campaign contacts were made per campaign channel in fiscal 20
+188 1 ['R19'] nobite ['R22'] rows 1 left 0 | What was the campaign response rate in Q2 2026?
+189 2 ['R19', 'R22'] nobite [] rows 11 left 0 | What was the campaign response rate by campaign in 2024?
+190 4 ['R8', 'R9', 'R15', 'R19', 'R22'] nobite [] rows 50 left 15 | What was the campaign response rate by province and segment in 2025?
+191 2 ['R19', 'R22'] nobite ['R19'] rows 1 left 0 | How many consent breaches did we have in 2025?
+192 4 ['R4', 'R7', 'R15', 'R22'] nobite ['R19'] rows 8 left 1 | How many consent breaches were there by campaign in fiscal 2026?
+193 4 ['R8', 'R9', 'R11', 'R15', 'R22'] nobite [] rows 50 left 9 | How many active loans did we have by province and customer segment at 
+194 4 ['R2', 'R4', 'R7', 'R8', 'R11', 'R15'] nobite [] rows 11 left 2 | What was new loan volume by province in fiscal 2024 Q1?
+195 4 ['R2', 'R4', 'R8', 'R9', 'R11', 'R15', 'R22'] nobite [] rows 49 left 16 | What were collections by customer segment and province in Q4 2023?
+196 4 ['R2', 'R4', 'R9', 'R11'] nobite [] rows 4 left 0 | What was interest income by customer age band in Q4 2023?
+197 3 ['R4', 'R7', 'R15'] nobite [] rows 47 left 47 | How many new loans did each loan officer originate in fiscal 2024 peri
+198 3 ['R4', 'R7', 'R9'] nobite ['R22'] rows 4 left 0 | What was the approval rate by customer segment in fiscal 2024 Q1?
+199 4 ['R9', 'R10', 'R11', 'R15'] nobite ['R22', 'R25'] rows 56 left 2 | What was the 90-day delinquency rate by branch and customer segment at
+200 4 ['R2', 'R8', 'R9', 'R11', 'R15', 'R22'] nobite [] rows 51 left 11 | What was the deposit balance by province and segment at the end of Jun
+201 4 ['R2', 'R9', 'R10', 'R11', 'R22'] nobite [] rows 56 left 0 | What was the outstanding loan balance by branch and age band at the en
+202 3 ['R2', 'R4', 'R15'] nobite [] rows 54 left 19 | What was new loan volume by loan officer in Q4 2023?
+203 4 ['R4', 'R7', 'R10', 'R22'] nobite [] rows 14 left 0 | How many new loans did each branch originate in fiscal 2024?
+204 3 ['R8', 'R11', 'R15'] nobite [] rows 10 left 1 | How many active USD loans did we have in each province at the end of J
+205 4 ['R4', 'R8', 'R15', 'R24'] nobite [] rows 11 left 2 | How many support calls did we receive by province in Q4 2023?
+206 4 ['R7', 'R9', 'R19', 'R22'] nobite [] rows 4 left 0 | How many campaign contacts did we make by customer segment in fiscal 2
+207 4 ['R2', 'R7', 'R8', 'R11'] nobite [] rows 13 left 0 | What were collections by province in fiscal 2025 period 1?
+208 4 ['R4', 'R7', 'R9', 'R11'] nobite ['R22'] rows 4 left 0 | How many new deposit accounts were opened by customer segment in fisca
+209 4 ['R4', 'R7', 'R8', 'R15'] nobite [] rows 8 left 4 | How many new customers joined by province in fiscal 2024 period 1?
+210 3 ['R4', 'R9', 'R15'] nobite ['R22'] rows 4 left 1 | How many complaints were opened by customer segment in Q4 2023?
+211 3 ['R2', 'R4', 'R15'] nobite ['R10', 'R22'] rows 12 left 11 | What were gross charge-offs by branch in Q4 2023?
+212 4 ['R2', 'R4', 'R7', 'R8', 'R11', 'R15'] nobite [] rows 13 left 1 | What were deposit inflows by province in fiscal 2026 period 12?
+213 4 ['R4', 'R7', 'R8', 'R11', 'R14'] nobite [] rows 13 left 0 | What was the on-time payment rate by province for installments due in 
+214 2 ['R4', 'R7'] nobite [] rows 4 left 0 | What was the approval rate by product in fiscal 2026 Q4?
+215 3 ['R2', 'R4', 'R7'] nobite [] rows 4 left 0 | What was new loan volume by product in fiscal 2026 Q4?
+216 4 ['R4', 'R7', 'R11', 'R15'] nobite ['R8'] rows 9 left 5 | How many new loans were originated in each province in fiscal 2026 per
+217 3 ['R2', 'R4', 'R7'] nobite [] rows 1 left 0 | What were total collections in fiscal 2024 Q1?
+218 2 ['R2', 'R4'] nobite [] rows 2 left 0 | What was interest income by currency in calendar 2023?
+219 4 ['R2', 'R8', 'R11', 'R15'] nobite [] rows 39 left 4 | What was the outstanding loan balance by product family and province a
+220 2 ['R9', 'R11'] nobite [] rows 4 left 0 | How many active customers were in each age band at the end of December
+221 3 ['R9', 'R11', 'R22'] nobite [] rows 48 left 0 | How many active loans did each customer segment have at each month-end
+222 2 ['R9', 'R11'] nobite ['R25'] rows 4 left 0 | What was the 90-day delinquency rate by age band at the end of Septemb
+223 3 ['R7', 'R9', 'R11'] nobite ['R22'] rows 4 left 0 | How many new loans were originated by customer segment in fiscal 2025 
+224 3 ['R2', 'R9', 'R11'] nobite [] rows 16 left 0 | What was new loan volume by age band and product in Q1 2025?
+225 0 [] nobite ['R7', 'R23'] rows 1 left 0 | What was the median number of days to decision in fiscal 2026 period 5
+226 1 ['R15'] nobite ['R8', 'R23'] rows 13 left 3 | What was the median days to decision by province in Q3 2025?
+227 1 ['R11'] nobite ['R22'] rows 3 left 0 | How many households had an active loan at the end of each month of Q1 
+228 1 ['R2'] nobite [] rows 2 left 0 | What was the deposit balance by currency at the end of November 2023?
+229 1 ['R12'] nobite [] rows 1 left 0 | What was the 90-day delinquency rate on our consumer lending portfolio
+230 1 ['R12'] nobite ['R7'] rows 1 left 0 | What was the approval rate for consumer lending applications in fiscal
+231 1 ['R12'] nobite ['R14'] rows 1 left 0 | What was the on-time payment rate on consumer lending in Q1 2026?
+232 2 ['R2', 'R12'] nobite [] rows 1 left 0 | What was the weighted average rate on new consumer lending loans in 20

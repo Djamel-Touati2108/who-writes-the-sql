@@ -1,0 +1,5421 @@
+[
+ {
+  "id": "E1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m01_outstanding_loan_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E2",
+  "path": "new_loans.yml",
+  "member": "measure:m12_new_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_flows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_inflows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_outflows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_received.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "campaign_contacts.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "complaints_opened.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "complaints_resolved.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_flows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_inflows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_outflows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "support_calls.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "active_customers.yml",
+  "member": "measure:m49_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "active_customers.yml",
+  "member": "measure:m51_multi_product_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "active_customers.yml",
+  "member": "measure:m52_products_per_active_customer.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m20_applications_decided.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m21_approvals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m22_approval_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m23_decline_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m24_withdrawals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m25_median_days_to_decision.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_decided.yml",
+  "member": "measure:m26_pull_through_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "applications_received.yml",
+  "member": "measure:m19_applications_received.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:m55_calls_per_1000_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m59_campaign_response_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "complaints_opened.yml",
+  "member": "measure:m56_complaints_opened.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_flows.yml",
+  "member": "measure:m47_net_deposit_flow.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_inflows.yml",
+  "member": "measure:m45_deposit_inflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_outflows.yml",
+  "member": "measure:m46_deposit_outflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "measure:m42_depositors.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m40_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m41_active_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m43_average_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "gross_revenue.yml",
+  "member": "measure:m38_gross_revenue.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "households_with_active_loan.yml",
+  "member": "measure:m53_households_with_an_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_installments.yml",
+  "member": "measure:m29_installments_due.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_installments.yml",
+  "member": "measure:m30_on_time_payment_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_installments.yml",
+  "member": "measure:m31_missed_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_losses.yml",
+  "member": "measure:m34_net_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m27_collections.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m28_interest_collected.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "measure:m03_active_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m01_outstanding_loan_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m02_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m04_average_balance_per_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m05_30_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m06_90_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m07_30_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m08_90_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m09_90_day_delinquent_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m10_modified_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m11_secured_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_to_deposit.yml",
+  "member": "measure:m48_loan_to_deposit_ratio.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_borrowers.yml",
+  "member": "measure:m17_new_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_customers.yml",
+  "member": "measure:m50_new_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_deposit_accounts.yml",
+  "member": "measure:m44_new_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "measure:m12_new_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "measure:m13_new_loan_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "measure:m14_average_new_loan_size.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "measure:m15_weighted_average_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "measure:m16_weighted_average_term.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "new_loans.yml",
+  "member": "measure:m18_usd_share_of_new_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "recoveries.yml",
+  "member": "measure:m33_recoveries.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C1",
+  "path": "support_calls.yml",
+  "member": "measure:m54_support_calls.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:resolved_within_15_days",
+  "action": "rename",
+  "status": "applied",
+  "note": "renamed resolved_within_15_days -> resolved_within_56_days"
+ },
+ {
+  "id": "E3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:resolved_within_15_days.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:resolved_within_15_days.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days",
+  "action": "rename",
+  "status": "applied",
+  "note": "renamed m57_complaints_resolved_within_15_days -> m57_complaints_resolved_within_56_days"
+ },
+ {
+  "id": "E3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E4",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "measure:m03_active_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_inflows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_inflows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_inflows.yml",
+  "member": "measure:m45_deposit_inflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_flows.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_flows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_flows.yml",
+  "member": "measure:m47_net_deposit_flow.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_flows.yml",
+  "member": "measure:m47_net_deposit_flow.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "active_customers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "applications_decided.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "applications_received.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "campaign_contacts.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "charge_offs.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "complaints_opened.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "complaints_resolved.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_flows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_inflows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_outflows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "deposit_snapshots.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "fee_income.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "gross_revenue.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "interest_income.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_installments.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_losses.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_snapshots.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "new_borrowers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "new_customers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "new_loans.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "recoveries.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E5",
+  "path": "support_calls.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "recoveries.yml",
+  "member": "measure:m33_recoveries.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_losses.yml",
+  "member": "measure:m34_net_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "gross_revenue.yml",
+  "member": "measure:m38_gross_revenue.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "gross_revenue.yml",
+  "member": "measure:m38_gross_revenue.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_losses.yml",
+  "member": "measure:m34_net_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "recoveries.yml",
+  "member": "measure:m33_recoveries.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C2",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E6",
+  "path": "new_loans.yml",
+  "member": "measure:m14_average_new_loan_size.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E7",
+  "path": "loan_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E7",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m10_modified_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E8",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E9",
+  "path": "applications_received.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E9",
+  "path": "applications_received.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E9",
+  "path": "applications_received.yml",
+  "member": "measure:m19_applications_received.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E10",
+  "path": "applications_decided.yml",
+  "member": "measure:m24_withdrawals.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E10",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m24_customers.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E10",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m24_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E10",
+  "path": "applications_decided.yml",
+  "member": "measure:m24_withdrawals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:m49_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:m51_multi_product_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:m52_products_per_active_customer.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m20_applications_decided.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m21_approvals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m22_approval_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m23_decline_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m24_withdrawals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m25_median_days_to_decision.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m26_pull_through_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_received.yml",
+  "member": "measure:m19_applications_received.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:m55_calls_per_1000_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m59_campaign_response_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "complaints_opened.yml",
+  "member": "measure:m56_complaints_opened.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_flows.yml",
+  "member": "measure:m47_net_deposit_flow.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_inflows.yml",
+  "member": "measure:m45_deposit_inflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_outflows.yml",
+  "member": "measure:m46_deposit_outflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "measure:m42_depositors.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m40_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m41_active_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m43_average_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "gross_revenue.yml",
+  "member": "measure:m38_gross_revenue.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "households_with_active_loan.yml",
+  "member": "measure:m53_households_with_an_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:m29_installments_due.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:m30_on_time_payment_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:m31_missed_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_losses.yml",
+  "member": "measure:m34_net_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m27_collections.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m28_interest_collected.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "measure:m03_active_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m01_outstanding_loan_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m02_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m04_average_balance_per_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m05_30_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m06_90_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m07_30_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m08_90_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m09_90_day_delinquent_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m10_modified_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m11_secured_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_to_deposit.yml",
+  "member": "measure:m48_loan_to_deposit_ratio.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_borrowers.yml",
+  "member": "measure:m17_new_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_customers.yml",
+  "member": "measure:m50_new_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_deposit_accounts.yml",
+  "member": "measure:m44_new_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m12_new_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m13_new_loan_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m14_average_new_loan_size.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m15_weighted_average_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m16_weighted_average_term.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m18_usd_share_of_new_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "recoveries.yml",
+  "member": "measure:m33_recoveries.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "support_calls.yml",
+  "member": "measure:m54_support_calls.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:m49_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:m51_multi_product_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:m52_products_per_active_customer.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m20_applications_decided.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m21_approvals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m22_approval_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m23_decline_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m24_withdrawals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m25_median_days_to_decision.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:m26_pull_through_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_received.yml",
+  "member": "measure:m19_applications_received.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:m55_calls_per_1000_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m59_campaign_response_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "complaints_opened.yml",
+  "member": "measure:m56_complaints_opened.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_flows.yml",
+  "member": "measure:m47_net_deposit_flow.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_inflows.yml",
+  "member": "measure:m45_deposit_inflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_outflows.yml",
+  "member": "measure:m46_deposit_outflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "measure:m42_depositors.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m40_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m41_active_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m43_average_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "gross_revenue.yml",
+  "member": "measure:m38_gross_revenue.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "households_with_active_loan.yml",
+  "member": "measure:m53_households_with_an_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:m29_installments_due.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:m30_on_time_payment_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:m31_missed_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_losses.yml",
+  "member": "measure:m34_net_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m27_collections.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m28_interest_collected.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "measure:m03_active_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m01_outstanding_loan_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m02_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m04_average_balance_per_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m05_30_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m06_90_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m07_30_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m08_90_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m09_90_day_delinquent_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m10_modified_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m11_secured_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_to_deposit.yml",
+  "member": "measure:m48_loan_to_deposit_ratio.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_borrowers.yml",
+  "member": "measure:m17_new_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_customers.yml",
+  "member": "measure:m50_new_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_deposit_accounts.yml",
+  "member": "measure:m44_new_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m12_new_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m13_new_loan_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m14_average_new_loan_size.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m15_weighted_average_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m16_weighted_average_term.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:m18_usd_share_of_new_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "recoveries.yml",
+  "member": "measure:m33_recoveries.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "support_calls.yml",
+  "member": "measure:m54_support_calls.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:r15_m49_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:r15_m51_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "active_customers.yml",
+  "member": "measure:r15_m52_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m20_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m21_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m22_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m23_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m24_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m25_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_decided.yml",
+  "member": "measure:r15_m26_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "applications_received.yml",
+  "member": "measure:r15_m19_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:r15_m55_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:r15_m58_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:r15_m59_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "campaign_contacts.yml",
+  "member": "measure:r15_m60_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "charge_offs.yml",
+  "member": "measure:r15_m32_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "complaints_opened.yml",
+  "member": "measure:r15_m56_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "complaints_resolved.yml",
+  "member": "measure:r15_m57_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_flows.yml",
+  "member": "measure:r15_m47_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_inflows.yml",
+  "member": "measure:r15_m45_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_outflows.yml",
+  "member": "measure:r15_m46_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "measure:r15_m42_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:r15_m40_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:r15_m41_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:r15_m43_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "fee_income.yml",
+  "member": "measure:r15_m37_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "gross_revenue.yml",
+  "member": "measure:r15_m38_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "households_with_active_loan.yml",
+  "member": "measure:r15_m53_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "interest_income.yml",
+  "member": "measure:r15_m36_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:r15_m29_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:r15_m30_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_installments.yml",
+  "member": "measure:r15_m31_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_losses.yml",
+  "member": "measure:r15_m34_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:r15_m27_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:r15_m28_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "measure:r15_m03_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m01_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m02_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m04_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m05_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m06_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m07_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m08_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m09_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m10_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_snapshots.yml",
+  "member": "measure:r15_m11_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_to_deposit.yml",
+  "member": "measure:r15_m48_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:r15_m35_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:r15_m39_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_borrowers.yml",
+  "member": "measure:r15_m17_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_customers.yml",
+  "member": "measure:r15_m50_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_deposit_accounts.yml",
+  "member": "measure:r15_m44_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:r15_m12_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:r15_m13_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:r15_m14_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:r15_m15_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:r15_m16_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "new_loans.yml",
+  "member": "measure:r15_m18_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "recoveries.yml",
+  "member": "measure:r15_m33_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C3",
+  "path": "support_calls.yml",
+  "member": "measure:r15_m54_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E11",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "measure:m42_depositors.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E12",
+  "path": "applications_decided.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E12",
+  "path": "applications_decided.yml",
+  "member": "measure:pulled_through_approvals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E12",
+  "path": "applications_decided.yml",
+  "member": "measure:m26_pull_through_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E13",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m09_90_day_delinquent_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C4",
+  "path": "new_loans.yml",
+  "member": "measure:m15_weighted_average_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C4",
+  "path": "new_loans.yml",
+  "member": "measure:m16_weighted_average_term.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C4",
+  "path": "new_loans.yml",
+  "member": "dimension:age_band.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "interest_income.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "gross_revenue.yml",
+  "member": "measure:interest_part_cad.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E14",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:interest_income_cad.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E15",
+  "path": "applications_decided.yml",
+  "member": "measure:m21_approvals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E16",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E16",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E16",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E16",
+  "path": "active_customers.yml",
+  "member": "measure:m51_multi_product_customers.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E16",
+  "path": "active_customers.yml",
+  "member": "measure:r15_m51_customers.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E16",
+  "path": "active_customers.yml",
+  "member": "measure:m51_multi_product_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:month_end_balance_day_weighted_cad",
+  "action": "add",
+  "status": "applied",
+  "note": "added after month_end_balance_sum_cad"
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m35_net_charge_off_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:m39_portfolio_yield.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E17",
+  "path": "new_loans.yml",
+  "member": "measure:m18_usd_share_of_new_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E18",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E18",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E18",
+  "path": "loan_installments.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E18",
+  "path": "loan_installments.yml",
+  "member": "measure:on_time_installments.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E18",
+  "path": "loan_installments.yml",
+  "member": "measure:on_time_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E18",
+  "path": "loan_installments.yml",
+  "member": "measure:m30_on_time_payment_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E19",
+  "path": "loan_installments.yml",
+  "member": "measure:m29_installments_due.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:responded_contacts.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.filters",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:r15_m58_customers.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:r15_m59_customers.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:r15_m60_customers.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:responded_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m59_campaign_response_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C6",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "dimension:fee_type.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "gross_revenue.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E20",
+  "path": "gross_revenue.yml",
+  "member": "measure:fee_part_cad.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E21",
+  "path": "deposit_outflows.yml",
+  "member": "measure:m46_deposit_outflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E22",
+  "path": "applications_decided.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E22",
+  "path": "applications_decided.yml",
+  "member": "measure:m25_median_days_to_decision.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E22",
+  "path": "applications_decided.yml",
+  "member": "measure:m25_median_days_to_decision.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C7",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C7",
+  "path": "loan_installments.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C7",
+  "path": "loan_installments.yml",
+  "member": "measure:judged_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C7",
+  "path": "loan_installments.yml",
+  "member": "measure:m30_on_time_payment_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C7",
+  "path": "loan_installments.yml",
+  "member": "measure:m31_missed_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E23",
+  "path": "active_customers.yml",
+  "member": "measure:m52_products_per_active_customer.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E24",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E24",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E24",
+  "path": "new_deposit_accounts.yml",
+  "member": "measure:m44_new_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E25",
+  "path": "applications_decided.yml",
+  "member": "measure:m23_decline_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 2 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'ah.customer_id', 'date': 'ah.snapshot_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'a.customer_id', 'date': 'a.decision_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "applications_received.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'a.customer_id', 'date': 'a.received_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 2 pass-through(s) dropped; 2 output expr(s) replaced; 2 address join(s) added for [{'customer': 'a.customer_id', 'date': 'a.snapshot_date'}, {'customer': 'sc.customer_id', 'date': 'sc.call_ts::date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "campaign_contacts.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'cc.customer_id', 'date': 'cc.contact_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'ev.event_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "complaints_opened.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'cp.customer_id', 'date': 'cp.opened_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "complaints_resolved.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'cp.customer_id', 'date': 'cp.resolved_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "deposit_flows.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'aa.primary_customer_id', 'date': 't.txn_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "deposit_inflows.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'aa.primary_customer_id', 'date': 't.txn_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "deposit_outflows.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'aa.primary_customer_id', 'date': 't.txn_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'ah.customer_id', 'date': 'ds.snapshot_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshots.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'aa.primary_customer_id', 'date': 'ds.snapshot_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 2 pass-through(s) dropped; 2 output expr(s) replaced; 1 address join(s) added for [{'customer': 'COALESCE(la.primary_customer_id, aa.primary_customer_id)', 'date': 'f.fee_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 2 pass-through(s) dropped; 2 output expr(s) replaced; 1 address join(s) added for [{'customer': 'COALESCE(la.primary_customer_id, aa.primary_customer_id)', 'date': 'r.revenue_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'ia.accrual_month_end'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'i.due_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'ev.event_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'p.paid_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'lb.customer_id', 'date': 's.snapshot_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 's.snapshot_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 2 pass-through(s) dropped; 2 output expr(s) replaced; 2 address join(s) added for [{'customer': 'aa.primary_customer_id', 'date': 'ds.snapshot_date'}, {'customer': 'la.primary_customer_id', 'date': 's.snapshot_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'p.period_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "new_borrowers.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'cl.customer_id', 'date': 'f.first_orig_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "new_customers.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'cu.customer_id', 'date': 'cu.created_at'}]"
+ },
+ {
+  "id": "C8",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'aa.primary_customer_id', 'date': 'aa.opened_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'la.orig_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 1 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'la.primary_customer_id', 'date': 'ev.event_date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "support_calls.yml",
+  "member": "cube.sql",
+  "action": "restructure",
+  "status": "applied",
+  "note": "cust CTE region dropped; 0 pass-through(s) dropped; 1 output expr(s) replaced; 1 address join(s) added for [{'customer': 'sc.customer_id', 'date': 'sc.call_ts::date'}]"
+ },
+ {
+  "id": "C8",
+  "path": "active_customers.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_received.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "calls_per_active_customer.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "campaign_contacts.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "charge_offs.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "complaints_opened.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "complaints_resolved.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_flows.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_inflows.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_outflows.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshots.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "fee_income.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "gross_revenue.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "interest_income.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_installments.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_losses.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_payments_posted.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_to_deposit.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_yield_ratios.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_borrowers.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_customers.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_deposit_accounts.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "recoveries.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "support_calls.yml",
+  "member": "dimension:region_code.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "active_customers.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_received.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "calls_per_active_customer.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "campaign_contacts.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "charge_offs.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "complaints_opened.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "complaints_resolved.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_flows.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_inflows.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_outflows.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshots.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "fee_income.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "gross_revenue.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "interest_income.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_installments.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_losses.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_payments_posted.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_to_deposit.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_yield_ratios.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_borrowers.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_customers.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_deposit_accounts.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "recoveries.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "support_calls.yml",
+  "member": "dimension:region_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m20_applications_decided.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m21_approvals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m22_approval_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m23_decline_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m24_withdrawals.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m25_median_days_to_decision.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_decided.yml",
+  "member": "measure:m26_pull_through_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "applications_received.yml",
+  "member": "measure:m19_applications_received.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m58_campaign_contacts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m59_campaign_response_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "campaign_contacts.yml",
+  "member": "measure:m60_consent_breaches.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "charge_offs.yml",
+  "member": "measure:m32_gross_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "complaints_opened.yml",
+  "member": "measure:m56_complaints_opened.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "complaints_resolved.yml",
+  "member": "measure:m57_complaints_resolved_within_15_days.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_flows.yml",
+  "member": "measure:m47_net_deposit_flow.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_inflows.yml",
+  "member": "measure:m45_deposit_inflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_outflows.yml",
+  "member": "measure:m46_deposit_outflows.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m40_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m41_active_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshots.yml",
+  "member": "measure:m43_average_deposit_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "interest_income.yml",
+  "member": "measure:m36_interest_income.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_installments.yml",
+  "member": "measure:m29_installments_due.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_installments.yml",
+  "member": "measure:m30_on_time_payment_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_installments.yml",
+  "member": "measure:m31_missed_installments.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_losses.yml",
+  "member": "measure:m34_net_charge_offs.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m27_collections.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_payments_posted.yml",
+  "member": "measure:m28_interest_collected.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m01_outstanding_loan_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m02_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m04_average_balance_per_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m05_30_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m06_90_day_delinquency_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m07_30_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m08_90_day_delinquent_balance.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m09_90_day_delinquent_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m10_modified_active_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m11_secured_balance_share.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_to_deposit.yml",
+  "member": "measure:m48_loan_to_deposit_ratio.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_customers.yml",
+  "member": "measure:m50_new_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_deposit_accounts.yml",
+  "member": "measure:m44_new_deposit_accounts.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "measure:m12_new_loans.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "measure:m13_new_loan_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "measure:m14_average_new_loan_size.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "measure:m15_weighted_average_rate.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "measure:m16_weighted_average_term.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_loans.yml",
+  "member": "measure:m18_usd_share_of_new_volume.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "recoveries.yml",
+  "member": "measure:m33_recoveries.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "support_calls.yml",
+  "member": "measure:m54_support_calls.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "active_customers.yml",
+  "member": "measure:m49_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "active_customers.yml",
+  "member": "measure:m51_multi_product_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "active_customers.yml",
+  "member": "measure:m52_products_per_active_customer.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "measure:m42_depositors.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "measure:m03_active_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C8",
+  "path": "new_borrowers.yml",
+  "member": "measure:m17_new_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E26",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E26",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E26",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E26",
+  "path": "households_with_active_loan.yml",
+  "member": "measure:m53_households_with_an_active_loan.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E26",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E26",
+  "path": "households_with_active_loan.yml",
+  "member": "measure:m53_households_with_an_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E27",
+  "path": "complaints_opened.yml",
+  "member": "measure:m56_complaints_opened.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_loans.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "active_customers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "charge_offs.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "fee_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "gross_revenue.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "interest_income.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_installments.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_losses.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshots.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_loans.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "recoveries.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "charge_offs.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "interest_income.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_installments.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_losses.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_payments_posted.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshots.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_yield_ratios.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_borrowers.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_loans.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "recoveries.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "charge_offs.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "fee_income.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "gross_revenue.yml",
+  "member": "dimension:branch_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "interest_income.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_installments.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_losses.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_payments_posted.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_snapshots.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "loan_yield_ratios.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_borrowers.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "new_loans.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C9",
+  "path": "recoveries.yml",
+  "member": "dimension:branch_name.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E28",
+  "path": "new_borrowers.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E28",
+  "path": "new_borrowers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E28",
+  "path": "new_borrowers.yml",
+  "member": "measure:m17_new_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E28",
+  "path": "new_borrowers.yml",
+  "member": "measure:m17_new_borrowers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E29",
+  "path": "loan_snapshots.yml",
+  "member": "measure:m04_average_balance_per_active_loan.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "charge_offs.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "interest_income.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "loan_installments.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "loan_losses.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "loan_payments_posted.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "loan_snapshots.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "loan_yield_ratios.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "new_borrowers.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "new_loans.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "recoveries.yml",
+  "member": "dimension:officer_name",
+  "action": "remove",
+  "status": "applied",
+  "note": "removed dimension officer_name"
+ },
+ {
+  "id": "C10",
+  "path": "charge_offs.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "interest_income.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_installments.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_losses.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_payments_posted.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_snapshots.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_yield_ratios.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "new_borrowers.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "new_loans.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "recoveries.yml",
+  "member": "dimension:officer_id.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "active_customers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "applications_decided.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "applications_received.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "campaign_contacts.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "charge_offs.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "complaints_opened.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "complaints_resolved.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "deposit_flows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "deposit_inflows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "deposit_outflows.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "deposit_snapshots.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "fee_income.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "gross_revenue.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "interest_income.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_installments.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_losses.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_snapshots.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "new_borrowers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "new_customers.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "new_loans.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "recoveries.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "C10",
+  "path": "support_calls.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "dimension:period_date.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:active_customers_at_month_end.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:m55_calls_per_1000_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "measure:m55_calls_per_1000_active_customers.description",
+  "status": "literal",
+  "count": 1
+ },
+ {
+  "id": "review-1",
+  "path": "active_customers.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "applications_decided.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "applications_received.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "campaign_contacts.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "charge_offs.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "complaints_opened.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "complaints_resolved.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "deposit_flows.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "deposit_inflows.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "deposit_outflows.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "deposit_snapshot_holders.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "deposit_snapshots.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "fee_income.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "gross_revenue.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "households_with_active_loan.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "interest_income.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_collateral_types.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_installments.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_losses.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_payments_posted.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_snapshot_borrowers.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_snapshots.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_to_deposit.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "loan_yield_ratios.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "new_borrowers.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "new_customers.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "new_deposit_accounts.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "new_loans.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "recoveries.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "review-1",
+  "path": "support_calls.yml",
+  "member": "cube.description",
+  "status": "supplement",
+  "note": "label sentence ('Not defined' / 'Forbidden') added"
+ },
+ {
+  "id": "E30",
+  "path": "calls_per_active_customer.yml",
+  "member": "cube.sql",
+  "status": "supplement",
+  "note": "FROM (SELECT DISTINCT snapshot_date, customer_id FROM active_holdings) a -> FROM (SELECT DISTINCT snapshot_date, customer_id FROM active_holdings WHERE snapshot_date < DATE '2026-09-30') a"
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:r15_m35_customers.description",
+  "status": "supplement",
+  "note": "(average M01, the denominator) -> (day-weighted average M01, the denominator)"
+ },
+ {
+  "id": "C5",
+  "path": "loan_yield_ratios.yml",
+  "member": "measure:r15_m39_customers.description",
+  "status": "supplement",
+  "note": "(average M01, the denominator) -> (day-weighted average M01, the denominator)"
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "measure:m37_net_fee_income.description",
+  "status": "supplement",
+  "note": "excluding prepayment_penalty fees, in CAD. -> excluding prepayment_penalty fees, in CAD. No catalog metric reports prepayment penalties, so a question about them is outside the catalog."
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "dimension:fee_type.description",
+  "status": "supplement",
+  "note": "prepayment_penalty is excluded from M37) -> prepayment_penalty is excluded from M37 and no catalog metric reports it, so a question about prepayment penalties is outside the catalog)"
+ },
+ {
+  "id": "E20",
+  "path": "fee_income.yml",
+  "member": "measure:r15_m37_customers.description",
+  "status": "supplement",
+  "note": "the net fees (charged, not waived) -> the net fees (charged, not waived, other than prepayment penalties)"
+ },
+ {
+  "id": "E5",
+  "path": "deposit_inflows.yml",
+  "member": "cube.sql",
+  "status": "supplement",
+  "note": "AND t.description <> 'Interest' -> AND t.description IS DISTINCT FROM 'Interest'"
+ },
+ {
+  "id": "E5",
+  "path": "deposit_flows.yml",
+  "member": "cube.sql",
+  "status": "supplement",
+  "note": "NOT (t.direction = 'credit' AND t.description = 'Interest') -> NOT (t.direction = 'credit' AND t.description IS NOT DISTINCT FROM 'Interest')"
+ }
+]

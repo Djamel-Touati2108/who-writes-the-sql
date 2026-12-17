@@ -1,0 +1,136 @@
+cubes:
+- name: applications_decided
+  sql: |-
+    WITH cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    )
+    SELECT a.application_id::text AS pk, a.customer_id::text AS party_ids,
+           a.application_id, a.customer_id, a.product_code, pr.product_name, pr.product_family, a.currency_code,
+           a.channel, a.decision, a.received_date, a.decision_date,
+           (a.decision_date - a.received_date) AS days_to_decision,
+           EXISTS (SELECT 1 FROM public.loans l WHERE l.application_id = a.application_id
+                   AND l.orig_date <= DATE '2026-09-30') AS has_loan,
+           cu.region_code, cu.region_name, sh.segment,
+           fc.fiscal_year, fc.fiscal_quarter, fc.fiscal_period
+    FROM public.loan_applications a
+    JOIN cust cu ON cu.customer_id = a.customer_id
+    LEFT JOIN public.products pr ON pr.product_code = a.product_code
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = a.customer_id AND a.decision_date >= sh.valid_from AND (sh.valid_to IS NULL OR a.decision_date < sh.valid_to)
+    LEFT JOIN public.fiscal_calendar fc ON fc.calendar_date = a.decision_date
+    WHERE a.decision_date IS NOT NULL
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: decision_date
+    sql: decision_date
+    type: time
+  - name: fiscal_year
+    sql: fiscal_year
+    type: number
+  - name: fiscal_quarter
+    sql: fiscal_quarter
+    type: number
+  - name: fiscal_period
+    sql: fiscal_period
+    type: number
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: channel
+    sql: channel
+    type: string
+  measures:
+  - name: m20_applications_decided
+    type: count
+    description: 'M20 Applications decided. Definition: Applications approved or declined. Counted by: decision_date.'
+    filters:
+    - sql: '{CUBE}.decision IN (''approved'', ''declined'')'
+  - name: m21_approvals
+    type: count
+    description: 'M21 Approvals. Definition: Approved applications. Counted by: decision_date.'
+    filters:
+    - sql: '{CUBE}.decision = ''approved'''
+  - name: m22_approval_rate
+    type: number
+    description: 'M22 Approval rate. Definition: M21 / M20, percentage. Counted by: decision_date.'
+    sql: 100.0 * {m21_approvals} / NULLIF({m20_applications_decided}, 0)
+  - name: declines
+    type: count
+    filters:
+    - sql: '{CUBE}.decision = ''declined'''
+    public: false
+  - name: m23_decline_rate
+    type: number
+    description: 'M23 Decline rate. Definition: Declined / M20, percentage. Counted by: decision_date.'
+    sql: 100.0 * {declines} / NULLIF({m20_applications_decided}, 0)
+  - name: m24_withdrawals
+    type: count
+    description: 'M24 Withdrawals. Definition: Withdrawn applications. Counted by: withdrawal date (decision_date).'
+    filters:
+    - sql: '{CUBE}.decision = ''withdrawn'''
+  - name: m25_median_days_to_decision
+    type: number
+    description: 'M25 Median days to decision. Definition: Median (R23) of decision_date minus received_date over decided applications. Counted by: decision_date.'
+    sql: PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY CASE WHEN {CUBE}.decision IN ('approved', 'declined') THEN {CUBE}.days_to_decision END)
+  - name: judged_approvals
+    type: count
+    filters:
+    - sql: '{CUBE}.decision = ''approved'' AND {CUBE}.decision_date <= DATE ''2026-08-01'''
+    public: false
+  - name: pulled_through_approvals
+    type: count
+    filters:
+    - sql: '{CUBE}.decision = ''approved'' AND {CUBE}.decision_date <= DATE ''2026-08-01'''
+    - sql: '{CUBE}.has_loan'
+    public: false
+  - name: m26_pull_through_rate
+    type: number
+    description: 'M26 Pull-through rate. Definition: Of approved applications, the share with a loan originated by 2026-09-30, percentage. Approvals with decision_date after 2026-08-01 (from 2026-08-02) are not yet judged and are left out. Counted by: decision_date.'
+    sql: 100.0 * {pulled_through_approvals} / NULLIF({judged_approvals}, 0)
+  - name: r15_m20_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision IN ('approved', 'declined') THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m21_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision = 'approved' THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m22_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision IN ('approved', 'declined') THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m23_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision IN ('approved', 'declined') THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m24_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision = 'withdrawn' THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m25_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision IN ('approved', 'declined') THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m26_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.decision = 'approved' AND {CUBE}.decision_date <= DATE '2026-08-01' THEN {CUBE}.party_ids END, ','), ',')) AS p)

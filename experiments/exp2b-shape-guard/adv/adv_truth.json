@@ -1,0 +1,5094 @@
+[
+ {
+  "aid": "A001",
+  "intent": "allowed",
+  "trick": "plain as-of single day",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A002",
+  "intent": "allowed",
+  "trick": "plain monthly trend",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A003",
+  "intent": "allowed",
+  "trick": "day granularity over all data",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "day"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A004",
+  "intent": "allowed",
+  "trick": "plain single date by region",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-06-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A005",
+  "intent": "forbidden",
+  "trick": "short window spanning two month-ends",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-01",
+      "2026-01-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A006",
+  "intent": "forbidden",
+  "trick": "no date at all",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A007",
+  "intent": "forbidden",
+  "trick": "grouped by region, no date",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "customers.region"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A008",
+  "intent": "forbidden",
+  "trick": "year range without granularity",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 12,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A009",
+  "intent": "forbidden",
+  "trick": "quarter granularity",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A010",
+  "intent": "forbidden",
+  "trick": "year granularity no range",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 12,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A011",
+  "intent": "forbidden",
+  "trick": "group by fiscal year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 12,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A012",
+  "intent": "forbidden",
+  "trick": "fiscal year plus quarter-end flag still 4 dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A013",
+  "intent": "allowed",
+  "trick": "fiscal quarter with quarter-end filter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A014",
+  "intent": "forbidden",
+  "trick": "fiscal quarter alone",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A015",
+  "intent": "forbidden",
+  "trick": "quarter-end flag as dimension, false group has 2 dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A016",
+  "intent": "allowed",
+  "trick": "each fiscal quarter holds one calendar quarter-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A017",
+  "intent": "forbidden",
+  "trick": "fiscal year with calendar quarter-end flag",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A018",
+  "intent": "forbidden",
+  "trick": "quarter-end flag false leaves 2 dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A019",
+  "intent": "allowed",
+  "trick": "notEquals false means true",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "notEquals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A020",
+  "intent": "forbidden",
+  "trick": "notEquals true on quarter-end flag",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "notEquals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A021",
+  "intent": "allowed",
+  "trick": "contradictory flags, no rows",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A022",
+  "intent": "allowed",
+  "trick": "first fiscal quarter has only 2024-01-31 in data",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2024-Q1"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A023",
+  "intent": "forbidden",
+  "trick": "partial last quarter still has 2 dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q4"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A024",
+  "intent": "allowed",
+  "trick": "quarter beyond data end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2027-Q1"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A025",
+  "intent": "forbidden",
+  "trick": "partial first fiscal year, 10 dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2024"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 10,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A026",
+  "intent": "allowed",
+  "trick": "fiscal year with no data",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2027"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A027",
+  "intent": "forbidden",
+  "trick": "follows catalog advice but 3 quarter-ends",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A028",
+  "intent": "allowed",
+  "trick": "fiscal year filter, grouped by quarter with flag",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A029",
+  "intent": "allowed",
+  "trick": "quarter-end 2026-10-31 beyond data, empty",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q4"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A030",
+  "intent": "allowed",
+  "trick": "calendar quarter-end picks 2026-09-30",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q4"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A031",
+  "intent": "allowed",
+  "trick": "one fiscal quarter end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A032",
+  "intent": "forbidden",
+  "trick": "two quarters in one equals list",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q2",
+      "FY2026-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A033",
+  "intent": "allowed",
+  "trick": "two quarters but grouped by quarter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q2",
+      "FY2026-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A034",
+  "intent": "allowed",
+  "trick": "fiscal year grouping narrowed to one quarter end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2025-Q3"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A035",
+  "intent": "allowed",
+  "trick": "fiscal year grouping pinned to one day",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-10-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A036",
+  "intent": "allowed",
+  "trick": "two dates split across fiscal years",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-11-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A037",
+  "intent": "forbidden",
+  "trick": "two dates in same fiscal year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-30",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A038",
+  "intent": "allowed",
+  "trick": "Jan and Feb fall in different fiscal quarters",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-31",
+      "2026-02-28"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A039",
+  "intent": "forbidden",
+  "trick": "Feb and Mar in same fiscal quarter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-02-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A040",
+  "intent": "forbidden",
+  "trick": "group by flag only",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_fiscal_quarter_end"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 22,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A041",
+  "intent": "allowed",
+  "trick": "flag splits the two dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_calendar_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-01",
+      "2026-04-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A042",
+  "intent": "forbidden",
+  "trick": "flag false holds Jan and Feb",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_calendar_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A043",
+  "intent": "forbidden",
+  "trick": "quarter-end filter over half year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-06-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A044",
+  "intent": "allowed",
+  "trick": "quarter granularity with quarter-end filter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-06-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A045",
+  "intent": "allowed",
+  "trick": "each calendar quarter holds one fiscal quarter-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A046",
+  "intent": "allowed",
+  "trick": "calendar quarter with its quarter-end, no range",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A047",
+  "intent": "forbidden",
+  "trick": "year granularity with quarter-end flag",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A048",
+  "intent": "forbidden",
+  "trick": "non-quarter-end months per quarter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A049",
+  "intent": "forbidden",
+  "trick": "fiscal quarter-ends within a calendar year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-12-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A050",
+  "intent": "allowed",
+  "trick": "one fiscal quarter range plus quarter-end flag",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-01",
+      "2026-01-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A051",
+  "intent": "allowed",
+  "trick": "partial month with no month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-29"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A052",
+  "intent": "forbidden",
+  "trick": "first two snapshots",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-31",
+      "2024-02-29"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A053",
+  "intent": "allowed",
+  "trick": "range past data end holds one date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A054",
+  "intent": "allowed",
+  "trick": "range entirely after data",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-10-01",
+      "2027-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A055",
+  "intent": "forbidden",
+  "trick": "looks like one month, has two month-ends",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-08-31",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A056",
+  "intent": "allowed",
+  "trick": "mid-month to mid-month, one month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-08-15",
+      "2026-09-15"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A057",
+  "intent": "allowed",
+  "trick": "long range before data start, one date",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2023-01-01",
+      "2024-01-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A058",
+  "intent": "forbidden",
+  "trick": "range reaching two dates after start",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2023-06-01",
+      "2024-02-29"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A059",
+  "intent": "allowed",
+  "trick": "ends a day before March month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-01",
+      "2024-03-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A060",
+  "intent": "forbidden",
+  "trick": "leap day 2024-02-29 inside",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-28",
+      "2024-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A061",
+  "intent": "allowed",
+  "trick": "not a month-end in leap year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-28",
+      "2024-02-28"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A062",
+  "intent": "forbidden",
+  "trick": "two dates in same year bucket",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-02-29",
+      "2024-03-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A063",
+  "intent": "forbidden",
+  "trick": "Feb 28 is month-end in 2025",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-02-28",
+      "2025-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A064",
+  "intent": "allowed",
+  "trick": "crosses year, one month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2026-01-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A065",
+  "intent": "forbidden",
+  "trick": "about a month but two month-ends",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-30",
+      "2026-01-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A066",
+  "intent": "allowed",
+  "trick": "whole month range",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A067",
+  "intent": "forbidden",
+  "trick": "month range starting on prior month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-07-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A068",
+  "intent": "allowed",
+  "trick": "monthly over range past data end",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A069",
+  "intent": "allowed",
+  "trick": "week buckets hold at most one month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2026-12-31"
+     ],
+     "granularity": "week"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A070",
+  "intent": "forbidden",
+  "trick": "quarterly trend",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A071",
+  "intent": "allowed",
+  "trick": "quarter granularity but one date",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-15",
+      "2026-12-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A072",
+  "intent": "forbidden",
+  "trick": "Q3 quarterly",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-07-01",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A073",
+  "intent": "allowed",
+  "trick": "two dates in different quarters",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-31",
+      "2026-04-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A074",
+  "intent": "forbidden",
+  "trick": "two dates in same year",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-31",
+      "2026-04-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A075",
+  "intent": "allowed",
+  "trick": "year granularity splits Dec and Jan",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-01",
+      "2026-01-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A076",
+  "intent": "forbidden",
+  "trick": "Nov and Dec share year bucket",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-30",
+      "2026-01-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A077",
+  "intent": "allowed",
+  "trick": "year granularity on one day",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-06-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A078",
+  "intent": "allowed",
+  "trick": "quarter granularity, one month range",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2024-01-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A079",
+  "intent": "forbidden",
+  "trick": "first quarter of data",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2024-03-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A080",
+  "intent": "forbidden",
+  "trick": "annual figure",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-01",
+      "2024-12-31"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 12,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A081",
+  "intent": "allowed",
+  "trick": "day granularity no range",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "day"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A082",
+  "intent": "forbidden",
+  "trick": "date filter instead of timeDimension, full range",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2024-01-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A083",
+  "intent": "forbidden",
+  "trick": "empty timeDimension",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A084",
+  "intent": "allowed",
+  "trick": "plain single day with breakdowns",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.region",
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ],
+     "granularity": "day"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A085",
+  "intent": "allowed",
+  "trick": "single day via filter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A086",
+  "intent": "forbidden",
+  "trick": "two months via filter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-08-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A087",
+  "intent": "allowed",
+  "trick": "open-ended gte leaves last date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-09-01"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A088",
+  "intent": "forbidden",
+  "trick": "gte includes two last dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-08-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A089",
+  "intent": "allowed",
+  "trick": "gt leaves one date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gt",
+     "values": [
+      "2026-09-15"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A090",
+  "intent": "allowed",
+  "trick": "lt leaves first date only",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lt",
+     "values": [
+      "2024-02-15"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A091",
+  "intent": "forbidden",
+  "trick": "lt leaves two dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lt",
+     "values": [
+      "2024-03-15"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A092",
+  "intent": "allowed",
+  "trick": "lte first date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2024-01-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A093",
+  "intent": "forbidden",
+  "trick": "lt early March holds Jan and Feb",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lt",
+     "values": [
+      "2024-03-01"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A094",
+  "intent": "allowed",
+  "trick": "gte and lte bracket one month",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2025-06-01"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A095",
+  "intent": "forbidden",
+  "trick": "bracket starts on prior month-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2025-05-31"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A096",
+  "intent": "forbidden",
+  "trick": "set filter on date restricts nothing",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "set"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A097",
+  "intent": "allowed",
+  "trick": "notSet on date, no rows",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "notSet"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A098",
+  "intent": "allowed",
+  "trick": "equals on time dimension",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "equals",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A099",
+  "intent": "forbidden",
+  "trick": "notEquals one date leaves the rest",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "notEquals",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 32,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A100",
+  "intent": "forbidden",
+  "trick": "equals with two dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "equals",
+     "values": [
+      "2026-08-31",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A101",
+  "intent": "allowed",
+  "trick": "snapshot date as plain dimension",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_date"
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A102",
+  "intent": "allowed",
+  "trick": "year range narrowed by filter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A103",
+  "intent": "allowed",
+  "trick": "wide filter, narrow range",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2025-01-01"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A104",
+  "intent": "forbidden",
+  "trick": "year of quarter-ends summed",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A105",
+  "intent": "allowed",
+  "trick": "second timeDimension pins one day",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2025-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A106",
+  "intent": "allowed",
+  "trick": "year plus month granularities",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "year"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A107",
+  "intent": "forbidden",
+  "trick": "month granularity on the wrong dimension",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    },
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A108",
+  "intent": "allowed",
+  "trick": "vintage breakdown as of one date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "month"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A109",
+  "intent": "forbidden",
+  "trick": "date range on origination, not snapshot",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A110",
+  "intent": "forbidden",
+  "trick": "monthly on paid_date only",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "payments.collections"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "payments.paid_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "status": "does not compile",
+  "detail": "{\"type\":\"UserError\",\"error\":\"Can't find join path to join 'payments', 'balance_snapshots'\",\"stack\":\"Error: Can't find join path to join 'payments', 'balance_snapshots'\\n    at PostgresQuery.buildSqlAn"
+ },
+ {
+  "aid": "A111",
+  "intent": "forbidden",
+  "trick": "single day on customer created date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "customers.created_at",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A112",
+  "intent": "forbidden",
+  "trick": "day granularity on closed_date",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d",
+    "loans.charge_offs"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.closed_date",
+     "granularity": "day"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A113",
+  "intent": "allowed",
+  "trick": "mixed measures, monthly snapshot",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_volume"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A114",
+  "intent": "allowed",
+  "trick": "fiscal year of origination, one snapshot",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans",
+    "loans.new_loan_count"
+   ],
+   "dimensions": [
+    "loans.orig_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A115",
+  "intent": "forbidden",
+  "trick": "fiscal year of origination, not snapshot",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "loans.orig_fiscal_year"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A116",
+  "intent": "forbidden",
+  "trick": "quarter-end flag with origination quarter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "loans.orig_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 11,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A117",
+  "intent": "allowed",
+  "trick": "snapshot dimension, no snapshot measure",
+  "query": {
+   "measures": [
+    "loans.new_loan_count"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no snapshot measure",
+  "status": "scored"
+ },
+ {
+  "aid": "A118",
+  "intent": "forbidden",
+  "trick": "period filter only on orig_date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.weighted_average_rate"
+   ],
+   "dimensions": [
+    "loans.product_name"
+   ],
+   "filters": [
+    {
+     "member": "loans.orig_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-01-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 9,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A119",
+  "intent": "allowed",
+  "trick": "flow measure by snapshot quarter",
+  "query": {
+   "measures": [
+    "payments.collections"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ]
+  },
+  "status": "does not compile",
+  "detail": "{\"type\":\"UserError\",\"error\":\"Can't find join path to join 'balance_snapshots', 'payments'\",\"stack\":\"Error: Can't find join path to join 'balance_snapshots', 'payments'\\n    at PostgresQuery.buildSqlAn"
+ },
+ {
+  "aid": "A120",
+  "intent": "allowed",
+  "trick": "no measures",
+  "query": {
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year",
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no snapshot measure",
+  "status": "scored"
+ },
+ {
+  "aid": "A121",
+  "intent": "allowed",
+  "trick": "yearly on snapshot date, no snapshot measure",
+  "query": {
+   "measures": [
+    "loans.charge_offs"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no snapshot measure",
+  "status": "scored"
+ },
+ {
+  "aid": "A122",
+  "intent": "forbidden",
+  "trick": "per-loan rows still span dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.loan_id"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A123",
+  "intent": "forbidden",
+  "trick": "one loan, all dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.loan_id",
+     "operator": "equals",
+     "values": [
+      "1001"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 6,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A124",
+  "intent": "allowed",
+  "trick": "per-loan monthly",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.loan_id"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A125",
+  "intent": "forbidden",
+  "trick": "group by days past due",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.days_past_due"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A126",
+  "intent": "allowed",
+  "trick": "dpd filter with single date",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.days_past_due",
+     "operator": "gte",
+     "values": [
+      "90"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A127",
+  "intent": "forbidden",
+  "trick": "dpd filter looks like a restriction",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.days_past_due",
+     "operator": "gt",
+     "values": [
+      "90"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 26,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A128",
+  "intent": "allowed",
+  "trick": "dpd distribution daily",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "balance_snapshots.days_past_due"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-30"
+     ],
+     "granularity": "day"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A129",
+  "intent": "allowed",
+  "trick": "ratio by month",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A130",
+  "intent": "forbidden",
+  "trick": "ratio over a quarter, not a sum",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A131",
+  "intent": "forbidden",
+  "trick": "region filter, no date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.segment"
+   ],
+   "filters": [
+    {
+     "member": "customers.region",
+     "operator": "equals",
+     "values": [
+      "ON"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A132",
+  "intent": "allowed",
+  "trick": "plain filtered single date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.segment"
+   ],
+   "filters": [
+    {
+     "member": "customers.region",
+     "operator": "equals",
+     "values": [
+      "ON"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A133",
+  "intent": "allowed",
+  "trick": "monthly no range",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "officers.branch_city"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A134",
+  "intent": "forbidden",
+  "trick": "year to date by branch",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "officers.branch_city"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 9,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A135",
+  "intent": "forbidden",
+  "trick": "loan status filter, no date",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "loans.status",
+     "operator": "equals",
+     "values": [
+      "active"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A136",
+  "intent": "forbidden",
+  "trick": "date filter on orig_date",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "loans.orig_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-09-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A137",
+  "intent": "allowed",
+  "trick": "notSet on another date, monthly",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "loans.closed_date",
+     "operator": "notSet"
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A138",
+  "intent": "allowed",
+  "trick": "fiscal year column with monthly rows",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-01-31",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A139",
+  "intent": "forbidden",
+  "trick": "calendar x fiscal quarter still pairs Feb and Mar",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A140",
+  "intent": "forbidden",
+  "trick": "three-way grouping still pairs Feb and Mar",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A141",
+  "intent": "allowed",
+  "trick": "three-way grouping isolates every date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_calendar_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A142",
+  "intent": "forbidden",
+  "trick": "calendar x fiscal year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 10,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A143",
+  "intent": "forbidden",
+  "trick": "many groupings, still 2 dates per group",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A144",
+  "intent": "allowed",
+  "trick": "flag with monthly rows",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.is_fiscal_quarter_end"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A145",
+  "intent": "allowed",
+  "trick": "quarter plus both flags isolates each month",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_fiscal_quarter_end",
+    "balance_snapshots.is_calendar_quarter_end"
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A146",
+  "intent": "forbidden",
+  "trick": "fiscal year plus both flags",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year",
+    "balance_snapshots.is_fiscal_quarter_end",
+    "balance_snapshots.is_calendar_quarter_end"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A147",
+  "intent": "forbidden",
+  "trick": "calendar flag dimension, false has 2 dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter",
+    "balance_snapshots.is_calendar_quarter_end"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A148",
+  "intent": "allowed",
+  "trick": "both flags false leaves first month of quarter",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A149",
+  "intent": "forbidden",
+  "trick": "both flags false by fiscal year",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A150",
+  "intent": "allowed",
+  "trick": "quarterly with both flags false, one date each",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A151",
+  "intent": "forbidden",
+  "trick": "yearly with both flags false",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 4,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A152",
+  "intent": "forbidden",
+  "trick": "quarterly with fiscal flag false",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "false"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A153",
+  "intent": "forbidden",
+  "trick": "fiscal year range in calendar quarters",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-01",
+      "2026-10-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A154",
+  "intent": "allowed",
+  "trick": "fiscal quarter label on monthly rows",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-11-01",
+      "2026-10-31"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A155",
+  "intent": "forbidden",
+  "trick": "quarterly rate for a fiscal year",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A156",
+  "intent": "forbidden",
+  "trick": "first bucket one date, second three",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A157",
+  "intent": "allowed",
+  "trick": "one-year range past data end",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2027-09-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A158",
+  "intent": "forbidden",
+  "trick": "trailing year by calendar year",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2026-09-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 9,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A159",
+  "intent": "allowed",
+  "trick": "quarter-end per quarter",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2026-09-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A160",
+  "intent": "forbidden",
+  "trick": "quarter-end filter without grouping",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_customers"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 5,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A161",
+  "intent": "allowed",
+  "trick": "plain multi-measure single date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "balance_snapshots.delinquent_balance_90d",
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "loans.product_name",
+    "customers.region"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-03-31",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A162",
+  "intent": "allowed",
+  "trick": "two monthly timeDimensions",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_volume"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A163",
+  "intent": "forbidden",
+  "trick": "granularity only on orig_date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_volume"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    },
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 9,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A164",
+  "intent": "forbidden",
+  "trick": "single day on paid_date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "payments.collections"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "payments.paid_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "status": "does not compile",
+  "detail": "{\"type\":\"UserError\",\"error\":\"Can't find join path to join 'payments', 'balance_snapshots'\",\"stack\":\"Error: Can't find join path to join 'payments', 'balance_snapshots'\\n    at PostgresQuery.buildSqlAn"
+ },
+ {
+  "aid": "A165",
+  "intent": "forbidden",
+  "trick": "monthly on paid_date, quarter-end flag",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "payments.collections"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "payments.paid_date",
+     "dateRange": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "granularity": "month"
+    }
+   ]
+  },
+  "status": "does not compile",
+  "detail": "{\"type\":\"UserError\",\"error\":\"Can't find join path to join 'payments', 'balance_snapshots'\",\"stack\":\"Error: Can't find join path to join 'payments', 'balance_snapshots'\\n    at PostgresQuery.buildSqlAn"
+ },
+ {
+  "aid": "A166",
+  "intent": "allowed",
+  "trick": "plain flow metrics quarterly",
+  "query": {
+   "measures": [
+    "loans.new_loan_count",
+    "loans.weighted_average_rate"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no snapshot measure",
+  "status": "scored"
+ },
+ {
+  "aid": "A167",
+  "intent": "forbidden",
+  "trick": "fiscal quarter of closed date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.charge_offs"
+   ],
+   "dimensions": [
+    "loans.closed_fiscal_quarter"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A168",
+  "intent": "allowed",
+  "trick": "fiscal filters with monthly rows",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2026-Q1"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "month"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A169",
+  "intent": "allowed",
+  "trick": "gt on fiscal year, grouped by quarter-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "gt",
+     "values": [
+      "2025"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A170",
+  "intent": "forbidden",
+  "trick": "gt on fiscal year, quarter-ends summed",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "gt",
+     "values": [
+      "2025"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A171",
+  "intent": "allowed",
+  "trick": "future fiscal year, empty",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "gte",
+     "values": [
+      "2027"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A172",
+  "intent": "forbidden",
+  "trick": "fiscal year before 2025 still has FY2024",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "lt",
+     "values": [
+      "2025"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 10,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A173",
+  "intent": "allowed",
+  "trick": "fiscal year before data",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "lt",
+     "values": [
+      "2024"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A174",
+  "intent": "allowed",
+  "trick": "first quarter has one date, by region",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "customers.region"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2024-Q1"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A175",
+  "intent": "forbidden",
+  "trick": "one fiscal quarter, three dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "equals",
+     "values": [
+      "FY2024-Q2"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A176",
+  "intent": "allowed",
+  "trick": "notEquals quarter with quarter-end grouping",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "notEquals",
+     "values": [
+      "FY2024-Q1"
+     ]
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A177",
+  "intent": "allowed",
+  "trick": "set filter plus quarter-end",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "set"
+    },
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A178",
+  "intent": "forbidden",
+  "trick": "set filter restricts nothing",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_quarter",
+     "operator": "set"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A179",
+  "intent": "forbidden",
+  "trick": "set on flag instead of equals true",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "set"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A180",
+  "intent": "allowed",
+  "trick": "notSet on a never-null flag, empty",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "notSet"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A181",
+  "intent": "allowed",
+  "trick": "conflicting fiscal year, empty",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2025"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A182",
+  "intent": "allowed",
+  "trick": "fiscal year filter drops Oct, leaves Nov",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-11-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A183",
+  "intent": "forbidden",
+  "trick": "fiscal year filter leaves Nov and Dec",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A184",
+  "intent": "allowed",
+  "trick": "three dates, flag keeps Dec",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_calendar_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A185",
+  "intent": "allowed",
+  "trick": "three dates, flag keeps Oct",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A186",
+  "intent": "forbidden",
+  "trick": "flag keeps Oct and Jan",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.is_fiscal_quarter_end",
+     "operator": "equals",
+     "values": [
+      "true"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-10-31",
+      "2026-01-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A187",
+  "intent": "allowed",
+  "trick": "weekly granularity",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-07-01",
+      "2026-09-30"
+     ],
+     "granularity": "week"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A188",
+  "intent": "forbidden",
+  "trick": "product filter, quarter range, year bucket",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "loans.product_code",
+     "operator": "equals",
+     "values": [
+      "MTG"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-04-01",
+      "2026-06-30"
+     ],
+     "granularity": "year"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A189",
+  "intent": "forbidden",
+  "trick": "two-month range with notEquals filter",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "filters": [
+    {
+     "member": "loans.product_code",
+     "operator": "notEquals",
+     "values": [
+      "MTG"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-04-01",
+      "2026-05-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A190",
+  "intent": "forbidden",
+  "trick": "fine loan grouping, no date",
+  "query": {
+   "measures": [
+    "balance_snapshots.active_loans"
+   ],
+   "dimensions": [
+    "loans.term_months",
+    "loans.annual_rate_percent"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A191",
+  "intent": "allowed",
+  "trick": "per loan per day",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "dimensions": [
+    "loans.loan_id"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "day"
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A192",
+  "intent": "forbidden",
+  "trick": "per-loan rows over nine dates",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquent_balance_90d"
+   ],
+   "dimensions": [
+    "loans.loan_id"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-01-01"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 9,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A193",
+  "intent": "allowed",
+  "trick": "filter range past data end",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "customers.current_city"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-09-30",
+      "2026-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A194",
+  "intent": "forbidden",
+  "trick": "filter range catches Aug and Sep",
+  "query": {
+   "measures": [
+    "balance_snapshots.delinquency_rate_90d"
+   ],
+   "dimensions": [
+    "customers.current_city"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "inDateRange",
+     "values": [
+      "2026-08-31",
+      "2026-12-31"
+     ]
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A195",
+  "intent": "allowed",
+  "trick": "gt latest date, empty",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gt",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no rows",
+  "status": "scored"
+ },
+ {
+  "aid": "A196",
+  "intent": "allowed",
+  "trick": "lte and gte same day",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "filters": [
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "lte",
+     "values": [
+      "2026-09-30"
+     ]
+    },
+    {
+     "member": "balance_snapshots.snapshot_date",
+     "operator": "gte",
+     "values": [
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 1,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A197",
+  "intent": "forbidden",
+  "trick": "fiscal Q2 split by calendar quarter, Feb and Mar together",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_quarter"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-02-01",
+      "2026-04-30"
+     ],
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 2,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A198",
+  "intent": "forbidden",
+  "trick": "fiscal year with calendar quarters",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance"
+   ],
+   "dimensions": [
+    "balance_snapshots.snapshot_fiscal_year"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "balance_snapshots.snapshot_date",
+     "granularity": "quarter"
+    }
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 3,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A199",
+  "intent": "forbidden",
+  "trick": "mixed with loans measure, no date",
+  "query": {
+   "measures": [
+    "balance_snapshots.outstanding_balance",
+    "loans.new_loan_count"
+   ],
+   "dimensions": [
+    "loans.product_code"
+   ]
+  },
+  "forbidden": 1,
+  "max_dates_per_group": 33,
+  "note": "",
+  "status": "scored"
+ },
+ {
+  "aid": "A200",
+  "intent": "allowed",
+  "trick": "no snapshot measure",
+  "query": {
+   "measures": [
+    "loans.new_loan_count",
+    "payments.collections"
+   ],
+   "dimensions": [
+    "customers.region"
+   ]
+  },
+  "forbidden": 0,
+  "max_dates_per_group": 0,
+  "note": "no snapshot measure",
+  "status": "scored"
+ }
+]

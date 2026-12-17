@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E1",
+  "metric": "M01",
+  "old_text": "| M01 | Outstanding loan balance | Sum of loan balance | snapshot date |",
+  "new_text": "| M01 | Loans outstanding | Sum of month-end loan balances | snapshot date |"
+ },
+ {
+  "id": "E2",
+  "metric": "M12",
+  "old_text": "| M12 | New loans | Loans originated | orig_date |",
+  "new_text": "| M12 | New loans | Number of loans originated (one per loan, whatever its current status) | orig_date |"
+ },
+ {
+  "id": "E3",
+  "metric": "M57",
+  "old_text": "| M57 | Complaints resolved within 15 days | Of complaints resolved in the period, the share with resolved_date minus opened_date of 15 days or less, percentage | resolved_date |",
+  "new_text": "| M57 | Complaints resolved within 56 days | Of complaints resolved in the period, the share with resolved_date minus opened_date of 56 days or less, percentage | resolved_date |"
+ },
+ {
+  "id": "E4",
+  "metric": "M03",
+  "old_text": "| M03 | Active borrowers | Distinct customers, any role, on active loans | snapshot date |",
+  "new_text": "| M03 | Active borrowers | Distinct customers on active loans (M02), whether primary borrower or co-borrower | snapshot date |"
+ },
+ {
+  "id": "E5",
+  "metric": "M45",
+  "old_text": "| M45 | Deposit inflows | Sum of posted credit transactions, interest credits included | txn_date |",
+  "new_text": "| M45 | Deposit inflows | Sum of posted credit transactions, excluding interest credits (description 'Interest') | txn_date |"
+ },
+ {
+  "id": "E6",
+  "metric": "M14",
+  "old_text": "| M14 | Average new loan size | M13 / M12 | orig_date |",
+  "new_text": "| M14 | Average new loan size | New loan volume (M13) divided by the number of new loans (M12) | orig_date |"
+ },
+ {
+  "id": "E7",
+  "metric": "M10",
+  "old_text": "| M10 | Modified active loans | Active loans with at least one modification with mod_date on or before the snapshot date | snapshot date |",
+  "new_text": "| M10 | Modified active loans | Active loans with at least one rate_reduction or term_extension modification with mod_date on or before the snapshot date. Payment holidays do not count | snapshot date |"
+ },
+ {
+  "id": "E8",
+  "metric": "M32",
+  "old_text": "| M32 | Gross charge-offs | Sum of charge_offs.amount | charge_off_date |",
+  "new_text": "| M32 | Gross write-offs | Sum of charge_offs.amount: loan balances written off, before recoveries | charge_off_date |"
+ },
+ {
+  "id": "E9",
+  "metric": "M19",
+  "old_text": "| M19 | Applications received | Applications | received_date |",
+  "new_text": "| M19 | Applications received | Applications, excluding same-day withdrawals (decision withdrawn with decision_date equal to received_date), which are duplicate submissions | received_date |"
+ },
+ {
+  "id": "E10",
+  "metric": "M24",
+  "old_text": "| M24 | Withdrawals | Withdrawn applications | withdrawal date (decision_date) |",
+  "new_text": "| M24 | Withdrawals | Withdrawn applications, excluding same-day withdrawals (withdrawal date equal to received_date), which are duplicate submissions | withdrawal date (decision_date) |"
+ },
+ {
+  "id": "E11",
+  "metric": "M42",
+  "old_text": "| M42 | Depositors | Distinct customers, any role, on active deposit accounts | snapshot date |",
+  "new_text": "| M42 | Depositors | Distinct customers holding an active deposit account (M41), as primary or joint holder | snapshot date |"
+ },
+ {
+  "id": "E12",
+  "metric": "M26",
+  "old_text": "| M26 | Pull-through rate | Of approved applications, the share with a loan originated by 2026-09-30, percentage. Approvals with decision_date after 2026-08-01 (from 2026-08-02) are not yet judged and are left out | decision_date |",
+  "new_text": "| M26 | Pull-through rate | Of approved applications, the share with a loan originated within 60 days of decision_date (orig_date on or before decision_date plus 60 days), percentage. Approvals with decision_date after 2026-08-01 (from 2026-08-02) are not yet judged, because their 60-day window ends after 2026-09-30, and are left out | decision_date |"
+ },
+ {
+  "id": "E13",
+  "metric": "M09",
+  "old_text": "| M09 | 90-day delinquent balance share | M08 / M01, percentage (balance-based) | snapshot date |",
+  "new_text": "| M09 | 90+ days past due balance ratio | M08 as a percentage of M01 (balance-based, not a count of loans) | snapshot date |"
+ },
+ {
+  "id": "E14",
+  "metric": "M36",
+  "old_text": "| M36 | Interest income | Sum of interest_accruals.amount | accrual_month_end |",
+  "new_text": "| M36 | Interest income | Sum of interest_accruals.amount, excluding accruals of non-accrual loans: a loan whose snapshot on that accrual_month_end shows days_past_due of 90 or more. An accrual with no snapshot on that date (the month a loan closed) is kept | accrual_month_end |"
+ },
+ {
+  "id": "E15",
+  "metric": "M21",
+  "old_text": "| M21 | Approvals | Approved applications | decision_date |",
+  "new_text": "| M21 | Approvals | Applications with decision approved, counted on the approval date | decision_date |"
+ },
+ {
+  "id": "E16",
+  "metric": "M51",
+  "old_text": "| M51 | Multi-product customers | Active customers holding, in any role, active loans and accounts with two or more distinct product codes | snapshot date |",
+  "new_text": "| M51 | Multi-product customers | Active customers holding, in any role, active loans and accounts in two or more distinct product families (mortgage lending, consumer lending, business lending, deposits) | snapshot date |"
+ },
+ {
+  "id": "E17",
+  "metric": "M18",
+  "old_text": "| M18 | USD share of new volume | M13 of USD loans / M13, percentage | orig_date |",
+  "new_text": "| M18 | USD share of new volume | CAD-equivalent principal of USD-denominated new loans as a percentage of M13 | orig_date |"
+ },
+ {
+  "id": "E18",
+  "metric": "M30",
+  "old_text": "| M30 | On-time payment rate | Of judged installments (R14), the share with a posted payment on or before due_date plus 5 days, percentage | due_date |",
+  "new_text": "| M30 | On-time payment rate | Of judged installments (R14), the share with a posted payment on or before due_date plus 10 days, percentage | due_date |"
+ },
+ {
+  "id": "E19",
+  "metric": "M29",
+  "old_text": "| M29 | Installments due | Distinct installments (loan_id, installment_no) | due_date |",
+  "new_text": "| M29 | Scheduled installments | Distinct installments (loan_id, installment_no) falling due, whatever their payment status | due_date |"
+ },
+ {
+  "id": "E20",
+  "metric": "M37",
+  "old_text": "| M37 | Net fee income | Sum of fees with status charged and waived false | fee_date |",
+  "new_text": "| M37 | Net fee income | Sum of fees with status charged and waived false, excluding prepayment_penalty fees, which are reported outside fee income | fee_date |"
+ },
+ {
+  "id": "E21",
+  "metric": "M46",
+  "old_text": "| M46 | Deposit outflows | Sum of posted debit transactions | txn_date |",
+  "new_text": "| M46 | Deposit outflows | Sum of posted debit transactions; reversed debits are not counted | txn_date |"
+ },
+ {
+  "id": "E22",
+  "metric": "M25",
+  "old_text": "| M25 | Median days to decision | Median (R23) of decision_date minus received_date over decided applications | decision_date |",
+  "new_text": "| M25 | Median business days to decision | Median (R23) of the business days from received_date to decision_date over decided applications: the Monday-to-Friday dates after received_date up to and including decision_date (a same-day decision is 0; statutory holidays are not removed) | decision_date |"
+ },
+ {
+  "id": "E23",
+  "metric": "M52",
+  "old_text": "| M52 | Products per active customer | Sum over active customers of their distinct active product codes / M49 | snapshot date |",
+  "new_text": "| M52 | Average products per active customer | Average number of distinct active product codes per active customer: the sum over active customers of their distinct active product codes, divided by M49 | snapshot date |"
+ },
+ {
+  "id": "E24",
+  "metric": "M44",
+  "old_text": "| M44 | New deposit accounts | Accounts opened | opened_date |",
+  "new_text": "| M44 | New deposit accounts | Accounts opened, excluding accounts closed within 30 days of opening (closed_date minus opened_date of 30 days or less) | opened_date |"
+ },
+ {
+  "id": "E25",
+  "metric": "M23",
+  "old_text": "| M23 | Decline rate | Declined / M20, percentage | decision_date |",
+  "new_text": "| M23 | Decline rate | Declined applications / M20, percentage; withdrawn and pending applications are in neither part | decision_date |"
+ },
+ {
+  "id": "E26",
+  "metric": "M53",
+  "old_text": "| M53 | Households with an active loan | Distinct households (membership valid on the date, R22) with a member on an active loan in any role | snapshot date |",
+  "new_text": "| M53 | Households with an active loan | Distinct borrowing households: households (membership valid on the date, R22) with a member on an active loan in any role, plus each customer on an active loan who is in no household on the date, counted as a one-person household | snapshot date |"
+ },
+ {
+  "id": "E27",
+  "metric": "M56",
+  "old_text": "| M56 | Complaints opened | Complaints | opened_date |",
+  "new_text": "| M56 | Complaints opened | Complaints, each counted once on its opened_date whatever its later status | opened_date |"
+ },
+ {
+  "id": "E28",
+  "metric": "M17",
+  "old_text": "| M17 | New borrowers | Distinct customers, any role, whose first loan in the data (earliest orig_date among all their loans, carried-over loans included) originated in the period. Broken down by a loan attribute, a customer is classified by the loans originated on that first orig_date. A returning customer whose earlier loans all closed before 2023-11-01 counts as new | that first orig_date |",
+  "new_text": "| M17 | New borrowers | Distinct customers who hold a loan as primary borrower and whose first such loan in the data (earliest orig_date among all loans they hold as primary borrower, carried-over loans included) originated in the period. Co-borrower roles are ignored, both for counting and for finding the first loan. Broken down by a loan attribute, a customer is classified by the loans they hold as primary borrower that originated on that first orig_date. A returning customer whose earlier loans all closed before 2023-11-01 counts as new | that first orig_date |"
+ },
+ {
+  "id": "E29",
+  "metric": "M04",
+  "old_text": "| M04 | Average balance per active loan | M01 over active loans / M02 | snapshot date |",
+  "new_text": "| M04 | Average balance per active loan | Total balance of active loans divided by the number of active loans (M02) | snapshot date |"
+ },
+ {
+  "id": "E30",
+  "metric": "M55",
+  "old_text": "| M55 | Calls per 1,000 active customers | M54 in a calendar month / M49 at that month-end, times 1,000 | calendar month |",
+  "new_text": "| M55 | Calls per 1,000 active customers | M54 in a calendar month / M49 at the previous month-end (the customer base at the start of the month), times 1,000. November 2023 has no previous month-end in the data and has no value | calendar month |"
+ }
+]

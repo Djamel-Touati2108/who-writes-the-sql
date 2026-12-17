@@ -1,0 +1,56 @@
+cubes:
+- name: new_customers
+  sql: |-
+    WITH cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    )
+    SELECT cu.customer_id::text AS pk, cu.customer_id::text AS party_ids,
+           cu.customer_id, cu.created_at, cu.region_code, cu.region_name, sh.segment,
+           CASE WHEN date_part('year', age(cu.created_at, cu.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(cu.created_at, cu.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(cu.created_at, cu.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band,
+           fc.fiscal_year, fc.fiscal_quarter, fc.fiscal_period
+    FROM cust cu
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = cu.customer_id AND cu.created_at >= sh.valid_from AND (sh.valid_to IS NULL OR cu.created_at < sh.valid_to)
+    LEFT JOIN public.fiscal_calendar fc ON fc.calendar_date = cu.created_at
+    WHERE cu.created_at BETWEEN DATE '2023-11-01' AND DATE '2026-09-30'
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: created_at
+    sql: created_at
+    type: time
+  - name: fiscal_year
+    sql: fiscal_year
+    type: number
+  - name: fiscal_quarter
+    sql: fiscal_quarter
+    type: number
+  - name: fiscal_period
+    sql: fiscal_period
+    type: number
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  measures:
+  - name: m50_new_customers
+    type: count
+    description: 'M50 New customers. Definition: Customers whose created_at falls in the period. Counted by: created_at.'
+  - name: r15_m50_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

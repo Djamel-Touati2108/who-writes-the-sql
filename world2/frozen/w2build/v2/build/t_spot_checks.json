@@ -1,0 +1,484 @@
+[
+ {
+  "id": "E1",
+  "what": "M01 loans outstanding, every snapshot date (35 dates)",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "3780333754.20683100000000000000",
+   "sql": "3780333754.20683100000000000000"
+  }
+ },
+ {
+  "id": "E2",
+  "what": "M12 new loans, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "6843",
+   "sql": 6843
+  }
+ },
+ {
+  "id": "E3",
+  "what": "M57 complaints resolved within 56 days, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "94.1501103752759382",
+   "sql": "94.1501103752759382"
+  }
+ },
+ {
+  "id": "E4",
+  "what": "M03 active borrowers (primary or co-borrower), 2026-06-30",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "13460",
+   "sql": 13460
+  }
+ },
+ {
+  "id": "E5",
+  "what": "M45 deposit inflows without interest credits, and M47, calendar 2025",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "M47",
+   "model": "25463559.38407200000000000000",
+   "sql": "25463559.38407200000000000000"
+  }
+ },
+ {
+  "id": "E6",
+  "what": "M14 average new loan size, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "122621.34710214818062253398",
+   "sql": "122621.34710214818062253398"
+  }
+ },
+ {
+  "id": "E7",
+  "what": "M10 modified active loans (rate_reduction or term_extension only), every snapshot date",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "854",
+   "sql": 854
+  }
+ },
+ {
+  "id": "E8",
+  "what": "M32 gross write-offs (monthly average USD rate), calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "13622239.71060736064660353600000000000000",
+   "sql": "13622239.71060736064660353600000000000000"
+  }
+ },
+ {
+  "id": "E9",
+  "what": "M19 applications received without same-day withdrawals, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "15720",
+   "sql": 15720
+  }
+ },
+ {
+  "id": "E10",
+  "what": "M24 withdrawals without same-day withdrawals, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "1313",
+   "sql": 1313
+  }
+ },
+ {
+  "id": "E11",
+  "what": "M42 depositors, 2026-09-30",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "15488",
+   "sql": 15488
+  }
+ },
+ {
+  "id": "E12",
+  "what": "M26 pull-through within 60 days; 2025, and Jul-Sep 2026 (only approvals to 2026-08-01 judged)",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "2026Q3",
+   "model": "90.3682719546742210",
+   "sql": "90.3682719546742210"
+  }
+ },
+ {
+  "id": "E13",
+  "what": "M09 90+ days past due balance ratio, every snapshot date",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "0.217933738717273201610",
+   "sql": "0.217933738717273201610"
+  }
+ },
+ {
+  "id": "E14",
+  "what": "M36 interest income without non-accrual loans, M38 and M39, calendar 2025",
+  "ok": true,
+  "n_values": 3,
+  "bad": [],
+  "sample": {
+   "key": "M39",
+   "model": "5.2716773648820905580424557917665033621",
+   "sql": "5.271677364882090558042455792"
+  }
+ },
+ {
+  "id": "E15",
+  "what": "M21 approvals, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "7575",
+   "sql": 7575
+  }
+ },
+ {
+  "id": "E16",
+  "what": "M51 multi-product customers (two or more product families), every snapshot date",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "12150",
+   "sql": 12150
+  }
+ },
+ {
+  "id": "E17",
+  "what": "M18 USD share of new volume, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "7.819013719731772437707",
+   "sql": "7.819013719731772437707"
+  }
+ },
+ {
+  "id": "E18",
+  "what": "M30 on-time payment rate (10-day grace), calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "95.0541769424047782",
+   "sql": "95.0541769424047782"
+  }
+ },
+ {
+  "id": "E19",
+  "what": "M29 scheduled installments, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "215313",
+   "sql": 215313
+  }
+ },
+ {
+  "id": "E20",
+  "what": "M37 net fee income without prepayment penalties (monthly average USD rate), calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "4981968.07837892555722905000000000000000",
+   "sql": "4981968.07837892555722905000000000000000"
+  }
+ },
+ {
+  "id": "E21",
+  "what": "M46 deposit outflows, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "1103596215.97637900000000000000",
+   "sql": "1103596215.97637900000000000000"
+  }
+ },
+ {
+  "id": "E22",
+  "what": "M25 median business days to decision, calendar 2025 and by month",
+  "ok": true,
+  "n_values": 13,
+  "bad": [],
+  "sample": {
+   "key": "2025-12",
+   "model": "2",
+   "sql": 2.0
+  }
+ },
+ {
+  "id": "E23",
+  "what": "M52 average products per active customer, 2026-09-30 and 2024-03-31",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "2.4390257222434602",
+   "sql": "2.4390257222434602"
+  }
+ },
+ {
+  "id": "E24",
+  "what": "M44 new deposit accounts without closures within 30 days; 2025 and September 2026",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "2026-09",
+   "model": "331",
+   "sql": 331
+  }
+ },
+ {
+  "id": "E25",
+  "what": "M23 decline rate, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "47.0390827099209956",
+   "sql": "47.0390827099209956"
+  }
+ },
+ {
+  "id": "E26",
+  "what": "M53 households with an active loan (one-person households included), every snapshot date",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "11243",
+   "sql": 11243
+  }
+ },
+ {
+  "id": "E27",
+  "what": "M56 complaints opened, calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "976",
+   "sql": 976
+  }
+ },
+ {
+  "id": "E28",
+  "what": "M17 new borrowers (primary borrowers only), calendar 2025 and by product family",
+  "ok": true,
+  "n_values": 4,
+  "bad": [],
+  "sample": {
+   "key": "total",
+   "model": "2043",
+   "sql": 2043
+  }
+ },
+ {
+  "id": "E29",
+  "what": "M04 average balance per active loan, every snapshot date",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09-30",
+   "model": "144779.35560517908161311325",
+   "sql": "144779.35560517908161311325"
+  }
+ },
+ {
+  "id": "E30",
+  "what": "M55 calls per 1,000 active customers (previous month-end), every calendar month",
+  "ok": true,
+  "n_values": 35,
+  "bad": [],
+  "sample": {
+   "key": "2026-09",
+   "model": "44.6995198940455825",
+   "sql": "44.6995198940455825"
+  }
+ },
+ {
+  "id": "C1",
+  "what": "R3 test customers (either domain, any case): M50 new customers 2025 and M49 at 2026-09-30",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "M50",
+   "model": "2855",
+   "sql": 2855
+  }
+ },
+ {
+  "id": "C2",
+  "what": "R2 monthly average USD rate for charge-offs and recoveries: M33 and M34, calendar 2025",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "M34",
+   "model": "9009444.36740402829408285500000000000000",
+   "sql": "9009444.367404028294082855000"
+  }
+ },
+ {
+  "id": "C3",
+  "what": "R15 helper: r15_m12_customers by region, 2025 (customers in any role on the new loans), and rows under 20",
+  "ok": true,
+  "n_values": 13,
+  "bad": [],
+  "sample": {
+   "key": "YT",
+   "model": "12",
+   "sql": 12
+  }
+ },
+ {
+  "id": "C4",
+  "what": "R17: M15 weighted average rate and M16 weighted average term, calendar 2025 (age band now forbidden in their descriptions)",
+  "ok": true,
+  "n_values": 3,
+  "bad": [],
+  "sample": {
+   "key": "desc",
+   "model": {
+    "m15_weighted_average_rate": true,
+    "m16_weighted_average_term": true
+   },
+   "sql": {
+    "m15_weighted_average_rate": true,
+    "m16_weighted_average_term": true
+   }
+  }
+ },
+ {
+  "id": "C5",
+  "what": "R13 actual/365 with day-weighted denominator: M35 and M39 for 2025-Q1, February 2024 and calendar 2024",
+  "ok": true,
+  "n_values": 3,
+  "bad": [],
+  "sample": {
+   "key": "2025Q1",
+   "model": {
+    "M35": "0.222893369777088433975376694487350",
+    "M39": "5.2314384663183700989683631814917891706"
+   },
+   "sql": {
+    "M35": 0.22289336977708846,
+    "M39": 5.23143846631837
+   }
+  }
+ },
+ {
+  "id": "C6",
+  "what": "R19 consent only for email and phone: M58, M59, M60, calendar 2025, and M60 by campaign channel",
+  "ok": true,
+  "n_values": 5,
+  "bad": [],
+  "sample": {
+   "key": "M60_phone",
+   "model": "90",
+   "sql": 90
+  }
+ },
+ {
+  "id": "C7",
+  "what": "R14 judged up to 2026-07-31: M31 and M30 by month, Jan to Sep 2026 (Aug and Sep have no value)",
+  "ok": true,
+  "n_values": 9,
+  "bad": [],
+  "sample": {
+   "key": "2026-09",
+   "model": [
+    null,
+    null
+   ],
+   "sql": [
+    null,
+    null
+   ]
+  }
+ },
+ {
+  "id": "C8",
+  "what": "R8 region from the address valid on the metric date: M02 by region at 2024-06-30, M56 by region 2025, M42 by region at 2026-09-30",
+  "ok": true,
+  "n_values": 38,
+  "bad": [],
+  "sample": {
+   "key": "M56_YT",
+   "model": "2",
+   "sql": 2
+  }
+ },
+ {
+  "id": "C9",
+  "what": "R10 loan branch = booking branch: M13 by branch, calendar 2025; M02 by branch at 2026-09-30",
+  "ok": true,
+  "n_values": 28,
+  "bad": [],
+  "sample": {
+   "key": "M13_114",
+   "model": "6956035.81000000000000000000",
+   "sql": "6956035.81000000000000000000"
+  }
+ },
+ {
+  "id": "C10",
+  "what": "R16 officer dimension is officer_id only: no officer_name dimension in any cube; M12 by officer_id, calendar 2025",
+  "ok": true,
+  "n_values": 60,
+  "bad": [],
+  "sample": {
+   "key": "officer_name_dims",
+   "model": 0,
+   "sql": 0
+  }
+ }
+]

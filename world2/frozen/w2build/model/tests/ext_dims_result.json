@@ -1,0 +1,8962 @@
+[
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 4.5
+ },
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.product_code",
+  "rows": 7,
+  "error": null,
+  "secs": 12.4
+ },
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.product_name",
+  "rows": 7,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 16.0
+ },
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 15.8
+ },
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 12.5
+ },
+ {
+  "cube": "ext_active_customers_premier",
+  "dimension": "ext_active_customers_premier.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 19.2
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 15.7
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.product_code",
+  "rows": 7,
+  "error": null,
+  "secs": 12.7
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.product_name",
+  "rows": 7,
+  "error": null,
+  "secs": 14.4
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 7.7
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 7.8
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 10.5
+ },
+ {
+  "cube": "ext_active_customers_private",
+  "dimension": "ext_active_customers_private.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.product_code",
+  "rows": 7,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.product_name",
+  "rows": 7,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 9.0
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 13.1
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 13.9
+ },
+ {
+  "cube": "ext_active_customers_retail",
+  "dimension": "ext_active_customers_retail.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 13.9
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 17.2
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.product_code",
+  "rows": 7,
+  "error": null,
+  "secs": 9.1
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.product_name",
+  "rows": 7,
+  "error": null,
+  "secs": 12.7
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 8.4
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 8.4
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 8.3
+ },
+ {
+  "cube": "ext_active_customers_small_business",
+  "dimension": "ext_active_customers_small_business.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 8.3
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 4.1
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_active_deposit_accounts",
+  "dimension": "ext_active_deposit_accounts.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 16.8
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.product_code",
+  "rows": 7,
+  "error": null,
+  "secs": 16.5
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.product_name",
+  "rows": 7,
+  "error": null,
+  "secs": 20.9
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 20.9
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 8.0
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 7.9
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 6.5
+ },
+ {
+  "cube": "ext_active_primary_customers",
+  "dimension": "ext_active_primary_customers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 6.4
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.3
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 3.2
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 4.4
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 6.5
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 7.2
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 11.5
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 11.7
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 9.5
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 8.9
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 4.5
+ },
+ {
+  "cube": "ext_applications_decided_branch",
+  "dimension": "ext_applications_decided_branch.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 3.7
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.7
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 3.7
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 3.7
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_broker",
+  "dimension": "ext_applications_decided_broker.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_online",
+  "dimension": "ext_applications_decided_online.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_decided_premier",
+  "dimension": "ext_applications_decided_premier.channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.pk",
+  "rows": 36,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.9
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.region_code",
+  "rows": 7,
+  "error": null,
+  "secs": 2.3
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.region_name",
+  "rows": 7,
+  "error": null,
+  "secs": 8.9
+ },
+ {
+  "cube": "ext_applications_decided_private",
+  "dimension": "ext_applications_decided_private.channel",
+  "rows": 3,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 8.1
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 7.7
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_retail",
+  "dimension": "ext_applications_decided_retail.channel",
+  "rows": 3,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_decided_small_business",
+  "dimension": "ext_applications_decided_small_business.channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_per_1000_active_customers",
+  "dimension": "ext_applications_per_1000_active_customers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 5.7
+ },
+ {
+  "cube": "ext_applications_per_1000_active_customers",
+  "dimension": "ext_applications_per_1000_active_customers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 6.1
+ },
+ {
+  "cube": "ext_applications_per_1000_active_customers",
+  "dimension": "ext_applications_per_1000_active_customers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 23.5
+ },
+ {
+  "cube": "ext_applications_per_1000_active_customers",
+  "dimension": "ext_applications_per_1000_active_customers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 12.5
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 5.8
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 4.9
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 5.9
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 5.9
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 4.2
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 7.5
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 7.5
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 7.5
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_applications_received_branch",
+  "dimension": "ext_applications_received_branch.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_received_broker",
+  "dimension": "ext_applications_received_broker.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_applications_received_online",
+  "dimension": "ext_applications_received_online.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.pk",
+  "rows": 3,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.region_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.region_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.segment",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.age_band",
+  "rows": 2,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.branch_id",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.branch_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.officer_id",
+  "rows": 3,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_auto",
+  "dimension": "ext_charge_offs_auto.officer_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.pk",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.fiscal_period",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.region_code",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.region_name",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.segment",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.age_band",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.branch_id",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.branch_name",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.officer_id",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_mtg",
+  "dimension": "ext_charge_offs_mtg.officer_name",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.pk",
+  "rows": 8,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.region_code",
+  "rows": 5,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.region_name",
+  "rows": 5,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.segment",
+  "rows": 3,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.age_band",
+  "rows": 3,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.branch_id",
+  "rows": 6,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.branch_name",
+  "rows": 6,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.officer_id",
+  "rows": 8,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_pers",
+  "dimension": "ext_charge_offs_pers.officer_name",
+  "rows": 8,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.pk",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.fiscal_period",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.region_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.region_name",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.segment",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.age_band",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.branch_id",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.branch_name",
+  "rows": 1,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.officer_id",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_charge_offs_sbl",
+  "dimension": "ext_charge_offs_sbl.officer_name",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 2.9
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 5.0
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 4.9
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 4.6
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 4.1
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 4.5
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 4.4
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 11.1
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 6.7
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 6.8
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_collections_vs_scheduled",
+  "dimension": "ext_collections_vs_scheduled.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 3.9
+ },
+ {
+  "cube": "ext_complaints_per_1000_active_customers",
+  "dimension": "ext_complaints_per_1000_active_customers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 7.1
+ },
+ {
+  "cube": "ext_complaints_per_1000_active_customers",
+  "dimension": "ext_complaints_per_1000_active_customers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 6.8
+ },
+ {
+  "cube": "ext_complaints_per_1000_active_customers",
+  "dimension": "ext_complaints_per_1000_active_customers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 9.7
+ },
+ {
+  "cube": "ext_complaints_per_1000_active_customers",
+  "dimension": "ext_complaints_per_1000_active_customers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 10.0
+ },
+ {
+  "cube": "ext_complaints_per_1000_active_customers",
+  "dimension": "ext_complaints_per_1000_active_customers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 9.4
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 5.9
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 2.1
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 2.4
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 2.4
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 2.5
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 10.5
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 10.7
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 9.0
+ },
+ {
+  "cube": "ext_deposit_balance_per_depositor",
+  "dimension": "ext_deposit_balance_per_depositor.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 2.1
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 2.9
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 3.2
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 3.3
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 3.3
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.8
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.8
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.9
+ },
+ {
+  "cube": "ext_deposit_inflows_cad",
+  "dimension": "ext_deposit_inflows_cad.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.9
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 2.4
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 2.7
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.7
+ },
+ {
+  "cube": "ext_deposit_inflows_chq",
+  "dimension": "ext_deposit_inflows_chq.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.8
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.region_code",
+  "rows": 9,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.region_name",
+  "rows": 9,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.branch_id",
+  "rows": 13,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_deposit_inflows_gic",
+  "dimension": "ext_deposit_inflows_gic.branch_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.7
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.8
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 2.1
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 9.6
+ },
+ {
+  "cube": "ext_deposit_inflows_sav",
+  "dimension": "ext_deposit_inflows_sav.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 9.4
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 9.0
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 8.7
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_inflows_usd",
+  "dimension": "ext_deposit_inflows_usd.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_deposit_outflows_cad",
+  "dimension": "ext_deposit_outflows_cad.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_chq",
+  "dimension": "ext_deposit_outflows_chq.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.pk",
+  "rows": 40,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.region_code",
+  "rows": 6,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.region_name",
+  "rows": 6,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.age_band",
+  "rows": 3,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.branch_id",
+  "rows": 10,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_gic",
+  "dimension": "ext_deposit_outflows_gic.branch_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_outflows_sav",
+  "dimension": "ext_deposit_outflows_sav.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_outflows_usd",
+  "dimension": "ext_deposit_outflows_usd.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_cad",
+  "dimension": "ext_deposit_snapshots_cad.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_chq",
+  "dimension": "ext_deposit_snapshots_chq.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_gic",
+  "dimension": "ext_deposit_snapshots_gic.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_sav",
+  "dimension": "ext_deposit_snapshots_sav.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_deposit_snapshots_usd",
+  "dimension": "ext_deposit_snapshots_usd.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_auto",
+  "dimension": "ext_interest_income_auto.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_mtg",
+  "dimension": "ext_interest_income_mtg.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_interest_income_per_active_loan",
+  "dimension": "ext_interest_income_per_active_loan.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 2.7
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.3
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 3.5
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 2.9
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_pers",
+  "dimension": "ext_interest_income_pers.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_interest_income_sbl",
+  "dimension": "ext_interest_income_sbl.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_auto",
+  "dimension": "ext_loan_payments_auto.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_cad",
+  "dimension": "ext_loan_payments_cad.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_mtg",
+  "dimension": "ext_loan_payments_mtg.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_pers",
+  "dimension": "ext_loan_payments_pers.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_sbl",
+  "dimension": "ext_loan_payments_sbl.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.product_family",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_payments_usd",
+  "dimension": "ext_loan_payments_usd.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "ext_loan_snapshots_auto.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_auto",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 2,
+  "error": null,
+  "secs": 5.5
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "ext_loan_snapshots_cad.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_cad",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 7,
+  "error": null,
+  "secs": 4.6
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.9
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 2.0
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_dpd",
+  "dimension": "ext_loan_snapshots_dpd.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "ext_loan_snapshots_mtg.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_loan_snapshots_mtg",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 2,
+  "error": null,
+  "secs": 5.1
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "ext_loan_snapshots_pers.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_pers",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 1,
+  "error": null,
+  "secs": 5.0
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "ext_loan_snapshots_premier.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_premier",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 7,
+  "error": null,
+  "secs": 3.9
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "ext_loan_snapshots_private.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 3.5
+ },
+ {
+  "cube": "ext_loan_snapshots_private",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 7,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.9
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "ext_loan_snapshots_retail.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_loan_snapshots_retail",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 7,
+  "error": null,
+  "secs": 3.9
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 2.0
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 2.0
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 2.0
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "ext_loan_snapshots_sbl.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_sbl",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 4,
+  "error": null,
+  "secs": 4.0
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "ext_loan_snapshots_small_business.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_loan_snapshots_small_business",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 7,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.2
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.product_family",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 2.7
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "ext_loan_snapshots_usd.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_loan_snapshots_usd",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 6,
+  "error": null,
+  "secs": 2.4
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.9
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 2.3
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_loans_per_active_borrower",
+  "dimension": "ext_loans_per_active_borrower.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_net_fee_income_per_active_customer",
+  "dimension": "ext_net_fee_income_per_active_customer.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 4.1
+ },
+ {
+  "cube": "ext_net_fee_income_per_active_customer",
+  "dimension": "ext_net_fee_income_per_active_customer.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 4.2
+ },
+ {
+  "cube": "ext_net_fee_income_per_active_customer",
+  "dimension": "ext_net_fee_income_per_active_customer.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 7.1
+ },
+ {
+  "cube": "ext_net_fee_income_per_active_customer",
+  "dimension": "ext_net_fee_income_per_active_customer.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 7.4
+ },
+ {
+  "cube": "ext_net_fee_income_per_active_customer",
+  "dimension": "ext_net_fee_income_per_active_customer.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 8.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.region_code",
+  "rows": 9,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.region_name",
+  "rows": 9,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 5.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 5.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 5.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_chq",
+  "dimension": "ext_new_deposit_accounts_chq.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 2.1
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.pk",
+  "rows": 34,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.region_code",
+  "rows": 8,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.region_name",
+  "rows": 8,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.segment",
+  "rows": 3,
+  "error": null,
+  "secs": 4.1
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 4.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.branch_id",
+  "rows": 12,
+  "error": null,
+  "secs": 4.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_gic",
+  "dimension": "ext_new_deposit_accounts_gic.branch_name",
+  "rows": 12,
+  "error": null,
+  "secs": 4.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.region_code",
+  "rows": 8,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.region_name",
+  "rows": 8,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.branch_id",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_deposit_accounts_sav",
+  "dimension": "ext_new_deposit_accounts_sav.branch_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_auto",
+  "dimension": "ext_new_loans_auto.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_cad",
+  "dimension": "ext_new_loans_cad.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_median",
+  "dimension": "ext_new_loans_median.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.currency_code",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.officer_id",
+  "rows": 43,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.officer_name",
+  "rows": 43,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_mtg",
+  "dimension": "ext_new_loans_mtg.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.officer_id",
+  "rows": 49,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.officer_name",
+  "rows": 49,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_pers",
+  "dimension": "ext_new_loans_pers.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.officer_id",
+  "rows": 44,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.officer_name",
+  "rows": 44,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_premier",
+  "dimension": "ext_new_loans_premier.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.pk",
+  "rows": 18,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.region_code",
+  "rows": 5,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.region_name",
+  "rows": 5,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.branch_id",
+  "rows": 7,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.branch_name",
+  "rows": 7,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.officer_id",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.officer_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_private",
+  "dimension": "ext_new_loans_private.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_retail",
+  "dimension": "ext_new_loans_retail.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.officer_id",
+  "rows": 49,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.officer_name",
+  "rows": 49,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_sbl",
+  "dimension": "ext_new_loans_sbl.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.officer_id",
+  "rows": 42,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.officer_name",
+  "rows": 42,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_small_business",
+  "dimension": "ext_new_loans_small_business.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.product_family",
+  "rows": 2,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.region_code",
+  "rows": 7,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.region_name",
+  "rows": 7,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.branch_id",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.branch_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.officer_id",
+  "rows": 36,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.officer_name",
+  "rows": 36,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_new_loans_usd",
+  "dimension": "ext_new_loans_usd.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_borrowers",
+  "dimension": "ext_primary_borrowers.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_primary_depositors",
+  "dimension": "ext_primary_depositors.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_charge_offs",
+  "dimension": "ext_trailing_12m_charge_offs.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 11.5
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 11.5
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 21.1
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 19.9
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 17.1
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 18.9
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 16.6
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 20.9
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 18.6
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 21.2
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 20.8
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 19.5
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 20.0
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 20.3
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 19.3
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 18.9
+ },
+ {
+  "cube": "ext_trailing_12m_collections",
+  "dimension": "ext_trailing_12m_collections.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 19.0
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 5.6
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 5.6
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 5.6
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_complaints_opened",
+  "dimension": "ext_trailing_12m_complaints_opened.category",
+  "rows": 7,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 15.3
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 15.1
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 25.0
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 24.5
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 19.4
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.product_code",
+  "rows": 5,
+  "error": null,
+  "secs": 19.6
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.product_name",
+  "rows": 5,
+  "error": null,
+  "secs": 22.7
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 22.4
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 23.2
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 23.0
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 19.6
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 20.7
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 21.1
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 22.5
+ },
+ {
+  "cube": "ext_trailing_12m_gross_revenue",
+  "dimension": "ext_trailing_12m_gross_revenue.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 22.2
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 22.5
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 20.2
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 20.8
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 20.7
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 21.2
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 20.1
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 20.9
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 19.9
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 22.7
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 20.6
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 22.4
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 19.4
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 20.1
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 19.3
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 23.0
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 20.9
+ },
+ {
+  "cube": "ext_trailing_12m_interest_income",
+  "dimension": "ext_trailing_12m_interest_income.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 22.4
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 11.3
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 3.0
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 6.9
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 6.9
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 7.0
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.region_code",
+  "rows": 11,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.region_name",
+  "rows": 11,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_charge_offs",
+  "dimension": "ext_trailing_12m_net_charge_offs.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 2.7
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 3.9
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 3.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.product_code",
+  "rows": 5,
+  "error": null,
+  "secs": 2.7
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.product_name",
+  "rows": 5,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 2.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 2.7
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 2.5
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 2.8
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 2.2
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 2.3
+ },
+ {
+  "cube": "ext_trailing_12m_net_fee_income",
+  "dimension": "ext_trailing_12m_net_fee_income.fee_type",
+  "rows": 7,
+  "error": null,
+  "secs": 2.4
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 1.6
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 12.4
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 12.6
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 12.2
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 11.9
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_trailing_12m_new_loans",
+  "dimension": "ext_trailing_12m_new_loans.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_trailing_12m_support_calls",
+  "dimension": "ext_trailing_12m_support_calls.reason_code",
+  "rows": 9,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 9.9
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 9.8
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 9.8
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 9.9
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 11.6
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 11.7
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 11.7
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 9.6
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 9.5
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 9.5
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 9.5
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.officer_id",
+  "rows": 37,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_charge_offs",
+  "dimension": "ext_trailing_3m_charge_offs.officer_name",
+  "rows": 37,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 4.9
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 4.6
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 9.3
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 10.8
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 10.7
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 11.3
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 9.2
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 8.7
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 8.2
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 9.4
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 8.7
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 8.9
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_trailing_3m_collections",
+  "dimension": "ext_trailing_3m_collections.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 8.3
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 4.3
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 4.1
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 4.0
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 4.1
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 7.1
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 7.1
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 7.1
+ },
+ {
+  "cube": "ext_trailing_3m_complaints_opened",
+  "dimension": "ext_trailing_3m_complaints_opened.category",
+  "rows": 7,
+  "error": null,
+  "secs": 7.1
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 5.3
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 9.7
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 12.8
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 9.2
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.product_code",
+  "rows": 5,
+  "error": null,
+  "secs": 8.7
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.product_name",
+  "rows": 5,
+  "error": null,
+  "secs": 9.0
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 9.1
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 11.0
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 13.4
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 11.7
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 8.3
+ },
+ {
+  "cube": "ext_trailing_3m_gross_revenue",
+  "dimension": "ext_trailing_3m_gross_revenue.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 9.3
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 8.9
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 9.4
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 9.0
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 8.6
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 12.0
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 8.1
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 8.2
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 8.8
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 8.5
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 8.8
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 9.9
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 8.7
+ },
+ {
+  "cube": "ext_trailing_3m_interest_income",
+  "dimension": "ext_trailing_3m_interest_income.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 4.5
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 3.4
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.region_code",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.region_name",
+  "rows": 10,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.officer_id",
+  "rows": 46,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_charge_offs",
+  "dimension": "ext_trailing_3m_net_charge_offs.officer_name",
+  "rows": 46,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.product_code",
+  "rows": 5,
+  "error": null,
+  "secs": 2.0
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.product_name",
+  "rows": 5,
+  "error": null,
+  "secs": 1.9
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 3.7
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 7.0
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 7.4
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 5.4
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 5.8
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "cube": "ext_trailing_3m_net_fee_income",
+  "dimension": "ext_trailing_3m_net_fee_income.fee_type",
+  "rows": 7,
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_new_loans",
+  "dimension": "ext_trailing_3m_new_loans.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.window_start",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.covered_from",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.covered_to",
+  "rows": 1,
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.window_complete",
+  "rows": 1,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.region_code",
+  "rows": 12,
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.region_name",
+  "rows": 12,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "cube": "ext_trailing_3m_support_calls",
+  "dimension": "ext_trailing_3m_support_calls.reason_code",
+  "rows": 9,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.product_code",
+  "rows": 7,
+  "error": null,
+  "secs": 14.0
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.product_name",
+  "rows": 7,
+  "error": null,
+  "secs": 23.0
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.product_family",
+  "rows": 4,
+  "error": null,
+  "secs": 24.8
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 21.0
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 22.4
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 19.1
+ },
+ {
+  "cube": "ext_yoy_active_customers",
+  "dimension": "ext_yoy_active_customers.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 20.7
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 19.6
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 15.8
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 15.6
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 13.5
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 12.1
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 12.9
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 11.2
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 11.3
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 12.6
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 12.1
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 12.6
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 12.2
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 13.4
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 12.7
+ },
+ {
+  "cube": "ext_yoy_collections",
+  "dimension": "ext_yoy_collections.report_day",
+  "rows": 30,
+  "error": null,
+  "secs": 13.9
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 12.9
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.product_code",
+  "rows": 3,
+  "error": null,
+  "secs": 13.4
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.product_name",
+  "rows": 3,
+  "error": null,
+  "secs": 11.7
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.product_family",
+  "rows": 1,
+  "error": null,
+  "secs": 12.8
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 16.7
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 14.1
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 15.9
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 13.7
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 13.4
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 13.6
+ },
+ {
+  "cube": "ext_yoy_deposit_balance",
+  "dimension": "ext_yoy_deposit_balance.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 13.3
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 15.2
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 14.6
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 13.8
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 16.2
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 11.4
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 13.6
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 12.4
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 11.8
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 12.1
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 14.3
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 13.3
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 14.4
+ },
+ {
+  "cube": "ext_yoy_interest_income",
+  "dimension": "ext_yoy_interest_income.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 14.4
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 6.5
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.fiscal_year",
+  "rows": 1,
+  "error": null,
+  "secs": 6.5
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.fiscal_quarter",
+  "rows": 1,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.fiscal_period",
+  "rows": 2,
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.application_channel",
+  "rows": 3,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_yoy_new_loan_volume",
+  "dimension": "ext_yoy_new_loan_volume.report_day",
+  "rows": 30,
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.pk",
+  "rows": 50,
+  "error": null,
+  "secs": 7.8
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.product_code",
+  "rows": 4,
+  "error": null,
+  "secs": 8.1
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.product_name",
+  "rows": 4,
+  "error": null,
+  "secs": 16.9
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.product_family",
+  "rows": 3,
+  "error": null,
+  "secs": 16.7
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.currency_code",
+  "rows": 2,
+  "error": null,
+  "secs": 16.9
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.region_code",
+  "rows": 13,
+  "error": null,
+  "secs": 16.7
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.region_name",
+  "rows": 13,
+  "error": null,
+  "secs": 15.2
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.segment",
+  "rows": 4,
+  "error": null,
+  "secs": 15.0
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.age_band",
+  "rows": 4,
+  "error": null,
+  "secs": 14.9
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.branch_id",
+  "rows": 14,
+  "error": null,
+  "secs": 14.9
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.branch_name",
+  "rows": 14,
+  "error": null,
+  "secs": 16.3
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.officer_id",
+  "rows": 50,
+  "error": null,
+  "secs": 16.1
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "ext_yoy_outstanding_loan_balance.officer_name",
+  "rows": 50,
+  "error": null,
+  "secs": 15.8
+ },
+ {
+  "cube": "ext_yoy_outstanding_loan_balance",
+  "dimension": "loan_collateral_types.collateral_type",
+  "rows": 7,
+  "error": null,
+  "secs": 26.1
+ }
+]

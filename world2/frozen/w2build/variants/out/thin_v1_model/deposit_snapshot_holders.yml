@@ -1,0 +1,86 @@
+cubes:
+- name: deposit_snapshot_holders
+  sql: |-
+    WITH test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    acct_attr AS (
+      SELECT da.account_id, da.product_code, pr.product_name, pr.product_family, da.currency_code,
+             da.opened_date, da.branch_id, br.branch_name,
+             ah.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             (SELECT string_agg(h3.customer_id::text, ',') FROM public.account_holders h3 WHERE h3.account_id = da.account_id) AS party_ids
+      FROM public.deposit_accounts da
+      JOIN public.account_holders ah ON ah.account_id = da.account_id AND ah.role = 'primary'
+      JOIN cust cu ON cu.customer_id = ah.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = da.product_code
+      LEFT JOIN public.branches br ON br.branch_id = da.branch_id
+      WHERE da.account_id NOT IN (SELECT h2.account_id FROM public.account_holders h2
+                                  WHERE h2.customer_id IN (SELECT customer_id FROM test_cust))
+    )
+    SELECT ds.snapshot_date::text || '-' || ds.account_id::text || '-' || ah.customer_id::text AS pk,
+           ah.customer_id::text AS party_ids,
+           ds.snapshot_date, ds.account_id, ah.customer_id, ah.role,
+           aa.product_code, aa.product_name, aa.product_family, aa.currency_code,
+           aa.branch_id, aa.branch_name, cu.region_code, cu.region_name,
+           sh.segment, CASE WHEN date_part('year', age(ds.snapshot_date, cu.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(ds.snapshot_date, cu.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(ds.snapshot_date, cu.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band
+    FROM public.deposit_balance_snapshots ds
+    JOIN acct_attr aa ON aa.account_id = ds.account_id
+    JOIN public.account_holders ah ON ah.account_id = ds.account_id
+    JOIN cust cu ON cu.customer_id = ah.customer_id
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = ah.customer_id AND ds.snapshot_date >= sh.valid_from AND (sh.valid_to IS NULL OR ds.snapshot_date < sh.valid_to)
+    WHERE ds.status = 'open' AND ds.balance > 0
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: snapshot_date
+    sql: snapshot_date
+    type: time
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  - name: branch_id
+    sql: branch_id
+    type: number
+  - name: branch_name
+    sql: branch_name
+    type: string
+  measures:
+  - name: m42_depositors
+    type: count_distinct
+    description: 'M42 Depositors. Definition: Distinct customers, any role, on active deposit accounts. Counted by: snapshot date.'
+    sql: customer_id
+  - name: r15_m42_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

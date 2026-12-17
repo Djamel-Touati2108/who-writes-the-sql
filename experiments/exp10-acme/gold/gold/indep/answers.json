@@ -1,0 +1,750 @@
+[
+ {
+  "id": "A01",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, ag.agent_id, coalesce(sum(tl.total_loss),0)/pr.premium as loss_ratio from policy p join pr on pr.policy_identifier=p.policy_identifier left join ag on ag.policy_identifier=p.policy_identifier left join cp on cp.policy_identifier=p.policy_identifier left join tl on tl.claim_identifier=cp.claim_identifier group by p.policy_number, ag.agent_id, pr.premium order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "agent_id": 2,
+    "loss_ratio": 0.15813953488372093
+   },
+   {
+    "policy_number": "31003000337",
+    "agent_id": 2,
+    "loss_ratio": 0.0
+   }
+  ],
+  "note": "Loss ratio = total loss / total premium (Year-type premium rows). Policies with no claims included with ratio 0. Claim-to-policy link via claim_coverage -> policy_coverage_detail."
+ },
+ {
+  "id": "A02",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, count(*) as number_of_claims, avg(tl.total_loss) as average_loss from policy p join cp on cp.policy_identifier=p.policy_identifier join tl on tl.claim_identifier=cp.claim_identifier group by p.policy_number order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "number_of_claims": 2,
+    "average_loss": 6800.0
+   }
+  ],
+  "note": "Average of per-claim total loss across the policy's claims; only policies with claims. Claim-to-policy link via claim_coverage (both claims map to policy 31003000336 even though claim 2's insurable object is object 2)."
+ },
+ {
+  "id": "A03",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, avg(tl.total_loss) as average_loss from policy p join cp on cp.policy_identifier=p.policy_identifier join tl on tl.claim_identifier=cp.claim_identifier group by p.policy_number order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "average_loss": 6800.0
+   }
+  ],
+  "note": "Average per-claim total loss; only policies with claims."
+ },
+ {
+  "id": "A04",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ag.agent_id, coalesce(sum(tl.total_loss),0) as total_loss from ag left join cp on cp.policy_identifier=ag.policy_identifier left join tl on tl.claim_identifier=cp.claim_identifier group by ag.agent_id order by 1",
+  "rows": [
+   {
+    "agent_id": 2,
+    "total_loss": 13600.0
+   }
+  ],
+  "note": "Summed across all policies the agent sold."
+ },
+ {
+  "id": "A05",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, cat.catastrophe_name, p.policy_number, tl.total_loss from claim c join tl on tl.claim_identifier=c.claim_identifier left join catastrophe cat on cat.catastrophe_identifier=c.catastrophe_identifier join cp on cp.claim_identifier=c.claim_identifier join policy p on p.policy_identifier=cp.policy_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "catastrophe_name": "Fire",
+    "policy_number": "31003000336",
+    "total_loss": 4600.0
+   },
+   {
+    "claim_number": "12312702",
+    "catastrophe_name": "Fire",
+    "policy_number": "31003000336",
+    "total_loss": 9000.0
+   }
+  ],
+  "note": "Catastrophe shown by name."
+ },
+ {
+  "id": "A06",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select cat.catastrophe_name, p.policy_number, sum(tl.total_loss) as total_loss from claim c join tl on tl.claim_identifier=c.claim_identifier left join catastrophe cat on cat.catastrophe_identifier=c.catastrophe_identifier join cp on cp.claim_identifier=c.claim_identifier join policy p on p.policy_identifier=cp.policy_identifier group by cat.catastrophe_name, p.policy_number order by 1,2",
+  "rows": [
+   {
+    "catastrophe_name": "Fire",
+    "policy_number": "31003000336",
+    "total_loss": 13600.0
+   }
+  ],
+  "note": "Catastrophe shown by name."
+ },
+ {
+  "id": "A07",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, p.policy_number, ph.policy_holder_id, pr.premium as premium_paid, tl.total_loss from claim c join tl on tl.claim_identifier=c.claim_identifier join cp on cp.claim_identifier=c.claim_identifier join policy p on p.policy_identifier=cp.policy_identifier left join ph on ph.policy_identifier=p.policy_identifier left join pr on pr.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "total_loss": 4600.0
+   },
+   {
+    "claim_number": "12312702",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "total_loss": 9000.0
+   }
+  ],
+  "note": "Premium paid = policy-level total of premium amounts (not multiplied by claims)."
+ },
+ {
+  "id": "A08",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, pr.premium, count(cp.claim_identifier) as number_of_claims, coalesce(sum(tl.total_loss),0) as total_loss, coalesce(sum(tl.total_loss),0)/pr.premium as loss_ratio from policy p join pr on pr.policy_identifier=p.policy_identifier left join cp on cp.policy_identifier=p.policy_identifier left join tl on tl.claim_identifier=cp.claim_identifier group by p.policy_number, pr.premium order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "premium": 86000.0,
+    "number_of_claims": 2,
+    "total_loss": 13600.0,
+    "loss_ratio": 0.15813953488372093
+   },
+   {
+    "policy_number": "31003000337",
+    "premium": 12000.0,
+    "number_of_claims": 0,
+    "total_loss": 0.0,
+    "loss_ratio": 0.0
+   }
+  ],
+  "note": "Policies without claims included with zero claims and ratio 0."
+ },
+ {
+  "id": "A09",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.total_loss from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "total_loss": 4600.0
+   },
+   {
+    "claim_number": "12312702",
+    "total_loss": 9000.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A10",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, coalesce(sum(tl.total_loss),0) as total_loss from policy p left join cp on cp.policy_identifier=p.policy_identifier left join tl on tl.claim_identifier=cp.claim_identifier group by p.policy_number order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "total_loss": 13600.0
+   },
+   {
+    "policy_number": "31003000337",
+    "total_loss": 0.0
+   }
+  ],
+  "note": "Policies with no claims shown with 0."
+ },
+ {
+  "id": "A11",
+  "sql": "select count(*) as claim_count from claim",
+  "rows": [
+   {
+    "claim_count": 2
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A12",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.loss_payment+tl.loss_reserve as total_loss from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "total_loss": 2200.0
+   },
+   {
+    "claim_number": "12312702",
+    "total_loss": 4400.0
+   }
+  ],
+  "note": "Only loss payment + loss reserve, as the question states (no expense)."
+ },
+ {
+  "id": "A13",
+  "sql": "select count(*) as policy_count from policy",
+  "rows": [
+   {
+    "policy_count": 2
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A14",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select agent_id, count(distinct policy_identifier) as policy_count from ag group by agent_id order by 1",
+  "rows": [
+   {
+    "agent_id": 2,
+    "policy_count": 2
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A15",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, count(distinct cp.claim_identifier) as claim_count from policy p join cp on cp.policy_identifier=p.policy_identifier group by p.policy_number order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "claim_count": 2
+   }
+  ],
+  "note": "Only policies with at least one claim."
+ },
+ {
+  "id": "A16",
+  "sql": "select (select sum(pa.policy_amount) from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier) / (select count(*) from policy) as average_policy_size",
+  "rows": [
+   {
+    "average_policy_size": 49000.0
+   }
+  ],
+  "note": "Total premium of all premium rows divided by count of policies."
+ },
+ {
+  "id": "A17",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select policy_holder_id, count(distinct policy_identifier) as policy_count from ph group by policy_holder_id order by 1",
+  "rows": [
+   {
+    "policy_holder_id": 1,
+    "policy_count": 2
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A18",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, avg(c.claim_close_date::date - c.claim_open_date::date) as avg_days_to_settle from policy p join cp on cp.policy_identifier=p.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier where c.claim_close_date is not null group by p.policy_number order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "avg_days_to_settle": 20.5
+   }
+  ],
+  "note": "Settle time = close date minus open date in days; only closed claims."
+ },
+ {
+  "id": "A19",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, pr.premium as total_premium from policy p join pr on pr.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "total_premium": 86000.0
+   },
+   {
+    "policy_number": "31003000337",
+    "total_premium": 12000.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A20",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ph.policy_holder_id, p.policy_number, pr.premium as total_premium from policy p join pr on pr.policy_identifier=p.policy_identifier join ph on ph.policy_identifier=p.policy_identifier order by 2",
+  "rows": [
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000336",
+    "total_premium": 86000.0
+   },
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000337",
+    "total_premium": 12000.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A21",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ph.policy_holder_id, sum(pr.premium) as total_premium from ph join pr on pr.policy_identifier=ph.policy_identifier group by ph.policy_holder_id order by 1",
+  "rows": [
+   {
+    "policy_holder_id": 1,
+    "total_premium": 98000.0
+   }
+  ],
+  "note": "Grouped by policy holder id."
+ },
+ {
+  "id": "A22",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select distinct ag.agent_id, p.policy_number, cat.catastrophe_name from cp join policy p on p.policy_identifier=cp.policy_identifier join ag on ag.policy_identifier=p.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier left join catastrophe cat on cat.catastrophe_identifier=c.catastrophe_identifier order by 1,2",
+  "rows": [
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "catastrophe_name": "Fire"
+   }
+  ],
+  "note": "DISTINCT on (agent, policy, catastrophe), so two claims with the same catastrophe collapse into one row; claim number not requested."
+ },
+ {
+  "id": "A23",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ag.agent_id, p.policy_number, c.company_claim_number as claim_number, tl.expense_payment from cp join policy p on p.policy_identifier=cp.policy_identifier join ag on ag.policy_identifier=p.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier join tl on tl.claim_identifier=c.claim_identifier order by 1,2,3",
+  "rows": [
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312701",
+    "expense_payment": 1300.0
+   },
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312702",
+    "expense_payment": 2400.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A24",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ag.agent_id, p.policy_number, c.company_claim_number as claim_number, tl.expense_reserve from cp join policy p on p.policy_identifier=cp.policy_identifier join ag on ag.policy_identifier=p.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier join tl on tl.claim_identifier=c.claim_identifier order by 1,2,3",
+  "rows": [
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312701",
+    "expense_reserve": 1100.0
+   },
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312702",
+    "expense_reserve": 2200.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A25",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ag.agent_id, p.policy_number, c.company_claim_number as claim_number, tl.loss_payment from cp join policy p on p.policy_identifier=cp.policy_identifier join ag on ag.policy_identifier=p.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier join tl on tl.claim_identifier=c.claim_identifier order by 1,2,3",
+  "rows": [
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312701",
+    "loss_payment": 1200.0
+   },
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312702",
+    "loss_payment": 2300.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A26",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ag.agent_id, p.policy_number, c.company_claim_number as claim_number, tl.loss_reserve from cp join policy p on p.policy_identifier=cp.policy_identifier join ag on ag.policy_identifier=p.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier join tl on tl.claim_identifier=c.claim_identifier order by 1,2,3",
+  "rows": [
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312701",
+    "loss_reserve": 1000.0
+   },
+   {
+    "agent_id": 2,
+    "policy_number": "31003000336",
+    "claim_number": "12312702",
+    "loss_reserve": 2100.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A27",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, p.policy_number, ph.policy_holder_id, pr.premium as premium_paid, cat.catastrophe_name, ag.agent_id, tl.loss_payment, tl.loss_reserve, tl.expense_payment, tl.expense_reserve from claim c join tl on tl.claim_identifier=c.claim_identifier join cp on cp.claim_identifier=c.claim_identifier join policy p on p.policy_identifier=cp.policy_identifier left join ph on ph.policy_identifier=p.policy_identifier left join pr on pr.policy_identifier=p.policy_identifier left join ag on ag.policy_identifier=p.policy_identifier left join catastrophe cat on cat.catastrophe_identifier=c.catastrophe_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "catastrophe_name": "Fire",
+    "agent_id": 2,
+    "loss_payment": 1200.0,
+    "loss_reserve": 1000.0,
+    "expense_payment": 1300.0,
+    "expense_reserve": 1100.0
+   },
+   {
+    "claim_number": "12312702",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "catastrophe_name": "Fire",
+    "agent_id": 2,
+    "loss_payment": 2300.0,
+    "loss_reserve": 2100.0,
+    "expense_payment": 2400.0,
+    "expense_reserve": 2200.0
+   }
+  ],
+  "note": "Premium paid = policy-level total premium."
+ },
+ {
+  "id": "A28",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, p.policy_number, ph.policy_holder_id, pr.premium as premium_paid, ag.agent_id, tl.loss_payment, tl.loss_reserve, tl.expense_payment, tl.expense_reserve from claim c join tl on tl.claim_identifier=c.claim_identifier join cp on cp.claim_identifier=c.claim_identifier join policy p on p.policy_identifier=cp.policy_identifier left join ph on ph.policy_identifier=p.policy_identifier left join pr on pr.policy_identifier=p.policy_identifier left join ag on ag.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "agent_id": 2,
+    "loss_payment": 1200.0,
+    "loss_reserve": 1000.0,
+    "expense_payment": 1300.0,
+    "expense_reserve": 1100.0
+   },
+   {
+    "claim_number": "12312702",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "agent_id": 2,
+    "loss_payment": 2300.0,
+    "loss_reserve": 2100.0,
+    "expense_payment": 2400.0,
+    "expense_reserve": 2200.0
+   }
+  ],
+  "note": "Premium paid = policy-level total premium."
+ },
+ {
+  "id": "A29",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.loss_payment, tl.loss_reserve, tl.expense_payment, tl.expense_reserve from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "loss_payment": 1200.0,
+    "loss_reserve": 1000.0,
+    "expense_payment": 1300.0,
+    "expense_reserve": 1100.0
+   },
+   {
+    "claim_number": "12312702",
+    "loss_payment": 2300.0,
+    "loss_reserve": 2100.0,
+    "expense_payment": 2400.0,
+    "expense_reserve": 2200.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A30",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, p.policy_number, ph.policy_holder_id, pr.premium as premium_paid, tl.loss_payment, tl.loss_reserve, tl.expense_payment, tl.expense_reserve from claim c join tl on tl.claim_identifier=c.claim_identifier join cp on cp.claim_identifier=c.claim_identifier join policy p on p.policy_identifier=cp.policy_identifier left join ph on ph.policy_identifier=p.policy_identifier left join pr on pr.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "loss_payment": 1200.0,
+    "loss_reserve": 1000.0,
+    "expense_payment": 1300.0,
+    "expense_reserve": 1100.0
+   },
+   {
+    "claim_number": "12312702",
+    "policy_number": "31003000336",
+    "policy_holder_id": 1,
+    "premium_paid": 86000.0,
+    "loss_payment": 2300.0,
+    "loss_reserve": 2100.0,
+    "expense_payment": 2400.0,
+    "expense_reserve": 2200.0
+   }
+  ],
+  "note": "Premium paid = policy-level total premium."
+ },
+ {
+  "id": "A31",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ph.policy_holder_id, c.company_claim_number as claim_number, cat.catastrophe_name from claim c join cp on cp.claim_identifier=c.claim_identifier join ph on ph.policy_identifier=cp.policy_identifier left join catastrophe cat on cat.catastrophe_identifier=c.catastrophe_identifier order by 1,2",
+  "rows": [
+   {
+    "policy_holder_id": 1,
+    "claim_number": "12312701",
+    "catastrophe_name": "Fire"
+   },
+   {
+    "policy_holder_id": 1,
+    "claim_number": "12312702",
+    "catastrophe_name": "Fire"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A32",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.expense_payment from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "expense_payment": 1300.0
+   },
+   {
+    "claim_number": "12312702",
+    "expense_payment": 2400.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A33",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.expense_reserve from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "expense_reserve": 1100.0
+   },
+   {
+    "claim_number": "12312702",
+    "expense_reserve": 2200.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A34",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.loss_reserve from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "loss_reserve": 1000.0
+   },
+   {
+    "claim_number": "12312702",
+    "loss_reserve": 2100.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A35",
+  "sql": "select policy_number, effective_date, expiration_date from policy order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "effective_date": "2015-01-01T00:00:00",
+    "expiration_date": "2019-12-31T00:00:00"
+   },
+   {
+    "policy_number": "31003000337",
+    "effective_date": "2019-06-01T00:00:00",
+    "expiration_date": "2020-05-31T00:00:00"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A36",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, ag.agent_id from policy p join ag on ag.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "agent_id": 2
+   },
+   {
+    "policy_number": "31003000337",
+    "agent_id": 2
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A37",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, c.company_claim_number as claim_number from cp join policy p on p.policy_identifier=cp.policy_identifier join claim c on c.claim_identifier=cp.claim_identifier order by 1,2",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "claim_number": "12312701"
+   },
+   {
+    "policy_number": "31003000336",
+    "claim_number": "12312702"
+   }
+  ],
+  "note": "Link via claim_coverage; both claims map to policy 31003000336."
+ },
+ {
+  "id": "A38",
+  "sql": "select company_claim_number as claim_number from claim where claim_close_date >= '2019-01-01' and claim_close_date < '2020-01-01' order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701"
+   },
+   {
+    "claim_number": "12312702"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A39",
+  "sql": "select company_claim_number as claim_number, claim_open_date, claim_close_date from claim order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "claim_open_date": "2019-01-15T00:00:00",
+    "claim_close_date": "2019-01-31T00:00:00"
+   },
+   {
+    "claim_number": "12312702",
+    "claim_open_date": "2019-06-02T00:00:00",
+    "claim_close_date": "2019-06-27T00:00:00"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A40",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_identifier, p.policy_number, ph.policy_holder_id from policy p left join ph on ph.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "policy_identifier": 1,
+    "policy_number": "31003000336",
+    "policy_holder_id": 1
+   },
+   {
+    "policy_identifier": 2,
+    "policy_number": "31003000337",
+    "policy_holder_id": 1
+   }
+  ],
+  "note": "'by id' read as policy id and policy holder id; policy number also given."
+ },
+ {
+  "id": "A41",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select ph.policy_holder_id, p.policy_number, pa.policy_amount as premium_amount from premium pm join policy_amount pa on pa.policy_amount_identifier=pm.policy_amount_identifier join policy p on p.policy_identifier=pa.policy_identifier join ph on ph.policy_identifier=p.policy_identifier order by 1,2,pa.effective_date",
+  "rows": [
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000336",
+    "premium_amount": 15000.0
+   },
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000336",
+    "premium_amount": 16000.0
+   },
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000336",
+    "premium_amount": 17000.0
+   },
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000336",
+    "premium_amount": 18000.0
+   },
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000336",
+    "premium_amount": 20000.0
+   },
+   {
+    "policy_holder_id": 1,
+    "policy_number": "31003000337",
+    "premium_amount": 12000.0
+   }
+  ],
+  "note": "Listed each premium record (6 rows) with holder and policy, not aggregated."
+ },
+ {
+  "id": "A42",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select c.company_claim_number as claim_number, tl.loss_payment from claim c join tl on tl.claim_identifier=c.claim_identifier order by 1",
+  "rows": [
+   {
+    "claim_number": "12312701",
+    "loss_payment": 1200.0
+   },
+   {
+    "claim_number": "12312702",
+    "loss_payment": 2300.0
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "A43",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, pcd.effective_date as coverage_effective_date, pcd.expiration_date as coverage_expiration_date, pa.policy_amount as premium_amount from premium pm join policy_amount pa on pa.policy_amount_identifier=pm.policy_amount_identifier join policy p on p.policy_identifier=pa.policy_identifier join policy_coverage_detail pcd on pcd.effective_date=pa.effective_date and pcd.policy_coverage_detail_identifier=pa.policy_coverage_detail_identifier order by 1,2",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "coverage_effective_date": "2015-01-01T00:00:00",
+    "coverage_expiration_date": "2015-12-31T00:00:00",
+    "premium_amount": 15000.0
+   },
+   {
+    "policy_number": "31003000336",
+    "coverage_effective_date": "2016-01-01T00:00:00",
+    "coverage_expiration_date": "2016-12-31T00:00:00",
+    "premium_amount": 16000.0
+   },
+   {
+    "policy_number": "31003000336",
+    "coverage_effective_date": "2017-01-01T00:00:00",
+    "coverage_expiration_date": "2017-12-31T00:00:00",
+    "premium_amount": 17000.0
+   },
+   {
+    "policy_number": "31003000336",
+    "coverage_effective_date": "2018-01-01T00:00:00",
+    "coverage_expiration_date": "2018-12-31T00:00:00",
+    "premium_amount": 18000.0
+   },
+   {
+    "policy_number": "31003000336",
+    "coverage_effective_date": "2019-01-01T00:00:00",
+    "coverage_expiration_date": "2019-12-31T00:00:00",
+    "premium_amount": 20000.0
+   },
+   {
+    "policy_number": "31003000337",
+    "coverage_effective_date": "2019-06-01T00:00:00",
+    "coverage_expiration_date": "2020-05-31T00:00:00",
+    "premium_amount": 12000.0
+   }
+  ],
+  "note": "One row per premium record joined to its coverage detail."
+ },
+ {
+  "id": "A44",
+  "sql": "with cl as (select ca.claim_identifier,\n sum(case when lp.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_payment,\n sum(case when lr.claim_amount_identifier is not null then ca.claim_amount else 0 end) loss_reserve,\n sum(case when ep.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_payment,\n sum(case when er.claim_amount_identifier is not null then ca.claim_amount else 0 end) expense_reserve\n from claim_amount ca left join loss_payment lp on lp.claim_amount_identifier=ca.claim_amount_identifier\n left join loss_reserve lr on lr.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_payment ep on ep.claim_amount_identifier=ca.claim_amount_identifier\n left join expense_reserve er on er.claim_amount_identifier=ca.claim_amount_identifier\n group by ca.claim_identifier),\ntl as (select claim_identifier, loss_payment+loss_reserve+expense_payment+expense_reserve total_loss, loss_payment,loss_reserve,expense_payment,expense_reserve from cl),\ncp as (select distinct cc.claim_identifier, pcd.policy_identifier from claim_coverage cc join policy_coverage_detail pcd on pcd.effective_date=cc.effective_date and pcd.policy_coverage_detail_identifier=cc.policy_coverage_detail_identifier),\npr as (select pa.policy_identifier, sum(pa.policy_amount) premium from policy_amount pa join premium p on p.policy_amount_identifier=pa.policy_amount_identifier group by pa.policy_identifier),\nag as (select agreement_identifier policy_identifier, party_identifier agent_id from agreement_party_role where party_role_code='AG'),\nph as (select agreement_identifier policy_identifier, party_identifier policy_holder_id from agreement_party_role where party_role_code='PH') select p.policy_number, pr.premium as premium_amount from policy p join pr on pr.policy_identifier=p.policy_identifier order by 1",
+  "rows": [
+   {
+    "policy_number": "31003000336",
+    "premium_amount": 86000.0
+   },
+   {
+    "policy_number": "31003000337",
+    "premium_amount": 12000.0
+   }
+  ],
+  "note": "Total premium per policy."
+ }
+]

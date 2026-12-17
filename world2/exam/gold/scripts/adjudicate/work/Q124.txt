@@ -1,0 +1,121 @@
+Q124: What was the total deposit balance at the end of June 2026, and how much of it was held in dormant accounts?
+FP: What was the total deposit balance at the end of June 2026?
+DIFF: first part: match; full: row count differs (2 vs 1)
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M40 on 2026-06-30; dormant part = balance of accounts with snapshot status dormant.
+first_part_sql: WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+base AS (
+SELECT s.snapshot_date AS d, s.account_id, 'A' || s.account_id AS src, (s.balance / 100.0 * CASE WHEN aa.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS bal,
+       s.status, (s.status = 'open' AND s.balance > 0) AS active, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= s.snapshot_date AND (csh.valid_to IS NULL OR csh.valid_to > s.snapshot_date)) AS segment, (CASE WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM deposit_balance_snapshots s JOIN aa USING (account_id) JOIN fxd fx ON fx.d = s.snapshot_date
+ WHERE (s.snapshot_date IN (DATE '2026-06-30'))
+)
+SELECT round(sum(bal), 2) AS deposit_balance_cad FROM base
+first_part_result: [{'deposit_balance_cad': 408101736.27}]
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+base AS (
+SELECT s.snapshot_date AS d, s.account_id, 'A' || s.account_id AS src, (s.balance / 100.0 * CASE WHEN aa.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS bal,
+       s.status, (s.status = 'open' AND s.balance > 0) AS active, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= s.snapshot_date AND (csh.valid_to IS NULL OR csh.valid_to > s.snapshot_date)) AS segment, (CASE WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM deposit_balance_snapshots s JOIN aa USING (account_id) JOIN fxd fx ON fx.d = s.snapshot_date
+ WHERE (s.snapshot_date IN (DATE '2026-06-30'))
+)
+SELECT round(sum(bal), 2) AS deposit_balance_cad, round(coalesce(sum(bal) FILTER (WHERE status = 'dormant'), 0), 2) AS dormant_balance_cad FROM base
+RESULT:
+[{"deposit_balance_cad": 408101736.27, "dormant_balance_cad": 6140821.58}]
+
+===== B =====
+decision: answer
+first_part_sql: WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+aprim AS (SELECT account_id, customer_id FROM account_holders WHERE role = 'primary'),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid, (s.balance/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS bal
+  FROM deposit_balance_snapshots s JOIN ra a ON a.account_id = s.account_id JOIN aprim p ON p.account_id = a.account_id JOIN fxd fx ON fx.d = s.snapshot_date
+  WHERE s.snapshot_date IN ('2026-06-30')
+),
+agg AS (
+  SELECT ROUND(SUM(bal), 2) AS deposit_balance_cad
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'deposit_balance_cad': 408101736.27, 'customers_behind': 15379}]
+notes: Full answer: split by open / dormant; rows add up to M40.
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid, s.status AS account_status, (s.balance/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS bal
+  FROM deposit_balance_snapshots s JOIN ra a ON a.account_id = s.account_id JOIN fxd fx ON fx.d = s.snapshot_date
+  WHERE s.snapshot_date = DATE '2026-06-30'
+),
+agg AS (
+  SELECT account_status, ROUND(SUM(bal), 2) AS deposit_balance_cad, COUNT(*) AS accounts
+  FROM rec
+  GROUP BY account_status
+),
+cb AS (
+  SELECT account_status, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+  GROUP BY account_status
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (account_status)
+ORDER BY account_status
+RESULT:
+[{"account_status": "dormant", "deposit_balance_cad": 6140821.58, "accounts": 923, "customers_behind": 1099}, {"account_status": "open", "deposit_balance_cad": 401960914.69, "accounts": 20221, "customers_behind": 15096}]

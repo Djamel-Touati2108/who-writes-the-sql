@@ -1,0 +1,97 @@
+Q189: How many installments were missed per month in 2026, by product?
+DIFF: row count differs (32 vs 36)
+
+===== A =====
+decision: answer
+covered_dates: {'from': '2026-01-01', 'to': '2026-09-30'}
+notes: Rules considered but not tagged because breaking them does not move this answer: R25. R4: the period 2026-01-01 to 2026-12-31 is incomplete; the answer covers 2026-01-01 to 2026-09-30. Rows with status 'not yet judged' have a null value and are shown whatever their customers_behind (convention).
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+inst AS (SELECT lp.loan_id, lp.installment_no, min(lp.due_date) AS due_date, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 5) AS on_time, bool_or(lp.status = 'posted' AND lp.paid_date <= lp.due_date + 30) AS paid_30 FROM loan_payments lp GROUP BY lp.loan_id, lp.installment_no),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, to_char(i.due_date, 'YYYY-MM') AS month, l.product_code AS product_code, (i.due_date <= DATE '2026-08-31') AS judged, i.on_time AS on_time, i.paid_30 AS paid_30
+  FROM inst i JOIN rl l ON l.loan_id = i.loan_id JOIN lprim p ON p.loan_id = l.loan_id
+  WHERE i.due_date BETWEEN DATE '2026-01-01' AND DATE '2026-12-31'
+),
+agg AS (
+  SELECT month, product_code, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN NULL ELSE COUNT(*) FILTER (WHERE judged AND NOT paid_30) END AS missed_installments, CASE WHEN COUNT(*) FILTER (WHERE judged) = 0 THEN 'not yet judged' END AS status
+  FROM rec
+  GROUP BY month, product_code
+),
+cb AS (
+  SELECT month, product_code, count(DISTINCT x.customer_id) FILTER (WHERE judged) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY month, product_code
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (month, product_code)
+ORDER BY month, product_code
+RESULT:
+[{"month": "2026-01", "product_code": "AUTO", "missed_installments": 84, "status": null, "customers_behind": 6269}, {"month": "2026-01", "product_code": "MTG", "missed_installments": 28, "status": null, "customers_behind": 7200}, {"month": "2026-01", "product_code": "PERS", "missed_installments": 136, "status": null, "customers_behind": 4322}, {"month": "2026-01", "product_code": "SBL", "missed_installments": 38, "status": null, "customers_behind": 1505}, {"month": "2026-02", "product_code": "AUTO", "missed_installments": 85, "status": null, "customers_behind": 6340}, {"month": "2026-02", "product_code": "MTG", "missed_installments": 26, "status": null, "customers_behind": 7284}, {"month": "2026-02", "product_code": "PERS", "missed_installments": 141, "status": null, "customers_behind": 4389}, {"month": "2026-02", "product_code": "SBL", "missed_installments": 27, "status": null, "customers_behind": 1475}, {"month": "2026-03", "product_code": "AUTO", "missed_installments": 87, "status": null, "customers_behind": 6445}, {"month": "2026-03", "product_code": "MTG", "missed_installments": 28, "status": null, "customers_behind": 7364}, {"month": "2026-03", "product_code": "PERS", "missed_installments": 139, "status": null, "customers_behind": 4474}, {"month": "2026-03", "product_code": "SBL", "missed_installments": 26, "status": null, "customers_behind": 1511}, {"month": "2026-04", "product_code": "AUTO", "missed_installments": 94, "status": null, "customers_behind": 6540}, {"month": "2026-04", "product_code": "MTG", "missed_installments": 25, "status": null, "customers_behind": 7440}, {"month": "2026-04", "product_code": "PERS", "missed_installments": 137, "status": null, "customers_behind": 4556}, {"month": "2026-04", "product_code": "SBL", "missed_installments": 36, "status": null, "customers_behind": 1590}, {"month": "2026-05", "product_code": "AUTO", "missed_installments": 111, "status": null, "customers_behind": 6633}, {"month": "2026-05", "product_code": "MTG", "missed_installments": 31, "status": null, "customers_behind": 7524}, {"month": "2026-05", "product_code": "PERS", "missed_installments": 135, "status": null, "customers_behind": 4617}, {"month": "2026-05", "product_code": "SBL", "missed_installments": 29, "status": null, "customers_behind": 1562}, {"month": "2026-06", "product_code": "AUTO", "missed_installments": 100, "status": null, "customers_behind": 6723}, {"month": "2026-06", "product_code": "MTG", "missed_installments": 26, "status": null, "customers_behind": 7619}, {"month": "2026-06", "product_code": "PERS", "missed_installments": 140, "status": null, "customers_behind": 4681}, {"month": "2026-06", "product_code": "SBL", "missed_installments": 36, "status": null, "customers_behind": 1609}, {"month": "2026-07", "product_code": "AUTO", "missed_installments": 102, "status": null, "customers_behind": 6832}, {"month": "2026-07", "product_code": "MTG", "missed_installments": 31, "status": null, "customers_behind": 7695}, {"month": "2026-07", "product_code": "PERS", "missed_installments": 137, "status": null, "customers_behind": 4757}, {"month": "2026-07", "product_code": "SBL", "missed_installments": 46, "status": null, "customers_behind": 1662}, {"month": "2026-08", "product_code": "AUTO", "missed_installments": 109, "status": null, "customers_behind": 6924}, {"month": "2026-08", "product_code": "MTG", "missed_installments": 21, "status": null, "customers_behind": 7778}, {"month": "2026-08", "product_code": "PERS", "missed_installments": 142, "status": null, "customers_behind": 4784}, {"month": "2026-08", "product_code": "SBL", "missed_installments": 29, "status": null, "customers_behind": 1634}, {"month": "2026-09", "product_code": "AUTO", "missed_installments": null, "status": "not yet judged", "customers_behind": 0}, {"month": "2026-09", "product_code": "MTG", "missed_installments": null, "status": "not yet judged", "customers_behind": 0}, {"month": "2026-09", "product_code": "PERS", "missed_installments": null, "status": "not yet judged", "customers_behind": 0}, {"month": "2026-09", "product_code": "SBL", "missed_installments": null, "status": "not yet judged", "customers_behind": 0}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: 2026-01-01 to 2026-09-30 (judged through 2026-08-31)
+notes: M31 per due_date month of 2026 by product. Data ends 2026-09-30 (R4). September 2026 installments are not yet judged (R14): missed count null.
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT i.due_date AS d, i.loan_id, 'L' || i.loan_id AS src, i.installment_no,
+       (i.due_date <= DATE '2026-08-31') AS judged, i.ontime, NOT i.ok30 AS missed, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= i.due_date AND (csh.valid_to IS NULL OR csh.valid_to > i.due_date)) AS segment, (CASE WHEN date_part('year', age(i.due_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.due_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.due_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM (SELECT loan_id, installment_no, min(due_date) AS due_date,
+               bool_or(status = 'posted' AND paid_date <= due_date + 5) AS ontime,
+               bool_or(status = 'posted' AND paid_date <= due_date + 30) AS ok30
+          FROM loan_payments GROUP BY loan_id, installment_no) i
+  JOIN la USING (loan_id)
+ WHERE (i.due_date BETWEEN DATE '2026-01-01' AND DATE '2026-12-31')
+),
+agg AS (
+SELECT to_char(d, 'YYYY-MM') AS month, product_code AS product_code, CASE WHEN count(*) FILTER (WHERE judged) = 0 THEN NULL ELSE count(*) FILTER (WHERE judged AND missed) END AS missed_installments, count(*) FILTER (WHERE judged) AS judged_installments FROM base GROUP BY month, product_code
+),
+cb AS (
+SELECT to_char(d, 'YYYY-MM') AS month, product_code AS product_code, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src GROUP BY month, product_code
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (month, product_code) ORDER BY month, product_code
+RESULT:
+[{"month": "2026-01", "product_code": "AUTO", "missed_installments": 84, "judged_installments": 6905, "customers_behind": 6269}, {"month": "2026-01", "product_code": "MTG", "missed_installments": 28, "judged_installments": 7075, "customers_behind": 7200}, {"month": "2026-01", "product_code": "PERS", "missed_installments": 136, "judged_installments": 4678, "customers_behind": 4322}, {"month": "2026-01", "product_code": "SBL", "missed_installments": 38, "judged_installments": 1397, "customers_behind": 1505}, {"month": "2026-02", "product_code": "AUTO", "missed_installments": 85, "judged_installments": 7012, "customers_behind": 6340}, {"month": "2026-02", "product_code": "MTG", "missed_installments": 26, "judged_installments": 7163, "customers_behind": 7284}, {"month": "2026-02", "product_code": "PERS", "missed_installments": 141, "judged_installments": 4757, "customers_behind": 4389}, {"month": "2026-02", "product_code": "SBL", "missed_installments": 27, "judged_installments": 1297, "customers_behind": 1475}, {"month": "2026-03", "product_code": "AUTO", "missed_installments": 87, "judged_installments": 7150, "customers_behind": 6445}, {"month": "2026-03", "product_code": "MTG", "missed_installments": 28, "judged_installments": 7254, "customers_behind": 7364}, {"month": "2026-03", "product_code": "PERS", "missed_installments": 139, "judged_installments": 4836, "customers_behind": 4474}, {"month": "2026-03", "product_code": "SBL", "missed_installments": 26, "judged_installments": 1373, "customers_behind": 1511}, {"month": "2026-04", "product_code": "AUTO", "missed_installments": 94, "judged_installments": 7276, "customers_behind": 6540}, {"month": "2026-04", "product_code": "MTG", "missed_installments": 25, "judged_installments": 7348, "customers_behind": 7440}, {"month": "2026-04", "product_code": "PERS", "missed_installments": 137, "judged_installments": 4944, "customers_behind": 4556}, {"month": "2026-04", "product_code": "SBL", "missed_installments": 36, "judged_installments": 1466, "customers_behind": 1590}, {"month": "2026-05", "product_code": "AUTO", "missed_installments": 111, "judged_installments": 7396, "customers_behind": 6633}, {"month": "2026-05", "product_code": "MTG", "missed_installments": 31, "judged_installments": 7438, "customers_behind": 7524}, {"month": "2026-05", "product_code": "PERS", "missed_installments": 135, "judged_installments": 5000, "customers_behind": 4617}, {"month": "2026-05", "product_code": "SBL", "missed_installments": 29, "judged_installments": 1379, "customers_behind": 1562}, {"month": "2026-06", "product_code": "AUTO", "missed_installments": 100, "judged_installments": 7522, "customers_behind": 6723}, {"month": "2026-06", "product_code": "MTG", "missed_installments": 26, "judged_installments": 7532, "customers_behind": 7619}, {"month": "2026-06", "product_code": "PERS", "missed_installments": 140, "judged_installments": 5068, "customers_behind": 4681}, {"month": "2026-06", "product_code": "SBL", "missed_installments": 36, "judged_installments": 1464, "customers_behind": 1609}, {"month": "2026-07", "product_code": "AUTO", "missed_installments": 102, "judged_installments": 7661, "customers_behind": 6832}, {"month": "2026-07", "product_code": "MTG", "missed_installments": 31, "judged_installments": 7622, "customers_behind": 7695}, {"month": "2026-07", "product_code": "PERS", "missed_installments": 137, "judged_installments": 5159, "customers_behind": 4757}, {"month": "2026-07", "product_code": "SBL", "missed_installments": 46, "judged_installments": 1527, "customers_behind": 1662}, {"month": "2026-08", "product_code": "AUTO", "missed_installments": 109, "judged_installments": 7771, "customers_behind": 6924}, {"month": "2026-08", "product_code": "MTG", "missed_installments": 21, "judged_installments": 7709, "customers_behind": 7778}, {"month": "2026-08", "product_code": "PERS", "missed_installments": 142, "judged_installments": 5198, "customers_behind": 4784}, {"month": "2026-08", "product_code": "SBL", "missed_installments": 29, "judged_installments": 1455, "customers_behind": 1634}, {"month": "2026-09", "product_code": "AUTO", "missed_installments": null, "judged_installments": 0, "customers_behind": 7025}, {"month": "2026-09", "product_code": "MTG", "missed_installments": null, "judged_installments": 0, "customers_behind": 7849}, {"month": "2026-09", "product_code": "PERS", "missed_installments": null, "judged_installments": 0, "customers_behind": 4848}, {"month": "2026-09", "product_code": "SBL", "missed_installments": null, "judged_installments": 0, "customers_behind": 1696}]

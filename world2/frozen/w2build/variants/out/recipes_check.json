@@ -1,0 +1,4977 @@
+{
+ "probe_set": "inputs/probe_set_v1.json",
+ "recipes_source": "out/recipes_v1/metrics/*.md (SQL recipe section)",
+ "compared_against": "probe rows' independent SQL values ('mine') and R15 customer counts (n_customers)",
+ "tolerances": {
+  "money": "0.01% or $1",
+  "count": "exact",
+  "pct": "0.01 points",
+  "num": "0.01 or 0.01%",
+  "r15_customers": "exact"
+ },
+ "probes": 238,
+ "probes_matched": 238,
+ "rows_checked": 2964,
+ "recipes": 60,
+ "recipes_all_probes_matched": 60,
+ "per_metric": {
+  "M01": {
+   "probes": 8,
+   "matched": 8
+  },
+  "M02": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M03": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M04": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M05": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M06": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M07": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M08": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M09": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M10": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M11": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M12": {
+   "probes": 7,
+   "matched": 7
+  },
+  "M13": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M14": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M15": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M16": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M17": {
+   "probes": 6,
+   "matched": 6
+  },
+  "M18": {
+   "probes": 6,
+   "matched": 6
+  },
+  "M19": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M20": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M21": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M22": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M23": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M24": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M25": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M26": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M27": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M28": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M29": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M30": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M31": {
+   "probes": 6,
+   "matched": 6
+  },
+  "M32": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M33": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M34": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M35": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M36": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M37": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M38": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M39": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M40": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M41": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M42": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M43": {
+   "probes": 2,
+   "matched": 2
+  },
+  "M44": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M45": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M46": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M47": {
+   "probes": 6,
+   "matched": 6
+  },
+  "M48": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M49": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M50": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M51": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M52": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M53": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M54": {
+   "probes": 5,
+   "matched": 5
+  },
+  "M55": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M56": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M57": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M58": {
+   "probes": 3,
+   "matched": 3
+  },
+  "M59": {
+   "probes": 4,
+   "matched": 4
+  },
+  "M60": {
+   "probes": 4,
+   "matched": 4
+  }
+ },
+ "results": [
+  {
+   "id": "P001",
+   "metric": "M01",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P002",
+   "metric": "M01",
+   "grain": null,
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-31",
+    "2024-03-31"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P003",
+   "metric": "M01",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-30",
+    "2025-06-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P004",
+   "metric": "M01",
+   "grain": null,
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-12-31",
+    "2024-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P005",
+   "metric": "M01",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.2
+  },
+  {
+   "id": "P006",
+   "metric": "M01",
+   "grain": null,
+   "dims": [
+    "collateral_type"
+   ],
+   "filters": {},
+   "period": [
+    "2025-12-31",
+    "2025-12-31"
+   ],
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.4
+  },
+  {
+   "id": "P007",
+   "metric": "M01",
+   "grain": null,
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2025-03-31",
+    "2025-03-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P008",
+   "metric": "M01",
+   "grain": null,
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {
+    "currency_code": [
+     "USD"
+    ]
+   },
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 59,
+   "rows_returned": 59,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P009",
+   "metric": "M02",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P010",
+   "metric": "M02",
+   "grain": null,
+   "dims": [
+    "collateral_type"
+   ],
+   "filters": {},
+   "period": [
+    "2024-06-30",
+    "2024-06-30"
+   ],
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.3
+  },
+  {
+   "id": "P011",
+   "metric": "M02",
+   "grain": null,
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P012",
+   "metric": "M02",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-06-30"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.8
+  },
+  {
+   "id": "P013",
+   "metric": "M03",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P014",
+   "metric": "M03",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-09-30",
+    "2025-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P015",
+   "metric": "M03",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-12-31",
+    "2024-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P016",
+   "metric": "M03",
+   "grain": null,
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2026-06-30",
+    "2026-06-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P017",
+   "metric": "M03",
+   "grain": null,
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-03-31",
+    "2025-03-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P018",
+   "metric": "M04",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P019",
+   "metric": "M04",
+   "grain": null,
+   "dims": [
+    "product_family"
+   ],
+   "filters": {},
+   "period": [
+    "2025-12-31",
+    "2025-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P020",
+   "metric": "M04",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-07-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.6
+  },
+  {
+   "id": "P021",
+   "metric": "M05",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.6
+  },
+  {
+   "id": "P022",
+   "metric": "M05",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P023",
+   "metric": "M06",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P024",
+   "metric": "M06",
+   "grain": null,
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2024-09-30",
+    "2024-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P025",
+   "metric": "M07",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P026",
+   "metric": "M07",
+   "grain": null,
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-30",
+    "2025-06-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P027",
+   "metric": "M08",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-03-31",
+    "2024-03-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P028",
+   "metric": "M08",
+   "grain": null,
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P029",
+   "metric": "M09",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.3
+  },
+  {
+   "id": "P030",
+   "metric": "M09",
+   "grain": null,
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2025-09-30",
+    "2025-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P031",
+   "metric": "M10",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.4
+  },
+  {
+   "id": "P032",
+   "metric": "M10",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 2.9
+  },
+  {
+   "id": "P033",
+   "metric": "M11",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.1
+  },
+  {
+   "id": "P034",
+   "metric": "M11",
+   "grain": null,
+   "dims": [
+    "product_family"
+   ],
+   "filters": {},
+   "period": [
+    "2024-12-31",
+    "2024-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P035",
+   "metric": "M11",
+   "grain": null,
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.4
+  },
+  {
+   "id": "P036",
+   "metric": "M12",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P037",
+   "metric": "M12",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-01-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P038",
+   "metric": "M12",
+   "grain": "quarter",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P039",
+   "metric": "M12",
+   "grain": "year",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P040",
+   "metric": "M12",
+   "grain": "fq",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 16,
+   "rows_returned": 16,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P041",
+   "metric": "M12",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {
+    "officer_id": [
+     "314"
+    ]
+   },
+   "period": [
+    "2024-08-18",
+    "2024-08-18"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P042",
+   "metric": "M12",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {
+    "officer_id": [
+     "316"
+    ]
+   },
+   "period": [
+    "2024-06-17",
+    "2024-06-17"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P043",
+   "metric": "M13",
+   "grain": "fy",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P044",
+   "metric": "M13",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-01",
+    "2024-03-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P045",
+   "metric": "M13",
+   "grain": "year",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P046",
+   "metric": "M13",
+   "grain": "day",
+   "dims": [],
+   "filters": {
+    "currency_code": [
+     "USD"
+    ]
+   },
+   "period": [
+    "2024-03-29",
+    "2024-04-01"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P047",
+   "metric": "M14",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P048",
+   "metric": "M14",
+   "grain": "quarter",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P049",
+   "metric": "M15",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P050",
+   "metric": "M15",
+   "grain": "fp",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 24,
+   "rows_returned": 24,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P051",
+   "metric": "M16",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P052",
+   "metric": "M16",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P053",
+   "metric": "M17",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P054",
+   "metric": "M17",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P055",
+   "metric": "M17",
+   "grain": "quarter",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2026-07-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P056",
+   "metric": "M17",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-01",
+    "2024-11-30"
+   ],
+   "rows_expected": 10,
+   "rows_returned": 10,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P057",
+   "metric": "M17",
+   "grain": "year",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P058",
+   "metric": "M17",
+   "grain": "year",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2023-01-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P059",
+   "metric": "M18",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P060",
+   "metric": "M18",
+   "grain": "quarter",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 52,
+   "rows_returned": 52,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P061",
+   "metric": "M18",
+   "grain": "fy",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P062",
+   "metric": "M19",
+   "grain": "fy",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P063",
+   "metric": "M19",
+   "grain": "month",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P064",
+   "metric": "M19",
+   "grain": "year",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P065",
+   "metric": "M19",
+   "grain": "day",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-29",
+    "2024-03-31"
+   ],
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P066",
+   "metric": "M20",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P067",
+   "metric": "M20",
+   "grain": "fq",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P068",
+   "metric": "M21",
+   "grain": "quarter",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 16,
+   "rows_returned": 16,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P069",
+   "metric": "M21",
+   "grain": "fy",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P070",
+   "metric": "M22",
+   "grain": "year",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P071",
+   "metric": "M22",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P072",
+   "metric": "M23",
+   "grain": "year",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P073",
+   "metric": "M23",
+   "grain": "fy",
+   "dims": [
+    "product_family"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P074",
+   "metric": "M24",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P075",
+   "metric": "M24",
+   "grain": "quarter",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P076",
+   "metric": "M25",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P077",
+   "metric": "M25",
+   "grain": "month",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-02-01",
+    "2024-02-29"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P078",
+   "metric": "M25",
+   "grain": "fq",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P079",
+   "metric": "M25",
+   "grain": "day",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-03-03",
+    "2025-03-07"
+   ],
+   "rows_expected": 5,
+   "rows_returned": 5,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P080",
+   "metric": "M26",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-05-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 5,
+   "rows_returned": 5,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P081",
+   "metric": "M26",
+   "grain": "year",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P082",
+   "metric": "M26",
+   "grain": "day",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-07-30",
+    "2026-08-03"
+   ],
+   "rows_expected": 5,
+   "rows_returned": 5,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P083",
+   "metric": "M26",
+   "grain": "fy",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P084",
+   "metric": "M27",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.5
+  },
+  {
+   "id": "P085",
+   "metric": "M27",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P086",
+   "metric": "M27",
+   "grain": "year",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.3
+  },
+  {
+   "id": "P087",
+   "metric": "M27",
+   "grain": "day",
+   "dims": [],
+   "filters": {
+    "currency_code": [
+     "USD"
+    ]
+   },
+   "period": [
+    "2024-03-29",
+    "2024-04-01"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P088",
+   "metric": "M28",
+   "grain": "quarter",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 16,
+   "rows_returned": 16,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 5.0
+  },
+  {
+   "id": "P089",
+   "metric": "M28",
+   "grain": "fy",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 5.9
+  },
+  {
+   "id": "P090",
+   "metric": "M28",
+   "grain": "year",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2023-01-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P091",
+   "metric": "M29",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 11.9
+  },
+  {
+   "id": "P092",
+   "metric": "M29",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 12.5
+  },
+  {
+   "id": "P093",
+   "metric": "M29",
+   "grain": "fp",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 24,
+   "rows_returned": 24,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 9.7
+  },
+  {
+   "id": "P094",
+   "metric": "M30",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-06-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.0
+  },
+  {
+   "id": "P095",
+   "metric": "M30",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 12.4
+  },
+  {
+   "id": "P096",
+   "metric": "M30",
+   "grain": "fp",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 12.1
+  },
+  {
+   "id": "P097",
+   "metric": "M30",
+   "grain": "year",
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {
+    "product_code": [
+     "SBL"
+    ]
+   },
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 62,
+   "rows_returned": 62,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.2
+  },
+  {
+   "id": "P098",
+   "metric": "M31",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-06-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 5.9
+  },
+  {
+   "id": "P099",
+   "metric": "M31",
+   "grain": "quarter",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-07-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 5.1
+  },
+  {
+   "id": "P100",
+   "metric": "M31",
+   "grain": "fy",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 8.9
+  },
+  {
+   "id": "P101",
+   "metric": "M31",
+   "grain": "day",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-08-30",
+    "2026-09-02"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.7
+  },
+  {
+   "id": "P102",
+   "metric": "M32",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P103",
+   "metric": "M32",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P104",
+   "metric": "M32",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P105",
+   "metric": "M33",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P106",
+   "metric": "M33",
+   "grain": "quarter",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P107",
+   "metric": "M34",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 10,
+   "rows_returned": 10,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P108",
+   "metric": "M34",
+   "grain": "fy",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P109",
+   "metric": "M34",
+   "grain": "month",
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {
+    "product_code": [
+     "AUTO"
+    ]
+   },
+   "period": [
+    "2025-01-01",
+    "2025-06-30"
+   ],
+   "rows_expected": 31,
+   "rows_returned": 31,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P110",
+   "metric": "M35",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-01-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P111",
+   "metric": "M35",
+   "grain": "quarter",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.9
+  },
+  {
+   "id": "P112",
+   "metric": "M35",
+   "grain": "year",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 7.0
+  },
+  {
+   "id": "P113",
+   "metric": "M35",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P114",
+   "metric": "M36",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-07-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.3
+  },
+  {
+   "id": "P115",
+   "metric": "M36",
+   "grain": "year",
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {
+    "region_code": [
+     "ON"
+    ]
+   },
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 59,
+   "rows_returned": 59,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.7
+  },
+  {
+   "id": "P116",
+   "metric": "M36",
+   "grain": "quarter",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 16,
+   "rows_returned": 16,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.3
+  },
+  {
+   "id": "P117",
+   "metric": "M37",
+   "grain": "fy",
+   "dims": [
+    "fee_type"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P118",
+   "metric": "M37",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 5,
+   "rows_returned": 5,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P119",
+   "metric": "M37",
+   "grain": "month",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-01",
+    "2024-03-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P120",
+   "metric": "M37",
+   "grain": "day",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-28",
+    "2026-09-30"
+   ],
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P121",
+   "metric": "M38",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 8.6
+  },
+  {
+   "id": "P122",
+   "metric": "M38",
+   "grain": "quarter",
+   "dims": [
+    "product_family"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 8.4
+  },
+  {
+   "id": "P123",
+   "metric": "M38",
+   "grain": "month",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.3
+  },
+  {
+   "id": "P124",
+   "metric": "M38",
+   "grain": "year",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 8.0
+  },
+  {
+   "id": "P125",
+   "metric": "M39",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 7.7
+  },
+  {
+   "id": "P126",
+   "metric": "M39",
+   "grain": "quarter",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 8,
+   "rows_returned": 8,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 9.4
+  },
+  {
+   "id": "P127",
+   "metric": "M39",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 9.2
+  },
+  {
+   "id": "P128",
+   "metric": "M39",
+   "grain": "quarter",
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {
+    "product_code": [
+     "MTG"
+    ]
+   },
+   "period": [
+    "2023-10-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 56,
+   "rows_returned": 56,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P129",
+   "metric": "M40",
+   "grain": null,
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P130",
+   "metric": "M40",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 6.4
+  },
+  {
+   "id": "P131",
+   "metric": "M40",
+   "grain": null,
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-31",
+    "2024-03-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P132",
+   "metric": "M40",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-08-31",
+    "2025-08-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P133",
+   "metric": "M41",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P134",
+   "metric": "M41",
+   "grain": null,
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-30",
+    "2025-06-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P135",
+   "metric": "M42",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P136",
+   "metric": "M42",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-12-31",
+    "2025-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P137",
+   "metric": "M42",
+   "grain": null,
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-06-30",
+    "2024-06-30"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P138",
+   "metric": "M43",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P139",
+   "metric": "M43",
+   "grain": null,
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2025-03-31",
+    "2025-03-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P140",
+   "metric": "M44",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P141",
+   "metric": "M44",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P142",
+   "metric": "M44",
+   "grain": "quarter",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 56,
+   "rows_returned": 56,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P143",
+   "metric": "M44",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-01-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 10,
+   "rows_returned": 10,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P144",
+   "metric": "M45",
+   "grain": "month",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.0
+  },
+  {
+   "id": "P145",
+   "metric": "M45",
+   "grain": "fy",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 9.5
+  },
+  {
+   "id": "P146",
+   "metric": "M46",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 10.1
+  },
+  {
+   "id": "P147",
+   "metric": "M46",
+   "grain": "fp",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 10.1
+  },
+  {
+   "id": "P148",
+   "metric": "M47",
+   "grain": "quarter",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 16.3
+  },
+  {
+   "id": "P149",
+   "metric": "M47",
+   "grain": "year",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 14.4
+  },
+  {
+   "id": "P150",
+   "metric": "M47",
+   "grain": "day",
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-29",
+    "2024-04-01"
+   ],
+   "rows_expected": 8,
+   "rows_returned": 8,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P151",
+   "metric": "M48",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.2
+  },
+  {
+   "id": "P152",
+   "metric": "M48",
+   "grain": null,
+   "dims": [
+    "currency_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-12-31",
+    "2025-12-31"
+   ],
+   "rows_expected": 2,
+   "rows_returned": 2,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.1
+  },
+  {
+   "id": "P153",
+   "metric": "M48",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-03-31",
+    "2024-03-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P154",
+   "metric": "M48",
+   "grain": "month",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 48,
+   "rows_returned": 48,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 8.3
+  },
+  {
+   "id": "P155",
+   "metric": "M49",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.0
+  },
+  {
+   "id": "P156",
+   "metric": "M49",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-09-30",
+    "2025-09-30"
+   ],
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.9
+  },
+  {
+   "id": "P157",
+   "metric": "M49",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-12-31",
+    "2024-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P158",
+   "metric": "M49",
+   "grain": "month",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2026-04-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 24,
+   "rows_returned": 24,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.6
+  },
+  {
+   "id": "P159",
+   "metric": "M50",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P160",
+   "metric": "M50",
+   "grain": "year",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P161",
+   "metric": "M50",
+   "grain": "quarter",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P162",
+   "metric": "M50",
+   "grain": "month",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2023-12-31"
+   ],
+   "rows_expected": 8,
+   "rows_returned": 8,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P163",
+   "metric": "M51",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P164",
+   "metric": "M51",
+   "grain": null,
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-30",
+    "2025-06-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P165",
+   "metric": "M51",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-12-31",
+    "2024-12-31"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P166",
+   "metric": "M52",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P167",
+   "metric": "M52",
+   "grain": null,
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-12-31",
+    "2024-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P168",
+   "metric": "M52",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-06-30"
+   ],
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 2.2
+  },
+  {
+   "id": "P169",
+   "metric": "M53",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P170",
+   "metric": "M53",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 2.1
+  },
+  {
+   "id": "P171",
+   "metric": "M53",
+   "grain": null,
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P172",
+   "metric": "M54",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P173",
+   "metric": "M54",
+   "grain": "year",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P174",
+   "metric": "M54",
+   "grain": "day",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-03-09",
+    "2024-03-11"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P175",
+   "metric": "M54",
+   "grain": "fy",
+   "dims": [
+    "reason_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P176",
+   "metric": "M54",
+   "grain": "day",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2023-11-02"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P177",
+   "metric": "M55",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.7
+  },
+  {
+   "id": "P178",
+   "metric": "M55",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 39,
+   "rows_returned": 39,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.3
+  },
+  {
+   "id": "P179",
+   "metric": "M55",
+   "grain": "month",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-06-01",
+    "2024-06-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P180",
+   "metric": "M56",
+   "grain": "year",
+   "dims": [
+    "category"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P181",
+   "metric": "M56",
+   "grain": "fy",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P182",
+   "metric": "M56",
+   "grain": "month",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P183",
+   "metric": "M57",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P184",
+   "metric": "M57",
+   "grain": "quarter",
+   "dims": [
+    "category"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 21,
+   "rows_returned": 21,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P185",
+   "metric": "M57",
+   "grain": "fq",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-01",
+    "2024-11-02"
+   ],
+   "rows_expected": 43,
+   "rows_returned": 43,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P186",
+   "metric": "M58",
+   "grain": "year",
+   "dims": [
+    "campaign_channel"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P187",
+   "metric": "M58",
+   "grain": "fy",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2024-11-03",
+    "2025-11-01"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P188",
+   "metric": "M58",
+   "grain": "quarter",
+   "dims": [
+    "campaign_id"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P189",
+   "metric": "M59",
+   "grain": "year",
+   "dims": [
+    "campaign_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 11,
+   "rows_returned": 11,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P190",
+   "metric": "M59",
+   "grain": "quarter",
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "rows_expected": 16,
+   "rows_returned": 16,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P191",
+   "metric": "M59",
+   "grain": "fy",
+   "dims": [
+    "age_band"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P192",
+   "metric": "M60",
+   "grain": "year",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 1,
+   "rows_returned": 1,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P193",
+   "metric": "M60",
+   "grain": "year",
+   "dims": [
+    "campaign_channel"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P194",
+   "metric": "M60",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2024-01-01",
+    "2024-06-30"
+   ],
+   "rows_expected": 44,
+   "rows_returned": 44,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P195",
+   "metric": "M09",
+   "grain": null,
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 62,
+   "rows_returned": 62,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "P196",
+   "metric": "M08",
+   "grain": null,
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 62,
+   "rows_returned": 62,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P197",
+   "metric": "M07",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P198",
+   "metric": "M11",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.8
+  },
+  {
+   "id": "P199",
+   "metric": "M18",
+   "grain": "year",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P200",
+   "metric": "M18",
+   "grain": "month",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 42,
+   "rows_returned": 42,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P201",
+   "metric": "M33",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 17,
+   "rows_returned": 17,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P202",
+   "metric": "M32",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 16,
+   "rows_returned": 16,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P203",
+   "metric": "M35",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 39,
+   "rows_returned": 39,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.5
+  },
+  {
+   "id": "P204",
+   "metric": "M10",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 3.6
+  },
+  {
+   "id": "P205",
+   "metric": "M05",
+   "grain": null,
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {
+    "product_code": [
+     "SBL"
+    ]
+   },
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 62,
+   "rows_returned": 62,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P206",
+   "metric": "M59",
+   "grain": "month",
+   "dims": [
+    "campaign_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P207",
+   "metric": "M60",
+   "grain": "quarter",
+   "dims": [
+    "campaign_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 15,
+   "rows_returned": 15,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P208",
+   "metric": "M26",
+   "grain": "month",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P209",
+   "metric": "M57",
+   "grain": "month",
+   "dims": [
+    "category"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 21,
+   "rows_returned": 21,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P210",
+   "metric": "M46",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-01",
+    "2025-06-01"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P211",
+   "metric": "M45",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-01",
+    "2025-06-01"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P212",
+   "metric": "M47",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-01",
+    "2025-06-01"
+   ],
+   "rows_expected": 14,
+   "rows_returned": 14,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P213",
+   "metric": "M31",
+   "grain": "month",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {
+    "product_code": [
+     "SBL"
+    ]
+   },
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 42,
+   "rows_returned": 42,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.9
+  },
+  {
+   "id": "P214",
+   "metric": "M24",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 25,
+   "rows_returned": 25,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P215",
+   "metric": "M34",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 20,
+   "rows_returned": 20,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P216",
+   "metric": "M47",
+   "grain": "day",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-01",
+    "2025-06-07"
+   ],
+   "rows_expected": 21,
+   "rows_returned": 21,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "P217",
+   "metric": "M46",
+   "grain": "day",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-01",
+    "2025-06-07"
+   ],
+   "rows_expected": 19,
+   "rows_returned": 19,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P218",
+   "metric": "M38",
+   "grain": "quarter",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-06-30"
+   ],
+   "rows_expected": 10,
+   "rows_returned": 10,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.4
+  },
+  {
+   "id": "P219",
+   "metric": "M08",
+   "grain": null,
+   "dims": [
+    "product_code"
+   ],
+   "filters": {
+    "region_code": [
+     "YT"
+    ]
+   },
+   "period": [
+    "2025-06-30",
+    "2025-06-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P220",
+   "metric": "M45",
+   "grain": "month",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {
+    "region_code": [
+     "NU"
+    ]
+   },
+   "period": [
+    "2025-01-01",
+    "2025-03-31"
+   ],
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P221",
+   "metric": "M33",
+   "grain": "year",
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 53,
+   "rows_returned": 53,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P222",
+   "metric": "M32",
+   "grain": "month",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 32,
+   "rows_returned": 32,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P223",
+   "metric": "M45",
+   "grain": "day",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-06-01",
+    "2025-06-07"
+   ],
+   "rows_expected": 21,
+   "rows_returned": 21,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "P224",
+   "metric": "M46",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {
+    "product_code": [
+     "GIC"
+    ]
+   },
+   "period": [
+    "2025-06-01",
+    "2025-06-07"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P225",
+   "metric": "M07",
+   "grain": null,
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 62,
+   "rows_returned": 62,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "P226",
+   "metric": "M09",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P227",
+   "metric": "M11",
+   "grain": null,
+   "dims": [
+    "region_code"
+   ],
+   "filters": {
+    "product_code": [
+     "PERS"
+    ]
+   },
+   "period": [
+    "2025-06-30",
+    "2025-06-30"
+   ],
+   "rows_expected": 13,
+   "rows_returned": 13,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "P228",
+   "metric": "M18",
+   "grain": "quarter",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-12-31"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P229",
+   "metric": "M34",
+   "grain": "month",
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-06-30"
+   ],
+   "rows_expected": 134,
+   "rows_returned": 134,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P230",
+   "metric": "M47",
+   "grain": "day",
+   "dims": [
+    "branch_id"
+   ],
+   "filters": {
+    "product_code": [
+     "GIC"
+    ]
+   },
+   "period": [
+    "2025-06-01",
+    "2025-06-07"
+   ],
+   "rows_expected": 43,
+   "rows_returned": 43,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P231",
+   "metric": "M08",
+   "grain": "month",
+   "dims": [
+    "segment"
+   ],
+   "filters": {
+    "region_code": [
+     "NU"
+    ]
+   },
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 34,
+   "rows_returned": 34,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "P232",
+   "metric": "M33",
+   "grain": "fq",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2025-11-02",
+    "2026-09-30"
+   ],
+   "rows_expected": 28,
+   "rows_returned": 28,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "P233",
+   "metric": "M10",
+   "grain": null,
+   "dims": [
+    "officer_id"
+   ],
+   "filters": {},
+   "period": [
+    "2023-11-30",
+    "2023-11-30"
+   ],
+   "rows_expected": 56,
+   "rows_returned": 56,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 2.4
+  },
+  {
+   "id": "P234",
+   "metric": "M31",
+   "grain": "month",
+   "dims": [
+    "region_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 117,
+   "rows_returned": 117,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 4.4
+  },
+  {
+   "id": "P235",
+   "metric": "M53",
+   "grain": "month",
+   "dims": [],
+   "filters": {},
+   "period": [
+    "2026-01-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 9,
+   "rows_returned": 9,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 1.7
+  },
+  {
+   "id": "P236",
+   "metric": "M51",
+   "grain": null,
+   "dims": [
+    "segment"
+   ],
+   "filters": {},
+   "period": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "rows_expected": 4,
+   "rows_returned": 4,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "P237",
+   "metric": "M24",
+   "grain": "year",
+   "dims": [
+    "channel"
+   ],
+   "filters": {},
+   "period": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "rows_expected": 3,
+   "rows_returned": 3,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "P238",
+   "metric": "M21",
+   "grain": "month",
+   "dims": [
+    "product_code"
+   ],
+   "filters": {},
+   "period": [
+    "2026-07-01",
+    "2026-09-30"
+   ],
+   "rows_expected": 12,
+   "rows_returned": 12,
+   "match": true,
+   "error": null,
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 0.1
+  }
+ ],
+ "absent_rows_checked": 41,
+ "note": "Each probe is instantiated with its period (fiscal years cut to the probe range via fiscal_calendar), grain, first dimension (or none) and filters; the R15 output select is replaced by the raw result so values of rows that R15 leaves out are compared too. 'absent' probe rows (no row in the independent SQL, R25) must be absent."
+}

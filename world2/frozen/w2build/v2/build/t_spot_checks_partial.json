@@ -1,0 +1,37 @@
+[
+ {
+  "id": "E5",
+  "what": "M45 deposit inflows without interest credits, and M47, calendar 2025",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "M47",
+   "model": "25463559.38407200000000000000",
+   "sql": "25463559.38407200000000000000"
+  }
+ },
+ {
+  "id": "E20",
+  "what": "M37 net fee income without prepayment penalties (monthly average USD rate), calendar 2025",
+  "ok": true,
+  "n_values": 1,
+  "bad": [],
+  "sample": {
+   "model": "4981968.07837892555722905000000000000000",
+   "sql": "4981968.07837892555722905000000000000000"
+  }
+ },
+ {
+  "id": "C1",
+  "what": "R3 test customers (either domain, any case): M50 new customers 2025 and M49 at 2026-09-30",
+  "ok": true,
+  "n_values": 2,
+  "bad": [],
+  "sample": {
+   "key": "M50",
+   "model": "2855",
+   "sql": 2855
+  }
+ }
+]

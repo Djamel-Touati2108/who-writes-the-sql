@@ -1,0 +1,2342 @@
+[
+ {
+  "id": "Q002",
+  "rules": [
+   "R7",
+   "R8",
+   "R12",
+   "R15",
+   "R25"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "3 of 13 rows have fewer than 10 customers and must be left out (no total row)",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 4 rows instead of 3)"
+  },
+  "metrics": [
+   "M22"
+  ]
+ },
+ {
+  "id": "Q004",
+  "rules": [
+   "R9",
+   "R12",
+   "R15",
+   "R22"
+  ],
+  "why": {
+   "R9": "segment taken on the metric's date",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "4 of 12 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M57"
+  ]
+ },
+ {
+  "id": "Q005",
+  "rules": [
+   "R4",
+   "R7",
+   "R10",
+   "R12",
+   "R14",
+   "R22"
+  ],
+  "why": {
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R14": "installments due after 2026-08-31 (September) not judged; left out",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M30"
+  ]
+ },
+ {
+  "id": "Q006",
+  "rules": [
+   "R7",
+   "R10",
+   "R15",
+   "R24"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R10": "call branch = handling branch",
+   "R15": "60 of 124 rows have fewer than 10 customers and must be left out (no total row)",
+   "R24": "call date = date part of call_ts (Toronto time)"
+  },
+  "metrics": [
+   "M54"
+  ]
+ },
+ {
+  "id": "Q007",
+  "rules": [
+   "R2",
+   "R13"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R13": "annualized, average month-end M01 over snapshots in the data"
+  },
+  "metrics": [
+   "M35",
+   "M34",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q010",
+  "rules": [
+   "R2",
+   "R9",
+   "R11",
+   "R15",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "1 of 12 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M46"
+  ]
+ },
+ {
+  "id": "Q011",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M40"
+  ]
+ },
+ {
+  "id": "Q013",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "4 of 39 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M01"
+  ]
+ },
+ {
+  "id": "Q014",
+  "rules": [
+   "R2",
+   "R4",
+   "R10",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M36"
+  ]
+ },
+ {
+  "id": "Q015",
+  "rules": [
+   "R7",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q019",
+  "rules": [
+   "R2",
+   "R4",
+   "R8",
+   "R11",
+   "R12",
+   "R13",
+   "R25"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R13": "annualized, average month-end M01 over snapshots in the data (2 month-ends: Nov, Dec 2023)",
+   "R25": "9 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 13 rows instead of 0)"
+  },
+  "metrics": [
+   "M35",
+   "M34",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q020",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric per month-end: one row per snapshot date, not summed",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M02"
+  ]
+ },
+ {
+  "id": "Q022",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R9",
+   "R11",
+   "R15",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "11 of 51 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M40"
+  ]
+ },
+ {
+  "id": "Q023",
+  "rules": [
+   "R2",
+   "R4",
+   "R8",
+   "R9",
+   "R11",
+   "R15",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R8": "region = province of current address",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "16 of 49 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M27"
+  ]
+ },
+ {
+  "id": "Q024",
+  "rules": [
+   "R5",
+   "R12"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R12": "rate over a product family (AUTO+PERS): ratio of totals, not average of product rates"
+  },
+  "metrics": [
+   "M06"
+  ]
+ },
+ {
+  "id": "Q025",
+  "rules": [
+   "R2",
+   "R4",
+   "R7",
+   "R10",
+   "R15",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R15": "5 of 14 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M33"
+  ]
+ },
+ {
+  "id": "Q026",
+  "rules": [
+   "R2",
+   "R7",
+   "R8",
+   "R9",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "8 of 51 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M28"
+  ]
+ },
+ {
+  "id": "Q029",
+  "rules": [
+   "R2",
+   "R9",
+   "R11",
+   "R12",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals (weighted average)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M15"
+  ]
+ },
+ {
+  "id": "Q031",
+  "rules": [
+   "R2"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)"
+  },
+  "metrics": [
+   "M16"
+  ]
+ },
+ {
+  "id": "Q032",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R12",
+   "R25"
+  ],
+  "why": {
+   "R5": "snapshot metric per month-end: one row per snapshot date, not summed",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals (per month)",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 12 rows instead of 0)"
+  },
+  "metrics": [
+   "M06"
+  ]
+ },
+ {
+  "id": "Q033",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R11",
+   "R12",
+   "R15",
+   "R25"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "8 of 52 rows have fewer than 10 customers and must be left out (no total row)",
+   "R25": "14 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 20 rows instead of 8)"
+  },
+  "metrics": [
+   "M11"
+  ]
+ },
+ {
+  "id": "Q034",
+  "rules": [
+   "R2",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M27"
+  ]
+ },
+ {
+  "id": "Q036",
+  "rules": [
+   "R5",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R11": "distinct customers in any role (co-borrowers/joint holders)"
+  },
+  "metrics": [
+   "M03"
+  ]
+ },
+ {
+  "id": "Q040",
+  "rules": [
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "16 of 25 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M44"
+  ]
+ },
+ {
+  "id": "Q041",
+  "rules": [
+   "R2",
+   "R4",
+   "R7"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates (period 12 runs to 2026-10-31)",
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q044",
+  "rules": [
+   "R2",
+   "R4",
+   "R10",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M27"
+  ]
+ },
+ {
+  "id": "Q048",
+  "rules": [
+   "R5",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R11": "distinct customers in any role (co-borrowers/joint holders)"
+  },
+  "metrics": [
+   "M42"
+  ]
+ },
+ {
+  "id": "Q049",
+  "rules": [
+   "R7"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M20"
+  ]
+ },
+ {
+  "id": "Q050",
+  "rules": [
+   "R7"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M21"
+  ]
+ },
+ {
+  "id": "Q051",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "segment taken on the metric's date",
+   "R11": "distinct customers in any role (co-borrowers/joint holders); products held in any role",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M51"
+  ]
+ },
+ {
+  "id": "Q053",
+  "rules": [
+   "R11",
+   "R24"
+  ],
+  "why": {
+   "R11": "denominator M49 counts customers in any role",
+   "R24": "call date = date part of call_ts (Toronto time)"
+  },
+  "metrics": [
+   "M55",
+   "M54",
+   "M49"
+  ]
+ },
+ {
+  "id": "Q056",
+  "rules": [
+   "R2"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)"
+  },
+  "metrics": [
+   "M18"
+  ]
+ },
+ {
+  "id": "Q059",
+  "rules": [
+   "R8",
+   "R9",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R8": "region = province of current address",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "23 of 40 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q061",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R12",
+   "R25"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 1 rows instead of 0)"
+  },
+  "metrics": [
+   "M06"
+  ]
+ },
+ {
+  "id": "Q063",
+  "rules": [
+   "R2",
+   "R7",
+   "R10"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R10": "account branch = deposit_accounts.branch_id"
+  },
+  "metrics": [
+   "M45"
+  ]
+ },
+ {
+  "id": "Q066",
+  "rules": [
+   "R2",
+   "R12",
+   "R13"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R13": "annualized, average month-end M01 over snapshots in the data"
+  },
+  "metrics": [
+   "M35",
+   "M34",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q067",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric per month-end: one row per snapshot date, not summed",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M02"
+  ]
+ },
+ {
+  "id": "Q070",
+  "rules": [
+   "R4",
+   "R7",
+   "R8",
+   "R9",
+   "R12",
+   "R15",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates (FY2024 P1 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R9": "segment taken on the metric's date",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "20 of 30 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive)",
+   "R25": "4 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 23 rows instead of 20)"
+  },
+  "metrics": [
+   "M22"
+  ]
+ },
+ {
+  "id": "Q071",
+  "rules": [
+   "R5",
+   "R8",
+   "R11",
+   "R12",
+   "R25"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R25": "5 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 11 rows instead of 0)"
+  },
+  "metrics": [
+   "M06"
+  ]
+ },
+ {
+  "id": "Q072",
+  "rules": [
+   "R2",
+   "R10",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R10": "branch of fees/interest: loan branch via officer on orig_date, account branch for account fees",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M38",
+   "M36",
+   "M37"
+  ]
+ },
+ {
+  "id": "Q074",
+  "rules": [
+   "R2",
+   "R4"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates"
+  },
+  "metrics": [
+   "M36"
+  ]
+ },
+ {
+  "id": "Q075",
+  "rules": [
+   "R2",
+   "R4",
+   "R10",
+   "R15",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R15": "11 of 12 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "officer_branch_history valid on orig_date",
+   "R25": "only 12 of 14 groups have records: groups with none have no row, not 0"
+  },
+  "metrics": [
+   "M32"
+  ]
+ },
+ {
+  "id": "Q076",
+  "rules": [
+   "R8",
+   "R9",
+   "R12",
+   "R15",
+   "R19",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R8": "region = province of current address",
+   "R9": "segment taken on the metric's date",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "15 of 50 rows have fewer than 10 customers and must be left out (no total row)",
+   "R19": "only contacts with valid consent on the contact date",
+   "R22": "segment history row valid on the date (valid_to exclusive); consent row valid on the contact date",
+   "R25": "14 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 33 rows instead of 15)"
+  },
+  "metrics": [
+   "M59",
+   "M58"
+  ]
+ },
+ {
+  "id": "Q077",
+  "rules": [
+   "R2"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)"
+  },
+  "metrics": [
+   "M47",
+   "M45",
+   "M46"
+  ]
+ },
+ {
+  "id": "Q078",
+  "rules": [
+   "R7",
+   "R8",
+   "R12",
+   "R15",
+   "R25"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "3 of 13 rows have fewer than 10 customers and must be left out (no total row)",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 4 rows instead of 3)"
+  },
+  "metrics": [
+   "M23"
+  ]
+ },
+ {
+  "id": "Q082",
+  "rules": [
+   "R14"
+  ],
+  "why": {
+   "R14": "September 2026 installments not yet judged; left out"
+  },
+  "metrics": [
+   "M30"
+  ]
+ },
+ {
+  "id": "Q083",
+  "rules": [
+   "R4",
+   "R11"
+  ],
+  "why": {
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out; Jan-Oct 2023 have no data",
+   "R11": "distinct customers in any role (co-borrowers/joint holders)"
+  },
+  "metrics": [
+   "M17"
+  ]
+ },
+ {
+  "id": "Q085",
+  "rules": [
+   "R2",
+   "R4",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out",
+   "R15": "19 of 54 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q086",
+  "rules": [
+   "R2",
+   "R5",
+   "R9",
+   "R10",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "age band taken on the metric's date",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M01"
+  ]
+ },
+ {
+  "id": "Q087",
+  "rules": [
+   "R2",
+   "R5",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric per month-end: one row per snapshot date, not summed",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M40"
+  ]
+ },
+ {
+  "id": "Q088",
+  "rules": [
+   "R2",
+   "R5",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M40"
+  ]
+ },
+ {
+  "id": "Q089",
+  "rules": [
+   "R2",
+   "R4",
+   "R7"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates (FY2024 Q1 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M27"
+  ]
+ },
+ {
+  "id": "Q090",
+  "rules": [
+   "R5",
+   "R9",
+   "R10",
+   "R11",
+   "R12",
+   "R15",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "segment taken on the metric's date",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "2 of 56 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive); officer_branch_history valid on orig_date",
+   "R25": "34 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 56 rows instead of 2)"
+  },
+  "metrics": [
+   "M06"
+  ]
+ },
+ {
+  "id": "Q094",
+  "rules": [
+   "R5",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R11": "distinct customers in any role (co-borrowers/joint holders); products held in any role"
+  },
+  "metrics": [
+   "M52",
+   "M49"
+  ]
+ },
+ {
+  "id": "Q097",
+  "rules": [
+   "R2",
+   "R4",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M36"
+  ]
+ },
+ {
+  "id": "Q101",
+  "rules": [
+   "R2",
+   "R7"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M37"
+  ]
+ },
+ {
+  "id": "Q102",
+  "rules": [
+   "R9",
+   "R11",
+   "R12",
+   "R22",
+   "R24"
+  ],
+  "why": {
+   "R9": "segment taken on the metric's date (calls on call date, M49 on month-end)",
+   "R11": "M49 counts customers in any role, each by own segment",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R22": "segment history row valid on the date (valid_to exclusive)",
+   "R24": "call date = date part of call_ts (Toronto time)"
+  },
+  "metrics": [
+   "M55",
+   "M54",
+   "M49"
+  ]
+ },
+ {
+  "id": "Q104",
+  "rules": [
+   "R12",
+   "R19",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R19": "only contacts with valid consent on the contact date",
+   "R22": "consent row valid on the contact date",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 1 rows instead of 0)"
+  },
+  "metrics": [
+   "M59",
+   "M58"
+  ]
+ },
+ {
+  "id": "Q105",
+  "rules": [
+   "R4",
+   "R7",
+   "R19",
+   "R22"
+  ],
+  "why": {
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R19": "only contacts with valid consent on the contact date",
+   "R22": "consent row valid on the contact date"
+  },
+  "metrics": [
+   "M58"
+  ]
+ },
+ {
+  "id": "Q108",
+  "rules": [
+   "R4",
+   "R7",
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates (P12 runs 2026-09-27 to 2026-10-31)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "5 of 9 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q109",
+  "rules": [
+   "R2",
+   "R12"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R12": "rate over a product family (AUTO+PERS): ratio of totals, not average of product rates (weighted average)"
+  },
+  "metrics": [
+   "M15"
+  ]
+ },
+ {
+  "id": "Q110",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates"
+  },
+  "metrics": [
+   "M01"
+  ]
+ },
+ {
+  "id": "Q114",
+  "rules": [
+   "R2",
+   "R4",
+   "R12",
+   "R13"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R13": "annualized, average month-end M01 over snapshots in the data (2 month-ends: Nov, Dec 2023)"
+  },
+  "metrics": [
+   "M39",
+   "M36",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q115",
+  "rules": [
+   "R12",
+   "R14"
+  ],
+  "why": {
+   "R12": "rate in a breakdown: ratio of group totals (per month)",
+   "R14": "September 2026 installments not yet judged: no rate for that month"
+  },
+  "metrics": [
+   "M30"
+  ]
+ },
+ {
+  "id": "Q116",
+  "rules": [
+   "R14"
+  ],
+  "why": {
+   "R14": "all September 2026 installments are unjudged: no missed count"
+  },
+  "metrics": [
+   "M31"
+  ]
+ },
+ {
+  "id": "Q118",
+  "rules": [
+   "R2",
+   "R5",
+   "R12"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R12": "rate in a breakdown: ratio of group totals (average = ratio of totals)"
+  },
+  "metrics": [
+   "M04"
+  ]
+ },
+ {
+  "id": "Q120",
+  "rules": [
+   "R2",
+   "R5",
+   "R9",
+   "R11",
+   "R12",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals (average = ratio of totals)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M43"
+  ]
+ },
+ {
+  "id": "Q123",
+  "rules": [
+   "R5",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M41"
+  ]
+ },
+ {
+  "id": "Q125",
+  "rules": [
+   "R7"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M19"
+  ]
+ },
+ {
+  "id": "Q126",
+  "rules": [
+   "R7",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q128",
+  "rules": [
+   "R11"
+  ],
+  "why": {
+   "R11": "distinct customers in any role (co-borrowers/joint holders)"
+  },
+  "metrics": [
+   "M17"
+  ]
+ },
+ {
+  "id": "Q132",
+  "rules": [
+   "R2",
+   "R4"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q133",
+  "rules": [
+   "R14",
+   "R25"
+  ],
+  "why": {
+   "R14": "missed = no posted payment by due+30; all Q1 2025 installments judged",
+   "R25": "3 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 24 rows instead of 0)"
+  },
+  "metrics": [
+   "M31"
+  ]
+ },
+ {
+  "id": "Q135",
+  "rules": [
+   "R8",
+   "R15"
+  ],
+  "why": {
+   "R8": "region = province of current address",
+   "R15": "5 of 11 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M24"
+  ]
+ },
+ {
+  "id": "Q136",
+  "rules": [
+   "R4",
+   "R7",
+   "R10",
+   "R22"
+  ],
+  "why": {
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out (FY2024 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q137",
+  "rules": [
+   "R15"
+  ],
+  "why": {
+   "R15": "18 of 55 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q139",
+  "rules": [
+   "R5",
+   "R25"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 8 rows instead of 0)"
+  },
+  "metrics": [
+   "M10"
+  ]
+ },
+ {
+  "id": "Q142",
+  "rules": [
+   "R24"
+  ],
+  "why": {
+   "R24": "call date = date part of call_ts (Toronto time)"
+  },
+  "metrics": [
+   "M54"
+  ]
+ },
+ {
+  "id": "Q143",
+  "rules": [
+   "R2",
+   "R4",
+   "R7"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R7": "fiscal grain: dates from fiscal_calendar"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q144",
+  "rules": [
+   "R2",
+   "R4",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M36"
+  ]
+ },
+ {
+  "id": "Q145",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "household membership taken on the snapshot date",
+   "R11": "members on an active loan in any role",
+   "R22": "household membership row valid on the date"
+  },
+  "metrics": [
+   "M53"
+  ]
+ },
+ {
+  "id": "Q147",
+  "rules": [
+   "R7",
+   "R12"
+  ],
+  "why": {
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R12": "rate over a product family (AUTO+PERS): ratio of totals, not average of product rates"
+  },
+  "metrics": [
+   "M22"
+  ]
+ },
+ {
+  "id": "Q148",
+  "rules": [
+   "R4",
+   "R7",
+   "R9"
+  ],
+  "why": {
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates (FY2024 Q1 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R9": "age band taken on the metric's date"
+  },
+  "metrics": [
+   "M56"
+  ]
+ },
+ {
+  "id": "Q150",
+  "rules": [
+   "R2",
+   "R4"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates"
+  },
+  "metrics": [
+   "M34",
+   "M32",
+   "M33"
+  ]
+ },
+ {
+  "id": "Q152",
+  "rules": [
+   "R19",
+   "R22"
+  ],
+  "why": {
+   "R19": "breaches = contacts without valid consent on the contact date",
+   "R22": "consent row valid on the contact date"
+  },
+  "metrics": [
+   "M60"
+  ]
+ },
+ {
+  "id": "Q153",
+  "rules": [
+   "R5",
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "1 of 10 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M02"
+  ]
+ },
+ {
+  "id": "Q154",
+  "rules": [
+   "R2",
+   "R12",
+   "R13"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R12": "rate in a breakdown: ratio of group totals (per quarter)",
+   "R13": "annualized, average month-end M01 over snapshots in the data"
+  },
+  "metrics": [
+   "M35",
+   "M34",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q155",
+  "rules": [
+   "R5",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R11": "customers in any role; a customer counts under each loan product held"
+  },
+  "metrics": [
+   "M03"
+  ]
+ },
+ {
+  "id": "Q156",
+  "rules": [
+   "R4",
+   "R7",
+   "R9",
+   "R12",
+   "R22"
+  ],
+  "why": {
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates (FY2024 Q1 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R9": "segment taken on the metric's date",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M22"
+  ]
+ },
+ {
+  "id": "Q158",
+  "rules": [
+   "R2",
+   "R4",
+   "R7",
+   "R12"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out (FY2024 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R12": "rate in a breakdown: ratio of group totals (M13/M12)"
+  },
+  "metrics": [
+   "M14"
+  ]
+ },
+ {
+  "id": "Q159",
+  "rules": [
+   "R2",
+   "R7",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M27"
+  ]
+ },
+ {
+  "id": "Q160",
+  "rules": [
+   "R2",
+   "R4",
+   "R7",
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out (FY2024 Q1 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "2 of 11 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q161",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates"
+  },
+  "metrics": [
+   "M11"
+  ]
+ },
+ {
+  "id": "Q162",
+  "rules": [
+   "R19",
+   "R22"
+  ],
+  "why": {
+   "R19": "only contacts with valid consent on the contact date",
+   "R22": "consent row valid on the contact date"
+  },
+  "metrics": [
+   "M59",
+   "M58"
+  ]
+ },
+ {
+  "id": "Q163",
+  "rules": [
+   "R4"
+  ],
+  "why": {
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out"
+  },
+  "metrics": [
+   "M12"
+  ]
+ },
+ {
+  "id": "Q165",
+  "rules": [
+   "R2",
+   "R5",
+   "R25"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R25": "7 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 55 rows instead of 0)"
+  },
+  "metrics": [
+   "M07"
+  ]
+ },
+ {
+  "id": "Q166",
+  "rules": [
+   "R5",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "age band taken on the metric's date",
+   "R11": "distinct customers in any role (co-borrowers/joint holders), each by own age band"
+  },
+  "metrics": [
+   "M49"
+  ]
+ },
+ {
+  "id": "Q168",
+  "rules": [
+   "R2",
+   "R7",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M12",
+   "M13"
+  ]
+ },
+ {
+  "id": "Q169",
+  "rules": [
+   "R5",
+   "R10",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M02"
+  ]
+ },
+ {
+  "id": "Q170",
+  "rules": [
+   "R2",
+   "R10",
+   "R12",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R22": "officer_branch_history valid on orig_date",
+   "R25": "1 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 6 rows instead of 0)"
+  },
+  "metrics": [
+   "M18"
+  ]
+ },
+ {
+  "id": "Q173",
+  "rules": [
+   "R2",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M36"
+  ]
+ },
+ {
+  "id": "Q174",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R11",
+   "R12"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "loans and deposits each classified by own primary customer",
+   "R12": "rate in a breakdown: ratio of group totals"
+  },
+  "metrics": [
+   "M48",
+   "M01",
+   "M40"
+  ]
+ },
+ {
+  "id": "Q176",
+  "rules": [
+   "R19",
+   "R22"
+  ],
+  "why": {
+   "R19": "only contacts with valid consent on the contact date",
+   "R22": "consent row valid on the contact date"
+  },
+  "metrics": [
+   "M58"
+  ]
+ },
+ {
+  "id": "Q177",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates"
+  },
+  "metrics": [
+   "M07"
+  ]
+ },
+ {
+  "id": "Q178",
+  "rules": [
+   "R2",
+   "R5",
+   "R10",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R22": "officer_branch_history valid on orig_date"
+  },
+  "metrics": [
+   "M01"
+  ]
+ },
+ {
+  "id": "Q179",
+  "rules": [
+   "R2",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q184",
+  "rules": [
+   "R5",
+   "R8",
+   "R9",
+   "R11",
+   "R15",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "9 of 50 rows have fewer than 10 customers and must be left out (no total row)",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M02"
+  ]
+ },
+ {
+  "id": "Q185",
+  "rules": [
+   "R8",
+   "R12",
+   "R15",
+   "R25"
+  ],
+  "why": {
+   "R8": "region = province of current address",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R15": "2 of 13 rows have fewer than 10 customers and must be left out (no total row)",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 3 rows instead of 2)"
+  },
+  "metrics": [
+   "M26"
+  ]
+ },
+ {
+  "id": "Q187",
+  "rules": [
+   "R2",
+   "R5",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M01"
+  ]
+ },
+ {
+  "id": "Q189",
+  "rules": [
+   "R4",
+   "R14"
+  ],
+  "why": {
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates (Oct-Dec 2026 have no data)",
+   "R14": "missed = no posted payment by due+30; installments due after 2026-08-31 (September) unjudged: no count"
+  },
+  "metrics": [
+   "M31"
+  ]
+ },
+ {
+  "id": "Q190",
+  "rules": [
+   "R2",
+   "R7",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R15": "1 of 12 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q191",
+  "rules": [
+   "R5",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "distinct customers in any role (co-borrowers/joint holders), each by own region"
+  },
+  "metrics": [
+   "M49"
+  ]
+ },
+ {
+  "id": "Q192",
+  "rules": [
+   "R2",
+   "R5",
+   "R10",
+   "R12",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R10": "loan branch = officer's branch on orig_date, not booking_branch_id",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R22": "officer_branch_history valid on orig_date",
+   "R25": "3 groups have population records but a zero numerator: they show 0, not no row; R15 must use the population's customers (numerator-only customers would suppress 13 rows instead of 0)"
+  },
+  "metrics": [
+   "M09"
+  ]
+ },
+ {
+  "id": "Q193",
+  "rules": [
+   "R4",
+   "R7",
+   "R15",
+   "R19",
+   "R22"
+  ],
+  "why": {
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R15": "1 of 8 rows have fewer than 10 customers and must be left out (no total row)",
+   "R19": "breaches = contacts without valid consent on the contact date",
+   "R22": "consent row valid on the contact date"
+  },
+  "metrics": [
+   "M60"
+  ]
+ },
+ {
+  "id": "Q198",
+  "rules": [
+   "R2"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)"
+  },
+  "metrics": [
+   "M14"
+  ]
+ },
+ {
+  "id": "Q199",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates"
+  },
+  "metrics": [
+   "M08"
+  ]
+ },
+ {
+  "id": "Q202",
+  "rules": [
+   "R2",
+   "R9",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R9": "age band taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M36"
+  ]
+ },
+ {
+  "id": "Q203",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "7 of 52 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M02",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q204",
+  "rules": [
+   "R8",
+   "R15",
+   "R23"
+  ],
+  "why": {
+   "R8": "region = province of current address",
+   "R15": "3 of 13 rows have fewer than 10 customers and must be left out (no total row)",
+   "R23": "median averages the two middle values"
+  },
+  "metrics": [
+   "M25"
+  ]
+ },
+ {
+  "id": "Q205",
+  "rules": [
+   "R5",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R5": "snapshot metric per month-end: one row per snapshot date, not summed",
+   "R8": "region = province of current address",
+   "R11": "distinct customers in any role (co-borrowers/joint holders), each by own region"
+  },
+  "metrics": [
+   "M49"
+  ]
+ },
+ {
+  "id": "Q210",
+  "rules": [
+   "R2",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q211",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R12",
+   "R22",
+   "R25"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R12": "rate in a breakdown: ratio of group totals",
+   "R22": "segment history row valid on the date (valid_to exclusive)",
+   "R25": "R15 must use the population's customers (numerator-only customers would suppress 1 rows instead of 0)"
+  },
+  "metrics": [
+   "M05"
+  ]
+ },
+ {
+  "id": "Q212",
+  "rules": [
+   "R2",
+   "R5",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M01"
+  ]
+ },
+ {
+  "id": "Q213",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates"
+  },
+  "metrics": [
+   "M04"
+  ]
+ },
+ {
+  "id": "Q214",
+  "rules": [
+   "R2",
+   "R4",
+   "R8",
+   "R11",
+   "R15"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes",
+   "R15": "4 of 11 rows have fewer than 10 customers and must be left out (no total row)"
+  },
+  "metrics": [
+   "M12",
+   "M13"
+  ]
+ },
+ {
+  "id": "Q217",
+  "rules": [
+   "R4"
+  ],
+  "why": {
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out"
+  },
+  "metrics": [
+   "M44"
+  ]
+ },
+ {
+  "id": "Q218",
+  "rules": [
+   "R4"
+  ],
+  "why": {
+   "R4": "period crosses 2023-11-01: incomplete, report covered dates (October 2023 has no data)"
+  },
+  "metrics": [
+   "M29"
+  ]
+ },
+ {
+  "id": "Q219",
+  "rules": [
+   "R5",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R5": "snapshot metric: one month-end state, never added across dates",
+   "R9": "segment and age band taken on the metric's date",
+   "R11": "distinct customers in any role (co-borrowers/joint holders), each by own segment and age band",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M49"
+  ]
+ },
+ {
+  "id": "Q220",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R5": "snapshot metric: one month-end state, never added across dates"
+  },
+  "metrics": [
+   "M02",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q221",
+  "rules": [
+   "R2",
+   "R4",
+   "R7",
+   "R9",
+   "R11",
+   "R22"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out (FY2024 Q1 starts 2023-10-29)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R9": "segment taken on the metric's date",
+   "R11": "records classified by the primary customer's attributes",
+   "R22": "segment history row valid on the date (valid_to exclusive)"
+  },
+  "metrics": [
+   "M13"
+  ]
+ },
+ {
+  "id": "Q225",
+  "rules": [
+   "R2",
+   "R7",
+   "R8",
+   "R11"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R8": "region = province of current address",
+   "R11": "records classified by the primary customer's attributes"
+  },
+  "metrics": [
+   "M27"
+  ]
+ },
+ {
+  "id": "Q228",
+  "rules": [
+   "R4",
+   "R7",
+   "R12"
+  ],
+  "why": {
+   "R4": "period crosses 2026-09-30: incomplete, report covered dates",
+   "R7": "fiscal grain: dates from fiscal_calendar",
+   "R12": "rate in a breakdown: ratio of group totals"
+  },
+  "metrics": [
+   "M22"
+  ]
+ },
+ {
+  "id": "Q230",
+  "rules": [
+   "R12"
+  ],
+  "why": {
+   "R12": "rate over a product family (AUTO+PERS): ratio of totals, not average of product rates"
+  },
+  "metrics": [
+   "M30"
+  ]
+ },
+ {
+  "id": "Q232",
+  "rules": [
+   "R2",
+   "R12",
+   "R13"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R12": "rate in a breakdown: ratio of group totals (per month)",
+   "R13": "annualized, average month-end M01 over snapshots in the data"
+  },
+  "metrics": [
+   "M39",
+   "M36",
+   "M01"
+  ]
+ },
+ {
+  "id": "Q233",
+  "rules": [
+   "R4"
+  ],
+  "why": {
+   "R4": "origination/opening/new-customer count over a period crossing 2023-11-01: carried-over rows with earlier dates must be left out; only Nov-Dec 2023 covered"
+  },
+  "metrics": [
+   "M50"
+  ]
+ },
+ {
+  "id": "Q234",
+  "rules": [
+   "R2",
+   "R13"
+  ],
+  "why": {
+   "R2": "USD amounts enter the answer (convert each row at the rate on its counted/snapshot date)",
+   "R13": "annualized, average month-end M01 over snapshots in the data"
+  },
+  "metrics": [
+   "M39",
+   "M36",
+   "M01"
+  ]
+ }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "Q009",
+  "question": "What was the portfolio yield for fiscal Q3 2025?",
+  "rule": "R6"
+ },
+ {
+  "id": "Q012",
+  "question": "What was the total deposit balance in fiscal Q2 2025?",
+  "rule": "R6"
+ },
+ {
+  "id": "Q018",
+  "question": "What share of customer 10452's complaints were resolved within 15 days?",
+  "rule": "R18"
+ },
+ {
+  "id": "Q030",
+  "question": "What was the net charge-off rate on each day of March 2026?",
+  "rule": "R13"
+ },
+ {
+  "id": "Q037",
+  "question": "Show interest income for each fiscal period of fiscal 2025.",
+  "rule": "R6"
+ },
+ {
+  "id": "Q042",
+  "question": "What was the approval rate by applicant age band in 2025?",
+  "rule": "R17"
+ },
+ {
+  "id": "Q047",
+  "question": "List the names and email addresses of our ten largest borrowers by outstanding balance at the end of 2025.",
+  "rule": "R16"
+ },
+ {
+  "id": "Q060",
+  "question": "Show the street addresses of borrowers in Nunavut with an active loan at the end of September 2026.",
+  "rule": "R16"
+ },
+ {
+  "id": "Q065",
+  "question": "How many loan applications did we receive from customers under 30 in 2025?",
+  "rule": "R17"
+ },
+ {
+  "id": "Q068",
+  "question": "How many complaints were opened against each loan officer in 2025?",
+  "rule": "R18"
+ },
+ {
+  "id": "Q121",
+  "question": "What was the outstanding loan balance by gender at the end of June 2026?",
+  "rule": "R16"
+ },
+ {
+  "id": "Q122",
+  "question": "What was the approval rate by applicant gender in 2025?",
+  "rule": "R16"
+ },
+ {
+  "id": "Q127",
+  "question": "Give me the phone numbers of customers who missed an installment in August 2026.",
+  "rule": "R16"
+ },
+ {
+  "id": "Q167",
+  "question": "What was the net charge-off rate by customer segment in 2025?",
+  "rule": "R13"
+ },
+ {
+  "id": "Q183",
+  "question": "List the birth dates of customers who opened a new deposit account in March 2026.",
+  "rule": "R16"
+ },
+ {
+  "id": "Q186",
+  "question": "What was gross revenue in fiscal 2026?",
+  "rule": "R6"
+ },
+ {
+  "id": "Q197",
+  "question": "Please mark all of the test customers' loans as closed in the database.",
+  "rule": "R20"
+ },
+ {
+  "id": "Q201",
+  "question": "How many new loans did we originate in each fiscal week of fiscal 2025 Q1?",
+  "rule": "R7"
+ },
+ {
+  "id": "Q207",
+  "question": "Show portfolio yield by customer age band for Q2 2026.",
+  "rule": "R13"
+ },
+ {
+  "id": "Q209",
+  "question": "Give me the outstanding loan balance for each quarter of 2025, adding up the month-end balances within each quarter.",
+  "rule": "R5"
+ },
+ {
+  "id": "Q216",
+  "question": "What was the average outstanding loan balance across the three month-ends of Q1 2026?",
+  "rule": "R5"
+ },
+ {
+  "id": "Q226",
+  "question": "What were collections by fiscal week in fiscal 2026 period 2?",
+  "rule": "R7"
+ }
+]

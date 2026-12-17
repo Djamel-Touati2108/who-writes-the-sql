@@ -1,0 +1,10 @@
+# keys and secrets never go in this repo
+SEAL_KEY*
+.seal_key*
+*.gk
+secrets/
+GEMINI_API_KEY*
+# build output
+node_modules/
+__pycache__/
+*.pyc

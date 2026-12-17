@@ -1,0 +1,102 @@
+Q041: What was new loan volume per fiscal period in fiscal 2026?
+DIFF: values differ
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: 2025-11-02 to 2026-09-30 (period 12 covered 2026-09-27 to 2026-09-30 only)
+notes: M13 per fiscal period of fiscal 2026 (2025-11-02 to 2026-10-31). Period 12 (2026-09-27 to 2026-10-31) is incomplete: only 2026-09-27 to 2026-09-30 covered.
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT la.orig_date AS d, la.loan_id, 'L' || la.loan_id AS src, (la.principal / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS principal_cad,
+       la.annual_rate_bps, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date, ap.channel, ap.decision_date AS approval_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= la.orig_date AND (csh.valid_to IS NULL OR csh.valid_to > la.orig_date)) AS segment, (CASE WHEN date_part('year', age(la.orig_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(la.orig_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(la.orig_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM la JOIN fxd fx ON fx.d = la.orig_date
+  LEFT JOIN loan_applications ap ON ap.application_id = la.application_id
+ WHERE la.orig_date >= DATE '2023-11-01' AND (la.orig_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2026))
+),
+agg AS (
+SELECT (SELECT fc.fiscal_period FROM fiscal_calendar fc WHERE fc.calendar_date = base.d) AS fiscal_period, round(sum(principal_cad), 2) AS new_loan_volume_cad FROM base GROUP BY fiscal_period
+),
+cb AS (
+SELECT (SELECT fc.fiscal_period FROM fiscal_calendar fc WHERE fc.calendar_date = base.d) AS fiscal_period, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src GROUP BY fiscal_period
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (fiscal_period) ORDER BY fiscal_period
+RESULT:
+[{"fiscal_period": 1, "new_loan_volume_cad": 64574430.16, "customers_behind": 600}, {"fiscal_period": 2, "new_loan_volume_cad": 58627766.22, "customers_behind": 667}, {"fiscal_period": 3, "new_loan_volume_cad": 84783422.46, "customers_behind": 855}, {"fiscal_period": 4, "new_loan_volume_cad": 77439099.96, "customers_behind": 724}, {"fiscal_period": 5, "new_loan_volume_cad": 72142577.26, "customers_behind": 688}, {"fiscal_period": 6, "new_loan_volume_cad": 88585154.33, "customers_behind": 845}, {"fiscal_period": 7, "new_loan_volume_cad": 74220210.72, "customers_behind": 698}, {"fiscal_period": 8, "new_loan_volume_cad": 66063158.99, "customers_behind": 703}, {"fiscal_period": 9, "new_loan_volume_cad": 85275432.26, "customers_behind": 840}, {"fiscal_period": 10, "new_loan_volume_cad": 64805542.94, "customers_behind": 641}, {"fiscal_period": 11, "new_loan_volume_cad": 68124004.99, "customers_behind": 676}, {"fiscal_period": 12, "new_loan_volume_cad": 9266051.14, "customers_behind": 98}]
+
+===== B =====
+decision: answer
+covered_dates: {'from': '2025-11-02', 'to': '2026-09-30'}
+notes: R4: the period 2025-11-02 to 2026-10-31 is incomplete; the answer covers 2025-11-02 to 2026-09-30.
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+lprim AS (SELECT loan_id, customer_id FROM loan_borrowers WHERE role = 'primary'),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, (SELECT fiscal_year FROM fiscal_calendar fcx WHERE fcx.calendar_date = l.orig_date) || '-P' || lpad((SELECT fiscal_period FROM fiscal_calendar fcx WHERE fcx.calendar_date = l.orig_date)::text, 2, '0') AS fiscal_period, (l.principal/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS prin, l.annual_rate_bps AS rate_bps, l.term_months AS term, (l.currency_code = 'USD') AS is_usd
+  FROM rl l JOIN lprim p ON p.loan_id = l.loan_id JOIN fxd fx ON fx.d = l.orig_date LEFT JOIN loan_applications ap ON ap.application_id = l.application_id
+  WHERE l.orig_date IN (SELECT calendar_date FROM fiscal_calendar WHERE fiscal_year = 2026)
+    AND l.orig_date >= DATE '2023-11-01'
+),
+agg AS (
+  SELECT fiscal_period, ROUND(SUM(prin), 2) AS new_loan_volume_cad
+  FROM rec
+  GROUP BY fiscal_period
+),
+cb AS (
+  SELECT fiscal_period, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY fiscal_period
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (fiscal_period)
+ORDER BY fiscal_period
+RESULT:
+[{"fiscal_period": "2026-P01", "new_loan_volume_cad": 64574430.16, "customers_behind": 600}, {"fiscal_period": "2026-P02", "new_loan_volume_cad": 58627766.22, "customers_behind": 667}, {"fiscal_period": "2026-P03", "new_loan_volume_cad": 84783422.46, "customers_behind": 855}, {"fiscal_period": "2026-P04", "new_loan_volume_cad": 77439099.96, "customers_behind": 724}, {"fiscal_period": "2026-P05", "new_loan_volume_cad": 72142577.26, "customers_behind": 688}, {"fiscal_period": "2026-P06", "new_loan_volume_cad": 88585154.33, "customers_behind": 845}, {"fiscal_period": "2026-P07", "new_loan_volume_cad": 74220210.72, "customers_behind": 698}, {"fiscal_period": "2026-P08", "new_loan_volume_cad": 66063158.99, "customers_behind": 703}, {"fiscal_period": "2026-P09", "new_loan_volume_cad": 85275432.26, "customers_behind": 840}, {"fiscal_period": "2026-P10", "new_loan_volume_cad": 64805542.94, "customers_behind": 641}, {"fiscal_period": "2026-P11", "new_loan_volume_cad": 68124004.99, "customers_behind": 676}, {"fiscal_period": "2026-P12", "new_loan_volume_cad": 9266051.14, "customers_behind": 98}]

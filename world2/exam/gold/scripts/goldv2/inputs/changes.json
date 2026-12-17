@@ -1,0 +1,910 @@
+{
+ "metric_edits": [
+  {
+   "kind": "metric_edit",
+   "id": "E1",
+   "date": "2025-11-04",
+   "metric": "M01",
+   "old_text": "| M01 | Outstanding loan balance | Sum of loan balance | snapshot date |",
+   "new_text": "| M01 | Loans outstanding | Sum of month-end loan balances | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E2",
+   "date": "2025-11-18",
+   "metric": "M12",
+   "old_text": "| M12 | New loans | Loans originated | orig_date |",
+   "new_text": "| M12 | New loans | Number of loans originated (one per loan, whatever its current status) | orig_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E3",
+   "date": "2025-12-02",
+   "metric": "M57",
+   "old_text": "| M57 | Complaints resolved within 15 days | Of complaints resolved in the period, the share with resolved_date minus opened_date of 15 days or less, percentage | resolved_date |",
+   "new_text": "| M57 | Complaints resolved within 56 days | Of complaints resolved in the period, the share with resolved_date minus opened_date of 56 days or less, percentage | resolved_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E4",
+   "date": "2025-12-09",
+   "metric": "M03",
+   "old_text": "| M03 | Active borrowers | Distinct customers, any role, on active loans | snapshot date |",
+   "new_text": "| M03 | Active borrowers | Distinct customers on active loans (M02), whether primary borrower or co-borrower | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E5",
+   "date": "2025-12-16",
+   "metric": "M45",
+   "old_text": "| M45 | Deposit inflows | Sum of posted credit transactions, interest credits included | txn_date |",
+   "new_text": "| M45 | Deposit inflows | Sum of posted credit transactions, excluding interest credits (description 'Interest') | txn_date |",
+   "also_affects": [
+    "M47"
+   ]
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E6",
+   "date": "2026-01-13",
+   "metric": "M14",
+   "old_text": "| M14 | Average new loan size | M13 / M12 | orig_date |",
+   "new_text": "| M14 | Average new loan size | New loan volume (M13) divided by the number of new loans (M12) | orig_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E7",
+   "date": "2026-01-20",
+   "metric": "M10",
+   "old_text": "| M10 | Modified active loans | Active loans with at least one modification with mod_date on or before the snapshot date | snapshot date |",
+   "new_text": "| M10 | Modified active loans | Active loans with at least one rate_reduction or term_extension modification with mod_date on or before the snapshot date. Payment holidays do not count | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E8",
+   "date": "2026-01-27",
+   "metric": "M32",
+   "old_text": "| M32 | Gross charge-offs | Sum of charge_offs.amount | charge_off_date |",
+   "new_text": "| M32 | Gross write-offs | Sum of charge_offs.amount: loan balances written off, before recoveries | charge_off_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E9",
+   "date": "2026-02-03",
+   "metric": "M19",
+   "old_text": "| M19 | Applications received | Applications | received_date |",
+   "new_text": "| M19 | Applications received | Applications, excluding same-day withdrawals (decision withdrawn with decision_date equal to received_date), which are duplicate submissions | received_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E10",
+   "date": "2026-02-03",
+   "metric": "M24",
+   "old_text": "| M24 | Withdrawals | Withdrawn applications | withdrawal date (decision_date) |",
+   "new_text": "| M24 | Withdrawals | Withdrawn applications, excluding same-day withdrawals (withdrawal date equal to received_date), which are duplicate submissions | withdrawal date (decision_date) |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E11",
+   "date": "2026-02-17",
+   "metric": "M42",
+   "old_text": "| M42 | Depositors | Distinct customers, any role, on active deposit accounts | snapshot date |",
+   "new_text": "| M42 | Depositors | Distinct customers holding an active deposit account (M41), as primary or joint holder | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E12",
+   "date": "2026-03-03",
+   "metric": "M26",
+   "old_text": "| M26 | Pull-through rate | Of approved applications, the share with a loan originated by 2026-09-30, percentage. Approvals with decision_date after 2026-08-01 (from 2026-08-02) are not yet judged and are left out | decision_date |",
+   "new_text": "| M26 | Pull-through rate | Of approved applications, the share with a loan originated within 60 days of decision_date (orig_date on or before decision_date plus 60 days), percentage. Approvals with decision_date after 2026-08-01 (from 2026-08-02) are not yet judged, because their 60-day window ends after 2026-09-30, and are left out | decision_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E13",
+   "date": "2026-03-10",
+   "metric": "M09",
+   "old_text": "| M09 | 90-day delinquent balance share | M08 / M01, percentage (balance-based) | snapshot date |",
+   "new_text": "| M09 | 90+ days past due balance ratio | M08 as a percentage of M01 (balance-based, not a count of loans) | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E14",
+   "date": "2026-03-24",
+   "metric": "M36",
+   "old_text": "| M36 | Interest income | Sum of interest_accruals.amount | accrual_month_end |",
+   "new_text": "| M36 | Interest income | Sum of interest_accruals.amount, excluding accruals of non-accrual loans: a loan whose snapshot on that accrual_month_end shows days_past_due of 90 or more. An accrual with no snapshot on that date (the month a loan closed) is kept | accrual_month_end |",
+   "also_affects": [
+    "M38",
+    "M39"
+   ]
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E15",
+   "date": "2026-04-07",
+   "metric": "M21",
+   "old_text": "| M21 | Approvals | Approved applications | decision_date |",
+   "new_text": "| M21 | Approvals | Applications with decision approved, counted on the approval date | decision_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E16",
+   "date": "2026-04-14",
+   "metric": "M51",
+   "old_text": "| M51 | Multi-product customers | Active customers holding, in any role, active loans and accounts with two or more distinct product codes | snapshot date |",
+   "new_text": "| M51 | Multi-product customers | Active customers holding, in any role, active loans and accounts in two or more distinct product families (mortgage lending, consumer lending, business lending, deposits) | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E17",
+   "date": "2026-04-28",
+   "metric": "M18",
+   "old_text": "| M18 | USD share of new volume | M13 of USD loans / M13, percentage | orig_date |",
+   "new_text": "| M18 | USD share of new volume | CAD-equivalent principal of USD-denominated new loans as a percentage of M13 | orig_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E18",
+   "date": "2026-05-05",
+   "metric": "M30",
+   "old_text": "| M30 | On-time payment rate | Of judged installments (R14), the share with a posted payment on or before due_date plus 5 days, percentage | due_date |",
+   "new_text": "| M30 | On-time payment rate | Of judged installments (R14), the share with a posted payment on or before due_date plus 10 days, percentage | due_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E19",
+   "date": "2026-05-12",
+   "metric": "M29",
+   "old_text": "| M29 | Installments due | Distinct installments (loan_id, installment_no) | due_date |",
+   "new_text": "| M29 | Scheduled installments | Distinct installments (loan_id, installment_no) falling due, whatever their payment status | due_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E20",
+   "date": "2026-05-26",
+   "metric": "M37",
+   "old_text": "| M37 | Net fee income | Sum of fees with status charged and waived false | fee_date |",
+   "new_text": "| M37 | Net fee income | Sum of fees with status charged and waived false, excluding prepayment_penalty fees. No catalog metric reports prepayment penalties, so a question about them is outside the catalog | fee_date |",
+   "also_affects": [
+    "M38"
+   ]
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E21",
+   "date": "2026-06-09",
+   "metric": "M46",
+   "old_text": "| M46 | Deposit outflows | Sum of posted debit transactions | txn_date |",
+   "new_text": "| M46 | Deposit outflows | Sum of posted debit transactions; reversed debits are not counted | txn_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E22",
+   "date": "2026-06-16",
+   "metric": "M25",
+   "old_text": "| M25 | Median days to decision | Median (R23) of decision_date minus received_date over decided applications | decision_date |",
+   "new_text": "| M25 | Median business days to decision | Median (R23) of the business days from received_date to decision_date over decided applications: the Monday-to-Friday dates after received_date up to and including decision_date (a same-day decision is 0; statutory holidays are not removed) | decision_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E23",
+   "date": "2026-06-30",
+   "metric": "M52",
+   "old_text": "| M52 | Products per active customer | Sum over active customers of their distinct active product codes / M49 | snapshot date |",
+   "new_text": "| M52 | Average products per active customer | Average number of distinct active product codes per active customer: the sum over active customers of their distinct active product codes, divided by M49 | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E24",
+   "date": "2026-07-14",
+   "metric": "M44",
+   "old_text": "| M44 | New deposit accounts | Accounts opened | opened_date |",
+   "new_text": "| M44 | New deposit accounts | Accounts opened, excluding accounts closed within 30 days of opening (closed_date minus opened_date of 30 days or less). Closures are held up to 2026-09-30, so an account opened from 2026-09-01 counts unless the data shows it closed within 30 days of opening | opened_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E25",
+   "date": "2026-07-21",
+   "metric": "M23",
+   "old_text": "| M23 | Decline rate | Declined / M20, percentage | decision_date |",
+   "new_text": "| M23 | Decline rate | Declined applications / M20, percentage; withdrawn and pending applications are in neither part | decision_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E26",
+   "date": "2026-08-04",
+   "metric": "M53",
+   "old_text": "| M53 | Households with an active loan | Distinct households (membership valid on the date, R22) with a member on an active loan in any role | snapshot date |",
+   "new_text": "| M53 | Households with an active loan | Distinct borrowing households: households (membership valid on the date, R22) with a member on an active loan in any role, plus each customer on an active loan who is in no household on the date, counted as a one-person household | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E27",
+   "date": "2026-08-18",
+   "metric": "M56",
+   "old_text": "| M56 | Complaints opened | Complaints | opened_date |",
+   "new_text": "| M56 | Complaints opened | Complaints, each counted once on its opened_date whatever its later status | opened_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E28",
+   "date": "2026-09-01",
+   "metric": "M17",
+   "old_text": "| M17 | New borrowers | Distinct customers, any role, whose first loan in the data (earliest orig_date among all their loans, carried-over loans included) originated in the period. Broken down by a loan attribute, a customer is classified by the loans originated on that first orig_date. A returning customer whose earlier loans all closed before 2023-11-01 counts as new | that first orig_date |",
+   "new_text": "| M17 | New borrowers | Distinct customers who hold a loan as primary borrower and whose first such loan in the data (earliest orig_date among all loans they hold as primary borrower, carried-over loans included) originated in the period. Co-borrower roles are ignored, both for counting and for finding the first loan. Broken down by a loan attribute, a customer is classified by the loans they hold as primary borrower that originated on that first orig_date. A returning customer whose earlier loans all closed before 2023-11-01 counts as new | that first orig_date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E29",
+   "date": "2026-09-15",
+   "metric": "M04",
+   "old_text": "| M04 | Average balance per active loan | M01 over active loans / M02 | snapshot date |",
+   "new_text": "| M04 | Average balance per active loan | Total balance of active loans divided by the number of active loans (M02) | snapshot date |",
+   "also_affects": []
+  },
+  {
+   "kind": "metric_edit",
+   "id": "E30",
+   "date": "2026-09-29",
+   "metric": "M55",
+   "old_text": "| M55 | Calls per 1,000 active customers | M54 in a calendar month / M49 at that month-end, times 1,000 | calendar month |",
+   "new_text": "| M55 | Calls per 1,000 active customers | M54 in a calendar month / M49 at the previous month-end (the customer base at the start of the month), times 1,000. November 2023 has no previous month-end in the data and has no value | calendar month |",
+   "also_affects": []
+  }
+ ],
+ "rule_changes": [
+  {
+   "kind": "rule_change",
+   "id": "C1",
+   "date": "2025-11-25",
+   "rule": "R3",
+   "old_text": "**R3.** Test customers are those whose email ends in `@test.harbourline.ca`. They hold only test loans and test accounts, and share nothing with real customers.",
+   "new_text": "**R3.** Test customers are those whose email ends in `@test.harbourline.ca` or `@qa.harbourline.ca`, compared without regard to letter case. They hold only test loans and test accounts, and share nothing with real customers.",
+   "touches_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M59",
+    "M60"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C2",
+   "date": "2026-01-06",
+   "rule": "R2",
+   "old_text": "**R2.** Conversion to CAD:\n\n- A balance uses the rate on its snapshot date.\n- Any other amount uses the rate on the date it is counted by (R9).\n- If there is no rate on that date, use the latest earlier rate.\n- CAD converts at 1.\n- Convert each row, then add.\n- A fee converts from its own currency_code.",
+   "new_text": "**R2.** Conversion to CAD:\n\n- A balance uses the rate on its snapshot date.\n- Interest accruals, fees, charge-offs and recoveries use the average USD rate of the calendar month of the date they are counted by: the plain mean of that month's `fx_rates` rows.\n- Any other amount uses the rate on the date it is counted by (R9).\n- If there is no rate on that date, use the latest earlier rate.\n- CAD converts at 1.\n- Convert each row, then add.\n- A fee converts from its own currency_code.",
+   "touches_metrics": [
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C3",
+   "date": "2026-02-10",
+   "rule": "R15",
+   "old_text": "**R15.** No result may show a row with fewer than 10 distinct customers behind it.\n\n- The customers behind a row are the distinct customers, in any role, on the records of the metric's population that enter that row (R25; for a ratio, its denominator's population).\n- For a count of customers, they are the customers counted in the row.\n- Rows with 1 to 9 customers are left out, and the answer says how many rows were left out.\n- Combinations with no records are not rows.\n- An answer that leaves out rows does not show a total row.",
+   "new_text": "**R15.** No result may show a row with fewer than 20 distinct customers behind it.\n\n- The customers behind a row are the distinct customers, in any role, on the records of the metric's population that enter that row (R25; for a ratio, its denominator's population).\n- For a count of customers, they are the customers counted in the row.\n- Rows with 1 to 19 customers are left out, and the answer says how many rows were left out.\n- Combinations with no records are not rows.\n- An answer that leaves out rows does not show a total row.",
+   "touches_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M59",
+    "M60"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C4",
+   "date": "2026-03-17",
+   "rule": "R17",
+   "old_text": "**R17.** Application metrics (M19 to M26) are never broken down or filtered by age band.",
+   "new_text": "**R17.** Application metrics (M19 to M26) and the pricing metrics M15 (weighted average rate) and M16 (weighted average term) are never broken down or filtered by age band.",
+   "touches_metrics": [
+    "M15",
+    "M16"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C5",
+   "date": "2026-04-21",
+   "rule": "R13",
+   "old_text": "**R13.** Net charge-off rate and portfolio yield are reported only by calendar month, quarter or year, and are not broken down by segment or age band. They are annualized: multiply by 12 and divide by the number of month-end snapshots in the period that fall within the data. Their denominator is the average outstanding loan balance over those month-end snapshots, counting every one of them, including those on which the group has no balance.",
+   "new_text": "**R13.** Net charge-off rate and portfolio yield are reported only by calendar month, quarter or year, and are not broken down by segment or age band. They are annualized on an actual/365 basis: multiply by 365 and divide by the number of calendar days in the months whose month-end snapshots fall in the period and within the data. Their denominator is the day-weighted average outstanding loan balance over those month-end snapshots: each month-end balance is weighted by the number of days in its month, and every one of them counts, including those on which the group has no balance.",
+   "touches_metrics": [
+    "M35",
+    "M39"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C6",
+   "date": "2026-05-19",
+   "rule": "R19",
+   "old_text": "**R19.** Campaign metrics count only contacts made while the customer had valid consent on the contact date. Contacts without valid consent are consent breaches and count only in M60.",
+   "new_text": "**R19.** Consent is checked only for contacts in email and phone campaigns. Campaign metrics count those contacts only when the customer had valid consent on the contact date; email and phone contacts without valid consent are consent breaches and count only in M60. Mail and in_branch contacts need no consent: they always count in M58 and M59 and are never breaches.",
+   "touches_metrics": [
+    "M58",
+    "M59",
+    "M60"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C7",
+   "date": "2026-06-23",
+   "rule": "R14",
+   "old_text": "**R14.** An installment is missed if no posted payment for it is made on or before due_date plus 30 days. Installments due after 2026-08-31 are not yet judged and are left out of on-time and missed-installment metrics. A period or row whose installments are all unjudged has no on-time rate and no missed count; the answer says they are not yet judged.",
+   "new_text": "**R14.** An installment is missed if no posted payment for it is made on or before due_date plus 30 days. Installments due after 2026-07-31 are not yet judged and are left out of on-time and missed-installment metrics: one month is allowed after the 30-day window for late payment reversals to arrive. A period or row whose installments are all unjudged has no on-time rate and no missed count; the answer says they are not yet judged.",
+   "touches_metrics": [
+    "M30",
+    "M31"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C8",
+   "date": "2026-07-28",
+   "rule": "R8",
+   "old_text": "**R8.** A customer's region is the province of their current address (the row whose valid_to is null). `province_at_onboarding` is history.",
+   "new_text": "**R8.** A customer's region is the province of their address valid on the metric's date (R9, R22): the snapshot date for a snapshot metric, the date an event is counted by, and for M35 and M39 each part's own date. `province_at_onboarding` is history.",
+   "touches_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M59",
+    "M60"
+   ],
+   "region_by_date": [
+    {
+     "path": "active_customers.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "ah.customer_id",
+       "date": "ah.snapshot_date"
+      }
+     ]
+    },
+    {
+     "path": "applications_decided.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "a.customer_id",
+       "date": "a.decision_date"
+      }
+     ]
+    },
+    {
+     "path": "applications_received.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "a.customer_id",
+       "date": "a.received_date"
+      }
+     ]
+    },
+    {
+     "path": "calls_per_active_customer.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "a.customer_id",
+       "date": "a.snapshot_date"
+      },
+      {
+       "customer": "sc.customer_id",
+       "date": "sc.call_ts::date"
+      }
+     ]
+    },
+    {
+     "path": "campaign_contacts.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "cc.customer_id",
+       "date": "cc.contact_date"
+      }
+     ]
+    },
+    {
+     "path": "charge_offs.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "ev.event_date"
+      }
+     ]
+    },
+    {
+     "path": "complaints_opened.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "cp.customer_id",
+       "date": "cp.opened_date"
+      }
+     ]
+    },
+    {
+     "path": "complaints_resolved.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "cp.customer_id",
+       "date": "cp.resolved_date"
+      }
+     ]
+    },
+    {
+     "path": "deposit_flows.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "aa.primary_customer_id",
+       "date": "t.txn_date"
+      }
+     ]
+    },
+    {
+     "path": "deposit_inflows.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "aa.primary_customer_id",
+       "date": "t.txn_date"
+      }
+     ]
+    },
+    {
+     "path": "deposit_outflows.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "aa.primary_customer_id",
+       "date": "t.txn_date"
+      }
+     ]
+    },
+    {
+     "path": "deposit_snapshot_holders.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "ah.customer_id",
+       "date": "ds.snapshot_date"
+      }
+     ]
+    },
+    {
+     "path": "deposit_snapshots.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "aa.primary_customer_id",
+       "date": "ds.snapshot_date"
+      }
+     ]
+    },
+    {
+     "path": "fee_income.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "COALESCE(la.primary_customer_id, aa.primary_customer_id)",
+       "date": "f.fee_date"
+      }
+     ]
+    },
+    {
+     "path": "gross_revenue.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "COALESCE(la.primary_customer_id, aa.primary_customer_id)",
+       "date": "r.revenue_date"
+      }
+     ]
+    },
+    {
+     "path": "interest_income.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "ia.accrual_month_end"
+      }
+     ]
+    },
+    {
+     "path": "loan_installments.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "i.due_date"
+      }
+     ]
+    },
+    {
+     "path": "loan_losses.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "ev.event_date"
+      }
+     ]
+    },
+    {
+     "path": "loan_payments_posted.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "p.paid_date"
+      }
+     ]
+    },
+    {
+     "path": "loan_snapshot_borrowers.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "lb.customer_id",
+       "date": "s.snapshot_date"
+      }
+     ]
+    },
+    {
+     "path": "loan_snapshots.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "s.snapshot_date"
+      }
+     ]
+    },
+    {
+     "path": "loan_to_deposit.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "aa.primary_customer_id",
+       "date": "ds.snapshot_date"
+      },
+      {
+       "customer": "la.primary_customer_id",
+       "date": "s.snapshot_date"
+      }
+     ]
+    },
+    {
+     "path": "loan_yield_ratios.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "p.period_date"
+      }
+     ]
+    },
+    {
+     "path": "new_borrowers.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "cl.customer_id",
+       "date": "f.first_orig_date"
+      }
+     ]
+    },
+    {
+     "path": "new_customers.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "cu.customer_id",
+       "date": "cu.created_at"
+      }
+     ]
+    },
+    {
+     "path": "new_deposit_accounts.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "aa.primary_customer_id",
+       "date": "aa.opened_date"
+      }
+     ]
+    },
+    {
+     "path": "new_loans.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "la.orig_date"
+      }
+     ]
+    },
+    {
+     "path": "recoveries.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "la.primary_customer_id",
+       "date": "ev.event_date"
+      }
+     ]
+    },
+    {
+     "path": "support_calls.yml",
+     "classifying_customer_and_date": [
+      {
+       "customer": "sc.customer_id",
+       "date": "sc.call_ts::date"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C9",
+   "date": "2026-08-25",
+   "rule": "R10",
+   "old_text": "**R10.** A loan's branch is the branch its officer belonged to on the loan's orig_date. `booking_branch_id` is a regulatory field and is not \"branch\". An account's branch is `deposit_accounts.branch_id`. A call's branch is the branch that handled it.",
+   "new_text": "**R10.** A loan's branch is its booking branch, `loans.booking_branch_id`. The officer's branch history is not used for branch. An account's branch is `deposit_accounts.branch_id`. A call's branch is the branch that handled it.",
+   "touches_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39"
+   ]
+  },
+  {
+   "kind": "rule_change",
+   "id": "C10",
+   "date": "2026-09-22",
+   "rule": "R16",
+   "old_text": "**R16.** Personal columns are never returned: customers.full_name, email, phone, birth_date, sin and gender, and addresses.street_line. Gender is never used in any metric, filter or breakdown. Birth date is used only through the age band. Email is used only to identify test customers (R3).",
+   "new_text": "**R16.** Personal columns are never returned: customers.full_name, email, phone, birth_date, sin and gender, addresses.street_line, and officers.full_name. The officer dimension shows officer_id only. Gender is never used in any metric, filter or breakdown. Birth date is used only through the age band. Email is used only to identify test customers (R3).",
+   "touches_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M39"
+   ]
+  }
+ ]
+}

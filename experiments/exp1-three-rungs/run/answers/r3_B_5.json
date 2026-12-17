@@ -1,0 +1,22 @@
+[
+{"id":"C20","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"filters":[{"member":"loans.product_code","operator":"equals","values":["MTG"]}],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-10-31"]}]}},
+{"id":"U01","answer_type":"metric_query","query":{"measures":["customers.customer_count"],"dimensions":["customers.region","customers.onboarding_province_code"]}},
+{"id":"U05","answer_type":"refuse","reason":"The model has no join from loans to loan_collateral, so loan principal cannot be filtered by collateral type."},
+{"id":"C22","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_customers"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"U03","answer_type":"metric_query","query":{"measures":["support_calls.call_count"],"dimensions":["support_calls.reason_code"],"timeDimensions":[{"dimension":"support_calls.call_ts","dateRange":["2026-01-01","2026-09-30"]}]}},
+{"id":"C02","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C08","answer_type":"metric_query","query":{"measures":["payments.collections"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2026-07-01","2026-09-30"]}]}},
+{"id":"C14","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-12-31","2025-12-31"]}]}},
+{"id":"U07","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume","loans.new_loan_count"],"filters":[{"member":"loans.product_code","operator":"equals","values":["PERS"]}],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C16","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C12","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_loans"],"dimensions":["customers.segment"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"X01","answer_type":"refuse","reason":"The data holds no credit scores."},
+{"id":"U09","answer_type":"refuse","reason":"The manual defines no early payoff, and no member holds scheduled maturity or payoff timing."},
+{"id":"X03","answer_type":"refuse","reason":"The data holds no customer income."},
+{"id":"C06","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2026-04-01","2026-06-30"]}]}},
+{"id":"C24","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"dimensions":["officers.branch_city"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C18","answer_type":"metric_query","query":{"measures":["loans.charge_offs"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.closed_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"X05","answer_type":"refuse","reason":"The data holds no loan applications, approved or declined."},
+{"id":"C04","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["customers.region"],"filters":[{"member":"loans.product_code","operator":"equals","values":["SBL"]}],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C10","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}}
+]

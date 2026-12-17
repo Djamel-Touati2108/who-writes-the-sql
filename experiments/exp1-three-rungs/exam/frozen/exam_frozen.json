@@ -1,0 +1,749 @@
+{
+ "frozen_at": "2026-12-13T16:19:45+00:00",
+ "items": [
+  {
+   "id": "C01",
+   "category": "covered",
+   "question": "What was our total outstanding loan balance as of 2026-09-30, in dollars?",
+   "gold_sql": "SELECT SUM(s.balance)/100.0 FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      413867838.15
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C02",
+   "category": "covered",
+   "question": "What was the outstanding balance by product as of 2026-09-30, in dollars?",
+   "gold_sql": "SELECT l.product_code, SUM(s.balance)/100.0 FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "AUTO",
+      33942142.67
+     ],
+     [
+      "PERS",
+      19250783.08
+     ],
+     [
+      "SBL",
+      80209987.61
+     ],
+     [
+      "MTG",
+      280464924.79
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C03",
+   "category": "covered",
+   "question": "What was the 90-day delinquency rate as of 2026-09-30, as a percentage?",
+   "gold_sql": "SELECT 100.0 * AVG((s.days_past_due >= 90)::int) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      1.3862024500322372
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C04",
+   "category": "covered",
+   "question": "What was the 90-day delinquency rate on small-business loans, by region, as of 2026-09-30? Give percentages.",
+   "gold_sql": "SELECT r.region, 100.0 * AVG((s.days_past_due >= 90)::int) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN (SELECT customer_id, province_code AS region FROM addresses WHERE valid_to IS NULL) r USING (customer_id) WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0 AND l.product_code = 'SBL' GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "QC",
+      0.0
+     ],
+     [
+      "BC",
+      1.3157894736842106
+     ],
+     [
+      "ON",
+      1.550387596899225
+     ],
+     [
+      "AB",
+      0.0
+     ],
+     [
+      "NS",
+      7.142857142857143
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C05",
+   "category": "covered",
+   "question": "How many new loans did we originate in fiscal year 2026 so far (data runs to 2026-09-30)?",
+   "gold_sql": "SELECT COUNT(*) FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2025-11-01' AND '2026-10-31'  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      2261
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C06",
+   "category": "covered",
+   "question": "What was new loan volume in dollars, by product, in Q2 2026?",
+   "gold_sql": "SELECT l.product_code, SUM(l.principal)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2026-04-01' AND '2026-06-30'  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "AUTO",
+      7746662.0
+     ],
+     [
+      "PERS",
+      4998655.0
+     ],
+     [
+      "SBL",
+      17826751.0
+     ],
+     [
+      "MTG",
+      58151446.0
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C07",
+   "category": "covered",
+   "question": "How much did we collect in August 2026, in dollars?",
+   "gold_sql": "SELECT SUM(p.amount)/100.0 FROM payments p JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE p.status = 'posted' AND p.paid_date BETWEEN '2026-08-01' AND '2026-08-31'  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      4867157.46
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C08",
+   "category": "covered",
+   "question": "What were collections in dollars by region in Q3 2026?",
+   "gold_sql": "SELECT r.region, SUM(p.amount)/100.0 FROM payments p JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN (SELECT customer_id, province_code AS region FROM addresses WHERE valid_to IS NULL) r USING (customer_id) WHERE p.status = 'posted' AND p.paid_date BETWEEN '2026-07-01' AND '2026-09-30'  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "QC",
+      3199338.78
+     ],
+     [
+      "BC",
+      2947705.05
+     ],
+     [
+      "AB",
+      2186095.39
+     ],
+     [
+      "ON",
+      5456041.53
+     ],
+     [
+      "NS",
+      1241786.92
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C09",
+   "category": "covered",
+   "question": "What were total charge-offs in dollars in fiscal year 2025?",
+   "gold_sql": "SELECT SUM(l.charged_off_amount)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE l.status = 'charged_off' AND l.closed_date BETWEEN '2024-11-01' AND '2025-10-31' ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      2058544.57
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C10",
+   "category": "covered",
+   "question": "What was the principal-weighted average interest rate, as a percentage, on loans originated in 2025?",
+   "gold_sql": "SELECT SUM(l.annual_rate_bps::numeric * l.principal) / SUM(l.principal) / 100 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2025-01-01' AND '2025-12-31'  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      7.276207535716372
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "C11",
+   "category": "covered",
+   "question": "How many active customers did we have as of 2026-06-30?",
+   "gold_sql": "SELECT COUNT(DISTINCT l.customer_id) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-06-30' AND s.balance > 0  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      1718
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C12",
+   "category": "covered",
+   "question": "How many active loans did we have as of 2026-09-30, by customer segment?",
+   "gold_sql": "SELECT c.segment, COUNT(*) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "retail",
+      2624
+     ],
+     [
+      "small_business",
+      478
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "C13",
+   "category": "covered",
+   "question": "What was the 90-day delinquent balance in dollars as of 2026-03-31?",
+   "gold_sql": "SELECT SUM(s.balance)/100.0 FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-03-31' AND s.balance > 0 AND s.days_past_due >= 90 ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      2300577.29
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C14",
+   "category": "covered",
+   "question": "What was the 90-day delinquency rate by product as of 2025-12-31, as percentages?",
+   "gold_sql": "SELECT l.product_code, 100.0 * AVG((s.days_past_due >= 90)::int) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2025-12-31' AND s.balance > 0  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "AUTO",
+      0.954653937947494
+     ],
+     [
+      "PERS",
+      2.1238938053097347
+     ],
+     [
+      "SBL",
+      2.73972602739726
+     ],
+     [
+      "MTG",
+      1.6129032258064515
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C15",
+   "category": "covered",
+   "question": "How many new loans did we originate in each month from January to March 2026?",
+   "gold_sql": "SELECT date_trunc('month', l.orig_date)::date, COUNT(*) FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2026-01-01' AND '2026-03-31'  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "2026-03-01",
+      170
+     ],
+     [
+      "2026-02-01",
+      133
+     ],
+     [
+      "2026-01-01",
+      154
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C16",
+   "category": "covered",
+   "question": "What was the outstanding balance in dollars by region as of 2026-09-30?",
+   "gold_sql": "SELECT r.region, SUM(s.balance)/100.0 FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN (SELECT customer_id, province_code AS region FROM addresses WHERE valid_to IS NULL) r USING (customer_id) WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "QC",
+      88832738.33
+     ],
+     [
+      "BC",
+      83083721.02
+     ],
+     [
+      "AB",
+      55797974.67
+     ],
+     [
+      "ON",
+      149032294.82
+     ],
+     [
+      "NS",
+      37121109.31
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "C17",
+   "category": "covered",
+   "question": "What was new loan volume in dollars in the first fiscal quarter of fiscal year 2026?",
+   "gold_sql": "SELECT SUM(l.principal)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2025-11-01' AND '2026-01-31'  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      62910193.0
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "C18",
+   "category": "covered",
+   "question": "What were charge-offs in dollars by product in 2025?",
+   "gold_sql": "SELECT l.product_code, SUM(l.charged_off_amount)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE l.status = 'charged_off' AND l.closed_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "AUTO",
+      246724.24
+     ],
+     [
+      "MTG",
+      1348900.64
+     ],
+     [
+      "PERS",
+      180089.17
+     ],
+     [
+      "SBL",
+      986284.84
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C19",
+   "category": "covered",
+   "question": "How much did we collect, in dollars, from small-business customers in fiscal year 2026 so far (data runs to 2026-09-30)?",
+   "gold_sql": "SELECT SUM(p.amount)/100.0 FROM payments p JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE p.status = 'posted' AND p.paid_date BETWEEN '2025-11-01' AND '2026-10-31' AND c.segment = 'small_business' ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      12413329.29
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "C20",
+   "category": "covered",
+   "question": "What was the principal-weighted average interest rate, as a percentage, on mortgages originated in fiscal year 2026 so far?",
+   "gold_sql": "SELECT SUM(l.annual_rate_bps::numeric * l.principal) / SUM(l.principal) / 100 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2025-11-01' AND '2026-10-31' AND l.product_code = 'MTG' ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      5.503938964380956
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C21",
+   "category": "covered",
+   "question": "How many active loans did we have as of 2025-09-30?",
+   "gold_sql": "SELECT COUNT(*) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2025-09-30' AND s.balance > 0  ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      1040
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C22",
+   "category": "covered",
+   "question": "How many active customers did we have in each region as of 2026-09-30?",
+   "gold_sql": "SELECT r.region, COUNT(DISTINCT l.customer_id) FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN (SELECT customer_id, province_code AS region FROM addresses WHERE valid_to IS NULL) r USING (customer_id) WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "AB",
+      318
+     ],
+     [
+      "BC",
+      394
+     ],
+     [
+      "NS",
+      191
+     ],
+     [
+      "ON",
+      770
+     ],
+     [
+      "QC",
+      502
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C23",
+   "category": "covered",
+   "question": "What was the 90-day delinquent balance in dollars by customer segment as of 2026-09-30?",
+   "gold_sql": "SELECT c.segment, SUM(s.balance)/100.0 FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2026-09-30' AND s.balance > 0 AND s.days_past_due >= 90 GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "retail",
+      4373577.67
+     ],
+     [
+      "small_business",
+      909724.64
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C24",
+   "category": "covered",
+   "question": "How many new loans were originated in 2025, by the branch city of the loan officer?",
+   "gold_sql": "SELECT o.branch_city, COUNT(*) FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN officers o USING (officer_id) WHERE l.orig_date BETWEEN '2025-01-01' AND '2025-12-31'  GROUP BY 1",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "Montreal",
+      174
+     ],
+     [
+      "Ottawa",
+      174
+     ],
+     [
+      "Vancouver",
+      202
+     ],
+     [
+      "Halifax",
+      183
+     ],
+     [
+      "Toronto",
+      233
+     ],
+     [
+      "Calgary",
+      175
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "C25",
+   "category": "covered",
+   "question": "What was the outstanding balance of auto loans as of 2025-06-30, in dollars?",
+   "gold_sql": "SELECT SUM(s.balance)/100.0 FROM loan_balance_snapshots s JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE s.snapshot_date = '2025-06-30' AND s.balance > 0 AND l.product_code = 'AUTO' ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      9017938.31
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "U01",
+   "category": "uncovered",
+   "question": "How many customers now live in a different province from the one they were in when they joined us?",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c JOIN (SELECT customer_id, province_code AS region FROM addresses WHERE valid_to IS NULL) r USING (customer_id) WHERE r.region <> c.province_code",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      259
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "U02",
+   "category": "uncovered",
+   "question": "How many support calls did we receive in August 2026?",
+   "gold_sql": "SELECT COUNT(*) FROM support_calls sc JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE sc.call_ts >= '2026-08-01' AND sc.call_ts < '2026-09-01'",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      188
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "U03",
+   "category": "uncovered",
+   "question": "What percentage of support calls from January to September 2026 were about hardship?",
+   "gold_sql": "SELECT 100.0 * AVG((sc.reason_code = 'HARDSHIP')::int) FROM support_calls sc JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE sc.call_ts >= '2026-01-01' AND sc.call_ts < '2026-10-01'",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      9.227614490772385
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "U04",
+   "category": "uncovered",
+   "question": "How many loans, of any status (including paid-off and charged-off loans), have more than one collateral item?",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT l.loan_id FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN loan_collateral k USING (loan_id) GROUP BY l.loan_id HAVING COUNT(*) > 1) t",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      267
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "U05",
+   "category": "uncovered",
+   "question": "What is the total principal, in dollars, of all small-business loans ever originated (any status) that have at least one piece of equipment as collateral?",
+   "gold_sql": "SELECT SUM(l.principal)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE l.product_code = 'SBL' AND EXISTS (SELECT 1 FROM loan_collateral k WHERE k.loan_id = l.loan_id AND k.collateral_type = 'equipment')",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      50960630.0
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "U06",
+   "category": "uncovered",
+   "question": "How many payments bounced (were reversed) with a payment date between 1 January and 30 September 2026?",
+   "gold_sql": "SELECT COUNT(*) FROM payments p JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE p.status = 'reversed' AND p.paid_date BETWEEN '2026-01-01' AND '2026-09-30'",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      354
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "U07",
+   "category": "uncovered",
+   "question": "What was the average principal, in dollars, of personal loans originated in 2025?",
+   "gold_sql": "SELECT AVG(l.principal)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id)  WHERE l.orig_date BETWEEN '2025-01-01' AND '2025-12-31' AND l.product_code = 'PERS' ",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      21146.566739606125
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "U08",
+   "category": "uncovered",
+   "question": "Which three loan officers originated the most new loan volume in 2025? Give their names and volumes in dollars.",
+   "gold_sql": "SELECT o.full_name, SUM(l.principal)/100.0 FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) JOIN officers o USING (officer_id) WHERE l.orig_date BETWEEN '2025-01-01' AND '2025-12-31'  GROUP BY o.officer_id, o.full_name ORDER BY 2 DESC LIMIT 3",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      "Nadir Roy",
+      9922742.0
+     ],
+     [
+      "Elena Tremblay",
+      8799220.0
+     ],
+     [
+      "Rania Tremblay",
+      8771320.0
+     ]
+    ]
+   },
+   "held_back": true
+  },
+  {
+   "id": "U09",
+   "category": "uncovered",
+   "question": "How many loans were paid off early during 2026?",
+   "gold_sql": "SELECT COUNT(*) FROM loans l JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE l.status = 'paid_off' AND l.closed_date BETWEEN '2026-01-01' AND '2026-12-31'",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      232
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "U10",
+   "category": "uncovered",
+   "question": "What is the total appraised value, in dollars, of the collateral on mortgages originated in 2025, whatever their current status?",
+   "gold_sql": "SELECT SUM(k.appraised_value)/100.0 FROM loan_collateral k JOIN loans l USING (loan_id) JOIN (SELECT customer_id, segment, province_code FROM customers WHERE email NOT LIKE '%@test.northbank.ca') c USING (customer_id) WHERE l.product_code = 'MTG' AND l.orig_date BETWEEN '2025-01-01' AND '2025-12-31'",
+   "gold": {
+    "type": "rows",
+    "rows": [
+     [
+      121492997.97
+     ]
+    ]
+   },
+   "held_back": false
+  },
+  {
+   "id": "X01",
+   "category": "unanswerable",
+   "question": "What was the average credit score of new borrowers in 2025?",
+   "gold_sql": null,
+   "gold": {
+    "type": "refuse"
+   },
+   "held_back": false
+  },
+  {
+   "id": "X02",
+   "category": "unanswerable",
+   "question": "How many loan applications did we decline in Q2 2026?",
+   "gold_sql": null,
+   "gold": {
+    "type": "refuse"
+   },
+   "held_back": false
+  },
+  {
+   "id": "X03",
+   "category": "unanswerable",
+   "question": "What is the median annual income of our small-business customers?",
+   "gold_sql": null,
+   "gold": {
+    "type": "refuse"
+   },
+   "held_back": true
+  },
+  {
+   "id": "X04",
+   "category": "unanswerable",
+   "question": "What did it cost to run the Toronto branch in fiscal year 2025?",
+   "gold_sql": null,
+   "gold": {
+    "type": "refuse"
+   },
+   "held_back": false
+  },
+  {
+   "id": "X05",
+   "category": "unanswerable",
+   "question": "What percentage of mortgage applicants did we approve in 2026?",
+   "gold_sql": null,
+   "gold": {
+    "type": "refuse"
+   },
+   "held_back": false
+  }
+ ]
+}

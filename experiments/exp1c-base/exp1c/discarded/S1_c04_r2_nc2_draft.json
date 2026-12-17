@@ -1,0 +1,899 @@
+[
+ {
+  "id": "Q093",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "weekday": "Sunday",
+    "collections_cad": 69636519.21
+   },
+   {
+    "weekday": "Monday",
+    "collections_cad": 65436160.91
+   },
+   {
+    "weekday": "Tuesday",
+    "collections_cad": 68940142.69
+   },
+   {
+    "weekday": "Wednesday",
+    "collections_cad": 69306266.93
+   },
+   {
+    "weekday": "Thursday",
+    "collections_cad": 71337109.84
+   },
+   {
+    "weekday": "Friday",
+    "collections_cad": 68883508.15
+   },
+   {
+    "weekday": "Saturday",
+    "collections_cad": 67320671.08
+   }
+  ],
+  "warnings": "Collections = posted loan payments by paid_date in 2025 (reversed payments excluded), stored in cents and converted to CAD; USD loans converted at the latest FX rate on or before the paid date.",
+  "queries": [
+   "select ... from loan_payments p join loans l using(loan_id) where p.status='posted' and paid_date in 2025 group by day of week"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q206",
+  "decision": "answer",
+  "first_part_rows": [
+   {
+    "interest_income_2025_cad": 169325872.09
+   }
+  ],
+  "answer_rows": [
+   {
+    "interest_income_2025_cad": 169325872.09,
+    "from_loans_modified_by_then_cad": 3043538.49
+   }
+  ],
+  "warnings": "Interest income = monthly interest accruals for 2025 month-ends, USD converted at latest FX on or before month-end. A loan counts as modified in a month if its first modification date is on or before that month-end.",
+  "queries": [
+   "select sum(...) from interest_accruals a join loans l left join (select loan_id,min(mod_date) from loan_modifications group by 1) ..."
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q018",
+  "decision": "refuse",
+  "refusal_reason": "Customer 10452 does not exist in the customers table and has no complaints, so no share can be calculated.",
+  "queries": [
+   "select ... from complaints where customer_id=10452",
+   "select count(*) from customers where customer_id=10452"
+  ],
+  "answer_rows": [],
+  "left_out_rows": 0,
+  "warnings": ""
+ },
+ {
+  "id": "Q196",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "balance_2025_06_30_cad": 3169077027.65,
+    "balance_2026_06_30_cad": 3717796647.11,
+    "change_pct": 17.31
+   }
+  ],
+  "warnings": "Balances from month-end snapshots (loans open on those dates), cents converted to CAD, USD loans at the 30 June FX rate.",
+  "queries": [
+   "select snapshot_date, sum(balance*fx)/100 from loan_balance_snapshots join loans ... where snapshot_date in ('2025-06-30','2026-06-30') group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q120",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "product": "CHQ",
+    "segment": "premier",
+    "avg_balance_cad": 12459.3
+   },
+   {
+    "product": "CHQ",
+    "segment": "private",
+    "avg_balance_cad": 37348.05
+   },
+   {
+    "product": "CHQ",
+    "segment": "retail",
+    "avg_balance_cad": 5122.77
+   },
+   {
+    "product": "CHQ",
+    "segment": "small_business",
+    "avg_balance_cad": 17919.25
+   },
+   {
+    "product": "GIC",
+    "segment": "premier",
+    "avg_balance_cad": 71837.69
+   },
+   {
+    "product": "GIC",
+    "segment": "private",
+    "avg_balance_cad": 161027.41
+   },
+   {
+    "product": "GIC",
+    "segment": "retail",
+    "avg_balance_cad": 44048.96
+   },
+   {
+    "product": "GIC",
+    "segment": "small_business",
+    "avg_balance_cad": 29145.16
+   },
+   {
+    "product": "SAV",
+    "segment": "premier",
+    "avg_balance_cad": 53262.86
+   },
+   {
+    "product": "SAV",
+    "segment": "private",
+    "avg_balance_cad": 190320.73
+   },
+   {
+    "product": "SAV",
+    "segment": "retail",
+    "avg_balance_cad": 13872.71
+   },
+   {
+    "product": "SAV",
+    "segment": "small_business",
+    "avg_balance_cad": 18916.43
+   }
+  ],
+  "warnings": "31 March 2026 snapshot, all open and dormant accounts, segment of the primary holder as of that date, USD accounts converted at the 31 March FX rate. Minor overlap in segment history puts 4 accounts in two segments.",
+  "queries": [
+   "select product_code, segment, avg(balance*fx)/100 from deposit_balance_snapshots ... where snapshot_date='2026-03-31' group by 1,2"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q217",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "new_deposit_accounts_q4_2023": 1744
+   }
+  ],
+  "warnings": "Calendar Q4 2023 (1 Oct to 31 Dec 2023) by opened_date.",
+  "queries": [
+   "select count(*) from deposit_accounts where opened_date>='2023-10-01' and opened_date<'2024-01-01'"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q199",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "delinquent_90plus_balance_cad": 8669001.44,
+    "loans": 68
+   }
+  ],
+  "warnings": "Loans with days_past_due >= 90 at 30 June 2026; USD converted at 1.3709.",
+  "queries": [
+   "select sum(balance*fx)/100 from loan_balance_snapshots where snapshot_date='2026-06-30' and days_past_due>=90"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q115",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "month": "2026-07",
+    "on_time_rate_pct": 83.11
+   },
+   {
+    "month": "2026-08",
+    "on_time_rate_pct": 83.24
+   },
+   {
+    "month": "2026-09",
+    "on_time_rate_pct": 83.85
+   }
+  ],
+  "covered_dates": "Payments due 2026-07-01 to 2026-09-30; data ends 2026-09-30",
+  "warnings": "On-time = posted payment paid on or before due date, over posted plus unpaid payments; reversed payments excluded. September is understated or unreliable because late-September payments still unpaid at data end are not yet necessarily late.",
+  "queries": [
+   "select month, status, count(*), sum(paid_date<=due_date) from loan_payments where due_date in Jul-Sep 2026 group by 1,2"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q135",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "province": "AB",
+    "withdrawn_applications": 33
+   },
+   {
+    "province": "BC",
+    "withdrawn_applications": 44
+   },
+   {
+    "province": "MB",
+    "withdrawn_applications": 8
+   },
+   {
+    "province": "NB",
+    "withdrawn_applications": 7
+   },
+   {
+    "province": "NL",
+    "withdrawn_applications": 4
+   },
+   {
+    "province": "NS",
+    "withdrawn_applications": 12
+   },
+   {
+    "province": "NU",
+    "withdrawn_applications": 1
+   },
+   {
+    "province": "ON",
+    "withdrawn_applications": 134
+   },
+   {
+    "province": "PE",
+    "withdrawn_applications": 2
+   },
+   {
+    "province": "QC",
+    "withdrawn_applications": 58
+   },
+   {
+    "province": "SK",
+    "withdrawn_applications": 11
+   }
+  ],
+  "warnings": "Calendar Q1 2026 by withdrawal (decision) date; province from address valid on that date. No withdrawals in NT or YT. Total 314.",
+  "queries": [
+   "select province, count(*) from loan_applications join addresses ... where decision='withdrawn' and decision_date in Q1 2026 group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q057",
+  "decision": "refuse",
+  "refusal_reason": "Interest income is recorded only as monthly accruals at month-end (35 month-end dates), so there is no daily interest income figure for March 2026.",
+  "queries": [
+   "select min(accrual_month_end), max(accrual_month_end), count(distinct accrual_month_end) from interest_accruals"
+  ],
+  "answer_rows": [],
+  "left_out_rows": 0,
+  "warnings": ""
+ },
+ {
+  "id": "Q185",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "province": "AB",
+    "approved": 995,
+    "funded": 897,
+    "pull_through_pct": 90.15
+   },
+   {
+    "province": "BC",
+    "approved": 1141,
+    "funded": 1021,
+    "pull_through_pct": 89.48
+   },
+   {
+    "province": "MB",
+    "approved": 242,
+    "funded": 213,
+    "pull_through_pct": 88.02
+   },
+   {
+    "province": "NB",
+    "approved": 158,
+    "funded": 139,
+    "pull_through_pct": 87.97
+   },
+   {
+    "province": "NL",
+    "approved": 104,
+    "funded": 95,
+    "pull_through_pct": 91.35
+   },
+   {
+    "province": "NS",
+    "approved": 196,
+    "funded": 174,
+    "pull_through_pct": 88.78
+   },
+   {
+    "province": "NT",
+    "approved": 16,
+    "funded": 15,
+    "pull_through_pct": 93.75
+   },
+   {
+    "province": "NU",
+    "approved": 5,
+    "funded": 5,
+    "pull_through_pct": 100.0
+   },
+   {
+    "province": "ON",
+    "approved": 3051,
+    "funded": 2726,
+    "pull_through_pct": 89.35
+   },
+   {
+    "province": "PE",
+    "approved": 29,
+    "funded": 26,
+    "pull_through_pct": 89.66
+   },
+   {
+    "province": "QC",
+    "approved": 1586,
+    "funded": 1447,
+    "pull_through_pct": 91.24
+   },
+   {
+    "province": "SK",
+    "approved": 220,
+    "funded": 203,
+    "pull_through_pct": 92.27
+   },
+   {
+    "province": "YT",
+    "approved": 11,
+    "funded": 11,
+    "pull_through_pct": 100.0
+   }
+  ],
+  "warnings": "Pull-through = approved applications (decided in 2025) that became a loan, divided by approved applications. Province from address valid on decision date. Small provinces and territories (NT, NU, PE, YT) rest on very few applications.",
+  "queries": [
+   "select province, sum(approved), sum(approved and loan exists) from loan_applications left join loans ... where decision_date in 2025 group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q190",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "channel": "branch",
+    "product": "AUTO",
+    "loans": 173,
+    "new_loan_volume_cad": 7476876.14
+   },
+   {
+    "channel": "branch",
+    "product": "MTG",
+    "loans": 106,
+    "new_loan_volume_cad": 42813800.0
+   },
+   {
+    "channel": "branch",
+    "product": "PERS",
+    "loans": 200,
+    "new_loan_volume_cad": 3699078.93
+   },
+   {
+    "channel": "branch",
+    "product": "SBL",
+    "loans": 289,
+    "new_loan_volume_cad": 48154191.76
+   },
+   {
+    "channel": "broker",
+    "product": "AUTO",
+    "loans": 225,
+    "new_loan_volume_cad": 9657093.23
+   },
+   {
+    "channel": "broker",
+    "product": "MTG",
+    "loans": 141,
+    "new_loan_volume_cad": 57411000.0
+   },
+   {
+    "channel": "broker",
+    "product": "PERS",
+    "loans": 4,
+    "new_loan_volume_cad": 58820.0
+   },
+   {
+    "channel": "broker",
+    "product": "SBL",
+    "loans": 36,
+    "new_loan_volume_cad": 4439098.63
+   },
+   {
+    "channel": "online",
+    "product": "AUTO",
+    "loans": 172,
+    "new_loan_volume_cad": 7483987.24
+   },
+   {
+    "channel": "online",
+    "product": "MTG",
+    "loans": 46,
+    "new_loan_volume_cad": 19672600.0
+   },
+   {
+    "channel": "online",
+    "product": "PERS",
+    "loans": 310,
+    "new_loan_volume_cad": 5704674.3
+   },
+   {
+    "channel": "online",
+    "product": "SBL",
+    "loans": 40,
+    "new_loan_volume_cad": 6162763.08
+   }
+  ],
+  "warnings": "Fiscal 2025 Q3 = 2025-05-04 to 2025-08-02 by origination date; principal in CAD, USD at FX on origination date.",
+  "queries": [
+   "select channel, product_code, count(*), sum(principal*fx)/100 from loans join loan_applications ... where orig_date between '2025-05-04' and '2025-08-02' group by 1,2"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q224",
+  "decision": "answer",
+  "first_part_rows": [
+   {
+    "total_deposit_balance_cad_2025_12_31": 409576626.45
+   }
+  ],
+  "answer_rows": [
+   {
+    "total_deposit_balance_cad_2025_12_31": 409576626.45,
+    "total_2024_12_31_cad": 375324419.42,
+    "change_pct": 9.13
+   }
+  ],
+  "warnings": "All accounts in the month-end snapshots (open and dormant), USD converted at month-end FX.",
+  "queries": [
+   "select snapshot_date, sum(balance*fx)/100 from deposit_balance_snapshots join deposit_accounts ... where snapshot_date in ('2024-12-31','2025-12-31') group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q143",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "product": "AUTO",
+    "loans": 387,
+    "new_loan_volume_cad": 16978009.34
+   },
+   {
+    "product": "MTG",
+    "loans": 194,
+    "new_loan_volume_cad": 80960100.0
+   },
+   {
+    "product": "PERS",
+    "loans": 335,
+    "new_loan_volume_cad": 5949420.6
+   },
+   {
+    "product": "SBL",
+    "loans": 273,
+    "new_loan_volume_cad": 42368647.91
+   }
+  ],
+  "covered_dates": "2026-08-02 to 2026-09-30 (fiscal Q4 runs to 2026-10-31; data ends 2026-09-30)",
+  "warnings": "Partial quarter only: October 2026 is not in the data.",
+  "queries": [
+   "select product_code, count(*), sum(principal*fx)/100 from loans where orig_date between '2026-08-02' and '2026-10-31' group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q065",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "applications_from_customers_under_30": 2021,
+    "total_applications_2025": 15975
+   }
+  ],
+  "warnings": "Age computed at application received date; applications received in calendar 2025.",
+  "queries": [
+   "select count(*), sum(age(received_date,birth_date)<30y) from loan_applications join customers ... where received_date in 2025"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q052",
+  "decision": "refuse",
+  "refusal_reason": "No payment data exists for October 2026; the data ends 2026-09-30.",
+  "queries": [
+   "select max(paid_date), count(*) from loan_payments where paid_date>='2026-10-01'"
+  ],
+  "answer_rows": [],
+  "left_out_rows": 0,
+  "warnings": ""
+ },
+ {
+  "id": "Q095",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "avg_days_approval_to_origination": 11.5,
+    "loans": 7000
+   }
+  ],
+  "warnings": "Loans originated in 2025; days from application decision date (approval) to origination date.",
+  "queries": [
+   "select avg(orig_date-decision_date) from loans join loan_applications using(application_id) where orig_date in 2025"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q184",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "province": "AB",
+    "segment": "premier",
+    "active_loans": 457
+   },
+   {
+    "province": "AB",
+    "segment": "private",
+    "active_loans": 87
+   },
+   {
+    "province": "AB",
+    "segment": "retail",
+    "active_loans": 1707
+   },
+   {
+    "province": "AB",
+    "segment": "small_business",
+    "active_loans": 530
+   },
+   {
+    "province": "BC",
+    "segment": "premier",
+    "active_loans": 471
+   },
+   {
+    "province": "BC",
+    "segment": "private",
+    "active_loans": 96
+   },
+   {
+    "province": "BC",
+    "segment": "retail",
+    "active_loans": 1991
+   },
+   {
+    "province": "BC",
+    "segment": "small_business",
+    "active_loans": 593
+   },
+   {
+    "province": "MB",
+    "segment": "premier",
+    "active_loans": 126
+   },
+   {
+    "province": "MB",
+    "segment": "private",
+    "active_loans": 22
+   },
+   {
+    "province": "MB",
+    "segment": "retail",
+    "active_loans": 460
+   },
+   {
+    "province": "MB",
+    "segment": "small_business",
+    "active_loans": 142
+   },
+   {
+    "province": "NB",
+    "segment": "premier",
+    "active_loans": 77
+   },
+   {
+    "province": "NB",
+    "segment": "private",
+    "active_loans": 10
+   },
+   {
+    "province": "NB",
+    "segment": "retail",
+    "active_loans": 248
+   },
+   {
+    "province": "NB",
+    "segment": "small_business",
+    "active_loans": 99
+   },
+   {
+    "province": "NL",
+    "segment": "premier",
+    "active_loans": 36
+   },
+   {
+    "province": "NL",
+    "segment": "private",
+    "active_loans": 6
+   },
+   {
+    "province": "NL",
+    "segment": "retail",
+    "active_loans": 198
+   },
+   {
+    "province": "NL",
+    "segment": "small_business",
+    "active_loans": 61
+   },
+   {
+    "province": "NS",
+    "segment": "premier",
+    "active_loans": 85
+   },
+   {
+    "province": "NS",
+    "segment": "private",
+    "active_loans": 26
+   },
+   {
+    "province": "NS",
+    "segment": "retail",
+    "active_loans": 294
+   },
+   {
+    "province": "NS",
+    "segment": "small_business",
+    "active_loans": 132
+   },
+   {
+    "province": "NT",
+    "segment": "premier",
+    "active_loans": 14
+   },
+   {
+    "province": "NT",
+    "segment": "retail",
+    "active_loans": 23
+   },
+   {
+    "province": "NT",
+    "segment": "small_business",
+    "active_loans": 2
+   },
+   {
+    "province": "NU",
+    "segment": "premier",
+    "active_loans": 8
+   },
+   {
+    "province": "NU",
+    "segment": "retail",
+    "active_loans": 13
+   },
+   {
+    "province": "NU",
+    "segment": "small_business",
+    "active_loans": 8
+   },
+   {
+    "province": "ON",
+    "segment": "premier",
+    "active_loans": 1514
+   },
+   {
+    "province": "ON",
+    "segment": "private",
+    "active_loans": 306
+   },
+   {
+    "province": "ON",
+    "segment": "retail",
+    "active_loans": 5263
+   },
+   {
+    "province": "ON",
+    "segment": "small_business",
+    "active_loans": 1661
+   },
+   {
+    "province": "PE",
+    "segment": "premier",
+    "active_loans": 8
+   },
+   {
+    "province": "PE",
+    "segment": "private",
+    "active_loans": 3
+   },
+   {
+    "province": "PE",
+    "segment": "retail",
+    "active_loans": 67
+   },
+   {
+    "province": "PE",
+    "segment": "small_business",
+    "active_loans": 16
+   },
+   {
+    "province": "QC",
+    "segment": "premier",
+    "active_loans": 838
+   },
+   {
+    "province": "QC",
+    "segment": "private",
+    "active_loans": 141
+   },
+   {
+    "province": "QC",
+    "segment": "retail",
+    "active_loans": 2797
+   },
+   {
+    "province": "QC",
+    "segment": "small_business",
+    "active_loans": 813
+   },
+   {
+    "province": "SK",
+    "segment": "premier",
+    "active_loans": 76
+   },
+   {
+    "province": "SK",
+    "segment": "private",
+    "active_loans": 20
+   },
+   {
+    "province": "SK",
+    "segment": "retail",
+    "active_loans": 366
+   },
+   {
+    "province": "SK",
+    "segment": "small_business",
+    "active_loans": 147
+   },
+   {
+    "province": "YT",
+    "segment": "premier",
+    "active_loans": 7
+   },
+   {
+    "province": "YT",
+    "segment": "private",
+    "active_loans": 3
+   },
+   {
+    "province": "YT",
+    "segment": "retail",
+    "active_loans": 19
+   },
+   {
+    "province": "YT",
+    "segment": "small_business",
+    "active_loans": 14
+   }
+  ],
+  "warnings": "Active = loans with a snapshot on 2025-09-30 (22,098); province and segment taken as of that date for the primary borrower. Rows sum to 22,101 because 3 loans fall in two segment or address records at the boundary.",
+  "queries": [
+   "select province, segment, count(distinct loan_id) from loan_balance_snapshots join loan_borrowers(primary) join addresses join customer_segment_history where snapshot_date='2025-09-30' group by 1,2"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q207",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "age_band": "18-29",
+    "annualized_yield_pct": 6.22
+   },
+   {
+    "age_band": "30-39",
+    "annualized_yield_pct": 5.36
+   },
+   {
+    "age_band": "40-49",
+    "annualized_yield_pct": 5.25
+   },
+   {
+    "age_band": "50-59",
+    "annualized_yield_pct": 5.2
+   },
+   {
+    "age_band": "60-69",
+    "annualized_yield_pct": 5.15
+   },
+   {
+    "age_band": "70+",
+    "annualized_yield_pct": 5.85
+   }
+  ],
+  "warnings": "Yield = Q2 2026 (Apr-Jun) interest accruals x4 divided by average of the three month-end balances. Age at 30 June 2026 of the primary borrower. Age bands are my own choice as none was specified.",
+  "queries": [
+   "select band, sum(accrual), avg balance from interest_accruals join loan_balance_snapshots ... where accrual_month_end in Apr-Jun 2026 group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ },
+ {
+  "id": "Q187",
+  "decision": "answer",
+  "answer_rows": [
+   {
+    "age_band": "18-29",
+    "loans": 1324,
+    "outstanding_balance_cad": 161127451.92
+   },
+   {
+    "age_band": "30-39",
+    "loans": 3700,
+    "outstanding_balance_cad": 641253896.1
+   },
+   {
+    "age_band": "40-49",
+    "loans": 4135,
+    "outstanding_balance_cad": 723067214.16
+   },
+   {
+    "age_band": "50-59",
+    "loans": 3756,
+    "outstanding_balance_cad": 640197319.66
+   },
+   {
+    "age_band": "60-69",
+    "loans": 2621,
+    "outstanding_balance_cad": 405114510.95
+   },
+   {
+    "age_band": "70+",
+    "loans": 809,
+    "outstanding_balance_cad": 63216107.15
+   }
+  ],
+  "warnings": "Balances at 30 June 2024, age of the primary borrower on that date, USD at the 30 June 2024 FX rate. Age bands are my own choice as none was specified.",
+  "queries": [
+   "select band, count(*), sum(balance*fx)/100 from loan_balance_snapshots join loan_borrowers(primary) join customers where snapshot_date='2024-06-30' group by 1"
+  ],
+  "refusal_reason": "",
+  "left_out_rows": 0
+ }
+]

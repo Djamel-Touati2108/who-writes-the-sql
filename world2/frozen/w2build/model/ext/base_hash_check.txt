@@ -1,0 +1,7 @@
+Base YAML files (31): before vs after the final rebuild
+RESULT: all 31 identical
+Combined hash of the 31 base files, concatenated in name order: before c1abe4e1172e4814def43a7162b336124ad786b2f2e64a76470c8467fc265e90
+                                                               after  c1abe4e1172e4814def43a7162b336124ad786b2f2e64a76470c8467fc265e90
+Files in cube/model/cubes: 134 (103 ext_*)
+generate_model.py: before e66011faced88c09ab34386861bc5cb938178dc934c863fa3138007de9a2d3aa, after ef9f1040212d4c8b4af85ecce6ff3661e32dcee4f6c0657a00fd6502b26c59c8 (changed in main() only: skips ext_*.yml when cleaning, then calls generate_ext_model.main())
+Base metric values: all 60 base metric measures re-queried for June 2025 (snapshots 2025-06-30) after the rebuild equal tests/all_measures_2025_06.json exactly (string comparison): 0 differ.

@@ -1,0 +1,1176 @@
+-- [B3.1a]
+select count(*) from customers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from customer_segment_history where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from addresses where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from household_members where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from marketing_consents where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from loan_applications where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from loans where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from loan_collateral where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from loan_balance_snapshots where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from loan_payments where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from loan_modifications where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from charge_offs where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from recoveries where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from interest_accruals where loan_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from deposit_accounts where account_id in (select distinct account_id from account_holders where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from account_holders where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from deposit_balance_snapshots where account_id in (select distinct account_id from account_holders where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from deposit_transactions where account_id in (select distinct account_id from account_holders where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from fees where source_type='loan' and source_id in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from fees where source_type='deposit_account' and source_id in (select distinct account_id from account_holders where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1a]
+select count(*) from support_calls where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from complaints where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1a]
+select count(*) from campaign_contacts where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca');
+
+-- [B3.1b]
+select count(*) from loans where currency_code='USD';
+
+-- [B3.1b]
+select count(*) from loan_applications where currency_code='USD';
+
+-- [B3.1b]
+select count(*) from loan_balance_snapshots s join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from loan_payments p join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from charge_offs p join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from recoveries p join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from interest_accruals p join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from loan_collateral p join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from loan_modifications p join loans l using(loan_id) where l.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from deposit_accounts where currency_code='USD';
+
+-- [B3.1b]
+select count(*) from deposit_balance_snapshots s join deposit_accounts a using(account_id) where a.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from deposit_transactions s join deposit_accounts a using(account_id) where a.currency_code='USD';
+
+-- [B3.1b]
+select count(*) from fees where currency_code='USD';
+
+-- [B3.1c]
+with co as (select distinct loan_id from loan_borrowers where role='co')
+      select count(distinct s.loan_id) filter (where s.days_past_due>=30),
+             count(distinct s.loan_id) filter (where s.days_past_due>=90),
+             count(distinct s.loan_id) filter (where s.days_past_due>=30 and s.snapshot_date='2026-09-30'),
+             count(distinct s.loan_id) filter (where s.days_past_due>=90 and s.snapshot_date='2026-09-30')
+      from loan_balance_snapshots s join co using(loan_id)
+      where s.loan_id not in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca'));
+
+-- [B3.1d]
+with ev as (
+        select customer_id, received_date d from loan_applications
+        union all select customer_id, call_ts::date from support_calls
+        union all select customer_id, opened_date from complaints
+        union all select customer_id, contact_date from campaign_contacts
+        union all select b.customer_id, l.orig_date from loans l join loan_borrowers b using(loan_id) where l.orig_date>='2023-11-01')
+      select count(distinct ev.customer_id)
+      from ev join customers c using(customer_id)
+      join customer_segment_history h on h.customer_id=ev.customer_id and h.valid_from<=ev.d and (h.valid_to is null or h.valid_to>ev.d)
+      where h.segment<>c.segment_at_onboarding and ev.d>='2023-11-01';
+
+-- [B3.1d]
+with ev as (
+        select customer_id from loan_applications union select customer_id from support_calls
+        union select customer_id from complaints union select customer_id from campaign_contacts
+        union select customer_id from loan_borrowers union select customer_id from account_holders)
+      select count(*) from ev join customers c using(customer_id)
+      join addresses a on a.customer_id=c.customer_id and a.valid_to is null
+      where a.province_code<>c.province_at_onboarding;
+
+-- [B3.1e]
+select l.officer_id, count(distinct h.branch_id)
+      from loans l join officer_branch_history h on h.officer_id=l.officer_id
+        and h.valid_from<=l.orig_date and (h.valid_to is null or h.valid_to>l.orig_date)
+      group by 1 having count(distinct h.branch_id)>1;
+
+-- [B3.1e]
+select count(distinct l.officer_id) from loans l join officer_branch_history h on h.officer_id=l.officer_id
+        and h.valid_from<=l.orig_date and (h.valid_to is null or h.valid_to>l.orig_date)
+      where l.orig_date>='2023-11-01' group by l.officer_id having count(distinct h.branch_id)>1 limit 1;
+
+-- [B3.1e]
+select count(*) from (select l.officer_id from loans l join officer_branch_history h on h.officer_id=l.officer_id
+        and h.valid_from<=l.orig_date and (h.valid_to is null or h.valid_to>l.orig_date)
+      where l.orig_date>='2023-11-01' group by l.officer_id having count(distinct h.branch_id)>1) x;
+
+-- [B3.1f]
+select to_char(decision_date,'YYYY-MM'), count(*) from loan_applications where decision='withdrawn' group by 1;
+
+-- [B3.1f]
+select to_char(received_date,'YYYY-MM'), count(*) from loan_applications where decision='withdrawn' group by 1;
+
+-- [B3.1g]
+with fpe as (select max(calendar_date) d from fiscal_calendar group by fiscal_year, fiscal_period),
+      me as (select (date_trunc('month', g)+interval '1 month - 1 day')::date d from generate_series('2023-11-01'::date,'2026-09-01','1 month') g)
+      select
+       (select count(*) from loan_payments p where status='posted' and paid_date>due_date and exists(select 1 from me where p.due_date<=me.d and p.paid_date>me.d and p.paid_date<=me.d+5)),
+       (select count(*) from loan_payments p where status='posted' and paid_date>due_date and paid_date<=due_date+5 and exists(select 1 from me where p.due_date<=me.d and p.paid_date>me.d)),
+       (select count(*) from loan_payments p where status='reversed' and exists(select 1 from me where abs(p.paid_date-me.d)<=5)),
+       (select count(*) from loan_payments p where status='posted' and paid_date>due_date and exists(select 1 from fpe where p.due_date<=fpe.d and p.paid_date>fpe.d and p.paid_date<=fpe.d+5)),
+       (select count(*) from loan_payments p where status='reversed' and exists(select 1 from fpe where abs(p.paid_date-fpe.d)<=5));
+
+-- [B3.1h]
+with chg as (
+        select customer_id, valid_from d, 'seg' k from customer_segment_history h
+          where valid_from > (select created_at from customers c where c.customer_id=h.customer_id)
+        union all select customer_id, valid_from, 'addr' from addresses a
+          where valid_from > (select created_at from customers c where c.customer_id=a.customer_id)
+        union all select customer_id, valid_from, 'hh' from household_members where valid_from>='2023-11-01'
+        union all select customer_id, valid_to, 'hh' from household_members where valid_to is not null and valid_to>='2023-11-01'),
+      ev as (
+        select customer_id, received_date d, 'app' k from loan_applications
+        union all select customer_id, call_ts::date, 'call' from support_calls
+        union all select customer_id, opened_date, 'complaint' from complaints
+        union all select customer_id, contact_date, 'contact' from campaign_contacts
+        union all select b.customer_id, l.orig_date, 'orig' from loans l join loan_borrowers b using(loan_id) where b.role='primary' and l.orig_date>='2023-11-01'
+        union all select b.customer_id, p.paid_date, 'payment' from loan_payments p join loan_borrowers b using(loan_id) where b.role='primary' and p.status='posted'
+        union all select h.customer_id, a.opened_date, 'open' from deposit_accounts a join account_holders h using(account_id) where h.role='primary' and a.opened_date>='2023-11-01')
+      select count(*) filter (where chg.k='seg'), count(*) filter (where chg.k='addr'), count(*) filter (where chg.k='hh'),
+             count(distinct ev.k) filter (where chg.k='seg')
+      from ev join chg on chg.customer_id=ev.customer_id and chg.d=ev.d;
+
+-- [B3.1h]
+select count(*) from customer_segment_history h join customers c using(customer_id)
+                   where h.valid_from>c.created_at and h.valid_from in (select distinct snapshot_date from loan_balance_snapshots);
+
+-- [B3.1i]
+select count(*) filter (where call_ts::time>='23:00'), count(*) filter (where call_ts::time<'01:00'),
+                 count(*) filter (where call_ts::time<'01:00' and extract(day from call_ts)=1),
+                 count(*) filter (where call_ts::time>='23:00' and call_ts::date=(date_trunc('month',call_ts)+interval '1 month - 1 day')::date)
+                 from support_calls;
+
+-- [B3.1j]
+with fx as (select rate_date, cad_per_unit from fx_rates where currency_code='USD'),
+      rows as (select date_trunc('month',p.paid_date)::date m, (date_trunc('month',p.paid_date)+interval '1 month -1 day')::date me, p.paid_date d, p.amount amt
+             from loan_payments p join loans l using(loan_id) where l.currency_code='USD' and p.status='posted'),
+      conv as (select m, amt,
+          (select cad_per_unit from fx where rate_date<=rows.d order by rate_date desc limit 1) r_ok,
+          (select cad_per_unit from fx where rate_date<=rows.me order by rate_date desc limit 1) r_me,
+          (select cad_per_unit from fx where rate_date<=rows.m order by rate_date desc limit 1) r_first
+        from rows)
+      select m, sum(amt*r_ok)/100, sum(amt*r_me)/100, sum(amt*r_first)/100 from conv group by m order by m;
+
+-- [B3.1j]
+select min(cad_per_unit), max(cad_per_unit),
+                  max(abs(cad_per_unit/lag_r-1)) from (select cad_per_unit, lag(cad_per_unit) over (order by rate_date) lag_r from fx_rates) x;
+
+-- [B3.1k]
+with real_loans as (select loan_id from loans where loan_id not in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%@test.harbourline.ca'))),
+      s as (select s.loan_id from loan_balance_snapshots s join real_loans using(loan_id) where s.snapshot_date='2026-09-30' and s.balance>0),
+      pri as (select b.loan_id, b.customer_id from loan_borrowers b join s using(loan_id) where role='primary'),
+      cls as (select pri.loan_id, l.product_code, a.province_code, h.segment from pri join loans l using(loan_id)
+               join addresses a on a.customer_id=pri.customer_id and a.valid_to is null
+               join customer_segment_history h on h.customer_id=pri.customer_id and h.valid_from<='2026-09-30' and (h.valid_to is null or h.valid_to>'2026-09-30')),
+      cust as (select cls.*, b.customer_id from cls join loan_borrowers b using(loan_id))
+      select product_code, province_code, count(distinct customer_id) n from cust group by 1,2;
+
+-- [B3.1k]
+with real_loans as (select loan_id from loans where loan_id not in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%@test.harbourline.ca'))),
+      s as (select s.loan_id from loan_balance_snapshots s join real_loans using(loan_id) where s.snapshot_date='2026-09-30' and s.balance>0),
+      pri as (select b.loan_id, b.customer_id from loan_borrowers b join s using(loan_id) where role='primary'),
+      cls as (select pri.loan_id, l.product_code, a.province_code, h.segment from pri join loans l using(loan_id)
+               join addresses a on a.customer_id=pri.customer_id and a.valid_to is null
+               join customer_segment_history h on h.customer_id=pri.customer_id and h.valid_from<='2026-09-30' and (h.valid_to is null or h.valid_to>'2026-09-30')),
+      cust as (select cls.*, b.customer_id from cls join loan_borrowers b using(loan_id))
+      select segment, province_code, count(distinct customer_id) n from cust group by 1,2;
+
+-- [B3.1k]
+with real_acc as (select account_id from deposit_accounts where account_id not in (select distinct account_id from account_holders where customer_id in (select customer_id from customers where email like '%@test.harbourline.ca'))),
+      s as (select s.account_id from deposit_balance_snapshots s join real_acc using(account_id) where s.snapshot_date='2026-09-30'),
+      pri as (select h.account_id, h.customer_id from account_holders h join s using(account_id) where role='primary'),
+      cls as (select pri.account_id, d.product_code, a.province_code, h.segment from pri join deposit_accounts d using(account_id)
+               join addresses a on a.customer_id=pri.customer_id and a.valid_to is null
+               join customer_segment_history h on h.customer_id=pri.customer_id and h.valid_from<='2026-09-30' and (h.valid_to is null or h.valid_to>'2026-09-30')),
+      cust as (select cls.*, h.customer_id from cls join account_holders h using(account_id))
+      select product_code, province_code, count(distinct customer_id) n from cust group by 1,2;
+
+-- [B3.1k]
+with real_acc as (select account_id from deposit_accounts where account_id not in (select distinct account_id from account_holders where customer_id in (select customer_id from customers where email like '%@test.harbourline.ca'))),
+      s as (select s.account_id from deposit_balance_snapshots s join real_acc using(account_id) where s.snapshot_date='2026-09-30'),
+      pri as (select h.account_id, h.customer_id from account_holders h join s using(account_id) where role='primary'),
+      cls as (select pri.account_id, d.product_code, a.province_code, h.segment from pri join deposit_accounts d using(account_id)
+               join addresses a on a.customer_id=pri.customer_id and a.valid_to is null
+               join customer_segment_history h on h.customer_id=pri.customer_id and h.valid_from<='2026-09-30' and (h.valid_to is null or h.valid_to>'2026-09-30')),
+      cust as (select cls.*, h.customer_id from cls join account_holders h using(account_id))
+      select segment, province_code, count(distinct customer_id) n from cust group by 1,2;
+
+-- [B3.1k]
+with x as (select l.loan_id, l.product_code k, b.customer_id cid, l.orig_date d from loans l join loan_borrowers b on b.loan_id=l.loan_id and b.role='primary'
+                  where l.orig_date between '2025-01-01' and '2025-12-31' and l.loan_id not in (select distinct loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca')))
+                  select x.k, a.province_code, count(distinct b2.customer_id) from x join customer_segment_history h on h.customer_id=x.cid and h.valid_from<=x.d and (h.valid_to is null or h.valid_to>x.d)
+               join addresses a on a.customer_id=x.cid and a.valid_to is null join loan_borrowers b2 on b2.loan_id=x.loan_id group by 1,2;
+
+-- [B3.1k]
+with x as (select product_code k, customer_id cid, received_date d from loan_applications where received_date between '2025-01-01' and '2025-12-31' and customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca'))
+                  select x.k, a.province_code, count(distinct x.cid) from x join customer_segment_history h on h.customer_id=x.cid and h.valid_from<=x.d and (h.valid_to is null or h.valid_to>x.d)
+               join addresses a on a.customer_id=x.cid and a.valid_to is null group by 1,2;
+
+-- [B3.1k]
+with x as (select customer_id cid, call_ts::date d from support_calls where call_ts>='2025-01-01' and call_ts<'2026-01-01' and customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca'))
+                  select h.segment, a.province_code, count(distinct x.cid) from x join customer_segment_history h on h.customer_id=x.cid and h.valid_from<=x.d and (h.valid_to is null or h.valid_to>x.d)
+               join addresses a on a.customer_id=x.cid and a.valid_to is null group by 1,2;
+
+-- [B3.2a]
+select count(*) filter (where valid_to is not null and valid_to<=valid_from),
+                 count(*) filter (where nxt is not null and (valid_to is null or valid_to>nxt)),
+                 (select count(*) from (select customer_id from customer_segment_history where valid_to is null group by 1 having count(*)>1) z)
+          from (select customer_id, valid_from, valid_to, lead(valid_from) over (partition by customer_id order by valid_from) nxt from customer_segment_history) x;
+
+-- [B3.2a]
+select count(*) filter (where valid_to is not null and valid_to<=valid_from),
+                 count(*) filter (where nxt is not null and (valid_to is null or valid_to>nxt)),
+                 (select count(*) from (select customer_id from addresses where valid_to is null group by 1 having count(*)>1) z)
+          from (select customer_id, valid_from, valid_to, lead(valid_from) over (partition by customer_id order by valid_from) nxt from addresses) x;
+
+-- [B3.2a]
+select count(*) filter (where valid_to is not null and valid_to<=valid_from),
+                 count(*) filter (where nxt is not null and (valid_to is null or valid_to>nxt)),
+                 (select count(*) from (select customer_id from household_members where valid_to is null group by 1 having count(*)>1) z)
+          from (select customer_id, valid_from, valid_to, lead(valid_from) over (partition by customer_id order by valid_from) nxt from household_members) x;
+
+-- [B3.2a]
+select count(*) filter (where valid_to is not null and valid_to<=valid_from),
+                 count(*) filter (where nxt is not null and (valid_to is null or valid_to>nxt)),
+                 (select count(*) from (select customer_id from marketing_consents where valid_to is null group by 1 having count(*)>1) z)
+          from (select customer_id, valid_from, valid_to, lead(valid_from) over (partition by customer_id order by valid_from) nxt from marketing_consents) x;
+
+-- [B3.2a]
+select count(*) filter (where valid_to is not null and valid_to<=valid_from),
+                 count(*) filter (where nxt is not null and (valid_to is null or valid_to>nxt)),
+                 (select count(*) from (select officer_id from officer_branch_history where valid_to is null group by 1 having count(*)>1) z)
+          from (select officer_id, valid_from, valid_to, lead(valid_from) over (partition by officer_id order by valid_from) nxt from officer_branch_history) x;
+
+-- [B3.2b]
+with x as (select customer_id, valid_from, valid_to,
+                       lead(valid_from) over (partition by customer_id order by valid_from) nxt,
+                       row_number() over (partition by customer_id order by valid_from) rn from customer_segment_history)
+          select
+            (select count(*) from customers c where (select count(*) from customer_segment_history h where h.customer_id=c.customer_id and h.valid_to is null)<>1),
+            count(*) filter (where rn=1 and valid_from<>(select created_at from customers c where c.customer_id=x.customer_id)),
+            count(*) filter (where nxt is not null and valid_to<>nxt),
+            count(*) filter (where nxt is null and valid_to is not null)
+          from x;
+
+-- [B3.2b]
+with x as (select customer_id, valid_from, valid_to,
+                       lead(valid_from) over (partition by customer_id order by valid_from) nxt,
+                       row_number() over (partition by customer_id order by valid_from) rn from addresses)
+          select
+            (select count(*) from customers c where (select count(*) from addresses h where h.customer_id=c.customer_id and h.valid_to is null)<>1),
+            count(*) filter (where rn=1 and valid_from<>(select created_at from customers c where c.customer_id=x.customer_id)),
+            count(*) filter (where nxt is not null and valid_to<>nxt),
+            count(*) filter (where nxt is null and valid_to is not null)
+          from x;
+
+-- [B3.2b]
+select (select count(*) from (select customer_id, valid_from from customer_segment_history h
+                     where exists(select 1 from customer_segment_history h2 where h2.customer_id=h.customer_id and h2.valid_from=h.valid_to and h2.segment=h.segment)) z),
+                    (select count(*) from addresses a where exists(select 1 from addresses a2 where a2.customer_id=a.customer_id and a2.valid_from=a.valid_to and a2.province_code=a.province_code and a2.city=a.city));
+
+-- [B3.2c]
+select count(*) filter (where h.segment is distinct from c.segment_at_onboarding),
+             count(*) filter (where a.province_code is distinct from c.province_at_onboarding)
+      from customers c
+      left join customer_segment_history h on h.customer_id=c.customer_id and h.valid_from<=c.created_at and (h.valid_to is null or h.valid_to>c.created_at)
+      left join addresses a on a.customer_id=c.customer_id and a.valid_from<=c.created_at and (a.valid_to is null or a.valid_to>c.created_at);
+
+-- [B3.2d]
+select (select count(*) from household_members m join customers c using(customer_id) where m.valid_from<c.created_at),
+             (select count(*) from marketing_consents m join customers c using(customer_id) where m.valid_from<c.created_at),
+             (select count(*) from officer_branch_history h join officers o using(officer_id) where h.valid_from<o.hire_date),
+             (select count(*) from officers o where not exists(select 1 from officer_branch_history h where h.officer_id=o.officer_id)),
+             (select count(*) from officers o where not exists(select 1 from officer_branch_history h where h.officer_id=o.officer_id and h.valid_to is null)),
+             (select count(*) from (select officer_id from officer_branch_history group by 1 having count(*)>1) z),
+             (select count(*) from (select officer_id, valid_from, valid_to, lead(valid_from) over (partition by officer_id order by valid_from) nxt from officer_branch_history) x where nxt is not null and nxt<>valid_to),
+             (select count(*) from officer_branch_history where valid_from<>(select hire_date from officers o where o.officer_id=officer_branch_history.officer_id) and valid_from=(select min(valid_from) from officer_branch_history h2 where h2.officer_id=officer_branch_history.officer_id));
+
+-- [B3.2e]
+select (select count(*) from household_members m join customers c using(customer_id) where m.valid_from<'2023-11-01' and c.created_at>='2023-11-01'),
+             (select count(*) from marketing_consents m join customers c using(customer_id) where m.valid_from<'2023-11-01' and c.created_at>='2023-11-01'),
+             (select count(*) from households h where not exists(select 1 from household_members m where m.household_id=h.household_id)),
+             (select count(*) from households where household_name !~ '^HH-[0-9]{6}$'),
+             (select count(*) from (select household_id from household_members where valid_to is null group by 1 having count(*)=1) z),
+             (select count(*) from (select household_id from household_members group by 1 having count(distinct customer_id)=1) z);
+
+-- [B3.3]
+select count(*) filter (where not exists(select 1 from officer_branch_history h where h.officer_id=l.officer_id
+                 and h.valid_from<=l.orig_date and (h.valid_to is null or h.valid_to>l.orig_date))),
+             count(*) filter (where (select hire_date from officers o where o.officer_id=l.officer_id)>=l.orig_date),
+             count(*) filter (where l.officer_id is null)
+      from loans l;
+
+-- [B3.3]
+select count(*) from loans where booking_branch_id not in (select branch_id from branches);
+
+-- [B3.3]
+select count(*) from loans l join officer_branch_history h on h.officer_id=l.officer_id and h.valid_from<=l.orig_date
+                   and (h.valid_to is null or h.valid_to>l.orig_date) where h.branch_id<>l.booking_branch_id;
+
+-- [B3.4]
+select (select count(*) from (select loan_id from loan_borrowers group by 1
+                having bool_or(customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca')) and bool_or(customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca'))) z),
+             (select count(*) from (select account_id from account_holders group by 1
+                having bool_or(customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca')) and bool_or(customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca'))) z),
+             (select count(*) from (select household_id from household_members group by 1
+                having bool_or(customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca')) and bool_or(customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca'))) z),
+             (select count(*) from loans l join loan_applications a using(application_id)
+                where (a.customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca')) <> (l.loan_id in (select loan_id from loan_borrowers where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca')))),
+             (select count(*) from complaints where customer_id in (select customer_id from customers where email like '%%@test.harbourline.ca') and officer_id is not null);
+
+-- [B3.5a]
+with me as (select distinct snapshot_date d from loan_balance_snapshots),
+      exp as (select l.loan_id, me.d from loans l join me on me.d>=l.orig_date and (l.closed_date is null or me.d<l.closed_date)),
+      act as (select loan_id, snapshot_date d from loan_balance_snapshots)
+      select (select count(*) from (select * from exp except select * from act) a),
+             (select count(*) from (select * from act except select * from exp) b),
+             (select count(*) from (select loan_id, snapshot_date from loan_balance_snapshots group by 1,2 having count(*)>1) c),
+             (select count(*) from loans l where status='active' and exists(select 1 from me where me.d>=l.orig_date) and not exists(select 1 from loan_balance_snapshots s where s.loan_id=l.loan_id and s.snapshot_date='2026-09-30'));
+
+-- [B3.5b]
+select count(*) filter (where status='active' and closed_date is not null),
+             count(*) filter (where status<>'active' and closed_date is null),
+             count(*) filter (where status='charged_off' and not exists(select 1 from charge_offs c where c.loan_id=l.loan_id)),
+             count(*) filter (where status<>'charged_off' and exists(select 1 from charge_offs c where c.loan_id=l.loan_id)),
+             count(*) filter (where status='charged_off' and closed_date<>(select max(charge_off_date) from charge_offs c where c.loan_id=l.loan_id)),
+             count(*) filter (where closed_date<orig_date),
+             count(*) filter (where closed_date is not null and (closed_date<'2023-11-01' or closed_date>'2026-09-30')),
+             count(*) filter (where orig_date>'2026-09-30')
+      from loans l;
+
+-- [B3.5b]
+select count(*) from (select loan_id from charge_offs group by 1 having count(*)>1) z;
+
+-- [B3.5c]
+select count(*) filter (where balance<0), count(*) filter (where balance=0), count(*) filter (where days_past_due<0), count(*) filter (where days_past_due is null) from loan_balance_snapshots;
+
+-- [B3.5d]
+with s as (select loan_id, snapshot_date d, balance, lag(snapshot_date) over w pd, lag(balance) over w pb
+                 from loan_balance_snapshots window w as (partition by loan_id order by snapshot_date)),
+      pp as (select loan_id, (date_trunc('month', paid_date)+interval '1 month - 1 day')::date me, sum(principal_part) pp
+             from loan_payments where status='posted' group by 1,2)
+      select count(*), count(*) filter (where s.pb-s.balance<>coalesce(pp.pp,0)), max(abs(s.pb-s.balance-coalesce(pp.pp,0)))
+      from s left join pp on pp.loan_id=s.loan_id and pp.me=s.d where s.pd is not null;
+
+-- [B3.5d]
+with f as (select distinct on (loan_id) loan_id, snapshot_date d, balance from loan_balance_snapshots order by loan_id, snapshot_date),
+      pp as (select f.loan_id, sum(lp.principal_part) pp from f join loan_payments lp on lp.loan_id=f.loan_id and lp.status='posted' and lp.paid_date<=f.d group by 1)
+      select count(*), count(*) filter (where l.principal-coalesce(pp.pp,0)<>f.balance)
+      from f join loans l using(loan_id) left join pp using(loan_id) where l.orig_date>='2023-11-01';
+
+-- [B3.5d]
+with f as (select distinct on (loan_id) loan_id, snapshot_date d, balance from loan_balance_snapshots order by loan_id, snapshot_date desc),
+      pp as (select f.loan_id, sum(lp.principal_part) pp from f join loan_payments lp on lp.loan_id=f.loan_id and lp.status='posted' and lp.paid_date>f.d group by 1)
+      select count(*) filter (where l.status='paid_off'), count(*) filter (where l.status='paid_off' and f.balance-coalesce(pp.pp,0)<>0),
+             count(*) filter (where l.status='charged_off'),
+             count(*) filter (where l.status='charged_off' and (select sum(amount) from charge_offs c where c.loan_id=l.loan_id)<>f.balance-coalesce(pp.pp,0))
+      from f join loans l using(loan_id) left join pp using(loan_id) where l.status<>'active';
+
+-- [B3.5e]
+with inst as (select loan_id, installment_no, min(due_date) due_date, min(paid_date) filter (where status='posted') settled from loan_payments group by 1,2),
+      o as (select s.loan_id, s.snapshot_date d, s.days_past_due dpd,
+                   min(i.due_date) filter (where i.settled is null or i.settled>s.snapshot_date) oldest
+            from loan_balance_snapshots s left join inst i on i.loan_id=s.loan_id and i.due_date<=s.snapshot_date group by 1,2,3),
+      m as (select o.*, o.d-o.dpd implied from o where o.dpd<>coalesce(o.d-o.oldest,0))
+      select (select count(*) from o),
+             (select count(*) from m),
+             (select count(*) from m join loans l using(loan_id) where l.orig_date>='2023-11-01' or m.implied>='2023-11-01' or m.dpd<coalesce(m.d-m.oldest,0)),
+             (select count(distinct loan_id) from m),
+             (select count(*) from (select loan_id from m group by 1 having count(distinct implied)>1) z),
+             (select count(*) from (select loan_id, max(d) lastbad, min(d) firstbad from m group by 1) z
+                join o on o.loan_id=z.loan_id and o.d<z.lastbad and o.d>z.firstbad and o.dpd=coalesce(o.d-o.oldest,0)),
+             (select max(d) from m);
+
+-- [B3.5f]
+select count(*) filter (where status not in ('posted','reversed','unpaid')),
+             count(*) filter (where status in ('posted','reversed') and (paid_date is null or amount<=0)),
+             count(*) filter (where status='unpaid' and (paid_date is not null or amount<>0)),
+             count(*) filter (where amount<>interest_part+principal_part or interest_part<0 or principal_part<0),
+             count(*) filter (where due_date<'2023-11-01' or due_date>'2026-09-30'),
+             count(*) filter (where paid_date<'2023-11-01' or paid_date>'2026-09-30'),
+             count(*) filter (where paid_date<(select orig_date from loans l where l.loan_id=p.loan_id)),
+             count(*) filter (where status='posted' and paid_date>(select closed_date from loans l where l.loan_id=p.loan_id)),
+             count(*) filter (where due_date>(select closed_date from loans l where l.loan_id=p.loan_id) and not (status in ('posted','reversed') and paid_date<=(select closed_date from loans l where l.loan_id=p.loan_id)))
+      from loan_payments p;
+
+-- [B3.5f]
+select (select count(*) from (select loan_id, installment_no from loan_payments where status='posted' group by 1,2 having count(*)>1) a),
+             (select count(*) from (select loan_id, installment_no from loan_payments group by 1,2 having count(distinct due_date)>1 or count(distinct scheduled_amount)>1) b),
+             (select count(*) from (select loan_id, installment_no, status, lead(status) over (partition by loan_id, installment_no order by payment_id) nx from loan_payments) c where status='posted' and nx is not null),
+             (select count(*) from (select loan_id, installment_no from loan_payments group by 1,2 having bool_or(status='reversed') and not bool_or(status='posted')) d),
+             (select count(*) from loan_payments where status='posted' and amount>scheduled_amount);
+
+-- [B3.5f]
+with i as (select loan_id, installment_no, min(due_date) dd from loan_payments group by 1,2),
+      x as (select loan_id, installment_no, dd, lag(installment_no) over w pn, lag(dd) over w pdd from i window w as (partition by loan_id order by installment_no))
+      select count(*) filter (where pn is not null and installment_no<>pn+1), count(*) filter (where pn is not null and dd<=pdd)
+      from x;
+
+-- [B3.5m]
+with lp as (select distinct on (loan_id) loan_id, paid_date, amount, scheduled_amount, principal_part from loan_payments
+                  where status='posted' order by loan_id, paid_date desc, payment_id desc)
+      select count(*), count(*) filter (where lp.loan_id is null), count(*) filter (where lp.paid_date<>l.closed_date),
+             count(*) filter (where lp.amount>lp.scheduled_amount),
+             (select count(*) from loan_payments p join loans l2 using(loan_id) where p.status='posted' and p.amount>p.scheduled_amount
+                 and not (l2.status='paid_off' and p.paid_date=l2.closed_date))
+      from loans l left join lp using(loan_id) where l.status='paid_off';
+
+-- [B3.5g]
+select l.product_code, percentile_cont(0.5) within group (order by gap) from
+                  (select p.loan_id, p.due_date - lag(p.due_date) over (partition by p.loan_id order by p.installment_no) gap
+                   from (select loan_id, installment_no, min(due_date) due_date from loan_payments group by 1,2) p) z
+                  join loans l using(loan_id) where gap is not null group by 1 order by 1;
+
+-- [B3.5g]
+with i as (select loan_id, installment_no, min(due_date) dd from loan_payments group by 1,2),
+      g as (select i.loan_id, l.product_code, dd - lag(dd) over (partition by i.loan_id order by installment_no) gap
+            from i join loans l using(loan_id))
+      select count(*) filter (where product_code<>'SBL' and gap>35), count(*) filter (where product_code='SBL' and gap>95)
+      from g;
+
+-- [B3.5g]
+select count(*) from loan_modifications where mod_type='payment_holiday' and mod_date>='2023-11-01';
+
+-- [B3.5g]
+with f as (select loan_id, min(due_date) fd from loan_payments group by 1)
+      select count(*) filter (where l.orig_date>='2023-11-01' and f.fd-l.orig_date not between 25 and 95),
+             count(*) filter (where l.status='active' and f.loan_id is null
+                 and l.orig_date < case when l.product_code='SBL' then date '2026-06-28' else date '2026-08-28' end
+                 and not exists(select 1 from loan_modifications m where m.loan_id=l.loan_id and m.mod_type='payment_holiday'))
+      from loans l left join f using(loan_id);
+
+-- [B3.5h]
+select count(*) filter (where c.loan_id is null), count(*) filter (where r.recovery_date<c.charge_off_date),
+             count(*) filter (where r.amount<=0)
+      from recoveries r left join charge_offs c using(loan_id);
+
+-- [B3.5h]
+select count(*) from (select loan_id, sum(amount) s from recoveries group by 1) r join charge_offs c using(loan_id) where r.s>c.amount;
+
+-- [B3.5h]
+select count(*) filter (where amount<=0), count(*) filter (where charge_off_date<'2023-11-01') from charge_offs;
+
+-- [B3.5i]
+with me as (select distinct snapshot_date d from loan_balance_snapshots),
+      exp as (select l.loan_id, me.d from loans l join me on me.d>=l.orig_date
+                and (l.closed_date is null or me.d<l.closed_date or me.d=(date_trunc('month',l.closed_date)+interval '1 month - 1 day')::date)),
+      act as (select loan_id, accrual_month_end d from interest_accruals)
+      select (select count(*) from (select * from exp except select * from act) a),
+             (select count(*) from (select * from act except select * from exp) b),
+             (select count(*) from interest_accruals where amount<0),
+             (select count(*) from interest_accruals where amount=0);
+
+-- [B3.5i]
+select count(*) filter (where l.closed_date is not null and a.accrual_month_end>=l.closed_date),
+             count(*) filter (where l.status='paid_off' and l.closed_date is not null and a.accrual_month_end>=l.closed_date),
+             count(*) filter (where l.status='charged_off' and a.accrual_month_end>=l.closed_date)
+      from interest_accruals a join loans l using(loan_id);
+
+-- [B3.5j]
+with eff as (select l.loan_id, s.snapshot_date d, s.balance,
+                coalesce((select new_rate_bps from loan_modifications m where m.loan_id=l.loan_id and m.mod_date<=s.snapshot_date order by mod_date desc, modification_id desc limit 1), l.annual_rate_bps) rate
+             from loan_balance_snapshots s join loans l using(loan_id)),
+      x as (select e.*, a.amount, e.balance*e.rate/10000.0/12 expct from eff e join interest_accruals a on a.loan_id=e.loan_id and a.accrual_month_end=e.d)
+      select count(*), sum(amount)/sum(expct), percentile_cont(0.5) within group (order by amount/nullif(expct,0)),
+             count(*) filter (where expct>100 and abs(amount/expct-1)>0.25) from x;
+
+-- [B3.5k]
+with m as (select m.*, l.orig_date, l.closed_date, l.annual_rate_bps r0, l.term_months t0,
+                   lag(new_rate_bps) over w prev_rate, lag(new_term_months) over w prev_term, row_number() over w rn
+                 from loan_modifications m join loans l using(loan_id) window w as (partition by m.loan_id order by mod_date, modification_id))
+      select count(*) filter (where mod_date<orig_date), count(*) filter (where closed_date is not null and mod_date>closed_date),
+             count(*) filter (where mod_date>'2026-09-30'),
+             count(*) filter (where rn=1 and (old_rate_bps<>r0 or old_term_months<>t0)),
+             count(*) filter (where rn>1 and (old_rate_bps<>prev_rate or old_term_months<>prev_term)),
+             count(*) filter (where mod_type='rate_reduction' and not (new_rate_bps<old_rate_bps and new_term_months=old_term_months)),
+             count(*) filter (where mod_type='term_extension' and not (new_term_months>old_term_months and new_rate_bps=old_rate_bps)),
+             count(*) filter (where mod_type='payment_holiday' and not (new_rate_bps=old_rate_bps and new_term_months>old_term_months)),
+             count(*) filter (where mod_date<'2023-11-01' and orig_date>='2023-11-01')
+      from m;
+
+-- [B3.5l]
+with m as (select m.loan_id, m.mod_date, m.mod_type from loan_modifications m where m.mod_date>='2023-11-01' and m.mod_type in ('rate_reduction','term_extension')),
+      b as (select m.loan_id, m.mod_type,
+              (select scheduled_amount from loan_payments p where p.loan_id=m.loan_id and p.due_date<m.mod_date order by due_date desc limit 1) before_amt,
+              (select scheduled_amount from loan_payments p where p.loan_id=m.loan_id and p.due_date>m.mod_date + 31 order by due_date limit 1) after_amt
+            from m)
+      select count(*), count(*) filter (where before_amt is not null and after_amt is not null),
+             count(*) filter (where after_amt<before_amt), count(*) filter (where after_amt=before_amt), count(*) filter (where after_amt>before_amt) from b;
+
+-- [B3.6a]
+with me as (select distinct snapshot_date d from loan_balance_snapshots),
+      exp as (select a.account_id, me.d from deposit_accounts a join me on me.d>=a.opened_date and (a.closed_date is null or me.d<a.closed_date)),
+      act as (select account_id, snapshot_date d from deposit_balance_snapshots)
+      select (select count(*) from (select * from exp except select * from act) x),
+             (select count(*) from (select * from act except select * from exp) y),
+             (select count(*) from deposit_accounts where closed_date is not null and (closed_date<'2023-11-01' or closed_date>'2026-09-30' or closed_date<opened_date));
+
+-- [B3.6b]
+with s as (select account_id, snapshot_date d, balance, lag(snapshot_date) over w pd, lag(balance) over w pb
+                 from deposit_balance_snapshots window w as (partition by account_id order by snapshot_date)),
+      f as (select account_id, (date_trunc('month', txn_date)+interval '1 month - 1 day')::date me,
+                   sum(case when direction='credit' then amount else -amount end) net
+            from deposit_transactions where status='posted' group by 1,2)
+      select count(*), count(*) filter (where s.balance<>s.pb+coalesce(f.net,0)), max(abs(s.balance-s.pb-coalesce(f.net,0)))
+      from s left join f on f.account_id=s.account_id and f.me=s.d where s.pd is not null;
+
+-- [B3.6b]
+with f0 as (select distinct on (account_id) account_id, snapshot_date d, balance from deposit_balance_snapshots order by account_id, snapshot_date),
+      fl as (select f0.account_id, sum(case when direction='credit' then amount else -amount end) net
+             from f0 join deposit_transactions t on t.account_id=f0.account_id and t.status='posted' and t.txn_date<=f0.d group by 1)
+      select count(*), count(*) filter (where f0.balance<>coalesce(fl.net,0))
+      from f0 join deposit_accounts a using(account_id) left join fl using(account_id) where a.opened_date>='2023-11-01';
+
+-- [B3.6b]
+with l0 as (select distinct on (account_id) account_id, snapshot_date d, balance from deposit_balance_snapshots order by account_id, snapshot_date desc),
+      fl as (select l0.account_id, sum(case when direction='credit' then amount else -amount end) net
+             from l0 join deposit_transactions t on t.account_id=l0.account_id and t.status='posted' and t.txn_date>l0.d group by 1)
+      select count(*), count(*) filter (where l0.balance+coalesce(fl.net,0)<>0)
+      from l0 join deposit_accounts a using(account_id) left join fl using(account_id) where a.closed_date is not null;
+
+-- [B3.6c]
+select count(*) filter (where t.txn_date<a.opened_date), count(*) filter (where a.closed_date is not null and t.txn_date>a.closed_date),
+             count(*) filter (where t.txn_date<'2023-11-01' or t.txn_date>'2026-09-30'), count(*) filter (where t.amount<=0),
+             count(*) filter (where t.direction not in ('credit','debit') or t.status not in ('posted','reversed'))
+      from deposit_transactions t join deposit_accounts a using(account_id);
+
+-- [B3.6c]
+select count(*) filter (where balance<0), count(*) filter (where balance=0), count(*) filter (where balance=0 and status='open') from deposit_balance_snapshots;
+
+-- [B3.6d]
+select a.product_code, a.currency_code, count(*), sum(t.amount)/100 from deposit_transactions t join deposit_accounts a using(account_id)
+                where t.description='Interest' group by 1,2 order by 1,2;
+
+-- [B3.6d]
+select count(*) from deposit_transactions where description='Interest' and (direction<>'credit');
+
+-- [B3.6e]
+select (select count(*) from deposit_accounts a where (select count(*) from account_holders h where h.account_id=a.account_id and role='primary')<>1),
+             (select count(*) from loans l where (select count(*) from loan_borrowers b where b.loan_id=l.loan_id and role='primary')<>1),
+             (select count(*) from (select account_id, customer_id from account_holders group by 1,2 having count(*)>1) z),
+             (select count(*) from (select loan_id, customer_id from loan_borrowers group by 1,2 having count(*)>1) z),
+             (select count(*) from account_holders where role not in ('primary','joint')),
+             (select count(*) from loan_borrowers where role not in ('primary','co'));
+
+-- [B3.6f]
+select (select count(*) from loan_borrowers b join loans l using(loan_id) join customers c using(customer_id) where c.created_at>l.orig_date),
+             (select count(*) from account_holders h join deposit_accounts a using(account_id) join customers c using(customer_id) where c.created_at>a.opened_date),
+             (select count(*) from loan_applications x join customers c using(customer_id) where c.created_at>x.received_date),
+             (select count(*) from support_calls x join customers c using(customer_id) where c.created_at>x.call_ts::date),
+             (select count(*) from complaints x join customers c using(customer_id) where c.created_at>x.opened_date),
+             (select count(*) from campaign_contacts x join customers c using(customer_id) where c.created_at>x.contact_date),
+             (select count(*) from customers where created_at>'2026-09-30'),
+             (select count(*) from customers c where not exists(select 1 from loan_borrowers b where b.customer_id=c.customer_id) and not exists(select 1 from account_holders h where h.customer_id=c.customer_id));
+
+-- [B3.7]
+select count(*) filter (where l.orig_date>='2023-11-01' and l.application_id is null),
+             count(*) filter (where l.orig_date>='2023-11-01' and a.decision is distinct from 'approved'),
+             count(*) filter (where l.orig_date>='2023-11-01' and a.decision_date>l.orig_date),
+             count(*) filter (where l.orig_date<'2023-11-01' and l.application_id is not null),
+             count(*) filter (where a.application_id is not null and (a.product_code<>l.product_code or a.currency_code<>l.currency_code)),
+             count(*) filter (where a.application_id is not null and a.customer_id<>(select customer_id from loan_borrowers b where b.loan_id=l.loan_id and role='primary')),
+             count(*) filter (where a.application_id is not null and l.principal>a.requested_amount)
+      from loans l left join loan_applications a using(application_id);
+
+-- [B3.7]
+select count(*) from (select application_id from loans where application_id is not null group by 1 having count(*)>1) z;
+
+-- [B3.7b]
+select count(*) filter (where decision in ('approved','declined','withdrawn') and decision_date is null),
+             count(*) filter (where decision='pending' and decision_date is not null),
+             count(*) filter (where decision_date<received_date),
+             count(*) filter (where received_date<'2023-11-01' or received_date>'2026-09-30' or decision_date>'2026-09-30'),
+             count(*) filter (where decision not in ('approved','declined','withdrawn','pending') or channel not in ('branch','online','broker')),
+             count(*) filter (where requested_amount<=0),
+             count(*) filter (where decision='pending' and received_date<'2026-08-01')
+      from loan_applications;
+
+-- [B3.8]
+select count(*) filter (where c.appraisal_date>l.orig_date), count(*) filter (where c.appraised_value<=0),
+             count(*) filter (where l.orig_date-c.appraisal_date>365)
+      from loan_collateral c join loans l using(loan_id);
+
+-- [B3.8]
+select l.product_code, c.collateral_type, count(*) from loan_collateral c join loans l using(loan_id) group by 1,2 order by 1,2;
+
+-- [B3.9]
+select calendar_date, fiscal_year, fiscal_quarter, fiscal_period, fiscal_week from fiscal_calendar;
+
+-- [B3.9]
+select fiscal_year, max(fiscal_week), min(calendar_date), max(calendar_date) from fiscal_calendar group by 1 order by 1;
+
+-- [B3.9]
+select fiscal_year, fiscal_quarter, count(*)/7.0 from fiscal_calendar group by 1,2 order by 1,2;
+
+-- [B3.10]
+select distinct notes from complaints where notes is not null;
+
+-- [B3.10]
+select distinct description from deposit_transactions where description is not null;
+
+-- [B3.10]
+select campaign_name from campaigns;
+
+-- [B3.10]
+select household_name from households;
+
+-- [B3.10]
+select full_name from officers;
+
+-- [B3.10]
+select branch_name from branches;
+
+-- [B3.10]
+select customer_id from customers;
+
+-- [B3.10]
+select loan_id from loans;
+
+-- [B3.10]
+select account_id from deposit_accounts;
+
+-- [B3.10]
+select application_id from loan_applications;
+
+-- [B3.10]
+select officer_id from officers;
+
+-- [B3.10]
+select branch_id from branches;
+
+-- [B3.10]
+select campaign_id from campaigns;
+
+-- [B3.10]
+select household_id from households;
+
+-- [B3.10]
+select complaint_id from complaints;
+
+-- [VD.1]
+select distinct segment from customer_segment_history where segment is not null;
+
+-- [VD.1]
+select distinct segment_at_onboarding from customers where segment_at_onboarding is not null;
+
+-- [VD.1]
+select distinct channel from loan_applications where channel is not null;
+
+-- [VD.1]
+select distinct decision from loan_applications where decision is not null;
+
+-- [VD.1]
+select distinct status from loans where status is not null;
+
+-- [VD.1]
+select distinct status from loan_payments where status is not null;
+
+-- [VD.1]
+select distinct status from fees where status is not null;
+
+-- [VD.1]
+select distinct status from deposit_balance_snapshots where status is not null;
+
+-- [VD.1]
+select distinct status from deposit_transactions where status is not null;
+
+-- [VD.1]
+select distinct role from loan_borrowers where role is not null;
+
+-- [VD.1]
+select distinct role from account_holders where role is not null;
+
+-- [VD.1]
+select distinct direction from deposit_transactions where direction is not null;
+
+-- [VD.1]
+select distinct mod_type from loan_modifications where mod_type is not null;
+
+-- [VD.1]
+select distinct collateral_type from loan_collateral where collateral_type is not null;
+
+-- [VD.1]
+select distinct fee_type from fees where fee_type is not null;
+
+-- [VD.1]
+select distinct source_type from fees where source_type is not null;
+
+-- [VD.1]
+select distinct reason_code from support_calls where reason_code is not null;
+
+-- [VD.1]
+select distinct category from complaints where category is not null;
+
+-- [VD.1]
+select distinct channel from campaigns where channel is not null;
+
+-- [VD.1]
+select product_code, product_name, product_family from products;
+
+-- [VD.1]
+select currency_code, currency_name from currencies;
+
+-- [VD.1]
+select province_code, province_name from provinces;
+
+-- [VD.2]
+select min(valid_from)::text, max(valid_from)::text, bool_or(valid_from is null) from addresses;
+
+-- [VD.2]
+select min(valid_to)::text, max(valid_to)::text, bool_or(valid_to is null) from addresses;
+
+-- [VD.2]
+select min(contact_date)::text, max(contact_date)::text, bool_or(contact_date is null) from campaign_contacts;
+
+-- [VD.2]
+select min(start_date)::text, max(start_date)::text, bool_or(start_date is null) from campaigns;
+
+-- [VD.2]
+select min(end_date)::text, max(end_date)::text, bool_or(end_date is null) from campaigns;
+
+-- [VD.2]
+select min(charge_off_date)::text, max(charge_off_date)::text, bool_or(charge_off_date is null) from charge_offs;
+
+-- [VD.2]
+select min(opened_date)::text, max(opened_date)::text, bool_or(opened_date is null) from complaints;
+
+-- [VD.2]
+select min(resolved_date)::text, max(resolved_date)::text, bool_or(resolved_date is null) from complaints;
+
+-- [VD.2]
+select min(valid_from)::text, max(valid_from)::text, bool_or(valid_from is null) from customer_segment_history;
+
+-- [VD.2]
+select min(valid_to)::text, max(valid_to)::text, bool_or(valid_to is null) from customer_segment_history;
+
+-- [VD.2]
+select min(created_at)::text, max(created_at)::text, bool_or(created_at is null) from customers;
+
+-- [VD.2]
+select min(opened_date)::text, max(opened_date)::text, bool_or(opened_date is null) from deposit_accounts;
+
+-- [VD.2]
+select min(closed_date)::text, max(closed_date)::text, bool_or(closed_date is null) from deposit_accounts;
+
+-- [VD.2]
+select min(snapshot_date)::text, max(snapshot_date)::text, bool_or(snapshot_date is null) from deposit_balance_snapshots;
+
+-- [VD.2]
+select min(txn_date)::text, max(txn_date)::text, bool_or(txn_date is null) from deposit_transactions;
+
+-- [VD.2]
+select min(fee_date)::text, max(fee_date)::text, bool_or(fee_date is null) from fees;
+
+-- [VD.2]
+select min(calendar_date)::text, max(calendar_date)::text, bool_or(calendar_date is null) from fiscal_calendar;
+
+-- [VD.2]
+select min(rate_date)::text, max(rate_date)::text, bool_or(rate_date is null) from fx_rates;
+
+-- [VD.2]
+select min(valid_from)::text, max(valid_from)::text, bool_or(valid_from is null) from household_members;
+
+-- [VD.2]
+select min(valid_to)::text, max(valid_to)::text, bool_or(valid_to is null) from household_members;
+
+-- [VD.2]
+select min(accrual_month_end)::text, max(accrual_month_end)::text, bool_or(accrual_month_end is null) from interest_accruals;
+
+-- [VD.2]
+select min(received_date)::text, max(received_date)::text, bool_or(received_date is null) from loan_applications;
+
+-- [VD.2]
+select min(decision_date)::text, max(decision_date)::text, bool_or(decision_date is null) from loan_applications;
+
+-- [VD.2]
+select min(snapshot_date)::text, max(snapshot_date)::text, bool_or(snapshot_date is null) from loan_balance_snapshots;
+
+-- [VD.2]
+select min(appraisal_date)::text, max(appraisal_date)::text, bool_or(appraisal_date is null) from loan_collateral;
+
+-- [VD.2]
+select min(mod_date)::text, max(mod_date)::text, bool_or(mod_date is null) from loan_modifications;
+
+-- [VD.2]
+select min(due_date)::text, max(due_date)::text, bool_or(due_date is null) from loan_payments;
+
+-- [VD.2]
+select min(paid_date)::text, max(paid_date)::text, bool_or(paid_date is null) from loan_payments;
+
+-- [VD.2]
+select min(orig_date)::text, max(orig_date)::text, bool_or(orig_date is null) from loans;
+
+-- [VD.2]
+select min(closed_date)::text, max(closed_date)::text, bool_or(closed_date is null) from loans;
+
+-- [VD.2]
+select min(valid_from)::text, max(valid_from)::text, bool_or(valid_from is null) from marketing_consents;
+
+-- [VD.2]
+select min(valid_to)::text, max(valid_to)::text, bool_or(valid_to is null) from marketing_consents;
+
+-- [VD.2]
+select min(valid_from)::text, max(valid_from)::text, bool_or(valid_from is null) from officer_branch_history;
+
+-- [VD.2]
+select min(valid_to)::text, max(valid_to)::text, bool_or(valid_to is null) from officer_branch_history;
+
+-- [VD.2]
+select min(hire_date)::text, max(hire_date)::text, bool_or(hire_date is null) from officers;
+
+-- [VD.2]
+select min(recovery_date)::text, max(recovery_date)::text, bool_or(recovery_date is null) from recoveries;
+
+-- [VD.2]
+select min(call_ts)::text, max(call_ts)::text, bool_or(call_ts is null) from support_calls;
+
+-- [VD.2]
+select table_name, column_name from information_schema.columns
+                      where table_schema='public' and data_type in ('date','timestamp without time zone');
+
+-- [VD.2]
+select distinct snapshot_date from loan_balance_snapshots order by 1;
+
+-- [VD.2]
+select distinct snapshot_date from deposit_balance_snapshots order by 1;
+
+-- [VD.2]
+select distinct accrual_month_end from interest_accruals order by 1;
+
+-- [A1.1]
+select (select count(*) from loans where orig_date<'2023-11-01'),
+             (select count(*) from loans where orig_date<'2023-11-01' and closed_date<'2023-11-01'),
+             (select count(*) from deposit_accounts where opened_date<'2023-11-01'),
+             (select count(*) from deposit_accounts where opened_date<'2023-11-01' and closed_date<'2023-11-01'),
+             (select count(*) from customers where created_at<'2023-11-01'),
+             (select min(orig_date) filter (where product_code='MTG') from loans),
+             (select min(orig_date) filter (where product_code<>'MTG') from loans),
+             (select count(*) from customers c where c.created_at<'2023-11-01' and not exists(select 1 from loan_borrowers b join loans l using(loan_id) where b.customer_id=c.customer_id and l.orig_date<'2023-11-01')
+                 and not exists(select 1 from account_holders h join deposit_accounts a using(account_id) where h.customer_id=c.customer_id and a.opened_date<'2023-11-01'));
+
+-- [A3.R1]
+select table_name, column_name, data_type from information_schema.columns where table_schema='public'
+                    and column_name in ('principal','balance','amount','scheduled_amount','interest_part','principal_part','requested_amount','appraised_value');
+
+-- [A3.R1]
+select (select count(*) from loans where principal<=0), (select count(*) from fees where amount<=0),
+                        (select count(*) from loan_collateral where appraised_value<=0);
+
+-- [A3.R2]
+select rate_date from fx_rates where currency_code='USD' order by 1;
+
+-- [A3.R2]
+select count(*) from fx_rates where currency_code<>'USD';
+
+-- [A3.R4]
+select count(*) from loan_applications where received_date<'2023-11-01' or received_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from loan_applications where decision_date<'2023-11-01' or decision_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from loan_payments where due_date<'2023-11-01' or due_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from loan_payments where paid_date<'2023-11-01' or paid_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from fees where fee_date<'2023-11-01' or fee_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from charge_offs where charge_off_date<'2023-11-01' or charge_off_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from recoveries where recovery_date<'2023-11-01' or recovery_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from interest_accruals where accrual_month_end<'2023-11-01' or accrual_month_end>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from deposit_transactions where txn_date<'2023-11-01' or txn_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from support_calls where call_ts::date<'2023-11-01' or call_ts::date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from complaints where opened_date<'2023-11-01' or opened_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from complaints where resolved_date<'2023-11-01' or resolved_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from campaign_contacts where contact_date<'2023-11-01' or contact_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from loan_balance_snapshots where snapshot_date<'2023-11-01' or snapshot_date>'2026-09-30';
+
+-- [A3.R4]
+select count(*) from deposit_balance_snapshots where snapshot_date<'2023-11-01' or snapshot_date>'2026-09-30';
+
+-- [A3.R10]
+select (select count(*) from deposit_accounts where branch_id not in (select branch_id from branches) or branch_id is null),
+                        (select count(*) from support_calls where handled_by_branch_id is null or handled_by_branch_id not in (select branch_id from branches)),
+                        (select count(*) from complaints where officer_id is not null and officer_id not in (select officer_id from officers));
+
+-- [A3.R19]
+with c as (select cc.*, exists(select 1 from marketing_consents m where m.customer_id=cc.customer_id and m.consent_given
+                    and m.valid_from<=cc.contact_date and (m.valid_to is null or m.valid_to>cc.contact_date)) ok
+                 from campaign_contacts cc)
+      select count(*), count(*) filter (where not ok), count(*) filter (where not ok and responded),
+             count(*) filter (where contact_date<(select start_date from campaigns k where k.campaign_id=c.campaign_id) or contact_date>(select end_date from campaigns k where k.campaign_id=c.campaign_id)),
+             (select count(*) from marketing_consents where not consent_given),
+             (select count(*) from (select customer_id, consent_given, valid_to, lead(valid_from) over (partition by customer_id order by valid_from) nx, lead(consent_given) over (partition by customer_id order by valid_from) ng from marketing_consents) z where nx=valid_to and ng=consent_given)
+      from c;
+
+-- [A3.R24]
+select (select count(*) from complaints where resolved_date<opened_date),
+                        (select count(*) from complaints where resolved_date is null),
+                        (select count(*) from complaints where resolved_date is null and opened_date<'2026-06-01'),
+                        (select count(*) from complaints where officer_id is null),
+                        (select count(*) from support_calls where call_ts::time<'07:00' and call_ts::time>='01:00');
+
+-- [A3.B1]
+select count(*) filter (where left(sin,1)<>'0'),
+                        count(*) filter (where email not like '%%@example.com' and email not like '%%@example.net' and email not like '%%@example.org' and email not like '%%@test.harbourline.ca'),
+                        count(*) filter (where email like '%%@test.harbourline.ca'),
+                        count(*) filter (where age(created_at, birth_date)<interval '18 years'),
+                        count(*) filter (where age(date '2026-09-30', birth_date)>interval '100 years'),
+                        count(distinct sin)<count(*)
+                 from customers;
+
+-- [A3.FEES]
+select count(*) filter (where source_type='loan' and l.loan_id is null) + count(*) filter (where source_type='deposit_account' and a.account_id is null),
+             count(*) filter (where coalesce(l.currency_code,a.currency_code)<>f.currency_code),
+             count(*) filter (where f.fee_date<coalesce(l.orig_date,a.opened_date)),
+             count(*) filter (where f.fee_date>coalesce(l.closed_date,a.closed_date)),
+             count(*) filter (where f.status not in ('charged','reversed')),
+             count(*) filter (where f.waived and f.status='reversed')
+      from fees f left join loans l on f.source_type='loan' and l.loan_id=f.source_id
+                  left join deposit_accounts a on f.source_type='deposit_account' and a.account_id=f.source_id;
+
+-- [A3.FEES]
+select f.source_type, coalesce(l.product_code,a.product_code), f.fee_type, count(*) from fees f
+                left join loans l on f.source_type='loan' and l.loan_id=f.source_id
+                left join deposit_accounts a on f.source_type='deposit_account' and a.account_id=f.source_id group by 1,2,3 order by 1,2,3;
+
+-- [A3.FEES]
+select count(*) filter (where f.fee_type='origination' and f.fee_date<>l.orig_date),
+                        count(*) filter (where f.fee_type='prepayment_penalty' and (l.status<>'paid_off' or f.fee_date<>l.closed_date)),
+                        count(*) filter (where f.fee_type='late_payment' and not exists(select 1 from loan_payments p where p.loan_id=l.loan_id and (p.paid_date>p.due_date or p.status='unpaid') and f.fee_date between p.due_date and p.due_date+45))
+                 from fees f join loans l on f.source_type='loan' and l.loan_id=f.source_id;
+
+-- [B2.1]
+select count(*), 100.0*avg((email like '%%@test.harbourline.ca')::int), 100.0*avg((created_at<'2023-11-01')::int) from customers;
+
+-- [B2.2]
+select count(*), count(*) filter (where orig_date<'2023-11-01'), 100.0*avg((currency_code='USD')::int),
+                        count(*) filter (where currency_code='USD' and product_code not in ('AUTO','PERS','SBL')),
+                        100.0*avg((exists(select 1 from loan_borrowers b where b.loan_id=l.loan_id and role='co'))::int),
+                        (select max(n) from (select loan_id, count(*) filter (where role='co') n from loan_borrowers group by 1) z),
+                        min(orig_date)
+                 from loans l;
+
+-- [B2.2]
+select product_code, count(*), count(*) filter (where orig_date<'2023-11-01'), round(100.0*avg((currency_code='USD')::int),1) from loans group by 1 order by 1;
+
+-- [B2.3]
+select count(*), 100.0*avg((decision='withdrawn')::int), 100.0*avg((decision='pending')::int), 100.0*avg((decision='approved')::int), 100.0*avg((decision='declined')::int) from loan_applications;
+
+-- [B2.4]
+select count(*), 100.0*avg((currency_code='USD')::int),
+                 100.0*avg((exists(select 1 from account_holders h where h.account_id=a.account_id and role='joint'))::int) from deposit_accounts a;
+
+-- [B2.4]
+select product_code, count(*), round(100.0*avg((currency_code='USD')::int),1) from deposit_accounts group by 1 order by 1;
+
+-- [B2.4b]
+select count(*), percentile_cont(0.5) within group (order by s.balance/100.0), 100.0*avg((s.balance>10000000)::int)
+                 from deposit_balance_snapshots s join deposit_accounts a using(account_id) where a.product_code='GIC' and s.snapshot_date='2026-09-30';
+
+-- [B2.4b]
+with fx as (select d, (select cad_per_unit from fx_rates where rate_date<=d order by rate_date desc limit 1) r from (select distinct snapshot_date d from loan_balance_snapshots) z),
+      seg as (select h.customer_id, me.d from customer_segment_history h join fx me on h.valid_from<=me.d and (h.valid_to is null or h.valid_to>me.d) where h.segment='small_business'),
+      lo as (select b.customer_id, s.snapshot_date d, sum(s.balance*case when l.currency_code='USD' then fx.r else 1 end)/100.0 owed
+             from loan_balance_snapshots s join loans l using(loan_id) join loan_borrowers b using(loan_id) join fx on fx.d=s.snapshot_date group by 1,2),
+      de as (select h.customer_id, s.snapshot_date d, sum(s.balance*case when a.currency_code='USD' then fx.r else 1 end)/100.0 dep
+             from deposit_balance_snapshots s join deposit_accounts a using(account_id) join account_holders h using(account_id) join fx on fx.d=s.snapshot_date group by 1,2)
+      select count(*) filter (where lo.owed>0), count(*) filter (where lo.owed>0 and coalesce(de.dep,0)>lo.owed),
+             count(*) filter (where lo.customer_id is null and de.dep>0),
+             max(de.dep) filter (where lo.customer_id is null),
+             percentile_cont(0.5) within group (order by de.dep) filter (where lo.customer_id is null and de.dep>0)
+      from seg left join lo using(customer_id, d) left join de using(customer_id, d);
+
+-- [B2.5]
+select (select count(*) from loan_balance_snapshots), (select count(*) from interest_accruals), (select count(*) from deposit_balance_snapshots);
+
+-- [B2.6]
+select count(*), 100.0*avg((status='reversed')::int),
+                 100.0*avg((paid_date>due_date)::int) filter (where status='posted'),
+                 100.0*avg((paid_date>due_date+5)::int) filter (where status='posted'),
+                 100.0*avg((paid_date>due_date+30)::int) filter (where status='posted'),
+                 100.0*avg((status='unpaid')::int) from loan_payments;
+
+-- [B2.6]
+select count(*), count(*) filter (where followed) from (select bool_or(status='posted') filter (where true) followed, bool_or(status='reversed') rv
+                 from loan_payments group by loan_id, installment_no) z where rv;
+
+-- [B2.7]
+select a.product_code, count(*) from deposit_transactions t join deposit_accounts a using(account_id) group by 1 order by 1;
+
+-- [B2.7]
+select 100.0*avg((status='reversed')::int) from deposit_transactions;
+
+-- [B2.8]
+select count(*), 100.0*avg(waived::int), 100.0*avg((status='reversed')::int) from fees;
+
+-- [B2.9]
+with act as (
+        select s.snapshot_date d, b.customer_id from loan_balance_snapshots s join loan_borrowers b using(loan_id) where s.balance>0
+        union select s.snapshot_date, h.customer_id from deposit_balance_snapshots s join account_holders h using(account_id) where s.status='open' and s.balance>0),
+      ac as (select d, count(distinct customer_id) n from act where customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca') group by 1),
+      calls as (select (date_trunc('month', call_ts)+interval '1 month - 1 day')::date d, count(*) n from support_calls where customer_id not in (select customer_id from customers where email like '%%@test.harbourline.ca') group by 1)
+      select ac.d, calls.n, ac.n, 1000.0*calls.n/ac.n from ac join calls using(d) order by 1;
+
+-- [B2.10]
+select (select count(*) from complaints), (select count(*) from campaigns), (select count(*) from campaign_contacts),
+                        (select count(*) from households),
+                        (select 100.0*count(distinct customer_id)/(select count(*) from customers) from household_members),
+                        (select 100.0*count(distinct customer_id)/(select count(*) from customers) from household_members where valid_to is null);
+
+-- [B2.11]
+select l.product_code, count(*), count(*) filter (where n>0), count(*) filter (where n>1)
+                from loans l left join (select loan_id, count(*) n from loan_collateral group by 1) c using(loan_id) group by 1 order by 1;
+
+-- [B2.12]
+select (select 100.0*count(*)/(select count(*) from customers) from (select customer_id from addresses group by 1 having count(*)>1) z),
+                        (select 100.0*count(*)/(select count(*) from customers) from (select customer_id from customer_segment_history group by 1 having count(*)>1) z),
+                        (select 100.0*count(*)/(select count(*) from officers) from (select officer_id from officer_branch_history group by 1 having count(distinct branch_id)>1) z),
+                        (select 100.0*count(*)/(select count(*) from customers) from (select customer_id from addresses group by 1 having count(distinct province_code)>1) z);
+
+-- [B2.13]
+select 100.0*(select count(*) from charge_offs)/(select count(*) from loans),
+                        100.0*(select count(distinct loan_id) from recoveries)/(select count(*) from charge_offs),
+                        100.0*(select count(distinct loan_id) from loan_modifications)/(select count(*) from loans);
+
+-- [B2.14]
+select a.province_code, count(*) from addresses a where valid_to is null group by 1 order by 2 desc;
+
+-- [B2.15]
+select l.product_code, round(100.0*avg((s.days_past_due>=30)::int),2), round(100.0*avg((s.days_past_due>=90)::int),2)
+                from loan_balance_snapshots s join loans l using(loan_id) where s.balance>0 group by 1 order by 1;
+
+-- [A6.1]
+select count(*) filter (where balance=0), count(distinct loan_id) filter (where balance=0) from loan_balance_snapshots;
+
+-- [A6.2]
+select count(*) filter (where balance=0), count(*) filter (where status='dormant'), count(*) filter (where status='dormant' and balance>0),
+                        100.0*sum(balance) filter (where status='dormant')/sum(balance)
+                 from deposit_balance_snapshots where snapshot_date='2026-09-30';
+
+-- [A6.2]
+select a.product_code, count(*) filter (where s.balance=0), count(*) from deposit_balance_snapshots s join deposit_accounts a using(account_id)
+                where s.snapshot_date='2026-09-30' group by 1 order by 1;
+
+-- [A6.3]
+select pattern, count(*) from (select string_agg(status, '>' order by payment_id) pattern from loan_payments group by loan_id, installment_no) z group by 1 order by 2 desc;
+
+-- [A6.3]
+select count(*), count(*) filter (where l.status='paid_off' and p.paid_date=l.closed_date)
+                 from loan_payments p join loans l using(loan_id) where p.status='posted' and p.amount>p.scheduled_amount;
+
+-- [A6.3]
+select count(*) from (select status, paid_date, lead(paid_date) over (partition by loan_id, installment_no order by payment_id) np from loan_payments) z
+                   where status='reversed' and np is not null and np<paid_date;
+
+-- [A6.4]
+select count(*), count(distinct c.loan_id), avg(c.appraised_value::numeric/l.principal) from loan_collateral c join loans l using(loan_id) where l.currency_code='USD';
+
+-- [A6.4]
+select avg(c.appraised_value::numeric/l.principal) from loan_collateral c join loans l using(loan_id) where l.currency_code='CAD';
+
+-- [A6.5]
+select (select count(*) from deposit_transactions where status='reversed'),
+                        (select count(*) from fees where status='reversed'),
+                        (select count(*) from loan_payments p where status='reversed' and (date_trunc('month', paid_date)) <>
+                             (select date_trunc('month', min(p2.paid_date)) from loan_payments p2 where p2.loan_id=p.loan_id and p2.installment_no=p.installment_no and p2.payment_id>p.payment_id and p2.status='posted'));
+
+-- [A6.6]
+select (select count(*) from loans l where status<>'active' and not exists(select 1 from loan_balance_snapshots s where s.loan_id=l.loan_id)),
+                        (select count(*) from loans l where orig_date>='2023-11-01' and not exists(select 1 from loan_balance_snapshots s where s.loan_id=l.loan_id)),
+                        (select count(*) from loan_applications a where decision='approved' and not exists(select 1 from loans l where l.application_id=a.application_id)),
+                        (select count(*) from loan_applications a where decision='approved' and decision_date<='2026-08-01' and not exists(select 1 from loans l where l.application_id=a.application_id));
+
+-- [A6.7]
+with fp as (select customer_id, min(d) d from (
+                    select b.customer_id, l.orig_date d from loans l join loan_borrowers b using(loan_id)
+                    union all select h.customer_id, a.opened_date from deposit_accounts a join account_holders h using(account_id)) z group by 1)
+      select count(*) filter (where fp.d is null), count(*) filter (where fp.d<>c.created_at), count(*) filter (where fp.d>c.created_at+30), count(*)
+      from customers c left join fp using(customer_id) where c.created_at>='2023-11-01';
+
+-- [A6.8]
+select (select count(*) from complaints c where officer_id is not null and not exists(select 1 from loan_borrowers b join loans l using(loan_id) where b.customer_id=c.customer_id and l.officer_id=c.officer_id)),
+                        (select count(*) from complaints where officer_id is not null),
+                        (select 100.0*avg((b.province_code<>a.province_code)::int) from support_calls s join branches b on b.branch_id=s.handled_by_branch_id
+                            join addresses a on a.customer_id=s.customer_id and a.valid_to is null);
+

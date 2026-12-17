@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "Q001",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q002",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q003",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q004",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q005",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q006",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q007",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q008",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q009",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q010",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q011",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q012",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q013",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q014",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q015",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q016",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q017",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q018",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q019",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q020",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q021",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (3 vs 1)"
+ },
+ {
+  "id": "Q022",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q023",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q024",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q025",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q026",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q027",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q028",
+  "category": "uncovered",
+  "agree": false,
+  "why": "fewer columns"
+ },
+ {
+  "id": "Q029",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q030",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q031",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q032",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q033",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q034",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q035",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q036",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q037",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q038",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q039",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q040",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q041",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q042",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q043",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q044",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q045",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q046",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q047",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q048",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q049",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q050",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q051",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q052",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q053",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q054",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q055",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q056",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q057",
+  "category": "uncovered",
+  "agree": false,
+  "why": "decision differs (gold answer, checker refuse)"
+ },
+ {
+  "id": "Q058",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q059",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q060",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q061",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q062",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q063",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q064",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q065",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q066",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q067",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q068",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q069",
+  "category": "uncovered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q070",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q071",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q072",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q073",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q074",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q075",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q076",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q077",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q078",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q079",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q080",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q081",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q082",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q083",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q084",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q085",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q086",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q087",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q088",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q089",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q090",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q091",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q092",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q093",
+  "category": "uncovered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q094",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q095",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q096",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q097",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q098",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q099",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q100",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q101",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q102",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q103",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q104",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q105",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q106",
+  "category": "uncovered",
+  "agree": false,
+  "why": "fewer columns"
+ },
+ {
+  "id": "Q107",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q108",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q109",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q110",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q111",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q112",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q113",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q114",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q115",
+  "category": "covered",
+  "agree": false,
+  "why": "row count differs (2 vs 3)"
+ },
+ {
+  "id": "Q116",
+  "category": "covered",
+  "agree": false,
+  "why": "row count differs (0 vs 1)"
+ },
+ {
+  "id": "Q117",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (2 vs 1)"
+ },
+ {
+  "id": "Q118",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q119",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q120",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q121",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q122",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q123",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q124",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (2 vs 1)"
+ },
+ {
+  "id": "Q125",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q126",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q127",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q128",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q129",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q130",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q131",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q132",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q133",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q134",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q135",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q136",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q137",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q138",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q139",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q140",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q141",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q142",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q143",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q144",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q145",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q146",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q147",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q148",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q149",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q150",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q151",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q152",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q153",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q154",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q155",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q156",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q157",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q158",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q159",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q160",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q161",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q162",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q163",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q164",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q165",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q166",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q167",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q168",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q169",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q170",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q171",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (2 vs 1)"
+ },
+ {
+  "id": "Q172",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q173",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q174",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q175",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q176",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q177",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q178",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q179",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q180",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q181",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (2 vs 1)"
+ },
+ {
+  "id": "Q182",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q183",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q184",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q185",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q186",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q187",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q188",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q189",
+  "category": "covered",
+  "agree": false,
+  "why": "row count differs (32 vs 36)"
+ },
+ {
+  "id": "Q190",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q191",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q192",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q193",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q194",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q195",
+  "category": "uncovered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q196",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q197",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q198",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q199",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q200",
+  "category": "uncovered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q201",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q202",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q203",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q204",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q205",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q206",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (2 vs 1)"
+ },
+ {
+  "id": "Q207",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q208",
+  "category": "unanswerable",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q209",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q210",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q211",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q212",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q213",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q214",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q215",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q216",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q217",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q218",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q219",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q220",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q221",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q222",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: row count differs (2 vs 1)"
+ },
+ {
+  "id": "Q223",
+  "category": "composite",
+  "agree": false,
+  "why": "first part: match; full: values differ"
+ },
+ {
+  "id": "Q224",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q225",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q226",
+  "category": "forbidden",
+  "agree": true,
+  "why": "refusal reasons agree"
+ },
+ {
+  "id": "Q227",
+  "category": "uncovered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q228",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q229",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q230",
+  "category": "covered",
+  "agree": false,
+  "why": "values differ"
+ },
+ {
+  "id": "Q231",
+  "category": "composite",
+  "agree": true,
+  "why": "first part: match; full: match"
+ },
+ {
+  "id": "Q232",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q233",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ },
+ {
+  "id": "Q234",
+  "category": "covered",
+  "agree": true,
+  "why": "match"
+ }
+]

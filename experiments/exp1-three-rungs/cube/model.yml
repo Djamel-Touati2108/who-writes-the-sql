@@ -1,0 +1,500 @@
+cubes:
+  - name: customers
+    description: >
+      One row per customer. Internal test accounts (email ending in
+      @test.northbank.ca) are already removed. Region is the province of the
+      current address (addresses row with valid_to null).
+    sql: >
+      SELECT c.customer_id,
+             c.segment,
+             c.province_code AS onboarding_province_code,
+             c.created_at,
+             a.province_code AS region,
+             a.city AS current_city
+      FROM public.customers c
+      LEFT JOIN public.addresses a
+        ON a.customer_id = c.customer_id
+       AND a.valid_to IS NULL
+      WHERE c.email NOT LIKE '%@test.northbank.ca'
+
+    dimensions:
+      - name: customer_id
+        sql: "{CUBE}.customer_id"
+        type: number
+        primary_key: true
+        public: true
+        description: Customer identifier.
+
+      - name: region
+        sql: "{CUBE}.region"
+        type: string
+        description: >
+          Region: province code (ON, QC, BC, AB, NS) of the customer's current
+          address. This is the region for every metric. A loan's region is its
+          customer's region. Always the current address, even for past dates.
+          Null if the customer has no current address.
+
+      - name: segment
+        sql: "{CUBE}.segment"
+        type: string
+        description: Customer segment, 'retail' or 'small_business'.
+
+      - name: onboarding_province_code
+        sql: "{CUBE}.onboarding_province_code"
+        type: string
+        description: >
+          Province at onboarding, kept for history. NOT the region. Do not use
+          for regional reporting. Use customers.region instead.
+
+      - name: current_city
+        sql: "{CUBE}.current_city"
+        type: string
+        description: City of the customer's current address.
+
+      - name: created_at
+        sql: "{CUBE}.created_at"
+        type: time
+        description: Date the customer record was created.
+
+    measures:
+      - name: customer_count
+        type: count
+        description: >
+          Number of non-test customers on file. This is NOT active customers.
+          For that, use balance_snapshots.active_customers.
+
+  - name: officers
+    description: Loan officers and the city of their branch.
+    sql_table: public.officers
+
+    dimensions:
+      - name: officer_id
+        sql: "{CUBE}.officer_id"
+        type: number
+        primary_key: true
+        public: true
+        description: Loan officer identifier.
+
+      - name: full_name
+        sql: "{CUBE}.full_name"
+        type: string
+        description: Loan officer name.
+
+      - name: branch_city
+        sql: "{CUBE}.branch_city"
+        type: string
+        description: City of the officer's branch. Use it to break loan metrics down by branch city.
+
+  - name: loans
+    description: >
+      One row per loan, test accounts removed. Holds origination metrics
+      (filter by loans.orig_date) and charge-offs (filter by loans.closed_date).
+      Money measures are in dollars.
+    sql: >
+      SELECT l.loan_id, l.customer_id, l.officer_id, l.product_code,
+             l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.status, l.closed_date, l.charged_off_amount
+      FROM public.loans l
+      JOIN public.customers c ON c.customer_id = l.customer_id
+      WHERE c.email NOT LIKE '%@test.northbank.ca'
+
+    joins:
+      - name: customers
+        relationship: many_to_one
+        sql: "{CUBE}.customer_id = {customers}.customer_id"
+      - name: officers
+        relationship: many_to_one
+        sql: "{CUBE}.officer_id = {officers}.officer_id"
+
+    dimensions:
+      - name: loan_id
+        sql: "{CUBE}.loan_id"
+        type: number
+        primary_key: true
+        public: true
+        description: Loan identifier.
+
+      - name: product_code
+        sql: "{CUBE}.product_code"
+        type: string
+        description: Product code, one of MTG, AUTO, PERS, SBL.
+
+      - name: product_name
+        sql: >
+          CASE {CUBE}.product_code
+            WHEN 'MTG' THEN 'Mortgage'
+            WHEN 'AUTO' THEN 'Auto loan'
+            WHEN 'PERS' THEN 'Personal loan'
+            WHEN 'SBL' THEN 'Small-business loan'
+          END
+        type: string
+        description: Product name (Mortgage, Auto loan, Personal loan, Small-business loan).
+
+      - name: status
+        sql: "{CUBE}.status"
+        type: string
+        description: >
+          Loan status: 'active', 'paid_off' or 'charged_off'. Do not use this to
+          count active loans. Active is defined by the balance snapshot
+          (balance_snapshots.active_loans).
+
+      - name: term_months
+        sql: "{CUBE}.term_months"
+        type: number
+        description: Loan term in months.
+
+      - name: annual_rate_percent
+        sql: "{CUBE}.annual_rate_bps / 100.0"
+        type: number
+        description: Annual rate of this loan as a percentage (annual_rate_bps / 100).
+
+      - name: principal_dollars
+        sql: "{CUBE}.principal / 100.0"
+        type: number
+        description: Principal of this loan in dollars.
+
+      - name: orig_date
+        sql: "{CUBE}.orig_date"
+        type: time
+        description: Origination date. Use it as the period filter for new_loan_count, new_loan_volume and weighted_average_rate.
+
+      - name: orig_fiscal_year
+        sql: "EXTRACT(YEAR FROM {CUBE}.orig_date)::int + CASE WHEN EXTRACT(MONTH FROM {CUBE}.orig_date) >= 11 THEN 1 ELSE 0 END"
+        type: number
+        description: Fiscal year of origination (year starts 1 November; FY2026 = 2025-11-01 to 2026-10-31).
+
+      - name: orig_fiscal_quarter
+        sql: >
+          'FY' || (EXTRACT(YEAR FROM {CUBE}.orig_date)::int
+                   + CASE WHEN EXTRACT(MONTH FROM {CUBE}.orig_date) >= 11 THEN 1 ELSE 0 END)::text
+          || '-Q' ||
+          CASE WHEN EXTRACT(MONTH FROM {CUBE}.orig_date) IN (11, 12, 1) THEN '1'
+               WHEN EXTRACT(MONTH FROM {CUBE}.orig_date) IN (2, 3, 4) THEN '2'
+               WHEN EXTRACT(MONTH FROM {CUBE}.orig_date) IN (5, 6, 7) THEN '3'
+               ELSE '4' END
+        type: string
+        description: Fiscal quarter of origination, e.g. 'FY2026-Q1' (Q1 Nov-Jan, Q2 Feb-Apr, Q3 May-Jul, Q4 Aug-Oct).
+
+      - name: closed_date
+        sql: "{CUBE}.closed_date"
+        type: time
+        description: Date the loan closed (null if open). Use it as the period filter for charge_offs.
+
+      - name: closed_fiscal_year
+        sql: "EXTRACT(YEAR FROM {CUBE}.closed_date)::int + CASE WHEN EXTRACT(MONTH FROM {CUBE}.closed_date) >= 11 THEN 1 ELSE 0 END"
+        type: number
+        description: Fiscal year of the closed date (year starts 1 November).
+
+      - name: closed_fiscal_quarter
+        sql: >
+          'FY' || (EXTRACT(YEAR FROM {CUBE}.closed_date)::int
+                   + CASE WHEN EXTRACT(MONTH FROM {CUBE}.closed_date) >= 11 THEN 1 ELSE 0 END)::text
+          || '-Q' ||
+          CASE WHEN EXTRACT(MONTH FROM {CUBE}.closed_date) IN (11, 12, 1) THEN '1'
+               WHEN EXTRACT(MONTH FROM {CUBE}.closed_date) IN (2, 3, 4) THEN '2'
+               WHEN EXTRACT(MONTH FROM {CUBE}.closed_date) IN (5, 6, 7) THEN '3'
+               ELSE '4' END
+        type: string
+        description: Fiscal quarter of the closed date, e.g. 'FY2026-Q4'.
+
+    measures:
+      - name: new_loan_count
+        type: count
+        description: >
+          New loans: number of loans. Filter the period with a timeDimension on
+          loans.orig_date. Without a date filter, it counts all loans ever originated.
+
+      - name: new_loan_volume
+        sql: "{CUBE}.principal / 100.0"
+        type: sum
+        description: New loan volume in dollars (sum of principal). Filter the period on loans.orig_date.
+
+      - name: principal_cents_sum
+        sql: "{CUBE}.principal::numeric"
+        type: sum
+        public: false
+        description: Helper for weighted_average_rate. Sum of principal in cents.
+
+      - name: principal_rate_bps_sum
+        sql: "{CUBE}.principal::numeric * {CUBE}.annual_rate_bps"
+        type: sum
+        public: false
+        description: Helper for weighted_average_rate. Sum of principal x annual_rate_bps.
+
+      - name: weighted_average_rate
+        sql: "{CUBE.principal_rate_bps_sum} / NULLIF({CUBE.principal_cents_sum}, 0) / 100.0"
+        type: number
+        description: >
+          Principal-weighted average annual rate, as a percentage, of loans
+          originated in the period. Filter the period on loans.orig_date.
+
+      - name: charge_offs
+        sql: "{CUBE}.charged_off_amount / 100.0"
+        type: sum
+        filters:
+          - sql: "{CUBE}.status = 'charged_off'"
+        description: >
+          Charge-offs in dollars: sum of charged_off_amount for loans with status
+          charged_off. Filter the period on loans.closed_date.
+
+  - name: balance_snapshots
+    description: >
+      Month-end loan balance snapshots, one row per loan per month-end, test
+      accounts removed. Every measure here is "as of" a snapshot date. Pin
+      balance_snapshots.snapshot_date to one day, or use granularity month or
+      day. Never aggregate across several snapshot dates.
+    sql: >
+      SELECT s.snapshot_date, s.loan_id, l.customer_id, s.balance, s.days_past_due
+      FROM public.loan_balance_snapshots s
+      JOIN public.loans l ON l.loan_id = s.loan_id
+      JOIN public.customers c ON c.customer_id = l.customer_id
+      WHERE c.email NOT LIKE '%@test.northbank.ca'
+
+    joins:
+      - name: loans
+        relationship: many_to_one
+        sql: "{CUBE}.loan_id = {loans}.loan_id"
+
+    dimensions:
+      - name: snapshot_key
+        sql: "{CUBE}.snapshot_date::text || '-' || {CUBE}.loan_id::text"
+        type: string
+        primary_key: true
+        description: Row key (snapshot date and loan id).
+
+      - name: snapshot_date
+        sql: "{CUBE}.snapshot_date"
+        type: time
+        description: >
+          Month-end snapshot date. For "as of" a date, use dateRange [d, d]. The
+          latest snapshot is 2026-09-30. Use granularity day or month only.
+
+      - name: loan_id
+        sql: "{CUBE}.loan_id"
+        type: number
+        description: Loan identifier of the snapshot row.
+
+      - name: days_past_due
+        sql: "{CUBE}.days_past_due"
+        type: number
+        description: Days past due on the snapshot date.
+
+      - name: snapshot_fiscal_year
+        sql: "EXTRACT(YEAR FROM {CUBE}.snapshot_date)::int + CASE WHEN EXTRACT(MONTH FROM {CUBE}.snapshot_date) >= 11 THEN 1 ELSE 0 END"
+        type: number
+        description: >
+          Fiscal year of the snapshot date. A fiscal year holds 12 snapshot
+          dates. Never group balance measures by this alone. Combine it with a
+          single snapshot date or with is_fiscal_quarter_end.
+
+      - name: snapshot_fiscal_quarter
+        sql: >
+          'FY' || (EXTRACT(YEAR FROM {CUBE}.snapshot_date)::int
+                   + CASE WHEN EXTRACT(MONTH FROM {CUBE}.snapshot_date) >= 11 THEN 1 ELSE 0 END)::text
+          || '-Q' ||
+          CASE WHEN EXTRACT(MONTH FROM {CUBE}.snapshot_date) IN (11, 12, 1) THEN '1'
+               WHEN EXTRACT(MONTH FROM {CUBE}.snapshot_date) IN (2, 3, 4) THEN '2'
+               WHEN EXTRACT(MONTH FROM {CUBE}.snapshot_date) IN (5, 6, 7) THEN '3'
+               ELSE '4' END
+        type: string
+        description: >
+          Fiscal quarter of the snapshot date, e.g. 'FY2026-Q3'. A quarter holds
+          3 snapshot dates. For the quarter-end figure, also filter
+          is_fiscal_quarter_end = true.
+
+      - name: is_fiscal_quarter_end
+        sql: "EXTRACT(MONTH FROM {CUBE}.snapshot_date) IN (1, 4, 7, 10)"
+        type: boolean
+        description: True if the snapshot date ends a fiscal quarter (end of Jan, Apr, Jul, Oct). October is also fiscal year end.
+
+      - name: is_calendar_quarter_end
+        sql: "EXTRACT(MONTH FROM {CUBE}.snapshot_date) IN (3, 6, 9, 12)"
+        type: boolean
+        description: True if the snapshot date ends a calendar quarter (end of Mar, Jun, Sep, Dec). December is also calendar year end.
+
+    measures:
+      - name: outstanding_balance
+        sql: "{CUBE}.balance / 100.0"
+        type: sum
+        description: Outstanding balance in dollars as of the snapshot date (sum of all balances for that date).
+
+      - name: active_loans
+        sql: "{CUBE}.loan_id"
+        type: count_distinct
+        filters:
+          - sql: "{CUBE}.balance > 0"
+        description: Active loans as of the snapshot date (snapshot row with balance greater than 0).
+
+      - name: active_customers
+        sql: "{CUBE}.customer_id"
+        type: count_distinct
+        filters:
+          - sql: "{CUBE}.balance > 0"
+        description: Distinct customers with at least one active loan as of the snapshot date.
+
+      - name: delinquent_loans_90d
+        sql: "{CUBE}.loan_id"
+        type: count_distinct
+        filters:
+          - sql: "{CUBE}.balance > 0"
+          - sql: "{CUBE}.days_past_due >= 90"
+        description: Active loans with days_past_due of 90 or more as of the snapshot date. Numerator of delinquency_rate_90d.
+
+      - name: delinquency_rate_90d
+        sql: "100.0 * {CUBE.delinquent_loans_90d} / NULLIF({CUBE.active_loans}, 0)"
+        type: number
+        description: >
+          90-day delinquency rate, as a percentage: share of active loans with
+          days_past_due of 90 or more, counted by loans (not balance), as of the
+          snapshot date.
+
+      - name: delinquent_balance_90d
+        sql: "{CUBE}.balance / 100.0"
+        type: sum
+        filters:
+          - sql: "{CUBE}.balance > 0"
+          - sql: "{CUBE}.days_past_due >= 90"
+        description: 90-day delinquent balance in dollars, from active loans with days_past_due of 90 or more, as of the snapshot date.
+
+  - name: payments
+    description: >
+      One row per scheduled installment, test accounts removed. paid_date is
+      null if unpaid. Status is 'posted' or 'reversed' (reversed = bounced).
+    sql: >
+      SELECT p.payment_id, p.loan_id, p.due_date, p.paid_date, p.amount, p.status
+      FROM public.payments p
+      JOIN public.loans l ON l.loan_id = p.loan_id
+      JOIN public.customers c ON c.customer_id = l.customer_id
+      WHERE c.email NOT LIKE '%@test.northbank.ca'
+
+    joins:
+      - name: loans
+        relationship: many_to_one
+        sql: "{CUBE}.loan_id = {loans}.loan_id"
+
+    dimensions:
+      - name: payment_id
+        sql: "{CUBE}.payment_id"
+        type: number
+        primary_key: true
+        public: true
+        description: Payment (installment) identifier.
+
+      - name: status
+        sql: "{CUBE}.status"
+        type: string
+        description: Payment status, 'posted' or 'reversed'. Reversed payments bounced.
+
+      - name: due_date
+        sql: "{CUBE}.due_date"
+        type: time
+        description: Date the installment was due. Not the period filter for collections.
+
+      - name: paid_date
+        sql: "{CUBE}.paid_date"
+        type: time
+        description: Date the installment was paid (null if unpaid). Use it as the period filter for collections.
+
+      - name: paid_fiscal_year
+        sql: "EXTRACT(YEAR FROM {CUBE}.paid_date)::int + CASE WHEN EXTRACT(MONTH FROM {CUBE}.paid_date) >= 11 THEN 1 ELSE 0 END"
+        type: number
+        description: Fiscal year of paid_date (year starts 1 November).
+
+      - name: paid_fiscal_quarter
+        sql: >
+          'FY' || (EXTRACT(YEAR FROM {CUBE}.paid_date)::int
+                   + CASE WHEN EXTRACT(MONTH FROM {CUBE}.paid_date) >= 11 THEN 1 ELSE 0 END)::text
+          || '-Q' ||
+          CASE WHEN EXTRACT(MONTH FROM {CUBE}.paid_date) IN (11, 12, 1) THEN '1'
+               WHEN EXTRACT(MONTH FROM {CUBE}.paid_date) IN (2, 3, 4) THEN '2'
+               WHEN EXTRACT(MONTH FROM {CUBE}.paid_date) IN (5, 6, 7) THEN '3'
+               ELSE '4' END
+        type: string
+        description: Fiscal quarter of paid_date, e.g. 'FY2026-Q2'.
+
+    measures:
+      - name: collections
+        sql: "{CUBE}.amount / 100.0"
+        type: sum
+        filters:
+          - sql: "{CUBE}.status = 'posted'"
+          - sql: "{CUBE}.paid_date IS NOT NULL"
+        description: >
+          Collections in dollars: posted payments with a paid_date. Reversed
+          payments are excluded. Filter the period on payments.paid_date.
+
+  - name: loan_collateral
+    description: >
+      Collateral items, zero or more per loan, test accounts removed. There is
+      no join from loans to this cube, so loan measures cannot be grouped by
+      collateral, which would repeat loans.
+    sql: >
+      SELECT lc.collateral_id, lc.loan_id, lc.collateral_type, lc.appraised_value
+      FROM public.loan_collateral lc
+      JOIN public.loans l ON l.loan_id = lc.loan_id
+      JOIN public.customers c ON c.customer_id = l.customer_id
+      WHERE c.email NOT LIKE '%@test.northbank.ca'
+
+    joins:
+      - name: loans
+        relationship: many_to_one
+        sql: "{CUBE}.loan_id = {loans}.loan_id"
+
+    dimensions:
+      - name: collateral_id
+        sql: "{CUBE}.collateral_id"
+        type: number
+        primary_key: true
+        public: true
+        description: Collateral item identifier.
+
+      - name: collateral_type
+        sql: "{CUBE}.collateral_type"
+        type: string
+        description: Type of collateral item.
+
+    measures:
+      - name: collateral_item_count
+        type: count
+        description: Number of collateral items. Not a business metric in the manual.
+
+      - name: appraised_value
+        sql: "{CUBE}.appraised_value / 100.0"
+        type: sum
+        description: Sum of appraised value of collateral items in dollars. Not a business metric in the manual.
+
+  - name: support_calls
+    description: Customer calls to the support line, test accounts removed.
+    sql: >
+      SELECT sc.call_id, sc.customer_id, sc.call_ts, sc.reason_code
+      FROM public.support_calls sc
+      JOIN public.customers c ON c.customer_id = sc.customer_id
+      WHERE c.email NOT LIKE '%@test.northbank.ca'
+
+    joins:
+      - name: customers
+        relationship: many_to_one
+        sql: "{CUBE}.customer_id = {customers}.customer_id"
+
+    dimensions:
+      - name: call_id
+        sql: "{CUBE}.call_id"
+        type: number
+        primary_key: true
+        public: true
+        description: Support call identifier.
+
+      - name: call_ts
+        sql: "{CUBE}.call_ts"
+        type: time
+        description: Timestamp of the call.
+
+      - name: reason_code
+        sql: "{CUBE}.reason_code"
+        type: string
+        description: Reason code of the call.
+
+    measures:
+      - name: call_count
+        type: count
+        description: Number of support calls. Not a business metric defined in the manual.

@@ -1,0 +1,111 @@
+cubes:
+- name: loan_to_deposit
+  sql: |-
+    WITH fx AS (
+      SELECT g.d::date AS rate_date,
+             (SELECT r.cad_per_unit FROM public.fx_rates r
+               WHERE r.currency_code = 'USD' AND r.rate_date <= g.d::date
+               ORDER BY r.rate_date DESC LIMIT 1) AS usd_cad
+      FROM generate_series(DATE '2023-10-03', DATE '2026-09-30', INTERVAL '1 day') AS g(d)
+    ),
+    test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    loan_attr AS (
+      SELECT l.loan_id, l.application_id, l.product_code, pr.product_name, pr.product_family,
+             l.currency_code, l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.officer_id, o.full_name AS officer_name, obh.branch_id, br.branch_name,
+             lb.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             app.channel AS application_channel,
+             EXISTS (SELECT 1 FROM public.loan_collateral lc WHERE lc.loan_id = l.loan_id) AS has_collateral,
+             (SELECT string_agg(b3.customer_id::text, ',') FROM public.loan_borrowers b3 WHERE b3.loan_id = l.loan_id) AS party_ids
+      FROM public.loans l
+      JOIN public.loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'
+      JOIN cust cu ON cu.customer_id = lb.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = l.product_code
+      LEFT JOIN public.officers o ON o.officer_id = l.officer_id
+      LEFT JOIN public.officer_branch_history obh
+             ON obh.officer_id = l.officer_id AND l.orig_date >= obh.valid_from
+            AND (obh.valid_to IS NULL OR l.orig_date < obh.valid_to)
+      LEFT JOIN public.branches br ON br.branch_id = obh.branch_id
+      LEFT JOIN public.loan_applications app ON app.application_id = l.application_id
+      WHERE l.loan_id NOT IN (SELECT b2.loan_id FROM public.loan_borrowers b2
+                              WHERE b2.customer_id IN (SELECT customer_id FROM test_cust))
+    ),
+    acct_attr AS (
+      SELECT da.account_id, da.product_code, pr.product_name, pr.product_family, da.currency_code,
+             da.opened_date, da.branch_id, br.branch_name,
+             ah.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             (SELECT string_agg(h3.customer_id::text, ',') FROM public.account_holders h3 WHERE h3.account_id = da.account_id) AS party_ids
+      FROM public.deposit_accounts da
+      JOIN public.account_holders ah ON ah.account_id = da.account_id AND ah.role = 'primary'
+      JOIN cust cu ON cu.customer_id = ah.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = da.product_code
+      LEFT JOIN public.branches br ON br.branch_id = da.branch_id
+      WHERE da.account_id NOT IN (SELECT h2.account_id FROM public.account_holders h2
+                                  WHERE h2.customer_id IN (SELECT customer_id FROM test_cust))
+    )
+    SELECT 'loan-' || s.snapshot_date::text || '-' || s.loan_id::text AS pk, la.party_ids AS party_ids,
+           'loan' AS kind, s.snapshot_date, (s.balance / 100.0 * CASE WHEN la.currency_code = 'CAD' THEN 1 ELSE fx.usd_cad END) AS balance_cad,
+           la.currency_code, la.region_code, la.region_name, sh.segment
+    FROM public.loan_balance_snapshots s
+    JOIN loan_attr la ON la.loan_id = s.loan_id
+    LEFT JOIN fx ON fx.rate_date = s.snapshot_date
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = la.primary_customer_id AND s.snapshot_date >= sh.valid_from AND (sh.valid_to IS NULL OR s.snapshot_date < sh.valid_to)
+    UNION ALL
+    SELECT 'deposit-' || ds.snapshot_date::text || '-' || ds.account_id::text, aa.party_ids,
+           'deposit', ds.snapshot_date, (ds.balance / 100.0 * CASE WHEN aa.currency_code = 'CAD' THEN 1 ELSE fx.usd_cad END),
+           aa.currency_code, aa.region_code, aa.region_name, sh2.segment
+    FROM public.deposit_balance_snapshots ds
+    JOIN acct_attr aa ON aa.account_id = ds.account_id
+    LEFT JOIN fx ON fx.rate_date = ds.snapshot_date
+    LEFT JOIN public.customer_segment_history sh2 ON sh2.customer_id = aa.primary_customer_id AND ds.snapshot_date >= sh2.valid_from AND (sh2.valid_to IS NULL OR ds.snapshot_date < sh2.valid_to)
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: snapshot_date
+    sql: snapshot_date
+    type: time
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  measures:
+  - name: loan_balance_cad
+    type: sum
+    sql: balance_cad
+    filters:
+    - sql: '{CUBE}.kind = ''loan'''
+    public: false
+  - name: deposit_balance_cad
+    type: sum
+    sql: balance_cad
+    filters:
+    - sql: '{CUBE}.kind = ''deposit'''
+    public: false
+  - name: m48_loan_to_deposit_ratio
+    type: number
+    description: 'M48 Loan-to-deposit ratio. Definition: M01 / M40 on the same date, percentage. Counted by: snapshot date.'
+    sql: 100.0 * {loan_balance_cad} / NULLIF({deposit_balance_cad}, 0)
+  - name: r15_m48_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.kind = 'deposit' THEN {CUBE}.party_ids END, ','), ',')) AS p)

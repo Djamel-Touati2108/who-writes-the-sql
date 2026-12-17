@@ -1,0 +1,61 @@
+cubes:
+- name: complaints_opened
+  sql: |
+    WITH cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    )
+    SELECT cp.complaint_id::text AS pk, cp.customer_id::text AS party_ids,
+           cp.complaint_id, cp.category, cp.opened_date, cp.resolved_date,
+           (cp.resolved_date - cp.opened_date) AS days_to_resolve,
+           cu.region_code, cu.region_name, sh.segment,
+           CASE WHEN date_part('year', age(cp.opened_date, cu.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(cp.opened_date, cu.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(cp.opened_date, cu.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band,
+           fc.fiscal_year, fc.fiscal_quarter, fc.fiscal_period
+    FROM public.complaints cp
+    JOIN cust cu ON cu.customer_id = cp.customer_id
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = cp.customer_id AND cp.opened_date >= sh.valid_from AND (sh.valid_to IS NULL OR cp.opened_date < sh.valid_to)
+    LEFT JOIN public.fiscal_calendar fc ON fc.calendar_date = cp.opened_date
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: opened_date
+    sql: opened_date
+    type: time
+  - name: fiscal_year
+    sql: fiscal_year
+    type: number
+  - name: fiscal_quarter
+    sql: fiscal_quarter
+    type: number
+  - name: fiscal_period
+    sql: fiscal_period
+    type: number
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  - name: category
+    sql: category
+    type: string
+  measures:
+  - name: m56_complaints_opened
+    type: count
+    description: 'M56 Complaints opened. Definition: Complaints. Counted by: opened_date.'
+  - name: r15_m56_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

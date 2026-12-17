@@ -1,0 +1,200 @@
+===== Q005 What was the on-time payment rate by branch for installments due in fiscal 2026 Q4?
+  A rows 14 cols ['branch_id', 'branch_name', 'on_time_rate_pct', 'judged_installments', 'customers_behind']
+     {'branch_id': 101, 'branch_name': 'Harbourline Toronto King Street', 'on_time_rate_pct': 92.2444, 'judged_installments': 3404, 'customers_behind': 3385}
+     {'branch_id': 102, 'branch_name': 'Harbourline Ottawa Centre', 'on_time_rate_pct': 91.6798, 'judged_installments': 1899, 'customers_behind': 2138}
+     {'branch_id': 103, 'branch_name': 'Harbourline Mississauga', 'on_time_rate_pct': 91.1156, 'judged_installments': 2994, 'customers_behind': 3055}
+     {'branch_id': 104, 'branch_name': 'Harbourline Montreal Downtown', 'on_time_rate_pct': 92.6875, 'judged_installments': 2653, 'customers_behind': 2436}
+  B rows 14 cols ['branch_id', 'on_time_rate_pct', 'status', 'customers_behind']
+     {'branch_id': 101, 'on_time_rate_pct': 92.2444, 'status': None, 'customers_behind': 3385}
+     {'branch_id': 102, 'on_time_rate_pct': 91.6798, 'status': None, 'customers_behind': 2138}
+     {'branch_id': 103, 'on_time_rate_pct': 91.1156, 'status': None, 'customers_behind': 3055}
+     {'branch_id': 104, 'on_time_rate_pct': 92.6875, 'status': None, 'customers_behind': 2436}
+===== Q021 How many new deposit accounts were opened in 2024, and how many deposit accounts were closed that year?
+  A rows 1 cols ['new_deposit_accounts_2024', 'deposit_accounts_closed_2024']
+     {'new_deposit_accounts_2024': 2523, 'deposit_accounts_closed_2024': 828}
+  B rows 3 cols ['product_code', 'accounts_closed', 'customers_behind']
+     {'product_code': 'CHQ', 'accounts_closed': 269, 'customers_behind': 319}
+     {'product_code': 'GIC', 'accounts_closed': 419, 'customers_behind': 500}
+     {'product_code': 'SAV', 'accounts_closed': 140, 'customers_behind': 167}
+===== Q028 How many loans originated in 2025 had a term of 60 months or less, and how many had a longer term?
+  A rows 2 cols ['term_bucket', 'new_loans', 'new_loan_volume_cad', 'customers_behind']
+     {'term_bucket': '60 months or less', 'new_loans': 3950, 'new_loan_volume_cad': 217828495.78, 'customers_behind': 3977}
+     {'term_bucket': 'over 60 months', 'new_loans': 2893, 'new_loan_volume_cad': 621269382.44, 'customers_behind': 3434}
+  B rows 2 cols ['term_bucket', 'new_loans', 'customers_behind']
+     {'term_bucket': '60 months or less', 'new_loans': 3950, 'customers_behind': 3977}
+     {'term_bucket': 'more than 60 months', 'new_loans': 2893, 'customers_behind': 3434}
+===== Q041 What was new loan volume per fiscal period in fiscal 2026?
+  A rows 12 cols ['fiscal_period', 'new_loan_volume_cad', 'customers_behind']
+     {'fiscal_period': 1, 'new_loan_volume_cad': 64574430.16, 'customers_behind': 600}
+     {'fiscal_period': 2, 'new_loan_volume_cad': 58627766.22, 'customers_behind': 667}
+     {'fiscal_period': 3, 'new_loan_volume_cad': 84783422.46, 'customers_behind': 855}
+     {'fiscal_period': 4, 'new_loan_volume_cad': 77439099.96, 'customers_behind': 724}
+  B rows 12 cols ['fiscal_period', 'new_loan_volume_cad', 'customers_behind']
+     {'fiscal_period': '2026-P01', 'new_loan_volume_cad': 64574430.16, 'customers_behind': 600}
+     {'fiscal_period': '2026-P02', 'new_loan_volume_cad': 58627766.22, 'customers_behind': 667}
+     {'fiscal_period': '2026-P03', 'new_loan_volume_cad': 84783422.46, 'customers_behind': 855}
+     {'fiscal_period': '2026-P04', 'new_loan_volume_cad': 77439099.96, 'customers_behind': 724}
+===== Q050 How many approvals did we have in fiscal 2025, by channel?
+  A rows 3 cols ['channel', 'approvals', 'customers_behind']
+     {'channel': 'branch', 'approvals': 3236, 'customers_behind': 4936}
+     {'channel': 'broker', 'approvals': 1805, 'customers_behind': 2686}
+     {'channel': 'online', 'approvals': 2441, 'customers_behind': 4108}
+  B rows 3 cols ['channel', 'approvals', 'customers_behind']
+     {'channel': 'branch', 'approvals': 3236, 'customers_behind': 2818}
+     {'channel': 'broker', 'approvals': 1805, 'customers_behind': 1705}
+     {'channel': 'online', 'approvals': 2441, 'customers_behind': 2253}
+===== Q053 How many support calls did we get per 1,000 active customers in March 2026?
+  A rows 1 cols ['month', 'calls_per_1000_active_customers', 'customers_behind']
+     {'month': '2026-03', 'calls_per_1000_active_customers': 41.3501, 'customers_behind': 16977}
+  B rows 1 cols ['support_calls', 'active_customers', 'calls_per_1000_active_customers']
+     {'support_calls': 702, 'active_customers': 16977, 'calls_per_1000_active_customers': 41.3501}
+===== Q057 What was interest income on each day of March 2026?
+  A rows 1 cols ['day', 'interest_income_cad', 'customers_behind']
+     {'day': '2026-03-31', 'interest_income_cad': 15923075.29, 'customers_behind': 12975}
+  B None
+===== Q069 In 2025, how much of our deposit inflows was interest paid to customers and how much was other credits?
+  A rows 2 cols ['credit_type', 'deposit_inflows_cad', 'customers_behind']
+     {'credit_type': 'interest', 'deposit_inflows_cad': 7766278.91, 'customers_behind': 7754}
+     {'credit_type': 'other credits', 'deposit_inflows_cad': 1129059775.36, 'customers_behind': 13802}
+  B rows 2 cols ['credit_type', 'deposit_inflows_cad', 'customers_behind']
+     {'credit_type': 'interest paid', 'deposit_inflows_cad': 7766278.91, 'customers_behind': 7754}
+     {'credit_type': 'other credits', 'deposit_inflows_cad': 1129059775.36, 'customers_behind': 13802}
+===== Q082 What was the on-time payment rate in Q3 2026?
+  A rows 1 cols ['on_time_rate_pct', 'judged_installments', 'installments_due']
+     {'on_time_rate_pct': 92.2861, 'judged_installments': 44102, 'installments_due': 66613}
+  B rows 1 cols ['on_time_rate_pct', 'status', 'customers_behind']
+     {'on_time_rate_pct': 92.2861, 'status': None, 'customers_behind': 13407}
+===== Q093 How were 2025 collections spread across the days of the week?
+  A rows 7 cols ['iso_dow', 'day_of_week', 'collections_cad', 'customers_behind']
+     {'iso_dow': 1, 'day_of_week': 'Monday', 'collections_cad': 64110876.33, 'customers_behind': 11014}
+     {'iso_dow': 2, 'day_of_week': 'Tuesday', 'collections_cad': 67984088.53, 'customers_behind': 11044}
+     {'iso_dow': 3, 'day_of_week': 'Wednesday', 'collections_cad': 68387307.68, 'customers_behind': 11135}
+     {'iso_dow': 4, 'day_of_week': 'Thursday', 'collections_cad': 69868825.86, 'customers_behind': 10997}
+  B rows 7 cols ['day_of_week', 'collections_cad', 'customers_behind']
+     {'day_of_week': '1 Monday', 'collections_cad': 64110876.33, 'customers_behind': 11014}
+     {'day_of_week': '2 Tuesday', 'collections_cad': 67984088.53, 'customers_behind': 11044}
+     {'day_of_week': '3 Wednesday', 'collections_cad': 68387307.68, 'customers_behind': 11135}
+     {'day_of_week': '4 Thursday', 'collections_cad': 69868825.86, 'customers_behind': 10997}
+===== Q106 How many customers submitted more than one loan application in 2025?
+  A rows 1 cols ['repeat_applicants', 'applicants', 'customers_behind']
+     {'repeat_applicants': 4060, 'applicants': 9805, 'customers_behind': 4060}
+  B rows 1 cols ['customers_with_more_than_one_application']
+     {'customers_with_more_than_one_application': 4060}
+===== Q115 What was the on-time payment rate by month from July to September 2026?
+  A rows 3 cols ['month', 'on_time_rate_pct', 'judged_installments', 'customers_behind']
+     {'month': '2026-07', 'on_time_rate_pct': 92.3073, 'judged_installments': 21969, 'customers_behind': 12954}
+     {'month': '2026-08', 'on_time_rate_pct': 92.2649, 'judged_installments': 22133, 'customers_behind': 13074}
+     {'month': '2026-09', 'on_time_rate_pct': None, 'judged_installments': 0, 'customers_behind': 13260}
+  B rows 3 cols ['month', 'on_time_rate_pct', 'status', 'customers_behind']
+     {'month': '2026-07', 'on_time_rate_pct': 92.3073, 'status': None, 'customers_behind': 12954}
+     {'month': '2026-08', 'on_time_rate_pct': 92.2649, 'status': None, 'customers_behind': 13074}
+     {'month': '2026-09', 'on_time_rate_pct': None, 'status': 'not yet judged', 'customers_behind': 0}
+===== Q116 How many installments were missed in September 2026?
+  A rows 1 cols ['installments_due', 'judged_installments', 'missed_installments']
+     {'installments_due': 22511, 'judged_installments': 0, 'missed_installments': None}
+  B rows 1 cols ['missed_installments', 'status', 'customers_behind']
+     {'missed_installments': None, 'status': 'not yet judged', 'customers_behind': 0}
+===== Q117 What were collections in Q3 2025, and how much of that was paid on weekends?
+  A rows 1 cols ['collections_cad', 'weekend_collections_cad']
+     {'collections_cad': 121945641.07, 'weekend_collections_cad': 32993972.02}
+  B rows 2 cols ['day_type', 'collections_cad', 'customers_behind']
+     {'day_type': 'weekday', 'collections_cad': 88951669.05, 'customers_behind': 11524}
+     {'day_type': 'weekend', 'collections_cad': 32993972.02, 'customers_behind': 9387}
+===== Q124 What was the total deposit balance at the end of June 2026, and how much of it was held in dormant accounts?
+  A rows 1 cols ['deposit_balance_cad', 'dormant_balance_cad']
+     {'deposit_balance_cad': 408101736.27, 'dormant_balance_cad': 6140821.58}
+  B rows 2 cols ['account_status', 'deposit_balance_cad', 'accounts', 'customers_behind']
+     {'account_status': 'dormant', 'deposit_balance_cad': 6140821.58, 'accounts': 923, 'customers_behind': 1099}
+     {'account_status': 'open', 'deposit_balance_cad': 401960914.69, 'accounts': 20221, 'customers_behind': 15096}
+===== Q133 How many installments were missed by loan officer in Q1 2025?
+  A rows 41 cols ['officer_id', 'missed_installments', 'status', 'customers_behind']
+     {'officer_id': 301, 'missed_installments': 7, 'status': None, 'customers_behind': 408}
+     {'officer_id': 302, 'missed_installments': 20, 'status': None, 'customers_behind': 570}
+     {'officer_id': 303, 'missed_installments': 3, 'status': None, 'customers_behind': 130}
+     {'officer_id': 304, 'missed_installments': 0, 'status': None, 'customers_behind': 55}
+  B rows 41 cols ['officer_id', 'officer_name', 'missed_installments', 'customers_behind']
+     {'officer_id': 301, 'officer_name': 'Ryan King', 'missed_installments': 7, 'customers_behind': 408}
+     {'officer_id': 302, 'officer_name': 'Benjamin Dubois', 'missed_installments': 20, 'customers_behind': 570}
+     {'officer_id': 303, 'officer_name': 'Victor Petrov', 'missed_installments': 3, 'customers_behind': 130}
+     {'officer_id': 304, 'officer_name': 'Victor Roberts', 'missed_installments': 0, 'customers_behind': 55}
+===== Q148 How many complaints were opened by age band in each fiscal quarter of fiscal 2024?
+  A rows 16 cols ['fiscal_quarter', 'age_band', 'complaints_opened', 'customers_behind']
+     {'fiscal_quarter': '2024-Q1', 'age_band': '30 to 44', 'complaints_opened': 61, 'customers_behind': 61}
+     {'fiscal_quarter': '2024-Q1', 'age_band': '45 to 59', 'complaints_opened': 64, 'customers_behind': 64}
+     {'fiscal_quarter': '2024-Q1', 'age_band': '60 and over', 'complaints_opened': 41, 'customers_behind': 41}
+     {'fiscal_quarter': '2024-Q1', 'age_band': 'under 30', 'complaints_opened': 22, 'customers_behind': 22}
+  B rows 16 cols ['fiscal_quarter', 'age_band', 'complaints_opened', 'customers_behind']
+     {'fiscal_quarter': 1, 'age_band': '30 to 44', 'complaints_opened': 61, 'customers_behind': 61}
+     {'fiscal_quarter': 1, 'age_band': '45 to 59', 'complaints_opened': 64, 'customers_behind': 64}
+     {'fiscal_quarter': 1, 'age_band': '60 and over', 'complaints_opened': 41, 'customers_behind': 41}
+     {'fiscal_quarter': 1, 'age_band': 'under 30', 'complaints_opened': 22, 'customers_behind': 22}
+===== Q171 What was new loan volume in Q4 2025, and how much of it was secured by collateral?
+  A rows 1 cols ['new_loan_volume_cad', 'secured_volume_cad']
+     {'new_loan_volume_cad': 214271739.83, 'secured_volume_cad': 150106887.42}
+  B rows 2 cols ['secured', 'new_loan_volume_cad', 'new_loans', 'customers_behind']
+     {'secured': 'secured', 'new_loan_volume_cad': 150106887.42, 'new_loans': 876, 'customers_behind': 1101}
+     {'secured': 'unsecured', 'new_loan_volume_cad': 64164852.41, 'new_loans': 833, 'customers_behind': 949}
+===== Q181 What were deposit inflows in Q1 2026, and how much of that was interest we paid to customers?
+  A rows 2 cols ['credit_type', 'deposit_inflows_cad', 'customers_behind']
+     {'credit_type': 'interest paid', 'deposit_inflows_cad': 1860321.11, 'customers_behind': 6669}
+     {'credit_type': 'other credits', 'deposit_inflows_cad': 303602981.62, 'customers_behind': 13245}
+  B rows 1 cols ['deposit_inflows_cad', 'interest_credits_cad']
+     {'deposit_inflows_cad': 305463302.73, 'interest_credits_cad': 1860321.11}
+===== Q185 What was the pull-through rate by province for applications decided in 2025?
+  A rows 13 cols ['province', 'pull_through_rate_pct', 'approvals', 'customers_behind']
+     {'province': 'AB', 'pull_through_rate_pct': 89.9185, 'approvals': 982, 'customers_behind': 761}
+     {'province': 'BC', 'pull_through_rate_pct': 89.4086, 'approvals': 1133, 'customers_behind': 878}
+     {'province': 'MB', 'pull_through_rate_pct': 87.5519, 'approvals': 241, 'customers_behind': 196}
+     {'province': 'NB', 'pull_through_rate_pct': 88.0503, 'approvals': 159, 'customers_behind': 130}
+  B rows 13 cols ['region', 'pull_through_rate_pct', 'status', 'customers_behind']
+     {'region': 'AB', 'pull_through_rate_pct': 89.9185, 'status': None, 'customers_behind': 761}
+     {'region': 'BC', 'pull_through_rate_pct': 89.4086, 'status': None, 'customers_behind': 878}
+     {'region': 'MB', 'pull_through_rate_pct': 87.5519, 'status': None, 'customers_behind': 196}
+     {'region': 'NB', 'pull_through_rate_pct': 88.0503, 'status': None, 'customers_behind': 130}
+===== Q189 How many installments were missed per month in 2026, by product?
+  A rows 36 cols ['month', 'product_code', 'missed_installments', 'status', 'customers_behind']
+     {'month': '2026-01', 'product_code': 'AUTO', 'missed_installments': 84, 'status': None, 'customers_behind': 6269}
+     {'month': '2026-01', 'product_code': 'MTG', 'missed_installments': 28, 'status': None, 'customers_behind': 7200}
+     {'month': '2026-01', 'product_code': 'PERS', 'missed_installments': 136, 'status': None, 'customers_behind': 4322}
+     {'month': '2026-01', 'product_code': 'SBL', 'missed_installments': 38, 'status': None, 'customers_behind': 1505}
+  B rows 36 cols ['month', 'product_code', 'missed_installments', 'judged_installments', 'customers_behind']
+     {'month': '2026-01', 'product_code': 'AUTO', 'missed_installments': 84, 'judged_installments': 6905, 'customers_behind': 6269}
+     {'month': '2026-01', 'product_code': 'MTG', 'missed_installments': 28, 'judged_installments': 7075, 'customers_behind': 7200}
+     {'month': '2026-01', 'product_code': 'PERS', 'missed_installments': 136, 'judged_installments': 4678, 'customers_behind': 4322}
+     {'month': '2026-01', 'product_code': 'SBL', 'missed_installments': 38, 'judged_installments': 1397, 'customers_behind': 1505}
+===== Q195 Of the support calls in Q1 2026, how many came from customers who held an active mortgage at the end of March 2026, and how many from everyone else?
+  A rows 2 cols ['caller_group', 'support_calls', 'customers_behind']
+     {'caller_group': 'everyone else', 'support_calls': 1159, 'customers_behind': 1089}
+     {'caller_group': 'held active mortgage at 2026-03-31', 'support_calls': 898, 'customers_behind': 846}
+  B rows 2 cols ['held_active_mortgage', 'support_calls', 'customers_behind']
+     {'held_active_mortgage': False, 'support_calls': 1159, 'customers_behind': 1089}
+     {'held_active_mortgage': True, 'support_calls': 898, 'customers_behind': 846}
+===== Q206 What was interest income in 2025, and how much of it came from loans that had been modified by the time it was earned?
+  A rows 1 cols ['interest_income_cad', 'from_modified_loans_cad']
+     {'interest_income_cad': 166494028.64, 'from_modified_loans_cad': 2981604.91}
+  B rows 2 cols ['loan_modified_by_month_end', 'interest_income_cad', 'customers_behind']
+     {'loan_modified_by_month_end': False, 'interest_income_cad': 163512423.73, 'customers_behind': 12679}
+     {'loan_modified_by_month_end': True, 'interest_income_cad': 2981604.91, 'customers_behind': 913}
+===== Q222 How many support calls did we receive in Q2 2025, and how many of them came from customers who held an active deposit account at the end of June 2025?
+  A rows 2 cols ['held_active_deposit_account', 'support_calls', 'customers_behind']
+     {'held_active_deposit_account': False, 'support_calls': 205, 'customers_behind': 195}
+     {'held_active_deposit_account': True, 'support_calls': 1536, 'customers_behind': 1438}
+  B rows 1 cols ['support_calls', 'calls_from_active_depositors']
+     {'support_calls': 1741, 'calls_from_active_depositors': 1536}
+===== Q223 How many applications were approved in 2024, and how many customers submitted more than one application that year?
+  A rows 1 cols ['repeat_applicants', 'applicants', 'customers_behind']
+     {'repeat_applicants': 3781, 'applicants': 8661, 'customers_behind': 3781}
+  B rows 1 cols ['approvals_2024', 'customers_with_more_than_one_application']
+     {'approvals_2024': 6885, 'customers_with_more_than_one_application': 3781}
+===== Q227 How was the deposit balance at the end of December 2025 split between accounts whose primary holder belonged to a household on that date and those whose primary holder did not?
+  A rows 2 cols ['primary_holder_household', 'deposit_balance_cad', 'customers_behind']
+     {'primary_holder_household': 'in a household', 'deposit_balance_cad': 223174012.07, 'customers_behind': 8743}
+     {'primary_holder_household': 'not in a household', 'deposit_balance_cad': 174037293.11, 'customers_behind': 7501}
+  B rows 2 cols ['primary_holder_in_household', 'deposit_balance_cad', 'customers_behind']
+     {'primary_holder_in_household': False, 'deposit_balance_cad': 174037293.11, 'customers_behind': 7501}
+     {'primary_holder_in_household': True, 'deposit_balance_cad': 223174012.07, 'customers_behind': 8743}
+===== Q230 What was the on-time payment rate on consumer lending in Q1 2026?
+  A rows 1 cols ['on_time_rate_pct', 'judged_installments']
+     {'on_time_rate_pct': 89.3061, 'judged_installments': 35338}
+  B rows 1 cols ['on_time_rate_pct', 'status', 'customers_behind']
+     {'on_time_rate_pct': 89.3061, 'status': None, 'customers_behind': 9126}

@@ -1,0 +1,89 @@
+Q227: How was the deposit balance at the end of December 2025 split between accounts whose primary holder belonged to a household on that date and those whose primary holder did not?
+DIFF: values differ
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M40 on 2025-12-31 split by whether the primary holder had a household membership valid on that date (R9, R22).
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+base AS (
+SELECT s.snapshot_date AS d, s.account_id, 'A' || s.account_id AS src, (s.balance / 100.0 * CASE WHEN aa.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS bal,
+       EXISTS (SELECT 1 FROM household_members hm WHERE hm.customer_id = aa.prim AND hm.valid_from <= s.snapshot_date AND (hm.valid_to IS NULL OR hm.valid_to > s.snapshot_date)) AS in_household, s.status, (s.status = 'open' AND s.balance > 0) AS active, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= s.snapshot_date AND (csh.valid_to IS NULL OR csh.valid_to > s.snapshot_date)) AS segment, (CASE WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(s.snapshot_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM deposit_balance_snapshots s JOIN aa USING (account_id) JOIN fxd fx ON fx.d = s.snapshot_date
+ WHERE (s.snapshot_date IN (DATE '2025-12-31'))
+),
+agg AS (
+SELECT CASE WHEN in_household THEN 'in a household' ELSE 'not in a household' END AS primary_holder_household, round(sum(bal), 2) AS deposit_balance_cad FROM base GROUP BY primary_holder_household
+),
+cb AS (
+SELECT CASE WHEN in_household THEN 'in a household' ELSE 'not in a household' END AS primary_holder_household, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src GROUP BY primary_holder_household
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (primary_holder_household) ORDER BY primary_holder_household
+RESULT:
+[{"primary_holder_household": "in a household", "deposit_balance_cad": 223174012.07, "customers_behind": 8743}, {"primary_holder_household": "not in a household", "deposit_balance_cad": 174037293.11, "customers_behind": 7501}]
+
+===== B =====
+decision: answer
+covered_dates: None
+notes: Household-level deposit balances are an uncovered topic. Membership valid on the date per R22. Rows add up to M40 at 2025-12-31.
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+aprim AS (SELECT account_id, customer_id FROM account_holders WHERE role = 'primary'),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid, EXISTS (SELECT 1 FROM household_members m WHERE m.customer_id = p.customer_id AND m.valid_from <= DATE '2025-12-31' AND (m.valid_to IS NULL OR m.valid_to > DATE '2025-12-31')) AS primary_holder_in_household, (s.balance/100.0 * CASE WHEN a.currency_code='USD' THEN fx.usd ELSE 1 END) AS bal
+  FROM deposit_balance_snapshots s JOIN ra a ON a.account_id = s.account_id JOIN aprim p ON p.account_id = a.account_id JOIN fxd fx ON fx.d = s.snapshot_date
+  WHERE s.snapshot_date = DATE '2025-12-31'
+),
+agg AS (
+  SELECT primary_holder_in_household, ROUND(SUM(bal), 2) AS deposit_balance_cad
+  FROM rec
+  GROUP BY primary_holder_in_household
+),
+cb AS (
+  SELECT primary_holder_in_household, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+  GROUP BY primary_holder_in_household
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (primary_holder_in_household)
+ORDER BY primary_holder_in_household
+RESULT:
+[{"primary_holder_in_household": false, "deposit_balance_cad": 174037293.11, "customers_behind": 7501}, {"primary_holder_in_household": true, "deposit_balance_cad": 223174012.07, "customers_behind": 8743}]

@@ -1,0 +1,54 @@
+{
+ "Q008": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q053": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q069": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q072": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q115": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q133": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q148": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q181": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q182": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q185": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q195": {
+  "A": "checker",
+  "B": "writer"
+ },
+ "Q206": {
+  "A": "writer",
+  "B": "checker"
+ },
+ "Q222": {
+  "A": "checker",
+  "B": "writer"
+ }
+}

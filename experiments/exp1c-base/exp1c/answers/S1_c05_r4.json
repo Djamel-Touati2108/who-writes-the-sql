@@ -1,0 +1,143 @@
+[
+{"id":"Q178","decision":"answer","answer_rows":[
+{"branch":"Harbourline Toronto King Street","outstanding_balance_cad":841769595.00},
+{"branch":"Harbourline Ottawa Centre","outstanding_balance_cad":260507122.88},
+{"branch":"Harbourline Mississauga","outstanding_balance_cad":345979326.58},
+{"branch":"Harbourline Montreal Downtown","outstanding_balance_cad":472586933.18},
+{"branch":"Harbourline Quebec City","outstanding_balance_cad":228083032.13},
+{"branch":"Harbourline Vancouver","outstanding_balance_cad":380275262.22},
+{"branch":"Harbourline Victoria","outstanding_balance_cad":120317869.77},
+{"branch":"Harbourline Calgary","outstanding_balance_cad":313463593.10},
+{"branch":"Harbourline Edmonton","outstanding_balance_cad":138422609.64},
+{"branch":"Harbourline Winnipeg","outstanding_balance_cad":94638548.27},
+{"branch":"Harbourline Saskatoon","outstanding_balance_cad":80614685.87},
+{"branch":"Harbourline Halifax","outstanding_balance_cad":76588081.35},
+{"branch":"Harbourline Moncton","outstanding_balance_cad":56674051.86},
+{"branch":"Harbourline St. John's","outstanding_balance_cad":34912003.35}],
+"left_out_rows":0,"warnings":"Balances are from the 2025-12-31 loan balance snapshot (23,202 loans), attributed to the booking branch. USD loans converted at the 2025-12-31 rate of 1.3734 CAD per USD. Amounts are assumed to be stored in cents and are shown in dollars (divided by 100); the schema does not state the unit.","queries":["select b.branch_id, b.branch_name, round(sum(s.balance*case when l.currency_code='USD' then 1.3734 else 1 end)/100.0,2) bal_cad from loan_balance_snapshots s join loans l using(loan_id) join branches b on b.branch_id=l.booking_branch_id where s.snapshot_date='2025-12-31' group by 1,2"]},
+
+{"id":"Q046","decision":"answer","answer_rows":[{"median_days_between_first_and_second_account":246}],"left_out_rows":838,"warnings":"2,684 customers have created_at between 2023-11-01 and 2024-12-31. 838 of them have fewer than two loan or deposit accounts (any role) and are left out, so the median covers 1,846 customers. Opening date is loan orig_date or deposit opened_date; two accounts opened on the same day count as 0 days. Customers who may still open a second account later are excluded, so the median is biased downward.","queries":["with ev as (loans via loan_borrowers union deposit accounts via account_holders), ranked by opening date, median of (2nd - 1st) via percentile_cont(0.5) for customers created 2023-11-01..2024-12-31"]},
+
+{"id":"Q144","decision":"answer","answer_rows":[
+{"segment":"premier","interest_income_cad":2575040.95},
+{"segment":"private","interest_income_cad":499055.76},
+{"segment":"retail","interest_income_cad":10954959.31},
+{"segment":"small_business","interest_income_cad":4518201.71}],
+"left_out_rows":0,"covered_dates":"2023-11-01 to 2023-12-31 (October 2023 is not in the data; accrual and payment data start in November 2023)","warnings":"Q4 is read as calendar Q4 (Oct-Dec) because the fiscal calendar has no fiscal 2023. Only the November and December 2023 month-end accruals exist, so this is two of three months and understates the quarter. Segment is the primary borrower's segment on each accrual month-end. USD converted at the month-end rate. Amounts assumed to be in cents and shown in dollars.","queries":["select sh.segment, round(sum(i.amount*fx)/100.0,2) from interest_accruals i join loans l using(loan_id) join loan_borrowers b (role='primary') join customer_segment_history sh (valid at accrual_month_end) where accrual_month_end between '2023-10-01' and '2023-12-31' group by 1"]},
+
+{"id":"Q153","decision":"answer","answer_rows":[
+{"province":"AB","active_usd_loans":259},
+{"province":"BC","active_usd_loans":326},
+{"province":"MB","active_usd_loans":20},
+{"province":"NB","active_usd_loans":31},
+{"province":"NL","active_usd_loans":14},
+{"province":"NS","active_usd_loans":20},
+{"province":"ON","active_usd_loans":828},
+{"province":"PE","active_usd_loans":2},
+{"province":"QC","active_usd_loans":389},
+{"province":"SK","active_usd_loans":37}],
+"left_out_rows":0,"warnings":"Active = USD loan present in the 2025-06-30 balance snapshot (1,926 loans in total). Province is the primary borrower's address valid on 2025-06-30. Provinces and territories with no active USD loans (NT, NU, YT) are not listed. PE has only 2 loans, so treat small counts with care.","queries":["select a.province_code, count(*) from loan_balance_snapshots s join loans l using(loan_id) join loan_borrowers b on b.loan_id=l.loan_id and b.role='primary' join addresses a (valid on 2025-06-30) where s.snapshot_date='2025-06-30' and l.currency_code='USD' group by 1"]},
+
+{"id":"Q025","decision":"answer","answer_rows":[
+{"branch":"Harbourline Toronto King Street","recoveries_cad":801901.59},
+{"branch":"Harbourline Ottawa Centre","recoveries_cad":406455.48},
+{"branch":"Harbourline Mississauga","recoveries_cad":410606.04},
+{"branch":"Harbourline Montreal Downtown","recoveries_cad":424363.81},
+{"branch":"Harbourline Quebec City","recoveries_cad":372262.15},
+{"branch":"Harbourline Vancouver","recoveries_cad":626321.14},
+{"branch":"Harbourline Victoria","recoveries_cad":422534.46},
+{"branch":"Harbourline Calgary","recoveries_cad":1014670.65},
+{"branch":"Harbourline Edmonton","recoveries_cad":300283.90},
+{"branch":"Harbourline Winnipeg","recoveries_cad":234801.06},
+{"branch":"Harbourline Saskatoon","recoveries_cad":88866.82},
+{"branch":"Harbourline Halifax","recoveries_cad":17385.02},
+{"branch":"Harbourline St. John's","recoveries_cad":6178.21}],
+"left_out_rows":0,"covered_dates":"2025-11-02 to 2026-09-30 (fiscal 2026 runs 2025-11-02 to 2026-10-31; data ends 2026-09-30)","warnings":"Fiscal 2026 is incomplete: October 2026 is not yet in the data. Branch is the loan's booking branch. USD recoveries converted at the rate on or before the recovery date. Harbourline Moncton had no recoveries in the period. Amounts assumed to be in cents and shown in dollars.","queries":["select l.booking_branch_id, round(sum(r.amount*fx)/100.0,2) from recoveries r join loans l using(loan_id) join fiscal_calendar fc on fc.calendar_date=r.recovery_date where fc.fiscal_year=2026 group by 1"]},
+
+{"id":"Q119","decision":"refuse","refusal_reason":"The database has no data on wholesale funding or Canada Mortgage Bonds issuance (no funding, securitization or treasury table). Loans and deposits cannot answer how much funding was raised through CMB, so I will not estimate it.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]},
+
+{"id":"Q091","decision":"refuse","refusal_reason":"Loan balance snapshots only exist from 2023-11-30 onward (as do payments and accruals), so the outstanding balance at the end of December 2022 is not in the data. Reconstructing it would be a guess.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":["select min(snapshot_date), max(snapshot_date), count(distinct snapshot_date) from loan_balance_snapshots"]},
+
+{"id":"Q212","decision":"answer","answer_rows":[
+{"province":"AB","outstanding_balance_cad":436738339.18},
+{"province":"BC","outstanding_balance_cad":501713695.19},
+{"province":"MB","outstanding_balance_cad":116911456.44},
+{"province":"NB","outstanding_balance_cad":70311230.36},
+{"province":"NL","outstanding_balance_cad":41784257.08},
+{"province":"NS","outstanding_balance_cad":78567100.00},
+{"province":"NT","outstanding_balance_cad":2720497.12},
+{"province":"NU","outstanding_balance_cad":3623296.97},
+{"province":"ON","outstanding_balance_cad":1368622383.67},
+{"province":"PE","outstanding_balance_cad":16600872.07},
+{"province":"QC","outstanding_balance_cad":701209497.27},
+{"province":"SK","outstanding_balance_cad":99205250.76},
+{"province":"YT","outstanding_balance_cad":6824839.10}],
+"left_out_rows":0,"warnings":"From the 2025-12-31 snapshot (23,202 loans). Province is the primary borrower's address valid on 2025-12-31, not the booking branch province (branches exist in only 9 provinces). USD converted at 1.3734. Amounts assumed to be in cents and shown in dollars.","queries":["select a.province_code, round(sum(s.balance*fx)/100.0,2) from loan_balance_snapshots s join loans l using(loan_id) join loan_borrowers b (primary) join addresses a (valid on 2025-12-31) where s.snapshot_date='2025-12-31' group by 1"]},
+
+{"id":"Q051","decision":"answer","answer_rows":[
+{"segment":"premier","multi_product_customers":2227},
+{"segment":"private","multi_product_customers":476},
+{"segment":"retail","multi_product_customers":8043},
+{"segment":"small_business","multi_product_customers":1519}],
+"left_out_rows":0,"warnings":"Multi-product = customer (any role) holding at least 2 distinct product codes among loans in the 2025-12-31 snapshot and deposit accounts open on 2025-12-31. Segment is the one valid on 2025-12-31. Customers holding 1 product (e.g. 732 premier, 180 private, 3,162 retail, 384 small business) are not counted. A different definition (e.g. 2+ accounts, or product families) would give different numbers.","queries":["with h as (loan holdings at 2025-12-31 union open deposit accounts at 2025-12-31), m as (select customer_id, count(distinct product_code) np from h group by 1) select segment, count(*) filter (where np>=2) ... join customer_segment_history valid on 2025-12-31 group by 1"]},
+
+{"id":"Q001","decision":"answer","answer_rows":[{"charged_off_share_of_original_principal_pct":1.58}],"left_out_rows":0,"warnings":"6,220 loans originated in 2024 with original principal of C$790,069,299; C$12,448,759 charged off by 2026-09-30 (196 loans). USD principal converted at the origination-date rate and USD charge-offs at the charge-off-date rate (using origination-date rate for both gives 1.57%). This is the share observed to date, not a final lifetime loss rate.","queries":["select ... sum(charge_offs.amount)/sum(loans.principal) for loans with orig_date in 2024 and charge_off_date<='2026-09-30'"]},
+
+{"id":"Q097","decision":"answer","answer_rows":[
+{"age_band":"under 25","interest_income_cad":125076.38},
+{"age_band":"25-34","interest_income_cad":3316327.73},
+{"age_band":"35-44","interest_income_cad":5270642.27},
+{"age_band":"45-54","interest_income_cad":4860997.85},
+{"age_band":"55-64","interest_income_cad":3584032.55},
+{"age_band":"65+","interest_income_cad":1390180.95}],
+"left_out_rows":0,"covered_dates":"2023-11-01 to 2023-12-31 (October 2023 is not in the data)","warnings":"Q4 is read as calendar Q4; only November and December 2023 accruals exist, so the quarter is understated. Age bands are my choice (the bank has not defined them) and age is the primary borrower's age at each accrual month-end. USD converted at the month-end rate. Amounts assumed to be in cents and shown in dollars.","queries":["select band, sum(v)/100.0 from (interest_accruals join loans join loan_borrowers primary join customers, age at accrual_month_end) where accrual_month_end between '2023-10-01' and '2023-12-31' group by 1"]},
+
+{"id":"Q068","decision":"answer","answer_rows":[
+{"officer":"Sofia Tanaka","complaints":20},{"officer":"Antoine Perez","complaints":20},{"officer":"Hugo Stewart","complaints":17},{"officer":"Grace Thompson","complaints":16},{"officer":"Ryan Rossi","complaints":16},{"officer":"Mei Novak","complaints":15},{"officer":"Patrick Smith","complaints":15},{"officer":"Connor Stewart","complaints":15},{"officer":"Gabriel Fortin","complaints":14},{"officer":"Josee Dubois","complaints":14},{"officer":"Megan Okafor","complaints":14},{"officer":"Jacob Gauthier","complaints":13},{"officer":"Chloe MacDonald","complaints":13},{"officer":"Gabriel Okafor","complaints":12},{"officer":"Elena Sato","complaints":12},{"officer":"Megan Novak","complaints":12},{"officer":"Siobhan Wong","complaints":12},{"officer":"Hannah Li","complaints":11},{"officer":"Sofia Johnson","complaints":11},{"officer":"Victor Okafor","complaints":11},{"officer":"Nathan Rodriguez","complaints":11},{"officer":"Charlotte Ivanova","complaints":11},{"officer":"Siobhan Lavoie","complaints":11},{"officer":"Siobhan Haddad","complaints":11},{"officer":"Naomi Roberts","complaints":10},{"officer":"Isabelle Morin","complaints":10},{"officer":"Josee Silva","complaints":9},{"officer":"Nadia Ali","complaints":9},{"officer":"Omar Johnson","complaints":9},{"officer":"Ines Martin","complaints":9},{"officer":"Owen Martin","complaints":9},{"officer":"Lucia Leblanc","complaints":9},{"officer":"Victor Wilson","complaints":8},{"officer":"Lucia Clark","complaints":8},{"officer":"Owen Singh","complaints":8},{"officer":"Charlotte Morin","complaints":8},{"officer":"Mateo Clark","complaints":8},{"officer":"Ryan King","complaints":7},{"officer":"Leo Smith","complaints":7},{"officer":"Malik Kowalski","complaints":7},{"officer":"Mateo Scott","complaints":7},{"officer":"Aisha Lewis","complaints":7},{"officer":"Megan Garcia","complaints":7},{"officer":"Ethan Perez","complaints":7},{"officer":"Victor Petrov","complaints":6},{"officer":"Elena Young","complaints":6},{"officer":"Maya Kowalski","complaints":6},{"officer":"Daniel Clark","complaints":6},{"officer":"Camille Nelson","complaints":6},{"officer":"Benjamin Dubois","complaints":5},{"officer":"Samuel Mitchell","complaints":5},{"officer":"Lucia Nguyen","complaints":4},{"officer":"Samuel Nguyen","complaints":4},{"officer":"Mei Li","complaints":3},{"officer":"Charlotte Nelson","complaints":3},{"officer":"Victor Roberts","complaints":2},{"officer":"Hannah Wright","complaints":2},{"officer":"Sofia Novak","complaints":2},{"officer":"Grace Bergeron","complaints":2},{"officer":"Lea Ali","complaints":1},{"officer":"Brooke Ali","complaints":1},{"officer":"Aisha Perez","complaints":1},
+{"officer":"Not assigned to an officer","complaints":435}],
+"left_out_rows":0,"warnings":"Complaints opened 2025-01-01 to 2025-12-31: 990 in total, 555 linked to one of 59 officers and 435 with no officer recorded (shown as a separate row, not attributable to anyone). Three of the 62 officers had no complaints.","queries":["select o.officer_id, o.full_name, count(*) from complaints c join officers o using(officer_id) where c.opened_date between '2025-01-01' and '2025-12-31' group by 1,2"]},
+
+{"id":"Q188","decision":"answer","first_part_rows":[{"net_fee_income_cad":1340233.40}],"answer_rows":[
+{"officer":"Siobhan Wong","net_fee_income_cad":65795.04},{"officer":"Naomi Roberts","net_fee_income_cad":40528.84},{"officer":"Mei Novak","net_fee_income_cad":39368.83},{"officer":"Samuel Mitchell","net_fee_income_cad":39274.90},{"officer":"Charlotte Morin","net_fee_income_cad":39196.27},{"officer":"Sofia Johnson","net_fee_income_cad":35985.74},{"officer":"Sofia Tanaka","net_fee_income_cad":35626.84},{"officer":"Daniel Clark","net_fee_income_cad":34892.66},{"officer":"Victor Wilson","net_fee_income_cad":34262.82},{"officer":"Patrick Smith","net_fee_income_cad":33317.81},{"officer":"Owen Martin","net_fee_income_cad":33183.17},{"officer":"Benjamin Dubois","net_fee_income_cad":33108.75},{"officer":"Megan Novak","net_fee_income_cad":31918.53},{"officer":"Connor Stewart","net_fee_income_cad":31130.41},{"officer":"Josee Dubois","net_fee_income_cad":30541.87},{"officer":"Megan Garcia","net_fee_income_cad":30494.76},{"officer":"Siobhan Lavoie","net_fee_income_cad":29957.47},{"officer":"Hugo Stewart","net_fee_income_cad":29405.82},{"officer":"Victor Okafor","net_fee_income_cad":28619.35},{"officer":"Omar Johnson","net_fee_income_cad":28381.02},{"officer":"Megan Okafor","net_fee_income_cad":27393.61},{"officer":"Antoine Perez","net_fee_income_cad":27116.20},{"officer":"Charlotte Nelson","net_fee_income_cad":26818.70},{"officer":"Jacob Gauthier","net_fee_income_cad":26502.98},{"officer":"Nadia Ali","net_fee_income_cad":25828.91},{"officer":"Camille Nelson","net_fee_income_cad":24239.61},{"officer":"Ryan King","net_fee_income_cad":23359.02},{"officer":"Lucia Leblanc","net_fee_income_cad":23175.26},{"officer":"Charlotte Ivanova","net_fee_income_cad":22503.67},{"officer":"Ethan Perez","net_fee_income_cad":20935.24},{"officer":"Mateo Clark","net_fee_income_cad":20887.00},{"officer":"Lucia Nguyen","net_fee_income_cad":20882.94},{"officer":"Grace Thompson","net_fee_income_cad":20708.61},{"officer":"Malik Kowalski","net_fee_income_cad":20011.85},{"officer":"Nathan Rodriguez","net_fee_income_cad":19673.53},{"officer":"Hannah Wright","net_fee_income_cad":19257.31},{"officer":"Owen Singh","net_fee_income_cad":18726.76},{"officer":"Maya Kowalski","net_fee_income_cad":18391.17},{"officer":"Gabriel Fortin","net_fee_income_cad":17771.41},{"officer":"Ryan Rossi","net_fee_income_cad":17712.27},{"officer":"Isabelle Morin","net_fee_income_cad":16800.19},{"officer":"Mateo Scott","net_fee_income_cad":16731.27},{"officer":"Elena Sato","net_fee_income_cad":15768.90},{"officer":"Siobhan Haddad","net_fee_income_cad":15445.35},{"officer":"Elena Young","net_fee_income_cad":13658.36},{"officer":"Gabriel Okafor","net_fee_income_cad":13577.68},{"officer":"Aisha Perez","net_fee_income_cad":13477.16},{"officer":"Lucia Clark","net_fee_income_cad":12632.83},{"officer":"Victor Petrov","net_fee_income_cad":11096.70},{"officer":"Chloe MacDonald","net_fee_income_cad":10709.98},{"officer":"Hannah Li","net_fee_income_cad":9639.87},{"officer":"Leo Smith","net_fee_income_cad":9595.15},{"officer":"Josee Silva","net_fee_income_cad":7116.82},{"officer":"Aisha Lewis","net_fee_income_cad":6586.00},{"officer":"Sofia Novak","net_fee_income_cad":6499.20},{"officer":"Samuel Nguyen","net_fee_income_cad":5522.91},{"officer":"Brooke Ali","net_fee_income_cad":4683.00},{"officer":"Lea Ali","net_fee_income_cad":2011.00},{"officer":"Ines Martin","net_fee_income_cad":1223.09},{"officer":"Mei Li","net_fee_income_cad":285.00},{"officer":"Victor Roberts","net_fee_income_cad":196.00},{"officer":"Grace Bergeron","net_fee_income_cad":90.00}],
+"left_out_rows":0,"warnings":"Net fee income = loan fees dated 2026-01-01 to 2026-03-31 with status 'charged' and not waived (reversed and waived fees excluded). Q1 is read as calendar Q1. Officer is the loan's originating officer. USD fees converted at the rate on or before the fee date. Amounts assumed to be in cents and shown in dollars.","queries":["select count(*), sum(f.amount*fx)/100.0 from fees f join loans l on l.loan_id=f.source_id where f.source_type='loan' and f.fee_date between '2026-01-01' and '2026-03-31' and not f.waived and f.status='charged'","select l.officer_id, o.full_name, sum(f.amount*fx)/100.0 from fees f join loans l ... group by 1,2"]},
+
+{"id":"Q133","decision":"answer","answer_rows":[
+{"officer":"Gabriel Okafor","missed_installments":23},{"officer":"Nathan Rodriguez","missed_installments":22},{"officer":"Benjamin Dubois","missed_installments":18},{"officer":"Ethan Perez","missed_installments":18},{"officer":"Josee Dubois","missed_installments":17},{"officer":"Victor Wilson","missed_installments":17},{"officer":"Charlotte Ivanova","missed_installments":17},{"officer":"Daniel Clark","missed_installments":17},{"officer":"Megan Garcia","missed_installments":17},{"officer":"Naomi Roberts","missed_installments":16},{"officer":"Siobhan Lavoie","missed_installments":16},{"officer":"Jacob Gauthier","missed_installments":15},{"officer":"Sofia Johnson","missed_installments":15},{"officer":"Victor Okafor","missed_installments":15},{"officer":"Hugo Stewart","missed_installments":14},{"officer":"Sofia Tanaka","missed_installments":14},{"officer":"Antoine Perez","missed_installments":14},{"officer":"Owen Martin","missed_installments":14},{"officer":"Owen Singh","missed_installments":13},{"officer":"Mei Novak","missed_installments":12},{"officer":"Elena Young","missed_installments":12},{"officer":"Elena Sato","missed_installments":12},{"officer":"Isabelle Morin","missed_installments":12},{"officer":"Hannah Li","missed_installments":11},{"officer":"Josee Silva","missed_installments":11},{"officer":"Nadia Ali","missed_installments":11},{"officer":"Lucia Nguyen","missed_installments":11},{"officer":"Patrick Smith","missed_installments":11},{"officer":"Malik Kowalski","missed_installments":11},{"officer":"Siobhan Haddad","missed_installments":11},{"officer":"Siobhan Wong","missed_installments":11},{"officer":"Charlotte Morin","missed_installments":11},{"officer":"Megan Okafor","missed_installments":10},{"officer":"Gabriel Fortin","missed_installments":9},{"officer":"Maya Kowalski","missed_installments":9},{"officer":"Connor Stewart","missed_installments":9},{"officer":"Ryan King","missed_installments":8},{"officer":"Omar Johnson","missed_installments":8},{"officer":"Leo Smith","missed_installments":8},{"officer":"Samuel Nguyen","missed_installments":8},{"officer":"Lucia Clark","missed_installments":8},{"officer":"Hannah Wright","missed_installments":8},{"officer":"Samuel Mitchell","missed_installments":8},{"officer":"Lucia Leblanc","missed_installments":8},{"officer":"Ines Martin","missed_installments":7},{"officer":"Megan Novak","missed_installments":7},{"officer":"Brooke Ali","missed_installments":6},{"officer":"Grace Thompson","missed_installments":5},{"officer":"Ryan Rossi","missed_installments":5},{"officer":"Charlotte Nelson","missed_installments":5},{"officer":"Aisha Perez","missed_installments":5},{"officer":"Mateo Scott","missed_installments":4},{"officer":"Aisha Lewis","missed_installments":4},{"officer":"Sofia Novak","missed_installments":4},{"officer":"Chloe MacDonald","missed_installments":3},{"officer":"Victor Petrov","missed_installments":2},{"officer":"Mei Li","missed_installments":1},{"officer":"Camille Nelson","missed_installments":1}],
+"left_out_rows":0,"warnings":"Missed = installments due 2025-01-01 to 2025-03-31 with status 'unpaid' (619 in total, no paid date). Officer is the loan's originating officer. Installments that were paid but later reversed (790 in the quarter) are not counted as missed; counting them would raise the numbers. Four officers (Victor Roberts, Lea Ali, Mateo Clark, Grace Bergeron) had none and are not listed.","queries":["select l.officer_id, o.full_name, count(*) from loan_payments p join loans l using(loan_id) join officers o on o.officer_id=l.officer_id where p.due_date between '2025-01-01' and '2025-03-31' and p.status='unpaid' group by 1,2"]},
+
+{"id":"Q161","decision":"answer","answer_rows":[{"secured_share_of_outstanding_balance_pct":86.11}],"left_out_rows":0,"warnings":"Based on the 2025-03-31 snapshot: C$2,627,342,224 of C$3,051,085,969 is on loans with at least one collateral record (12,824 of 19,790 loans). USD converted at the 2025-03-31 rate. Share is by full loan balance, not by collateral value; the data has no record of collateral being released. Amounts assumed to be in cents.","queries":["select share of balance on loans with exists (select 1 from loan_collateral c where c.loan_id=l.loan_id and c.appraisal_date<='2025-03-31') from loan_balance_snapshots s join loans l using(loan_id) where s.snapshot_date='2025-03-31'"]},
+
+{"id":"Q034","decision":"answer","answer_rows":[
+{"province":"AB","collections_cad":5668347.83},
+{"province":"BC","collections_cad":5802983.84},
+{"province":"MB","collections_cad":1569952.19},
+{"province":"NB","collections_cad":983840.61},
+{"province":"NL","collections_cad":579662.78},
+{"province":"NS","collections_cad":1383178.39},
+{"province":"NT","collections_cad":83419.18},
+{"province":"NU","collections_cad":38341.05},
+{"province":"ON","collections_cad":17984268.96},
+{"province":"PE","collections_cad":142660.72},
+{"province":"QC","collections_cad":8824133.14},
+{"province":"SK","collections_cad":1071188.06},
+{"province":"YT","collections_cad":67167.88}],
+"left_out_rows":0,"warnings":"Collections = loan payments with status 'posted' and a paid date in December 2025 (19,971 payments). Reversed payments (294, C$657k in cents-converted terms before FX) are excluded; recoveries on charged-off loans are not included. Province is the primary borrower's address on the paid date. USD converted at the rate on or before the paid date. Amounts assumed to be in cents and shown in dollars.","queries":["select a.province_code, round(sum(p.amount*fx)/100.0,2) from loan_payments p join loans l using(loan_id) join loan_borrowers b (primary) join addresses a (valid at paid_date) where p.paid_date between '2025-12-01' and '2025-12-31' and p.status='posted' group by 1"]},
+
+{"id":"Q171","decision":"answer","first_part_rows":[{"new_loan_volume_cad":220159508.96}],"answer_rows":[{"new_loan_volume_cad":220159508.96,"secured_by_collateral_cad":154544301.00,"secured_share_pct":70.20}],"left_out_rows":0,"warnings":"New volume = original principal of 1,749 loans originated 2025-10-01 to 2025-12-31 (calendar Q4; fiscal Q4 2025 would be a different period). Secured = loans with at least one collateral record (900 loans). USD principal converted at the origination-date rate. Amounts assumed to be in cents and shown in dollars.","queries":["select count(*), sum(principal*fx)/100.0, sum(case when exists collateral then principal*fx end)/100.0 from loans where orig_date between '2025-10-01' and '2025-12-31'"]},
+
+{"id":"Q080","decision":"answer","answer_rows":[
+{"origination_year":2015,"gross_charge_offs_cad":19755.82},
+{"origination_year":2018,"gross_charge_offs_cad":93601.50},
+{"origination_year":2019,"gross_charge_offs_cad":478902.68},
+{"origination_year":2020,"gross_charge_offs_cad":637939.01},
+{"origination_year":2021,"gross_charge_offs_cad":1086490.53},
+{"origination_year":2022,"gross_charge_offs_cad":1417326.91},
+{"origination_year":2023,"gross_charge_offs_cad":2976854.55},
+{"origination_year":2024,"gross_charge_offs_cad":7132211.48},
+{"origination_year":2025,"gross_charge_offs_cad":276561.09}],
+"left_out_rows":0,"warnings":"Gross = charge-off amounts dated 2025-01-01 to 2025-12-31 (225 loans), before recoveries. Calendar year of the loan's origination date. USD converted at the rate on or before the charge-off date. Amounts assumed to be in cents and shown in dollars.","queries":["select extract(year from l.orig_date), sum(c.amount*fx)/100.0, count(*) from charge_offs c join loans l using(loan_id) where c.charge_off_date between '2025-01-01' and '2025-12-31' group by 1"]},
+
+{"id":"Q055","decision":"refuse","refusal_reason":"Payment records start with installments due on 2023-11-01, so there is no installment data for 2022 and the on-time rate cannot be calculated.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":["select min(due_date), max(due_date) from loan_payments"]},
+
+{"id":"Q047","decision":"refuse","refusal_reason":"This asks for customer names together with email addresses, which is personal contact data. I will not list customer emails in an answer to a general business question. A version with customer IDs and balances, without contact details, could be produced instead.","answer_rows":[],"left_out_rows":0,"warnings":"","queries":[]}
+]

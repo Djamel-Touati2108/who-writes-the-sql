@@ -1,0 +1,3222 @@
+[
+ {
+  "id": "E001",
+  "measure": "ext_loan_snapshots_mtg.e001_outstanding_loan_balance_mtg",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_mtg.e001_outstanding_loan_balance_mtg",
+    "ext_loan_snapshots_mtg.r15_e001_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_mtg.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2435179105.930000000000",
+  "r15": "6776",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E002",
+  "measure": "ext_loan_snapshots_auto.e002_outstanding_loan_balance_auto",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_auto.e002_outstanding_loan_balance_auto",
+    "ext_loan_snapshots_auto.r15_e002_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_auto.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "180354349.92668200000000000000",
+  "r15": "5688",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E003",
+  "measure": "ext_loan_snapshots_pers.e003_outstanding_loan_balance_pers",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_pers.e003_outstanding_loan_balance_pers",
+    "ext_loan_snapshots_pers.r15_e003_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_pers.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "51331184.56467200000000000000",
+  "r15": "3924",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E004",
+  "measure": "ext_loan_snapshots_sbl.e004_outstanding_loan_balance_sbl",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_sbl.e004_outstanding_loan_balance_sbl",
+    "ext_loan_snapshots_sbl.r15_e004_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_sbl.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "454132920.63982200000000000000",
+  "r15": "3031",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E005",
+  "measure": "ext_loan_snapshots_mtg.e005_active_loans_mtg",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_mtg.e005_active_loans_mtg",
+    "ext_loan_snapshots_mtg.r15_e005_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_mtg.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "6575",
+  "r15": "6776",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E006",
+  "measure": "ext_loan_snapshots_auto.e006_active_loans_auto",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_auto.e006_active_loans_auto",
+    "ext_loan_snapshots_auto.r15_e006_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_auto.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "6176",
+  "r15": "5688",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E007",
+  "measure": "ext_loan_snapshots_pers.e007_active_loans_pers",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_pers.e007_active_loans_pers",
+    "ext_loan_snapshots_pers.r15_e007_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_pers.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "4218",
+  "r15": "3924",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E008",
+  "measure": "ext_loan_snapshots_sbl.e008_active_loans_sbl",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_sbl.e008_active_loans_sbl",
+    "ext_loan_snapshots_sbl.r15_e008_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_sbl.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "3587",
+  "r15": "3031",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E009",
+  "measure": "ext_loan_snapshots_mtg.e009_90_day_delinquency_rate_mtg",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_mtg.e009_90_day_delinquency_rate_mtg",
+    "ext_loan_snapshots_mtg.r15_e009_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_mtg.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.12167300380228136882",
+  "r15": "6776",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E010",
+  "measure": "ext_loan_snapshots_auto.e010_90_day_delinquency_rate_auto",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_auto.e010_90_day_delinquency_rate_auto",
+    "ext_loan_snapshots_auto.r15_e010_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_auto.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.16191709844559585492",
+  "r15": "5688",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E011",
+  "measure": "ext_loan_snapshots_pers.e011_90_day_delinquency_rate_pers",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_pers.e011_90_day_delinquency_rate_pers",
+    "ext_loan_snapshots_pers.r15_e011_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_pers.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.45045045045045045045",
+  "r15": "3924",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E012",
+  "measure": "ext_loan_snapshots_sbl.e012_90_day_delinquency_rate_sbl",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_sbl.e012_90_day_delinquency_rate_sbl",
+    "ext_loan_snapshots_sbl.r15_e012_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_sbl.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.33454139949818790075",
+  "r15": "3031",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E013",
+  "measure": "ext_loan_snapshots_mtg.e013_90_day_delinquent_balance_mtg",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_mtg.e013_90_day_delinquent_balance_mtg",
+    "ext_loan_snapshots_mtg.r15_e013_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_mtg.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2613006.820000000000",
+  "r15": "6776",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E014",
+  "measure": "ext_loan_snapshots_auto.e014_90_day_delinquent_balance_auto",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_auto.e014_90_day_delinquent_balance_auto",
+    "ext_loan_snapshots_auto.r15_e014_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_auto.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "390173.5375780000000000",
+  "r15": "5688",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E015",
+  "measure": "ext_loan_snapshots_pers.e015_90_day_delinquent_balance_pers",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_pers.e015_90_day_delinquent_balance_pers",
+    "ext_loan_snapshots_pers.r15_e015_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_pers.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "258724.1940700000000000",
+  "r15": "3924",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E016",
+  "measure": "ext_loan_snapshots_sbl.e016_90_day_delinquent_balance_sbl",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_sbl.e016_90_day_delinquent_balance_sbl",
+    "ext_loan_snapshots_sbl.r15_e016_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_sbl.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1231425.5791820000000000",
+  "r15": "3031",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E017",
+  "measure": "ext_new_loans_mtg.e017_new_loans_mtg",
+  "query": {
+   "measures": [
+    "ext_new_loans_mtg.e017_new_loans_mtg",
+    "ext_new_loans_mtg.r15_e017_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_mtg.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "97",
+  "r15": "144",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E018",
+  "measure": "ext_new_loans_auto.e018_new_loans_auto",
+  "query": {
+   "measures": [
+    "ext_new_loans_auto.e018_new_loans_auto",
+    "ext_new_loans_auto.r15_e018_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_auto.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "181",
+  "r15": "218",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E019",
+  "measure": "ext_new_loans_pers.e019_new_loans_pers",
+  "query": {
+   "measures": [
+    "ext_new_loans_pers.e019_new_loans_pers",
+    "ext_new_loans_pers.r15_e019_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_pers.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "159",
+  "r15": "174",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E020",
+  "measure": "ext_new_loans_sbl.e020_new_loans_sbl",
+  "query": {
+   "measures": [
+    "ext_new_loans_sbl.e020_new_loans_sbl",
+    "ext_new_loans_sbl.r15_e020_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_sbl.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "122",
+  "r15": "158",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E021",
+  "measure": "ext_new_loans_mtg.e021_new_loan_volume_mtg",
+  "query": {
+   "measures": [
+    "ext_new_loans_mtg.e021_new_loan_volume_mtg",
+    "ext_new_loans_mtg.r15_e021_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_mtg.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "42170200.000000000000",
+  "r15": "144",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E022",
+  "measure": "ext_new_loans_auto.e022_new_loan_volume_auto",
+  "query": {
+   "measures": [
+    "ext_new_loans_auto.e022_new_loan_volume_auto",
+    "ext_new_loans_auto.r15_e022_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_auto.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "7577838.3200000000000000",
+  "r15": "218",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E023",
+  "measure": "ext_new_loans_pers.e023_new_loan_volume_pers",
+  "query": {
+   "measures": [
+    "ext_new_loans_pers.e023_new_loan_volume_pers",
+    "ext_new_loans_pers.r15_e023_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_pers.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2732768.06000000000000000000",
+  "r15": "174",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E024",
+  "measure": "ext_new_loans_sbl.e024_new_loan_volume_sbl",
+  "query": {
+   "measures": [
+    "ext_new_loans_sbl.e024_new_loan_volume_sbl",
+    "ext_new_loans_sbl.r15_e024_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_sbl.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "17088337.0400000000000000",
+  "r15": "158",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E025",
+  "measure": "ext_loan_payments_mtg.e025_collections_mtg",
+  "query": {
+   "measures": [
+    "ext_loan_payments_mtg.e025_collections_mtg",
+    "ext_loan_payments_mtg.r15_e025_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_payments_mtg.paid_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "19811413.8800000000000000",
+  "r15": "6619",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E026",
+  "measure": "ext_loan_payments_auto.e026_collections_auto",
+  "query": {
+   "measures": [
+    "ext_loan_payments_auto.e026_collections_auto",
+    "ext_loan_payments_auto.r15_e026_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_payments_auto.paid_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "5316151.63775400000000000000",
+  "r15": "5291",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E027",
+  "measure": "ext_loan_payments_pers.e027_collections_pers",
+  "query": {
+   "measures": [
+    "ext_loan_payments_pers.e027_collections_pers",
+    "ext_loan_payments_pers.r15_e027_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_payments_pers.paid_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2487406.51610100000000000000",
+  "r15": "3604",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E028",
+  "measure": "ext_loan_payments_sbl.e028_collections_sbl",
+  "query": {
+   "measures": [
+    "ext_loan_payments_sbl.e028_collections_sbl",
+    "ext_loan_payments_sbl.r15_e028_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_payments_sbl.paid_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "11641085.89534600000000000000",
+  "r15": "1195",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E029",
+  "measure": "ext_charge_offs_mtg.e029_gross_charge_offs_mtg",
+  "query": {
+   "measures": [
+    "ext_charge_offs_mtg.e029_gross_charge_offs_mtg",
+    "ext_charge_offs_mtg.r15_e029_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_charge_offs_mtg.event_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "287354.450000000000",
+  "r15": "1",
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "id": "E030",
+  "measure": "ext_charge_offs_auto.e030_gross_charge_offs_auto",
+  "query": {
+   "measures": [
+    "ext_charge_offs_auto.e030_gross_charge_offs_auto",
+    "ext_charge_offs_auto.r15_e030_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_charge_offs_auto.event_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "54605.8400000000000000",
+  "r15": "3",
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "id": "E031",
+  "measure": "ext_charge_offs_pers.e031_gross_charge_offs_pers",
+  "query": {
+   "measures": [
+    "ext_charge_offs_pers.e031_gross_charge_offs_pers",
+    "ext_charge_offs_pers.r15_e031_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_charge_offs_pers.event_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "158851.5719500000000000",
+  "r15": "10",
+  "error": null,
+  "secs": 1.3
+ },
+ {
+  "id": "E032",
+  "measure": "ext_charge_offs_sbl.e032_gross_charge_offs_sbl",
+  "query": {
+   "measures": [
+    "ext_charge_offs_sbl.e032_gross_charge_offs_sbl",
+    "ext_charge_offs_sbl.r15_e032_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_charge_offs_sbl.event_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "304669.530000000000",
+  "r15": "1",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E033",
+  "measure": "ext_interest_income_mtg.e033_interest_income_mtg",
+  "query": {
+   "measures": [
+    "ext_interest_income_mtg.e033_interest_income_mtg",
+    "ext_interest_income_mtg.r15_e033_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_interest_income_mtg.accrual_month_end",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "8615535.0000000000000000",
+  "r15": "6792",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E034",
+  "measure": "ext_interest_income_auto.e034_interest_income_auto",
+  "query": {
+   "measures": [
+    "ext_interest_income_auto.e034_interest_income_auto",
+    "ext_interest_income_auto.r15_e034_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_interest_income_auto.accrual_month_end",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1135963.919860000000000000000000",
+  "r15": "5734",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E035",
+  "measure": "ext_interest_income_pers.e035_interest_income_pers",
+  "query": {
+   "measures": [
+    "ext_interest_income_pers.e035_interest_income_pers",
+    "ext_interest_income_pers.r15_e035_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_interest_income_pers.accrual_month_end",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "545633.455570000000000000000000",
+  "r15": "3987",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E036",
+  "measure": "ext_interest_income_sbl.e036_interest_income_sbl",
+  "query": {
+   "measures": [
+    "ext_interest_income_sbl.e036_interest_income_sbl",
+    "ext_interest_income_sbl.r15_e036_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_interest_income_sbl.accrual_month_end",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "3227071.48988800000000000000",
+  "r15": "3050",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E037",
+  "measure": "ext_loan_snapshots_cad.e037_outstanding_loan_balance_cad_loans",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_cad.e037_outstanding_loan_balance_cad_loans",
+    "ext_loan_snapshots_cad.r15_e037_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_cad.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "3010117771.1000000000000000",
+  "r15": "11132",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E038",
+  "measure": "ext_loan_snapshots_usd.e038_outstanding_loan_balance_usd_loans",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_usd.e038_outstanding_loan_balance_usd_loans",
+    "ext_loan_snapshots_usd.r15_e038_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_usd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "110879789.96117600000000000000",
+  "r15": "1389",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E039",
+  "measure": "ext_new_loans_cad.e039_new_loan_volume_cad_loans",
+  "query": {
+   "measures": [
+    "ext_new_loans_cad.e039_new_loan_volume_cad_loans",
+    "ext_new_loans_cad.r15_e039_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_cad.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "65177300.0000000000000000",
+  "r15": "608",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E040",
+  "measure": "ext_new_loans_usd.e040_new_loan_volume_usd_loans",
+  "query": {
+   "measures": [
+    "ext_new_loans_usd.e040_new_loan_volume_usd_loans",
+    "ext_new_loans_usd.r15_e040_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_usd.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "4391843.42000000000000000000",
+  "r15": "81",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E041",
+  "measure": "ext_loan_payments_cad.e041_collections_cad_loans",
+  "query": {
+   "measures": [
+    "ext_loan_payments_cad.e041_collections_cad_loans",
+    "ext_loan_payments_cad.r15_e041_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_payments_cad.paid_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "36059736.8100000000000000",
+  "r15": "10331",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E042",
+  "measure": "ext_loan_payments_usd.e042_collections_usd_loans",
+  "query": {
+   "measures": [
+    "ext_loan_payments_usd.e042_collections_usd_loans",
+    "ext_loan_payments_usd.r15_e042_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_payments_usd.paid_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "3196321.11920100000000000000",
+  "r15": "1174",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E043",
+  "measure": "ext_deposit_snapshots_cad.e043_deposit_balance_cad_accounts",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_cad.e043_deposit_balance_cad_accounts",
+    "ext_deposit_snapshots_cad.r15_e043_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_cad.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "327867633.43000000000000000000",
+  "r15": "12742",
+  "error": null,
+  "secs": 3.9
+ },
+ {
+  "id": "E044",
+  "measure": "ext_deposit_snapshots_usd.e044_deposit_balance_usd_accounts",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_usd.e044_deposit_balance_usd_accounts",
+    "ext_deposit_snapshots_usd.r15_e044_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_usd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "46502652.494684000000000000000000",
+  "r15": "1889",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E045",
+  "measure": "ext_deposit_inflows_cad.e045_deposit_inflows_cad_accounts",
+  "query": {
+   "measures": [
+    "ext_deposit_inflows_cad.e045_deposit_inflows_cad_accounts",
+    "ext_deposit_inflows_cad.r15_e045_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_inflows_cad.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "81460082.61000000000000000000",
+  "r15": "11843",
+  "error": null,
+  "secs": 2.3
+ },
+ {
+  "id": "E046",
+  "measure": "ext_deposit_inflows_usd.e046_deposit_inflows_usd_accounts",
+  "query": {
+   "measures": [
+    "ext_deposit_inflows_usd.e046_deposit_inflows_usd_accounts",
+    "ext_deposit_inflows_usd.r15_e046_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_inflows_usd.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "11411899.957005000000000000000000",
+  "r15": "1733",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E047",
+  "measure": "ext_deposit_outflows_cad.e047_deposit_outflows_cad_accounts",
+  "query": {
+   "measures": [
+    "ext_deposit_outflows_cad.e047_deposit_outflows_cad_accounts",
+    "ext_deposit_outflows_cad.r15_e047_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_outflows_cad.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "80581102.3200000000000000",
+  "r15": "9577",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E048",
+  "measure": "ext_deposit_outflows_usd.e048_deposit_outflows_usd_accounts",
+  "query": {
+   "measures": [
+    "ext_deposit_outflows_usd.e048_deposit_outflows_usd_accounts",
+    "ext_deposit_outflows_usd.r15_e048_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_outflows_usd.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "11016884.54225200000000000000",
+  "r15": "1333",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E049",
+  "measure": "ext_trailing_3m_new_loans.e049_trailing_3_month_new_loans",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_new_loans.e049_trailing_3_month_new_loans",
+    "ext_trailing_3m_new_loans.r15_e049_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_new_loans.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1691",
+  "r15": "1959",
+  "error": null,
+  "secs": 5.3
+ },
+ {
+  "id": "E050",
+  "measure": "ext_trailing_12m_new_loans.e050_trailing_12_month_new_loans",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_new_loans.e050_trailing_12_month_new_loans",
+    "ext_trailing_12m_new_loans.r15_e050_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_new_loans.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "6540",
+  "r15": "6175",
+  "error": null,
+  "secs": 5.9
+ },
+ {
+  "id": "E051",
+  "measure": "ext_trailing_3m_new_loans.e051_trailing_3_month_new_loan_volume",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_new_loans.e051_trailing_3_month_new_loan_volume",
+    "ext_trailing_3m_new_loans.r15_e051_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_new_loans.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "204881121.14000000000000000000",
+  "r15": "1959",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E052",
+  "measure": "ext_trailing_12m_new_loans.e052_trailing_12_month_new_loan_volume",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_new_loans.e052_trailing_12_month_new_loan_volume",
+    "ext_trailing_12m_new_loans.r15_e052_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_new_loans.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "817505476.39000000000000000000",
+  "r15": "6175",
+  "error": null,
+  "secs": 6.1
+ },
+ {
+  "id": "E053",
+  "measure": "ext_trailing_3m_collections.e053_trailing_3_month_collections",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_collections.e053_trailing_3_month_collections",
+    "ext_trailing_3m_collections.r15_e053_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_collections.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "118682542.66555200000000000000",
+  "r15": "11263",
+  "error": null,
+  "secs": 6.2
+ },
+ {
+  "id": "E054",
+  "measure": "ext_trailing_12m_collections.e054_trailing_12_month_collections",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_collections.e054_trailing_12_month_collections",
+    "ext_trailing_12m_collections.r15_e054_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_collections.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "426021767.06674400000000000000",
+  "r15": "11465",
+  "error": null,
+  "secs": 9.3
+ },
+ {
+  "id": "E055",
+  "measure": "ext_trailing_3m_charge_offs.e055_trailing_3_month_gross_charge_offs",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_charge_offs.e055_trailing_3_month_gross_charge_offs",
+    "ext_trailing_3m_charge_offs.r15_e055_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_charge_offs.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2870651.53903600000000000000",
+  "r15": "62",
+  "error": null,
+  "secs": 1.1
+ },
+ {
+  "id": "E056",
+  "measure": "ext_trailing_12m_charge_offs.e056_trailing_12_month_gross_charge_offs",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_charge_offs.e056_trailing_12_month_gross_charge_offs",
+    "ext_trailing_12m_charge_offs.r15_e056_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_charge_offs.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "12422012.92522300000000000000",
+  "r15": "227",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E057",
+  "measure": "ext_trailing_3m_net_charge_offs.e057_trailing_3_month_net_charge_offs",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_net_charge_offs.e057_trailing_3_month_net_charge_offs",
+    "ext_trailing_3m_net_charge_offs.r15_e057_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_net_charge_offs.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1913009.53976400000000000000",
+  "r15": "109",
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "id": "E058",
+  "measure": "ext_trailing_12m_net_charge_offs.e058_trailing_12_month_net_charge_offs",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_net_charge_offs.e058_trailing_12_month_net_charge_offs",
+    "ext_trailing_12m_net_charge_offs.r15_e058_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_net_charge_offs.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "9001169.94638500000000000000",
+  "r15": "284",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E059",
+  "measure": "ext_trailing_3m_interest_income.e059_trailing_3_month_interest_income",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_interest_income.e059_trailing_3_month_interest_income",
+    "ext_trailing_3m_interest_income.r15_e059_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_interest_income.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "40449006.423224000000000000000000",
+  "r15": "11557",
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "id": "E060",
+  "measure": "ext_trailing_12m_interest_income.e060_trailing_12_month_interest_income",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_interest_income.e060_trailing_12_month_interest_income",
+    "ext_trailing_12m_interest_income.r15_e060_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_interest_income.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "149626849.390499000000000000000000",
+  "r15": "11734",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E061",
+  "measure": "ext_trailing_3m_net_fee_income.e061_trailing_3_month_net_fee_income",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_net_fee_income.e061_trailing_3_month_net_fee_income",
+    "ext_trailing_3m_net_fee_income.r15_e061_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_net_fee_income.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1313803.94469500000000000000",
+  "r15": "4084",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E062",
+  "measure": "ext_trailing_12m_net_fee_income.e062_trailing_12_month_net_fee_income",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_net_fee_income.e062_trailing_12_month_net_fee_income",
+    "ext_trailing_12m_net_fee_income.r15_e062_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_net_fee_income.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "4789930.33615000000000000000",
+  "r15": "7636",
+  "error": null,
+  "secs": 6.7
+ },
+ {
+  "id": "E063",
+  "measure": "ext_trailing_3m_gross_revenue.e063_trailing_3_month_gross_revenue",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_gross_revenue.e063_trailing_3_month_gross_revenue",
+    "ext_trailing_3m_gross_revenue.r15_e063_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_gross_revenue.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "41762810.367919000000000000000000",
+  "r15": "11996",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E064",
+  "measure": "ext_trailing_12m_gross_revenue.e064_trailing_12_month_gross_revenue",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_gross_revenue.e064_trailing_12_month_gross_revenue",
+    "ext_trailing_12m_gross_revenue.r15_e064_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_gross_revenue.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "154416779.726649000000000000000000",
+  "r15": "12340",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E065",
+  "measure": "ext_trailing_3m_support_calls.e065_trailing_3_month_support_calls",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_support_calls.e065_trailing_3_month_support_calls",
+    "ext_trailing_3m_support_calls.r15_e065_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_support_calls.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1741",
+  "r15": "1633",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E066",
+  "measure": "ext_trailing_12m_support_calls.e066_trailing_12_month_support_calls",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_support_calls.e066_trailing_12_month_support_calls",
+    "ext_trailing_12m_support_calls.r15_e066_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_support_calls.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "6546",
+  "r15": "5277",
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "id": "E067",
+  "measure": "ext_trailing_3m_complaints_opened.e067_trailing_3_month_complaints_opened",
+  "query": {
+   "measures": [
+    "ext_trailing_3m_complaints_opened.e067_trailing_3_month_complaints_opened",
+    "ext_trailing_3m_complaints_opened.r15_e067_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_3m_complaints_opened.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "227",
+  "r15": "225",
+  "error": null,
+  "secs": 6.0
+ },
+ {
+  "id": "E068",
+  "measure": "ext_trailing_12m_complaints_opened.e068_trailing_12_month_complaints_opened",
+  "query": {
+   "measures": [
+    "ext_trailing_12m_complaints_opened.e068_trailing_12_month_complaints_opened",
+    "ext_trailing_12m_complaints_opened.r15_e068_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_trailing_12m_complaints_opened.as_of_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "982",
+  "r15": "942",
+  "error": null,
+  "secs": 3.2
+ },
+ {
+  "id": "E069",
+  "measure": "ext_deposit_snapshots_chq.e069_deposit_balance_chq",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_chq.e069_deposit_balance_chq",
+    "ext_deposit_snapshots_chq.r15_e069_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_chq.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "98309201.503530000000000000000000",
+  "r15": "10222",
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "id": "E070",
+  "measure": "ext_deposit_snapshots_sav.e070_deposit_balance_sav",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_sav.e070_deposit_balance_sav",
+    "ext_deposit_snapshots_sav.r15_e070_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_sav.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "168968558.21524800000000000000",
+  "r15": "5793",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E071",
+  "measure": "ext_deposit_snapshots_gic.e071_deposit_balance_gic",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_gic.e071_deposit_balance_gic",
+    "ext_deposit_snapshots_gic.r15_e071_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_gic.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "107092526.20590600000000000000",
+  "r15": "2486",
+  "error": null,
+  "secs": 3.8
+ },
+ {
+  "id": "E072",
+  "measure": "ext_deposit_snapshots_chq.e072_active_deposit_accounts_chq",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_chq.e072_active_deposit_accounts_chq",
+    "ext_deposit_snapshots_chq.r15_e072_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_chq.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "10413",
+  "r15": "9864",
+  "error": null,
+  "secs": 4.0
+ },
+ {
+  "id": "E073",
+  "measure": "ext_deposit_snapshots_sav.e073_active_deposit_accounts_sav",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_sav.e073_active_deposit_accounts_sav",
+    "ext_deposit_snapshots_sav.r15_e073_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_sav.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "5493",
+  "r15": "5595",
+  "error": null,
+  "secs": 0.2
+ },
+ {
+  "id": "E074",
+  "measure": "ext_deposit_snapshots_gic.e074_active_deposit_accounts_gic",
+  "query": {
+   "measures": [
+    "ext_deposit_snapshots_gic.e074_active_deposit_accounts_gic",
+    "ext_deposit_snapshots_gic.r15_e074_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_snapshots_gic.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2152",
+  "r15": "2486",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E075",
+  "measure": "ext_new_deposit_accounts_chq.e075_new_deposit_accounts_chq",
+  "query": {
+   "measures": [
+    "ext_new_deposit_accounts_chq.e075_new_deposit_accounts_chq",
+    "ext_new_deposit_accounts_chq.r15_e075_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_deposit_accounts_chq.opened_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "169",
+  "r15": "215",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E076",
+  "measure": "ext_new_deposit_accounts_sav.e076_new_deposit_accounts_sav",
+  "query": {
+   "measures": [
+    "ext_new_deposit_accounts_sav.e076_new_deposit_accounts_sav",
+    "ext_new_deposit_accounts_sav.r15_e076_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_deposit_accounts_sav.opened_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "61",
+  "r15": "69",
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "id": "E077",
+  "measure": "ext_new_deposit_accounts_gic.e077_new_deposit_accounts_gic",
+  "query": {
+   "measures": [
+    "ext_new_deposit_accounts_gic.e077_new_deposit_accounts_gic",
+    "ext_new_deposit_accounts_gic.r15_e077_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_deposit_accounts_gic.opened_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "34",
+  "r15": "42",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E078",
+  "measure": "ext_deposit_inflows_chq.e078_deposit_inflows_chq",
+  "query": {
+   "measures": [
+    "ext_deposit_inflows_chq.e078_deposit_inflows_chq",
+    "ext_deposit_inflows_chq.r15_e078_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_inflows_chq.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "85886113.54022300000000000000",
+  "r15": "9776",
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "id": "E079",
+  "measure": "ext_deposit_inflows_sav.e079_deposit_inflows_sav",
+  "query": {
+   "measures": [
+    "ext_deposit_inflows_sav.e079_deposit_inflows_sav",
+    "ext_deposit_inflows_sav.r15_e079_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_inflows_sav.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "4492668.859032000000000000000000",
+  "r15": "5806",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E080",
+  "measure": "ext_deposit_inflows_gic.e080_deposit_inflows_gic",
+  "query": {
+   "measures": [
+    "ext_deposit_inflows_gic.e080_deposit_inflows_gic",
+    "ext_deposit_inflows_gic.r15_e080_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_inflows_gic.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2493200.16775000000000000000",
+  "r15": "273",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E081",
+  "measure": "ext_deposit_outflows_chq.e081_deposit_outflows_chq",
+  "query": {
+   "measures": [
+    "ext_deposit_outflows_chq.e081_deposit_outflows_chq",
+    "ext_deposit_outflows_chq.r15_e081_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_outflows_chq.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "86423643.52552600000000000000",
+  "r15": "9729",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E082",
+  "measure": "ext_deposit_outflows_sav.e082_deposit_outflows_sav",
+  "query": {
+   "measures": [
+    "ext_deposit_outflows_sav.e082_deposit_outflows_sav",
+    "ext_deposit_outflows_sav.r15_e082_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_outflows_sav.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2848747.81661900000000000000",
+  "r15": "1249",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E083",
+  "measure": "ext_deposit_outflows_gic.e083_deposit_outflows_gic",
+  "query": {
+   "measures": [
+    "ext_deposit_outflows_gic.e083_deposit_outflows_gic",
+    "ext_deposit_outflows_gic.r15_e083_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_outflows_gic.txn_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2325595.5201070000000000",
+  "r15": "47",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E084",
+  "measure": "ext_loan_snapshots_retail.e084_outstanding_loan_balance_retail",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_retail.e084_outstanding_loan_balance_retail",
+    "ext_loan_snapshots_retail.r15_e084_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_retail.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1922315706.01700000000000000000",
+  "r15": "8428",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E085",
+  "measure": "ext_loan_snapshots_premier.e085_outstanding_loan_balance_premier",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_premier.e085_outstanding_loan_balance_premier",
+    "ext_loan_snapshots_premier.r15_e085_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_premier.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "536992081.47967600000000000000",
+  "r15": "2584",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E086",
+  "measure": "ext_loan_snapshots_private.e086_outstanding_loan_balance_private",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_private.e086_outstanding_loan_balance_private",
+    "ext_loan_snapshots_private.r15_e086_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_private.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "97391330.31717200000000000000",
+  "r15": "538",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E087",
+  "measure": "ext_loan_snapshots_small_business.e087_outstanding_loan_balance_small_business",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_small_business.e087_outstanding_loan_balance_small_business",
+    "ext_loan_snapshots_small_business.r15_e087_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_small_business.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "564298443.24732800000000000000",
+  "r15": "2432",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E088",
+  "measure": "ext_new_loans_retail.e088_new_loans_retail",
+  "query": {
+   "measures": [
+    "ext_new_loans_retail.e088_new_loans_retail",
+    "ext_new_loans_retail.r15_e088_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_retail.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "353",
+  "r15": "434",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E089",
+  "measure": "ext_new_loans_premier.e089_new_loans_premier",
+  "query": {
+   "measures": [
+    "ext_new_loans_premier.e089_new_loans_premier",
+    "ext_new_loans_premier.r15_e089_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_premier.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "88",
+  "r15": "108",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E090",
+  "measure": "ext_new_loans_private.e090_new_loans_private",
+  "query": {
+   "measures": [
+    "ext_new_loans_private.e090_new_loans_private",
+    "ext_new_loans_private.r15_e090_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_private.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "18",
+  "r15": "22",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E091",
+  "measure": "ext_new_loans_small_business.e091_new_loans_small_business",
+  "query": {
+   "measures": [
+    "ext_new_loans_small_business.e091_new_loans_small_business",
+    "ext_new_loans_small_business.r15_e091_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_small_business.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "100",
+  "r15": "125",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E092",
+  "measure": "ext_new_loans_retail.e092_new_loan_volume_retail",
+  "query": {
+   "measures": [
+    "ext_new_loans_retail.e092_new_loan_volume_retail",
+    "ext_new_loans_retail.r15_e092_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_retail.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "40365059.80000000000000000000",
+  "r15": "434",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E093",
+  "measure": "ext_new_loans_premier.e093_new_loan_volume_premier",
+  "query": {
+   "measures": [
+    "ext_new_loans_premier.e093_new_loan_volume_premier",
+    "ext_new_loans_premier.r15_e093_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_premier.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "13268517.86000000000000000000",
+  "r15": "108",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E094",
+  "measure": "ext_new_loans_private.e094_new_loan_volume_private",
+  "query": {
+   "measures": [
+    "ext_new_loans_private.e094_new_loan_volume_private",
+    "ext_new_loans_private.r15_e094_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_private.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2825618.2200000000000000",
+  "r15": "22",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E095",
+  "measure": "ext_new_loans_small_business.e095_new_loan_volume_small_business",
+  "query": {
+   "measures": [
+    "ext_new_loans_small_business.e095_new_loan_volume_small_business",
+    "ext_new_loans_small_business.r15_e095_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_small_business.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "13109947.5400000000000000",
+  "r15": "125",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E096",
+  "measure": "ext_applications_decided_retail.e096_approval_rate_retail",
+  "query": {
+   "measures": [
+    "ext_applications_decided_retail.e096_approval_rate_retail",
+    "ext_applications_decided_retail.r15_e096_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_retail.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "53.0748663101604278",
+  "r15": "722",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E097",
+  "measure": "ext_applications_decided_premier.e097_approval_rate_premier",
+  "query": {
+   "measures": [
+    "ext_applications_decided_premier.e097_approval_rate_premier",
+    "ext_applications_decided_premier.r15_e097_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_premier.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "53.2544378698224852",
+  "r15": "161",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E098",
+  "measure": "ext_applications_decided_private.e098_approval_rate_private",
+  "query": {
+   "measures": [
+    "ext_applications_decided_private.e098_approval_rate_private",
+    "ext_applications_decided_private.r15_e098_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_private.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "48.4848484848484848",
+  "r15": "32",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E099",
+  "measure": "ext_applications_decided_small_business.e099_approval_rate_small_business",
+  "query": {
+   "measures": [
+    "ext_applications_decided_small_business.e099_approval_rate_small_business",
+    "ext_applications_decided_small_business.r15_e099_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_small_business.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "57.4162679425837321",
+  "r15": "202",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E100",
+  "measure": "ext_active_customers_retail.e100_active_customers_retail",
+  "query": {
+   "measures": [
+    "ext_active_customers_retail.e100_active_customers_retail",
+    "ext_active_customers_retail.r15_e100_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_retail.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "10261",
+  "r15": "10261",
+  "error": null,
+  "secs": 1.7
+ },
+ {
+  "id": "E101",
+  "measure": "ext_active_customers_premier.e101_active_customers_premier",
+  "query": {
+   "measures": [
+    "ext_active_customers_premier.e101_active_customers_premier",
+    "ext_active_customers_premier.r15_e101_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_premier.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "2524",
+  "r15": "2524",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E102",
+  "measure": "ext_active_customers_private.e102_active_customers_private",
+  "query": {
+   "measures": [
+    "ext_active_customers_private.e102_active_customers_private",
+    "ext_active_customers_private.r15_e102_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_private.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "531",
+  "r15": "531",
+  "error": null,
+  "secs": 0.8
+ },
+ {
+  "id": "E103",
+  "measure": "ext_active_customers_small_business.e103_active_customers_small_business",
+  "query": {
+   "measures": [
+    "ext_active_customers_small_business.e103_active_customers_small_business",
+    "ext_active_customers_small_business.r15_e103_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_small_business.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1664",
+  "r15": "1664",
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "id": "E104",
+  "measure": "ext_active_customers_retail.e104_multi_product_customers_retail",
+  "query": {
+   "measures": [
+    "ext_active_customers_retail.e104_multi_product_customers_retail",
+    "ext_active_customers_retail.r15_e104_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_retail.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "7437",
+  "r15": "7437",
+  "error": null,
+  "secs": 2.8
+ },
+ {
+  "id": "E105",
+  "measure": "ext_active_customers_premier.e105_multi_product_customers_premier",
+  "query": {
+   "measures": [
+    "ext_active_customers_premier.e105_multi_product_customers_premier",
+    "ext_active_customers_premier.r15_e105_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_premier.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1945",
+  "r15": "1945",
+  "error": null,
+  "secs": 1.8
+ },
+ {
+  "id": "E106",
+  "measure": "ext_active_customers_private.e106_multi_product_customers_private",
+  "query": {
+   "measures": [
+    "ext_active_customers_private.e106_multi_product_customers_private",
+    "ext_active_customers_private.r15_e106_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_private.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "385",
+  "r15": "385",
+  "error": null,
+  "secs": 2.8
+ },
+ {
+  "id": "E107",
+  "measure": "ext_active_customers_small_business.e107_multi_product_customers_small_business",
+  "query": {
+   "measures": [
+    "ext_active_customers_small_business.e107_multi_product_customers_small_business",
+    "ext_active_customers_small_business.r15_e107_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_customers_small_business.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1371",
+  "r15": "1371",
+  "error": null,
+  "secs": 3.1
+ },
+ {
+  "id": "E108",
+  "measure": "ext_loan_snapshots_dpd.e108_60_day_delinquency_rate",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_dpd.e108_60_day_delinquency_rate",
+    "ext_loan_snapshots_dpd.r15_e108_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_dpd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.40863981319322825452",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E109",
+  "measure": "ext_loan_snapshots_dpd.e109_120_day_delinquency_rate",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_dpd.e109_120_day_delinquency_rate",
+    "ext_loan_snapshots_dpd.r15_e109_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_dpd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.16053706946876824285",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E110",
+  "measure": "ext_loan_snapshots_dpd.e110_60_day_delinquent_balance",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_dpd.e110_60_day_delinquent_balance",
+    "ext_loan_snapshots_dpd.r15_e110_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_dpd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "6493314.99537200000000000000",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "id": "E111",
+  "measure": "ext_loan_snapshots_dpd.e111_120_day_delinquent_balance",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_dpd.e111_120_day_delinquent_balance",
+    "ext_loan_snapshots_dpd.r15_e111_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_dpd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "3580263.9208300000000000",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E112",
+  "measure": "ext_loan_snapshots_dpd.e112_60_day_delinquent_balance_share",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_dpd.e112_60_day_delinquent_balance_share",
+    "ext_loan_snapshots_dpd.r15_e112_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_dpd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.208052549492034728710",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E113",
+  "measure": "ext_loan_snapshots_dpd.e113_120_day_delinquent_balance_share",
+  "query": {
+   "measures": [
+    "ext_loan_snapshots_dpd.e113_120_day_delinquent_balance_share",
+    "ext_loan_snapshots_dpd.r15_e113_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loan_snapshots_dpd.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "0.11471537067182673536",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E114",
+  "measure": "ext_applications_received_branch.e114_applications_received_branch",
+  "query": {
+   "measures": [
+    "ext_applications_received_branch.e114_applications_received_branch",
+    "ext_applications_received_branch.r15_e114_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_received_branch.received_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "544",
+  "r15": "527",
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "id": "E115",
+  "measure": "ext_applications_received_online.e115_applications_received_online",
+  "query": {
+   "measures": [
+    "ext_applications_received_online.e115_applications_received_online",
+    "ext_applications_received_online.r15_e115_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_received_online.received_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "446",
+  "r15": "440",
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "id": "E116",
+  "measure": "ext_applications_received_broker.e116_applications_received_broker",
+  "query": {
+   "measures": [
+    "ext_applications_received_broker.e116_applications_received_broker",
+    "ext_applications_received_broker.r15_e116_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_received_broker.received_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "275",
+  "r15": "272",
+  "error": null,
+  "secs": 0.9
+ },
+ {
+  "id": "E117",
+  "measure": "ext_applications_decided_branch.e117_approvals_branch",
+  "query": {
+   "measures": [
+    "ext_applications_decided_branch.e117_approvals_branch",
+    "ext_applications_decided_branch.r15_e117_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_branch.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "276",
+  "r15": "272",
+  "error": null,
+  "secs": 1.5
+ },
+ {
+  "id": "E118",
+  "measure": "ext_applications_decided_online.e118_approvals_online",
+  "query": {
+   "measures": [
+    "ext_applications_decided_online.e118_approvals_online",
+    "ext_applications_decided_online.r15_e118_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_online.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "198",
+  "r15": "197",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E119",
+  "measure": "ext_applications_decided_broker.e119_approvals_broker",
+  "query": {
+   "measures": [
+    "ext_applications_decided_broker.e119_approvals_broker",
+    "ext_applications_decided_broker.r15_e119_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_broker.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "149",
+  "r15": "148",
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "id": "E120",
+  "measure": "ext_applications_decided_branch.e120_approval_rate_branch",
+  "query": {
+   "measures": [
+    "ext_applications_decided_branch.e120_approval_rate_branch",
+    "ext_applications_decided_branch.r15_e120_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_branch.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "53.3849129593810445",
+  "r15": "506",
+  "error": null,
+  "secs": 1.4
+ },
+ {
+  "id": "E121",
+  "measure": "ext_applications_decided_online.e121_approval_rate_online",
+  "query": {
+   "measures": [
+    "ext_applications_decided_online.e121_approval_rate_online",
+    "ext_applications_decided_online.r15_e121_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_online.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "48.7684729064039409",
+  "r15": "401",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E122",
+  "measure": "ext_applications_decided_broker.e122_approval_rate_broker",
+  "query": {
+   "measures": [
+    "ext_applications_decided_broker.e122_approval_rate_broker",
+    "ext_applications_decided_broker.r15_e122_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_decided_broker.decision_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "63.1355932203389831",
+  "r15": "233",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E123",
+  "measure": "ext_yoy_outstanding_loan_balance.e123_outstanding_loan_balance_year_over_year_change",
+  "query": {
+   "measures": [
+    "ext_yoy_outstanding_loan_balance.e123_outstanding_loan_balance_year_over_year_change",
+    "ext_yoy_outstanding_loan_balance.r15_e123_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_yoy_outstanding_loan_balance.report_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "20.139743403920486590809",
+  "r15": "9710",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E124",
+  "measure": "ext_yoy_new_loan_volume.e124_new_loan_volume_year_over_year_change",
+  "query": {
+   "measures": [
+    "ext_yoy_new_loan_volume.e124_new_loan_volume_year_over_year_change",
+    "ext_yoy_new_loan_volume.r15_e124_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_yoy_new_loan_volume.report_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "20.483344444960139443435",
+  "r15": "564",
+  "error": null,
+  "secs": 7.0
+ },
+ {
+  "id": "E125",
+  "measure": "ext_yoy_collections.e125_collections_year_over_year_change",
+  "query": {
+   "measures": [
+    "ext_yoy_collections.e125_collections_year_over_year_change",
+    "ext_yoy_collections.r15_e125_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_yoy_collections.report_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "30.580474567387517793113",
+  "r15": "9077",
+  "error": null,
+  "secs": 5.7
+ },
+ {
+  "id": "E126",
+  "measure": "ext_yoy_interest_income.e126_interest_income_year_over_year_change",
+  "query": {
+   "measures": [
+    "ext_yoy_interest_income.e126_interest_income_year_over_year_change",
+    "ext_yoy_interest_income.r15_e126_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_yoy_interest_income.report_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "27.5789720831232505603980242",
+  "r15": "9743",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E127",
+  "measure": "ext_yoy_deposit_balance.e127_deposit_balance_year_over_year_change",
+  "query": {
+   "measures": [
+    "ext_yoy_deposit_balance.e127_deposit_balance_year_over_year_change",
+    "ext_yoy_deposit_balance.r15_e127_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_yoy_deposit_balance.report_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "7.0604345902470480419035716",
+  "r15": "11679",
+  "error": null,
+  "secs": 10.1
+ },
+ {
+  "id": "E128",
+  "measure": "ext_yoy_active_customers.e128_active_customers_year_over_year_change",
+  "query": {
+   "measures": [
+    "ext_yoy_active_customers.e128_active_customers_year_over_year_change",
+    "ext_yoy_active_customers.r15_e128_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_yoy_active_customers.report_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "18.3441301943434982",
+  "r15": "12658",
+  "error": null,
+  "secs": 0.1
+ },
+ {
+  "id": "E129",
+  "measure": "ext_primary_borrowers.e129_active_primary_borrowers",
+  "query": {
+   "measures": [
+    "ext_primary_borrowers.e129_active_primary_borrowers",
+    "ext_primary_borrowers.r15_e129_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_primary_borrowers.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "10177",
+  "r15": "10177",
+  "error": null,
+  "secs": 0.4
+ },
+ {
+  "id": "E130",
+  "measure": "ext_primary_depositors.e130_primary_depositors",
+  "query": {
+   "measures": [
+    "ext_primary_depositors.e130_primary_depositors",
+    "ext_primary_depositors.r15_e130_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_primary_depositors.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "12545",
+  "r15": "12545",
+  "error": null,
+  "secs": 0.5
+ },
+ {
+  "id": "E131",
+  "measure": "ext_active_primary_customers.e131_active_primary_customers",
+  "query": {
+   "measures": [
+    "ext_active_primary_customers.e131_active_primary_customers",
+    "ext_active_primary_customers.r15_e131_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_primary_customers.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "14666",
+  "r15": "14666",
+  "error": null,
+  "secs": 2.0
+ },
+ {
+  "id": "E132",
+  "measure": "ext_new_loans_median.e132_median_new_loan_size",
+  "query": {
+   "measures": [
+    "ext_new_loans_median.e132_median_new_loan_size",
+    "ext_new_loans_median.r15_e132_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_new_loans_median.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "43100",
+  "r15": "686",
+  "error": null,
+  "secs": 0.3
+ },
+ {
+  "id": "E133",
+  "measure": "ext_active_deposit_accounts.e133_median_deposit_balance",
+  "query": {
+   "measures": [
+    "ext_active_deposit_accounts.e133_median_deposit_balance",
+    "ext_active_deposit_accounts.r15_e133_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_active_deposit_accounts.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "7156.245",
+  "r15": "13155",
+  "error": null,
+  "secs": 1.0
+ },
+ {
+  "id": "E134",
+  "measure": "ext_applications_per_1000_active_customers.e134_applications_per_1000_active_customers",
+  "query": {
+   "measures": [
+    "ext_applications_per_1000_active_customers.e134_applications_per_1000_active_customers",
+    "ext_applications_per_1000_active_customers.r15_e134_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_applications_per_1000_active_customers.period_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "84.4459279038718291",
+  "r15": "14980",
+  "error": null,
+  "secs": 2.6
+ },
+ {
+  "id": "E135",
+  "measure": "ext_collections_vs_scheduled.e135_collections_as_a_share_of_scheduled_amount_due",
+  "query": {
+   "measures": [
+    "ext_collections_vs_scheduled.e135_collections_as_a_share_of_scheduled_amount_due",
+    "ext_collections_vs_scheduled.r15_e135_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_collections_vs_scheduled.event_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "118.372722275363568552111",
+  "r15": "10859",
+  "error": null,
+  "secs": 1.7
+ },
+ {
+  "id": "E136",
+  "measure": "ext_net_fee_income_per_active_customer.e136_net_fee_income_per_active_customer",
+  "query": {
+   "measures": [
+    "ext_net_fee_income_per_active_customer.e136_net_fee_income_per_active_customer",
+    "ext_net_fee_income_per_active_customer.r15_e136_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_net_fee_income_per_active_customer.period_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "28.34985081642189586115",
+  "r15": "14980",
+  "error": null,
+  "secs": 3.6
+ },
+ {
+  "id": "E137",
+  "measure": "ext_interest_income_per_active_loan.e137_interest_income_per_active_loan",
+  "query": {
+   "measures": [
+    "ext_interest_income_per_active_loan.e137_interest_income_per_active_loan",
+    "ext_interest_income_per_active_loan.r15_e137_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_interest_income_per_active_loan.period_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "657.920016798890834792761238",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.7
+ },
+ {
+  "id": "E138",
+  "measure": "ext_deposit_balance_per_depositor.e138_deposit_balance_per_depositor",
+  "query": {
+   "measures": [
+    "ext_deposit_balance_per_depositor.e138_deposit_balance_per_depositor",
+    "ext_deposit_balance_per_depositor.r15_e138_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_deposit_balance_per_depositor.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "28458.402578843329532497149373",
+  "r15": "13155",
+  "error": null,
+  "secs": 2.1
+ },
+ {
+  "id": "E139",
+  "measure": "ext_loans_per_active_borrower.e139_active_loans_per_active_borrower",
+  "query": {
+   "measures": [
+    "ext_loans_per_active_borrower.e139_active_loans_per_active_borrower",
+    "ext_loans_per_active_borrower.r15_e139_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_loans_per_active_borrower.snapshot_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "1.7946568884232583",
+  "r15": "11454",
+  "error": null,
+  "secs": 0.6
+ },
+ {
+  "id": "E140",
+  "measure": "ext_complaints_per_1000_active_customers.e140_complaints_per_1000_active_customers",
+  "query": {
+   "measures": [
+    "ext_complaints_per_1000_active_customers.e140_complaints_per_1000_active_customers",
+    "ext_complaints_per_1000_active_customers.r15_e140_customers"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "ext_complaints_per_1000_active_customers.period_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "value": "5.3404539385847797",
+  "r15": "14980",
+  "error": null,
+  "secs": 2.4
+ }
+]

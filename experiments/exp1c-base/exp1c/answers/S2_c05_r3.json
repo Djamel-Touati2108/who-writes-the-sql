@@ -1,0 +1,121 @@
+[
+{"id":"Q212","decision":"answer","refusal_reason":"","answer_rows":[
+{"province":"AB","outstanding_balance_cad":434302028.66},
+{"province":"BC","outstanding_balance_cad":499216580.31},
+{"province":"MB","outstanding_balance_cad":118100927.86},
+{"province":"NB","outstanding_balance_cad":70746282.03},
+{"province":"NL","outstanding_balance_cad":40774063.15},
+{"province":"NS","outstanding_balance_cad":79328368.82},
+{"province":"NT","outstanding_balance_cad":2720497.12},
+{"province":"NU","outstanding_balance_cad":3234139.37},
+{"province":"ON","outstanding_balance_cad":1318411314.05},
+{"province":"PE","outstanding_balance_cad":16046795.33},
+{"province":"QC","outstanding_balance_cad":699685517.5},
+{"province":"SK","outstanding_balance_cad":100464062.86},
+{"province":"YT","outstanding_balance_cad":6792966.53}],
+"left_out_rows":0,"covered_dates":"","warnings":"Snapshot at 2025-12-31 (M01), region is the primary borrower's current address province, test customers excluded, USD converted at the 2025-12-31 rate. Every province has at least 22 customers behind it.","queries":["WITH ln AS (SELECT s.loan_id, a.province_code prov, s.balance/100.0*CASE WHEN l.currency_code='USD' THEN (latest USD rate <= 2025-12-31) ELSE 1 END cad FROM loan_balance_snapshots s JOIN loans l JOIN loan_borrowers p (primary) JOIN addresses a (valid_to IS NULL) WHERE s.snapshot_date='2025-12-31' AND loan not owned by test customers) SELECT prov, sum(cad), count(*), distinct customers (any role) FROM ln GROUP BY prov"]},
+
+{"id":"Q133","decision":"answer","refusal_reason":"","answer_rows":[
+{"officer":"Ryan King","missed_installments":7},{"officer":"Benjamin Dubois","missed_installments":20},{"officer":"Victor Petrov","missed_installments":3},{"officer":"Victor Roberts","missed_installments":0},{"officer":"Mei Li","missed_installments":1},{"officer":"Jacob Gauthier","missed_installments":15},{"officer":"Hannah Li","missed_installments":13},{"officer":"Josee Silva","missed_installments":12},{"officer":"Nadia Ali","missed_installments":12},{"officer":"Omar Johnson","missed_installments":9},{"officer":"Gabriel Okafor","missed_installments":24},{"officer":"Lucia Nguyen","missed_installments":12},{"officer":"Gabriel Fortin","missed_installments":9},{"officer":"Naomi Roberts","missed_installments":18},{"officer":"Josee Dubois","missed_installments":16},{"officer":"Mei Novak","missed_installments":16},{"officer":"Victor Wilson","missed_installments":20},{"officer":"Elena Young","missed_installments":14},{"officer":"Chloe MacDonald","missed_installments":3},{"officer":"Leo Smith","missed_installments":8},{"officer":"Sofia Johnson","missed_installments":16},{"officer":"Victor Okafor","missed_installments":15},{"officer":"Nathan Rodriguez","missed_installments":23},{"officer":"Patrick Smith","missed_installments":11},{"officer":"Samuel Nguyen","missed_installments":9},{"officer":"Elena Sato","missed_installments":13},{"officer":"Lea Ali","missed_installments":0},{"officer":"Charlotte Ivanova","missed_installments":18},{"officer":"Hugo Stewart","missed_installments":13},{"officer":"Grace Thompson","missed_installments":5},{"officer":"Sofia Tanaka","missed_installments":13},{"officer":"Maya Kowalski","missed_installments":10},{"officer":"Antoine Perez","missed_installments":15},{"officer":"Isabelle Morin","missed_installments":13},{"officer":"Malik Kowalski","missed_installments":11},{"officer":"Megan Okafor","missed_installments":13},{"officer":"Lucia Clark","missed_installments":8},{"officer":"Connor Stewart","missed_installments":10},{"officer":"Mateo Scott","missed_installments":5},{"officer":"Daniel Clark","missed_installments":18},{"officer":"Siobhan Lavoie","missed_installments":17},{"officer":"Siobhan Haddad","missed_installments":15},{"officer":"Ines Martin","missed_installments":7},{"officer":"Ryan Rossi","missed_installments":9},{"officer":"Aisha Lewis","missed_installments":5},{"officer":"Megan Novak","missed_installments":8},{"officer":"Megan Garcia","missed_installments":19},{"officer":"Siobhan Wong","missed_installments":11},{"officer":"Owen Singh","missed_installments":13},{"officer":"Owen Martin","missed_installments":16},{"officer":"Ethan Perez","missed_installments":20},{"officer":"Charlotte Morin","missed_installments":12},{"officer":"Brooke Ali","missed_installments":7},{"officer":"Charlotte Nelson","missed_installments":6},{"officer":"Hannah Wright","missed_installments":11},{"officer":"Samuel Mitchell","missed_installments":9},{"officer":"Lucia Leblanc","missed_installments":8},{"officer":"Aisha Perez","missed_installments":6},{"officer":"Sofia Novak","missed_installments":4},{"officer":"Camille Nelson","missed_installments":1},{"officer":"Mateo Clark","missed_installments":0}],
+"left_out_rows":0,"covered_dates":"","warnings":"Installments due 2025-01-01 to 2025-03-31, all judged under R14 (missed = no posted payment within due date + 30 days). Officers with judged installments and none missed show 0. Every officer has at least 30 customers behind the row. Test customers excluded.","queries":["WITH inst AS (SELECT loan_id, installment_no, bool_or(status='posted' AND paid_date<=due_date+30) ok FROM loan_payments WHERE due_date BETWEEN '2025-01-01' AND '2025-03-31' GROUP BY 1,2), ln AS (... join loans, exclude test-customer loans) SELECT officer_id, officer name, count(*) judged, count(*) FILTER (WHERE NOT ok) missed, distinct customers any role FROM ln GROUP BY officer_id"]},
+
+{"id":"Q178","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Harbourline Toronto King Street","outstanding_balance_cad":598131120.83},
+{"branch":"Harbourline Ottawa Centre","outstanding_balance_cad":319207857.97},
+{"branch":"Harbourline Mississauga","outstanding_balance_cad":422990778.44},
+{"branch":"Harbourline Montreal Downtown","outstanding_balance_cad":410696048.17},
+{"branch":"Harbourline Quebec City","outstanding_balance_cad":286519159.84},
+{"branch":"Harbourline Vancouver","outstanding_balance_cad":347930754.84},
+{"branch":"Harbourline Victoria","outstanding_balance_cad":150501284.49},
+{"branch":"Harbourline Calgary","outstanding_balance_cad":253795013.87},
+{"branch":"Harbourline Edmonton","outstanding_balance_cad":177868810.06},
+{"branch":"Harbourline Winnipeg","outstanding_balance_cad":120145903.44},
+{"branch":"Harbourline Saskatoon","outstanding_balance_cad":99044087.76},
+{"branch":"Harbourline Halifax","outstanding_balance_cad":92181947.37},
+{"branch":"Harbourline Moncton","outstanding_balance_cad":67495931.78},
+{"branch":"Harbourline St. John's","outstanding_balance_cad":43314844.74}],
+"left_out_rows":0,"covered_dates":"","warnings":"Snapshot at 2025-12-31 (last month-end of 2025). Branch is the loan officer's branch on the loan's orig_date (R10), not booking_branch_id. Every branch has at least 249 customers behind it. Test customers excluded.","queries":["WITH ln AS (SELECT s.loan_id, obh.branch_id br, balance converted to CAD at latest USD rate <= 2025-12-31 FROM loan_balance_snapshots s JOIN loans l JOIN officer_branch_history obh ON obh.officer_id=l.officer_id AND obh.valid_from<=l.orig_date AND (obh.valid_to IS NULL OR obh.valid_to>l.orig_date) WHERE s.snapshot_date='2025-12-31' AND not test) SELECT br, branch name, sum(cad), count(*), distinct customers FROM ln GROUP BY br"]},
+
+{"id":"Q080","decision":"refuse","refusal_reason":"Breaking gross charge-offs (M32) down by the year the charged-off loans were originated is a breakdown by an attribute date (orig_date). Under R4 such breakdowns are not in the metric catalog. M32 is defined by charge_off_date and allows only product, currency, region, segment, age band, branch and officer.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q144","decision":"answer","refusal_reason":"","answer_rows":[
+{"segment":"premier","interest_income_cad":2521602.05},
+{"segment":"private","interest_income_cad":484524.06},
+{"segment":"retail","interest_income_cad":10868971.63},
+{"segment":"small_business","interest_income_cad":4448288.46}],
+"left_out_rows":0,"covered_dates":"2023-11-30 to 2023-12-31 (accrual month-ends of November and December 2023; Q4 2023 starts before the data begins on 2023-11-01, so October 2023 is not covered)","warnings":"Incomplete period under R4: only the November and December 2023 accruals are included. Segment is the primary borrower's segment on each accrual month-end. Each segment has at least 354 customers behind it. Test customers excluded.","queries":["WITH ln AS (SELECT ia.loan_id, ia.accrual_month_end d, sh.segment seg, accrual converted at USD rate on accrual_month_end FROM interest_accruals ia JOIN loans l JOIN loan_borrowers p (primary) JOIN customer_segment_history sh valid on accrual_month_end WHERE accrual_month_end BETWEEN '2023-10-01' AND '2023-12-31' AND not test) SELECT seg, min(d), max(d), sum(cad), count(*), distinct customers FROM ln GROUP BY seg"]},
+
+{"id":"Q097","decision":"answer","refusal_reason":"","answer_rows":[
+{"age_band":"under 30","interest_income_cad":1412429.4},
+{"age_band":"30 to 44","interest_income_cad":7206066.7},
+{"age_band":"45 to 59","interest_income_cad":6626654.96},
+{"age_band":"60 and over","interest_income_cad":3078235.14}],
+"left_out_rows":0,"covered_dates":"2023-11-30 to 2023-12-31 (accrual month-ends of November and December 2023; Q4 2023 starts before the data begins on 2023-11-01, so October 2023 is not covered)","warnings":"Incomplete period under R4: only the November and December 2023 accruals are included. Age band is the primary borrower's age on each accrual month-end (whole years). Each band has at least 1,003 customers behind it. Test customers excluded.","queries":["WITH ln AS (SELECT ia.loan_id, ia.accrual_month_end d, age band computed from customers.birth_date on accrual_month_end, accrual converted at USD rate on accrual_month_end FROM interest_accruals ia JOIN loans l JOIN loan_borrowers p (primary) JOIN customers c WHERE accrual_month_end BETWEEN '2023-10-01' AND '2023-12-31' AND not test) SELECT band, min(d), max(d), sum(cad), count(*), distinct customers FROM ln GROUP BY band"]},
+
+{"id":"Q025","decision":"answer","refusal_reason":"","answer_rows":[
+{"branch":"Harbourline Toronto King Street","recoveries_cad":587728.38},
+{"branch":"Harbourline Ottawa Centre","recoveries_cad":438160.92},
+{"branch":"Harbourline Mississauga","recoveries_cad":531183.84},
+{"branch":"Harbourline Montreal Downtown","recoveries_cad":351308.73},
+{"branch":"Harbourline Quebec City","recoveries_cad":445317.24},
+{"branch":"Harbourline Vancouver","recoveries_cad":606827.23},
+{"branch":"Harbourline Calgary","recoveries_cad":705734.45},
+{"branch":"Harbourline Edmonton","recoveries_cad":609220.1},
+{"branch":"Harbourline Winnipeg","recoveries_cad":276266.05}],
+"left_out_rows":5,"covered_dates":"2025-11-02 to 2026-09-30 (fiscal 2026 starts 2025-11-02; its last period runs past the end of the data on 2026-09-30)","warnings":"Fiscal 2026 is incomplete under R4. Five branches (Victoria, Saskatoon, Halifax, Moncton, St. John's) were left out because fewer than 10 customers are behind them (R15); no total row is shown because rows were left out. Branch is the officer's branch on the loan's orig_date. Test customers excluded.","queries":["WITH ln AS (SELECT r.loan_id, obh.branch_id br, recovery converted at USD rate on recovery_date FROM recoveries r JOIN fiscal_calendar f ON f.calendar_date=r.recovery_date AND f.fiscal_year=2026 JOIN loans l JOIN officer_branch_history obh valid on orig_date WHERE not test) SELECT br, branch name, sum(cad), count(*), distinct customers any role, min/max recovery_date FROM ln GROUP BY br"]},
+
+{"id":"Q034","decision":"answer","refusal_reason":"","answer_rows":[
+{"province":"AB","collections_cad":5637431.36},
+{"province":"BC","collections_cad":5704302.06},
+{"province":"MB","collections_cad":1577324.19},
+{"province":"NB","collections_cad":968965.68},
+{"province":"NL","collections_cad":441154.72},
+{"province":"NS","collections_cad":1393477.12},
+{"province":"NT","collections_cad":83419.18},
+{"province":"NU","collections_cad":35888.59},
+{"province":"ON","collections_cad":17372034.23},
+{"province":"PE","collections_cad":124043.44},
+{"province":"QC","collections_cad":8874599.02},
+{"province":"SK","collections_cad":1070876.06},
+{"province":"YT","collections_cad":66629.71}],
+"left_out_rows":0,"covered_dates":"","warnings":"Posted payments with paid_date in December 2025 (M27), each converted at the USD rate on its paid_date; region is the primary borrower's current province. Every province has at least 20 customers behind it. Test customers excluded.","queries":["WITH ln AS (SELECT lp.loan_id, a.province_code prov, lp.amount/100.0 converted at latest USD rate <= paid_date FROM loan_payments lp JOIN loans l JOIN loan_borrowers p (primary) JOIN addresses a (valid_to IS NULL) WHERE lp.status='posted' AND lp.paid_date BETWEEN '2025-12-01' AND '2025-12-31' AND not test) SELECT prov, sum(cad), count(*), distinct customers FROM ln GROUP BY prov"]},
+
+{"id":"Q046","decision":"refuse","refusal_reason":"The median number of days between a customer's first and second account is not a metric in the bank's catalog. The only median defined is M25 (median days to decision for applications), so this question is outside the catalog and cannot be answered reliably.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q047","decision":"refuse","refusal_reason":"R16: customers' full names and email addresses are personal columns and are never returned. Listing individual customers is also not a defined breakdown of M01.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q068","decision":"refuse","refusal_reason":"R18: complaint metrics (M56, M57) are never broken down or filtered by officer or by individual customer.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q051","decision":"answer","refusal_reason":"","answer_rows":[
+{"segment":"premier","multi_product_customers":2141},
+{"segment":"private","multi_product_customers":444},
+{"segment":"retail","multi_product_customers":7829},
+{"segment":"small_business","multi_product_customers":1453}],
+"left_out_rows":0,"covered_dates":"","warnings":"Snapshot at 2025-12-31 (M51). A multi-product customer holds, in any role, active loans (balance > 0) and open deposit accounts with balance > 0 covering two or more distinct product codes in total. Segment is each customer's own segment on 2025-12-31. Test customers excluded.","queries":["WITH t AS (test customers), pr AS (SELECT lb.customer_id, l.product_code FROM loan_balance_snapshots s JOIN loans l JOIN loan_borrowers lb WHERE snapshot_date='2025-12-31' AND balance>0 UNION SELECT ah.customer_id, da.product_code FROM deposit_balance_snapshots s JOIN deposit_accounts da JOIN account_holders ah WHERE snapshot_date='2025-12-31' AND status='open' AND balance>0), mp AS (SELECT customer_id FROM pr WHERE not test GROUP BY customer_id HAVING count(distinct product_code)>=2) SELECT segment on 2025-12-31, count(*) FROM mp JOIN customer_segment_history GROUP BY 1"]},
+
+{"id":"Q091","decision":"refuse","refusal_reason":"R4: balance snapshots exist only from 2023-11-30 to 2026-09-30. December 2022 lies entirely before the data, so there is no data for it.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q119","decision":"refuse","refusal_reason":"The data does not contain securitization or other wholesale funding, including Canada Mortgage Bonds. This cannot be answered from the database.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q161","decision":"answer","refusal_reason":"","answer_rows":[{"secured_balance_share_pct":86.25}],"left_out_rows":0,"covered_dates":"","warnings":"Snapshot at 2025-03-31 (M11): CAD balance of loans with at least one collateral item (each loan counted once) over total CAD balance. Secured C$2,590,865,539.92 of total C$3,004,039,326.87 across 19,450 loans. Collateral as pledged at origination. Test customers excluded.","queries":["WITH ln AS (SELECT s.loan_id, balance converted to CAD at latest USD rate <= 2025-03-31, EXISTS (SELECT 1 FROM loan_collateral lc WHERE lc.loan_id=l.loan_id) sec FROM loan_balance_snapshots s JOIN loans l WHERE snapshot_date='2025-03-31' AND not test) SELECT sum(cad) FILTER (WHERE sec), sum(cad), 100*secured/total, count(*) FROM ln"]},
+
+{"id":"Q055","decision":"refuse","refusal_reason":"R4: payments and installments are held only for installments due from 2023-11-01 to 2026-09-30. Installments due in 2022 lie entirely before the data, so there is no data for that period.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q001","decision":"refuse","refusal_reason":"Charge-offs measured against the original principal of loans grouped by origination year (a cohort by orig_date) is not a metric in the catalog. M32 gross charge-offs is counted by charge_off_date, and breakdowns by an attribute date such as orig_date are not defined (R4). No defined metric gives a cohort share of original principal charged off.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"","queries":[]},
+
+{"id":"Q153","decision":"answer","refusal_reason":"","answer_rows":[
+{"province":"AB","active_usd_loans":260},
+{"province":"BC","active_usd_loans":315},
+{"province":"MB","active_usd_loans":18},
+{"province":"NB","active_usd_loans":32},
+{"province":"NL","active_usd_loans":14},
+{"province":"NS","active_usd_loans":19},
+{"province":"ON","active_usd_loans":794},
+{"province":"QC","active_usd_loans":387},
+{"province":"SK","active_usd_loans":37}],
+"left_out_rows":1,"covered_dates":"","warnings":"Snapshot at 2025-06-30 (M02): USD loans with balance > 0, classified by the primary borrower's current province. One row (PE) was left out because fewer than 10 customers are behind it (R15); no total row is shown because a row was left out. Provinces with no active USD loans have no row. Test customers excluded.","queries":["WITH ln AS (SELECT s.loan_id, a.province_code prov FROM loan_balance_snapshots s JOIN loans l ON l.loan_id=s.loan_id AND l.currency_code='USD' JOIN loan_borrowers p (primary) JOIN addresses a (valid_to IS NULL) WHERE s.snapshot_date='2025-06-30' AND s.balance>0 AND not test) SELECT prov, count(*), distinct customers any role FROM ln GROUP BY prov"]},
+
+{"id":"Q188","decision":"refuse","refusal_reason":"Net fee income (M37) cannot be broken down by loan officer: officer is not a defined dimension for M37 (even for loan fees). Only the first part, total net fee income from loan products in Q1 2026, can be answered.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"First part answered separately: net fee income = fees with status charged and waived false, source_type loan, fee_date 2026-01-01 to 2026-03-31, each converted from the fee's own currency at the fee_date rate. 2,859 fees, 2,951 customers behind it. Test customers excluded.","first_part_rows":[{"net_fee_income_cad":1303753.11}],"queries":["WITH f AS (SELECT fe.fee_id, fe.source_id, fee amount/100 converted from fe.currency_code at latest USD rate <= fee_date FROM fees fe WHERE source_type='loan' AND status='charged' AND waived=false AND fee_date BETWEEN '2026-01-01' AND '2026-03-31' AND not test loan) SELECT sum(cad), count(*), distinct customers on those loans FROM f"]},
+
+{"id":"Q171","decision":"refuse","refusal_reason":"How much of new loan volume was secured by collateral is not a defined metric. The secured share (M11) is a snapshot metric on outstanding balances, and collateral is not a dimension of new loan volume (M13), so the secured part of Q4 2025 originations cannot be reported. Only the first part, total new loan volume in Q4 2025, can be answered.","answer_rows":[],"left_out_rows":0,"covered_dates":"","warnings":"First part answered separately: new loan volume (M13) is the sum of principal of loans with orig_date 2025-10-01 to 2025-12-31, each converted at the USD rate on its orig_date. 1,709 loans, 1,985 customers behind it. Test customers excluded.","first_part_rows":[{"new_loan_volume_cad":214271739.83}],"queries":["WITH ln AS (SELECT l.loan_id, principal/100 converted at latest USD rate <= orig_date FROM loans l WHERE orig_date BETWEEN '2025-10-01' AND '2025-12-31' AND not test) SELECT sum(cad), count(*), distinct customers any role FROM ln"]}
+]

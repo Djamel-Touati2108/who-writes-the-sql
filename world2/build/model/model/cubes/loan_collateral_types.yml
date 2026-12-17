@@ -1,0 +1,21 @@
+cubes:
+- name: loan_collateral_types
+  sql: |-
+    SELECT x.loan_id, x.collateral_type, x.loan_id::text || '-' || x.collateral_type AS pk
+    FROM (SELECT DISTINCT lc.loan_id, lc.collateral_type FROM public.loan_collateral lc
+          UNION ALL
+          SELECT l.loan_id, 'none' FROM public.loans l
+          WHERE NOT EXISTS (SELECT 1 FROM public.loan_collateral lc2 WHERE lc2.loan_id = l.loan_id)) x
+  description: Distinct collateral types per loan (collateral pledged at origination), with 'none' for a loan with no collateral. For the collateral-type breakdown of M01 and M02 only (joined from loan_snapshots).
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    description: Technical primary key (loan_id-collateral_type). Not a reporting dimension.
+    primary_key: true
+    public: false
+  - name: collateral_type
+    sql: collateral_type
+    type: string
+    description: 'Collateral type (cash_deposit, commercial_real_estate, equipment, real_estate, receivables, vehicle, or ''none'' for a loan with no collateral). Allowed with M01 and M02 only (loan_snapshots): a loan appears under each type it holds, so rows do not add up.'
+  measures: []

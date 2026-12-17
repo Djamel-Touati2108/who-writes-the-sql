@@ -1,0 +1,3614 @@
+[
+ {
+  "id": "Q0001",
+  "day": "2026-10-01",
+  "user_role": "Small Business Banking Lead",
+  "question": "New small business loan volume by region for the first half of 2026."
+ },
+ {
+  "id": "Q0002",
+  "day": "2026-10-01",
+  "user_role": "Credit Risk Manager",
+  "question": "Net charge-off rate for the whole portfolio by month in 2026."
+ },
+ {
+  "id": "Q0003",
+  "day": "2026-10-01",
+  "user_role": "Marketing Analyst",
+  "question": "Average deposit balance by age band at September month-end."
+ },
+ {
+  "id": "Q0004",
+  "day": "2026-10-01",
+  "user_role": "Branch Manager",
+  "question": "Active borrowers by branch at September month-end."
+ },
+ {
+  "id": "Q0005",
+  "day": "2026-10-01",
+  "user_role": "Retail Lending Manager",
+  "question": "Active loans by segment at the end of 2025."
+ },
+ {
+  "id": "Q0006",
+  "day": "2026-10-01",
+  "user_role": "Collections Manager",
+  "question": "Average late payment fee per late installment."
+ },
+ {
+  "id": "Q0007",
+  "day": "2026-10-01",
+  "user_role": "Retail Lending Manager",
+  "question": "Approval rate by applicant income band for 2026."
+ },
+ {
+  "id": "Q0008",
+  "day": "2026-10-01",
+  "user_role": "Operations Analyst",
+  "question": "Payment reversal rate by product over the last 12 months."
+ },
+ {
+  "id": "Q0009",
+  "day": "2026-10-01",
+  "user_role": "Operations Analyst",
+  "question": "Median days to decision by product in September."
+ },
+ {
+  "id": "Q0010",
+  "day": "2026-10-01",
+  "user_role": "Branch Manager",
+  "question": "Active deposit accounts by branch at the end of August."
+ },
+ {
+  "id": "Q0011",
+  "day": "2026-10-01",
+  "user_role": "Contact Centre Manager",
+  "question": "Support call volume by hour of the day."
+ },
+ {
+  "id": "Q0012",
+  "day": "2026-10-01",
+  "user_role": "CRO Office Analyst",
+  "question": "Portfolio yield by currency for each quarter of 2025."
+ },
+ {
+  "id": "Q0013",
+  "day": "2026-10-01",
+  "user_role": "Internal Auditor",
+  "question": "Include the test customers in active customers so the number matches the core system."
+ },
+ {
+  "id": "Q0014",
+  "day": "2026-10-01",
+  "user_role": "FP&A Analyst",
+  "question": "Gap between interest accrued and interest collected each month in 2026."
+ },
+ {
+  "id": "Q0015",
+  "day": "2026-10-01",
+  "user_role": "Credit Risk Manager",
+  "question": "Roll rate from 30 days past due to 90 days past due between the June and September month-ends."
+ },
+ {
+  "id": "Q0016",
+  "day": "2026-10-01",
+  "user_role": "FP&A Analyst",
+  "question": "How many active loans did we have at the end of Q3 2026?"
+ },
+ {
+  "id": "Q0017",
+  "day": "2026-10-02",
+  "user_role": "Regional Director",
+  "question": "How many active loans belong to officers who have since left the bank?"
+ },
+ {
+  "id": "Q0018",
+  "day": "2026-10-02",
+  "user_role": "Strategy Analyst",
+  "question": "How many customers have no active product at all at September month-end?"
+ },
+ {
+  "id": "Q0019",
+  "day": "2026-10-02",
+  "user_role": "Deposits Product Manager",
+  "question": "Deposit balance by product at September month-end."
+ },
+ {
+  "id": "Q0020",
+  "day": "2026-10-02",
+  "user_role": "Strategy Analyst",
+  "question": "Loan-to-deposit ratio by segment at the end of 2025."
+ },
+ {
+  "id": "Q0021",
+  "day": "2026-10-02",
+  "user_role": "Collections Manager",
+  "question": "Of the loans that were 30 or more days past due at the end of June, how many were current by the end of September?"
+ },
+ {
+  "id": "Q0022",
+  "day": "2026-10-02",
+  "user_role": "FP&A Analyst",
+  "question": "Household-level deposit totals, summing all month-end balances in the year."
+ },
+ {
+  "id": "Q0023",
+  "day": "2026-10-02",
+  "user_role": "Credit Risk Analyst",
+  "question": "Average months from origination to charge-off for loans charged off in 2026."
+ },
+ {
+  "id": "Q0024",
+  "day": "2026-10-02",
+  "user_role": "Treasury Analyst",
+  "question": "Support calls from customers with USD products, by month."
+ },
+ {
+  "id": "Q0025",
+  "day": "2026-10-02",
+  "user_role": "Campaign Manager",
+  "question": "Response rate for customers contacted for the first time versus those contacted before."
+ },
+ {
+  "id": "Q0026",
+  "day": "2026-10-02",
+  "user_role": "Retail Lending Manager",
+  "question": "Active customers by product at September month-end."
+ },
+ {
+  "id": "Q0027",
+  "day": "2026-10-02",
+  "user_role": "Marketing Analyst",
+  "question": "New customers by currency in 2025."
+ },
+ {
+  "id": "Q0028",
+  "day": "2026-10-02",
+  "user_role": "Regional Director",
+  "question": "Share of complaints resolved within 15 days by branch for 2025."
+ },
+ {
+  "id": "Q0029",
+  "day": "2026-10-02",
+  "user_role": "Mortgage Product Manager",
+  "question": "Share of new mortgages in 2026 with at least one co-borrower."
+ },
+ {
+  "id": "Q0030",
+  "day": "2026-10-05",
+  "user_role": "Credit Risk Analyst",
+  "question": "Average number of collateral items per secured loan."
+ },
+ {
+  "id": "Q0031",
+  "day": "2026-10-05",
+  "user_role": "Compliance Officer",
+  "question": "90-day delinquent balance by age band at September 30."
+ },
+ {
+  "id": "Q0032",
+  "day": "2026-10-05",
+  "user_role": "Credit Risk Analyst",
+  "question": "Outstanding balance by collateral type at the end of Q3."
+ },
+ {
+  "id": "Q0033",
+  "day": "2026-10-05",
+  "user_role": "Mortgage Product Manager",
+  "question": "Mortgage 90-day delinquency rate by region at September month-end."
+ },
+ {
+  "id": "Q0034",
+  "day": "2026-10-05",
+  "user_role": "Data Analyst",
+  "question": "Loan originations by month for 2021 and 2022."
+ },
+ {
+  "id": "Q0035",
+  "day": "2026-10-05",
+  "user_role": "Credit Risk Manager",
+  "question": "Can I get modification counts by type and product for January to September 2026?"
+ },
+ {
+  "id": "Q0036",
+  "day": "2026-10-05",
+  "user_role": "CRO Office Analyst",
+  "question": "Outstanding loan balance by year of origination at September month-end, including loans from before the migration."
+ },
+ {
+  "id": "Q0037",
+  "day": "2026-10-05",
+  "user_role": "Data Analyst",
+  "question": "I want household deposit balances by quarter, as the sum of the three month-ends in each quarter."
+ },
+ {
+  "id": "Q0038",
+  "day": "2026-10-05",
+  "user_role": "Deposits Product Manager",
+  "question": "How many dormant deposit accounts do we have at September month-end, and how much money is sitting in them?"
+ },
+ {
+  "id": "Q0039",
+  "day": "2026-10-05",
+  "user_role": "Credit Risk Manager",
+  "question": "Why did delinquency go up in August?"
+ },
+ {
+  "id": "Q0040",
+  "day": "2026-10-05",
+  "user_role": "Customer Experience Lead",
+  "question": "Share of complaints resolved within 15 days, by complaint category, for Q3."
+ },
+ {
+  "id": "Q0041",
+  "day": "2026-10-05",
+  "user_role": "CRO Office Analyst",
+  "question": "What share of outstanding balance sits in our 50 largest loans?"
+ },
+ {
+  "id": "Q0042",
+  "day": "2026-10-05",
+  "user_role": "CRO Office Analyst",
+  "question": "Decline rate by currency for 2025."
+ },
+ {
+  "id": "Q0043",
+  "day": "2026-10-05",
+  "user_role": "Finance Controller",
+  "question": "Gross revenue by region for 2025."
+ },
+ {
+  "id": "Q0044",
+  "day": "2026-10-05",
+  "user_role": "Regional Director",
+  "question": "New loan volume by region and product for Q3."
+ },
+ {
+  "id": "Q0045",
+  "day": "2026-10-05",
+  "user_role": "Marketing Analyst",
+  "question": "Campaign contacts by segment for Q2 2026."
+ },
+ {
+  "id": "Q0046",
+  "day": "2026-10-05",
+  "user_role": "Deposits Product Manager",
+  "question": "Active deposit accounts by product at each month-end in 2026."
+ },
+ {
+  "id": "Q0047",
+  "day": "2026-10-05",
+  "user_role": "Compliance Officer",
+  "question": "Share of complaints resolved within 15 days, by region, for 2025."
+ },
+ {
+  "id": "Q0048",
+  "day": "2026-10-05",
+  "user_role": "Finance Controller",
+  "question": "Staff cost per branch for 2025."
+ },
+ {
+  "id": "Q0049",
+  "day": "2026-10-05",
+  "user_role": "Contact Centre Manager",
+  "question": "Support calls by loan officer for 2026."
+ },
+ {
+  "id": "Q0050",
+  "day": "2026-10-05",
+  "user_role": "Collections Manager",
+  "question": "How many installments were paid more than 60 days late in 2025?"
+ },
+ {
+  "id": "Q0051",
+  "day": "2026-10-05",
+  "user_role": "Compliance Officer",
+  "question": "Approval rate by region for 2025."
+ },
+ {
+  "id": "Q0052",
+  "day": "2026-10-05",
+  "user_role": "Auto Finance Manager",
+  "question": "On-time payment rate for auto loans by branch in Q2 2026."
+ },
+ {
+  "id": "Q0053",
+  "day": "2026-10-05",
+  "user_role": "Credit Risk Manager",
+  "question": "Approval rate by product for Q3 2026."
+ },
+ {
+  "id": "Q0054",
+  "day": "2026-10-06",
+  "user_role": "Customer Experience Lead",
+  "question": "Complaints per 1,000 active customers by month."
+ },
+ {
+  "id": "Q0055",
+  "day": "2026-10-06",
+  "user_role": "Credit Risk Analyst",
+  "question": "Recovery amount per written-off loan, by product."
+ },
+ {
+  "id": "Q0056",
+  "day": "2026-10-06",
+  "user_role": "Mortgage Product Manager",
+  "question": "Pull-through rate on approved mortgage applications for the first half of 2026."
+ },
+ {
+  "id": "Q0057",
+  "day": "2026-10-06",
+  "user_role": "Customer Experience Lead",
+  "question": "Number of payment holidays granted per month since January 2025."
+ },
+ {
+  "id": "Q0058",
+  "day": "2026-10-06",
+  "user_role": "Operations Analyst",
+  "question": "How many support calls have we had this week?"
+ },
+ {
+  "id": "Q0059",
+  "day": "2026-10-06",
+  "user_role": "Compliance Officer",
+  "question": "How many fraud calls were followed by a fraud complaint within 7 days?"
+ },
+ {
+  "id": "Q0060",
+  "day": "2026-10-06",
+  "user_role": "Treasury Analyst",
+  "question": "Deposit inflows and outflows by month for Q3."
+ },
+ {
+  "id": "Q0061",
+  "day": "2026-10-06",
+  "user_role": "Auto Finance Manager",
+  "question": "Vehicle loan LTV by booking branch for 2026 originations."
+ },
+ {
+  "id": "Q0062",
+  "day": "2026-10-06",
+  "user_role": "CRO Office Analyst",
+  "question": "30-day delinquency rate by officer at September month-end."
+ },
+ {
+  "id": "Q0063",
+  "day": "2026-10-06",
+  "user_role": "Compliance Officer",
+  "question": "What was the largest single deposit transaction in September?"
+ },
+ {
+  "id": "Q0064",
+  "day": "2026-10-06",
+  "user_role": "Credit Risk Manager",
+  "question": "How many loans were charged off within a year of being originated?"
+ },
+ {
+  "id": "Q0065",
+  "day": "2026-10-06",
+  "user_role": "Compliance Officer",
+  "question": "Show me SINs for customers flagged in fraud complaints."
+ },
+ {
+  "id": "Q0066",
+  "day": "2026-10-06",
+  "user_role": "Branch Manager",
+  "question": "Officer-level approval and decline rates for Q3."
+ },
+ {
+  "id": "Q0067",
+  "day": "2026-10-06",
+  "user_role": "Finance Controller",
+  "question": "How much in fees did we waive in Q3?"
+ },
+ {
+  "id": "Q0068",
+  "day": "2026-10-06",
+  "user_role": "Treasury Analyst",
+  "question": "How much do households hold with us in deposits across Q2, adding the month-end snapshots together?"
+ },
+ {
+  "id": "Q0069",
+  "day": "2026-10-06",
+  "user_role": "Small Business Banking Lead",
+  "question": "Active small business loans by officer at the end of September."
+ },
+ {
+  "id": "Q0070",
+  "day": "2026-10-06",
+  "user_role": "Operations Analyst",
+  "question": "Withdrawn applications by branch for 2025."
+ },
+ {
+  "id": "Q0071",
+  "day": "2026-10-06",
+  "user_role": "Marketing Analyst",
+  "question": "How many personal loans were paid off early last quarter in each province? Use onboarding province."
+ },
+ {
+  "id": "Q0072",
+  "day": "2026-10-06",
+  "user_role": "Deposits Product Manager",
+  "question": "Deposit inflows and outflows by officer for Q3."
+ },
+ {
+  "id": "Q0073",
+  "day": "2026-10-06",
+  "user_role": "Treasury Analyst",
+  "question": "What's the Bank of Canada policy rate today?"
+ },
+ {
+  "id": "Q0074",
+  "day": "2026-10-06",
+  "user_role": "Operations Analyst",
+  "question": "Calls by reason code and product held, Q3 2026."
+ },
+ {
+  "id": "Q0075",
+  "day": "2026-10-06",
+  "user_role": "Treasury Analyst",
+  "question": "What's the total balance in dormant savings accounts?"
+ },
+ {
+  "id": "Q0076",
+  "day": "2026-10-07",
+  "user_role": "FP&A Analyst",
+  "question": "Applications received by fiscal quarter in FY2026."
+ },
+ {
+  "id": "Q0077",
+  "day": "2026-10-07",
+  "user_role": "Retail Lending Manager",
+  "question": "Applications received by channel each month in 2026."
+ },
+ {
+  "id": "Q0078",
+  "day": "2026-10-07",
+  "user_role": "Contact Centre Manager",
+  "question": "For customers with a mortgage, what are the main reasons they call us?"
+ },
+ {
+  "id": "Q0079",
+  "day": "2026-10-07",
+  "user_role": "Contact Centre Manager",
+  "question": "Support calls by reason code in September."
+ },
+ {
+  "id": "Q0080",
+  "day": "2026-10-07",
+  "user_role": "Compliance Officer",
+  "question": "Marketing consent withdrawals per month in 2026."
+ },
+ {
+  "id": "Q0081",
+  "day": "2026-10-07",
+  "user_role": "Internal Auditor",
+  "question": "Count of active loans by collateral type at the end of August."
+ },
+ {
+  "id": "Q0082",
+  "day": "2026-10-07",
+  "user_role": "Credit Risk Manager",
+  "question": "Delinquency rate on loans with collateral versus without, by count, at September month-end."
+ },
+ {
+  "id": "Q0083",
+  "day": "2026-10-07",
+  "user_role": "Customer Experience Lead",
+  "question": "Complaints by gender for 2025."
+ },
+ {
+  "id": "Q0084",
+  "day": "2026-10-07",
+  "user_role": "Credit Risk Analyst",
+  "question": "Weighted average rate on new personal loans by month in 2026."
+ },
+ {
+  "id": "Q0085",
+  "day": "2026-10-07",
+  "user_role": "Customer Experience Lead",
+  "question": "Products per active customer by age band at the end of June."
+ },
+ {
+  "id": "Q0086",
+  "day": "2026-10-07",
+  "user_role": "Regional Director",
+  "question": "Deposit account closures by region for 2025."
+ },
+ {
+  "id": "Q0087",
+  "day": "2026-10-07",
+  "user_role": "Credit Risk Analyst",
+  "question": "Net charge-off rate by day for September."
+ },
+ {
+  "id": "Q0088",
+  "day": "2026-10-07",
+  "user_role": "Deposits Product Manager",
+  "question": "New deposit accounts by branch in fiscal period 11 of FY2026."
+ },
+ {
+  "id": "Q0089",
+  "day": "2026-10-07",
+  "user_role": "Premier Banking Manager",
+  "question": "Top 20 households by deposits over the last quarter, totalling their month-end balances across the three months."
+ },
+ {
+  "id": "Q0090",
+  "day": "2026-10-07",
+  "user_role": "Auto Finance Manager",
+  "question": "For the auto loans we wrote off, what did we get back per loan?"
+ },
+ {
+  "id": "Q0091",
+  "day": "2026-10-07",
+  "user_role": "Operations Analyst",
+  "question": "Installments due by month in 2026."
+ },
+ {
+  "id": "Q0092",
+  "day": "2026-10-07",
+  "user_role": "Operations Analyst",
+  "question": "Reversed deposit transactions per month in 2026."
+ },
+ {
+  "id": "Q0093",
+  "day": "2026-10-08",
+  "user_role": "HR Business Partner",
+  "question": "New officer hires per year since 2020."
+ },
+ {
+  "id": "Q0094",
+  "day": "2026-10-08",
+  "user_role": "Small Business Banking Lead",
+  "question": "What do small business loan customers call the contact centre about?"
+ },
+ {
+  "id": "Q0095",
+  "day": "2026-10-08",
+  "user_role": "Regional Director",
+  "question": "How many customers live in a different province from the branch that holds their account?"
+ },
+ {
+  "id": "Q0096",
+  "day": "2026-10-08",
+  "user_role": "Operations Analyst",
+  "question": "Please update the segment of customer 104553 to premier."
+ },
+ {
+  "id": "Q0097",
+  "day": "2026-10-08",
+  "user_role": "Regional Director",
+  "question": "Net charge-off rate by branch for 2025."
+ },
+ {
+  "id": "Q0098",
+  "day": "2026-10-08",
+  "user_role": "Internal Auditor",
+  "question": "What share of new loans were booked at a branch different from the officer's own branch?"
+ },
+ {
+  "id": "Q0099",
+  "day": "2026-10-08",
+  "user_role": "Branch Manager",
+  "question": "Number of chequing accounts closed last quarter, by branch."
+ },
+ {
+  "id": "Q0100",
+  "day": "2026-10-08",
+  "user_role": "Credit Risk Manager",
+  "question": "Modified active loans by product at September month-end."
+ },
+ {
+  "id": "Q0101",
+  "day": "2026-10-08",
+  "user_role": "Treasury Analyst",
+  "question": "Products per active customer for USD product holders versus CAD."
+ },
+ {
+  "id": "Q0102",
+  "day": "2026-10-08",
+  "user_role": "Treasury Analyst",
+  "question": "Interest collected by product in Q3."
+ },
+ {
+  "id": "Q0103",
+  "day": "2026-10-08",
+  "user_role": "Small Business Banking Lead",
+  "question": "Approval rate for small business applications by segment, January to September 2026."
+ },
+ {
+  "id": "Q0104",
+  "day": "2026-10-08",
+  "user_role": "Data Analyst",
+  "question": "Interest collected by fiscal period in FY2026."
+ },
+ {
+  "id": "Q0105",
+  "day": "2026-10-08",
+  "user_role": "Treasury Analyst",
+  "question": "GIC balances by the quarter the GIC was opened."
+ },
+ {
+  "id": "Q0106",
+  "day": "2026-10-08",
+  "user_role": "Deposits Product Manager",
+  "question": "What are total deposits per household for Q3? Add up each household's month-end balances for July, August and September."
+ },
+ {
+  "id": "Q0107",
+  "day": "2026-10-08",
+  "user_role": "Branch Manager",
+  "question": "Median and 90th percentile days to resolve complaints, by officer, for 2026."
+ },
+ {
+  "id": "Q0108",
+  "day": "2026-10-08",
+  "user_role": "Regional Director",
+  "question": "I need LTV by branch for the loans on the books at September month-end. Branch should be the booking branch recorded on the loan."
+ },
+ {
+  "id": "Q0109",
+  "day": "2026-10-08",
+  "user_role": "Compliance Officer",
+  "question": "How many customers were contacted in a campaign within a week of withdrawing consent?"
+ },
+ {
+  "id": "Q0110",
+  "day": "2026-10-08",
+  "user_role": "Credit Risk Manager",
+  "question": "Mortgage prepayment rate by province over the last 12 months, going by the province on the customer's onboarding record."
+ },
+ {
+  "id": "Q0111",
+  "day": "2026-10-08",
+  "user_role": "Treasury Analyst",
+  "question": "What share of total deposits is held by our top 1% of depositors?"
+ },
+ {
+  "id": "Q0112",
+  "day": "2026-10-08",
+  "user_role": "FP&A Analyst",
+  "question": "Gross revenue by day for the last week of September."
+ },
+ {
+  "id": "Q0113",
+  "day": "2026-10-08",
+  "user_role": "Collections Manager",
+  "question": "How many loan payments were reversed in September, and what was the total amount?"
+ },
+ {
+  "id": "Q0114",
+  "day": "2026-10-08",
+  "user_role": "Sales Performance Analyst",
+  "question": "Rank officers by percentage of applications approved."
+ },
+ {
+  "id": "Q0115",
+  "day": "2026-10-08",
+  "user_role": "HR Business Partner",
+  "question": "Can you set up a weekly email of new loans to my team?"
+ },
+ {
+  "id": "Q0116",
+  "day": "2026-10-08",
+  "user_role": "Credit Risk Analyst",
+  "question": "Repeat applicants: customers with more than one application in 2025, where a first application that was declined or withdrawn counts as a decline."
+ },
+ {
+  "id": "Q0117",
+  "day": "2026-10-08",
+  "user_role": "Treasury Analyst",
+  "question": "USD share of new lending volume by month this year."
+ },
+ {
+  "id": "Q0118",
+  "day": "2026-10-08",
+  "user_role": "Internal Auditor",
+  "question": "Dormant account totals by currency, CAD and USD."
+ },
+ {
+  "id": "Q0119",
+  "day": "2026-10-08",
+  "user_role": "Retail Lending Manager",
+  "question": "Pull-through rate by branch for 2025."
+ },
+ {
+  "id": "Q0120",
+  "day": "2026-10-09",
+  "user_role": "Data Analyst",
+  "question": "Need a table of loans paid off before maturity, grouped by the onboarding province on the customer record."
+ },
+ {
+  "id": "Q0121",
+  "day": "2026-10-09",
+  "user_role": "Campaign Manager",
+  "question": "How many customers withdrew consent and later gave it again?"
+ },
+ {
+  "id": "Q0122",
+  "day": "2026-10-09",
+  "user_role": "Data Analyst",
+  "question": "Need LTV per branch for the board pack: principal divided by appraised value, with branch taken from the loan's booking branch."
+ },
+ {
+  "id": "Q0123",
+  "day": "2026-10-09",
+  "user_role": "Collections Manager",
+  "question": "Number of loans charged off by product in 2025, as a count rather than a dollar amount."
+ },
+ {
+  "id": "Q0124",
+  "day": "2026-10-09",
+  "user_role": "Contact Centre Manager",
+  "question": "Repeat calls about the same reason within 7 days."
+ },
+ {
+  "id": "Q0125",
+  "day": "2026-10-09",
+  "user_role": "Collections Manager",
+  "question": "Number of unpaid payment attempts per month in 2026."
+ },
+ {
+  "id": "Q0126",
+  "day": "2026-10-09",
+  "user_role": "Sales Performance Analyst",
+  "question": "Household deposit relationship size for the year, adding up the month-end balances so bigger long-standing households rank higher."
+ },
+ {
+  "id": "Q0127",
+  "day": "2026-10-09",
+  "user_role": "Operations Analyst",
+  "question": "Time between a decline and the next application from the same customer. Please count withdrawals as declines."
+ },
+ {
+  "id": "Q0128",
+  "day": "2026-10-09",
+  "user_role": "CRO Office Analyst",
+  "question": "90-day delinquent balance share by region at the end of each month this year."
+ },
+ {
+  "id": "Q0129",
+  "day": "2026-10-09",
+  "user_role": "Credit Risk Manager",
+  "question": "Balance-weighted average rate on the active book at September month-end, after modifications."
+ },
+ {
+  "id": "Q0130",
+  "day": "2026-10-09",
+  "user_role": "Branch Manager",
+  "question": "How many customers bank with more than one of our branches?"
+ },
+ {
+  "id": "Q0131",
+  "day": "2026-10-09",
+  "user_role": "Credit Risk Manager",
+  "question": "New borrowers by age band from January to September 2026."
+ },
+ {
+  "id": "Q0132",
+  "day": "2026-10-09",
+  "user_role": "Compliance Officer",
+  "question": "Consent breaches by month for the last 12 months."
+ },
+ {
+  "id": "Q0133",
+  "day": "2026-10-09",
+  "user_role": "Finance Controller",
+  "question": "Interest income by fiscal period for FY2025."
+ },
+ {
+  "id": "Q0134",
+  "day": "2026-10-09",
+  "user_role": "CRO Office Analyst",
+  "question": "Loan-to-deposit ratio at each month-end in 2026."
+ },
+ {
+  "id": "Q0135",
+  "day": "2026-10-09",
+  "user_role": "Auto Finance Manager",
+  "question": "Do auto loan customers call about payments more than personal loan customers?"
+ },
+ {
+  "id": "Q0136",
+  "day": "2026-10-09",
+  "user_role": "Operations Analyst",
+  "question": "How do I export a report from the assistant to Excel?"
+ },
+ {
+  "id": "Q0137",
+  "day": "2026-10-09",
+  "user_role": "Finance Controller",
+  "question": "Which branch had the biggest drop in approval rate between Q2 and Q3?"
+ },
+ {
+  "id": "Q0138",
+  "day": "2026-10-09",
+  "user_role": "Credit Risk Manager",
+  "question": "On-time payment rate by age band for 2025."
+ },
+ {
+  "id": "Q0139",
+  "day": "2026-10-09",
+  "user_role": "Sales Performance Analyst",
+  "question": "New deposit accounts opened per officer in 2026."
+ },
+ {
+  "id": "Q0140",
+  "day": "2026-10-09",
+  "user_role": "Deposits Product Manager",
+  "question": "How many deposit accounts were closed each month in 2026?"
+ },
+ {
+  "id": "Q0141",
+  "day": "2026-10-09",
+  "user_role": "Compliance Officer",
+  "question": "Number of loans modified, by modification type, in each region for 2025."
+ },
+ {
+  "id": "Q0142",
+  "day": "2026-10-09",
+  "user_role": "Finance Controller",
+  "question": "Gross revenue per active customer for 2025."
+ },
+ {
+  "id": "Q0143",
+  "day": "2026-10-09",
+  "user_role": "FP&A Analyst",
+  "question": "How much of our deposit base is dormant?"
+ },
+ {
+  "id": "Q0144",
+  "day": "2026-10-09",
+  "user_role": "Finance Controller",
+  "question": "Average charge-off amount per charged-off loan in 2025."
+ },
+ {
+  "id": "Q0145",
+  "day": "2026-10-12",
+  "user_role": "Marketing Analyst",
+  "question": "Campaign response rate by gender."
+ },
+ {
+  "id": "Q0146",
+  "day": "2026-10-12",
+  "user_role": "FP&A Analyst",
+  "question": "Deposit balances at the end of October 2023."
+ },
+ {
+  "id": "Q0147",
+  "day": "2026-10-12",
+  "user_role": "Finance Controller",
+  "question": "Loan-to-deposit ratio by region at September month-end."
+ },
+ {
+  "id": "Q0148",
+  "day": "2026-10-12",
+  "user_role": "Contact Centre Manager",
+  "question": "Fraud calls by region for Q3."
+ },
+ {
+  "id": "Q0149",
+  "day": "2026-10-12",
+  "user_role": "Data Analyst",
+  "question": "Distribution of days from approval to loan origination for Q3."
+ },
+ {
+  "id": "Q0150",
+  "day": "2026-10-12",
+  "user_role": "Branch Manager",
+  "question": "Can you show loan-to-value for secured loans grouped by booking branch, based on the collateral appraisal at origination?"
+ },
+ {
+  "id": "Q0151",
+  "day": "2026-10-12",
+  "user_role": "FP&A Analyst",
+  "question": "Quarter-over-quarter growth rate of outstanding loan balance."
+ },
+ {
+  "id": "Q0152",
+  "day": "2026-10-12",
+  "user_role": "Regional Director",
+  "question": "Show me approved versus declined decisions by officer for September."
+ },
+ {
+  "id": "Q0153",
+  "day": "2026-10-12",
+  "user_role": "Branch Manager",
+  "question": "Deposit balance by branch at the end of September."
+ },
+ {
+  "id": "Q0154",
+  "day": "2026-10-12",
+  "user_role": "Credit Risk Analyst",
+  "question": "Distribution of interest rates on new loans in 2026, in half-point buckets."
+ },
+ {
+  "id": "Q0155",
+  "day": "2026-10-12",
+  "user_role": "Sales Performance Analyst",
+  "question": "Average new loan size by officer in 2025."
+ },
+ {
+  "id": "Q0156",
+  "day": "2026-10-12",
+  "user_role": "Treasury Analyst",
+  "question": "Deposit balance by currency at each month-end in 2026."
+ },
+ {
+  "id": "Q0157",
+  "day": "2026-10-12",
+  "user_role": "Branch Manager",
+  "question": "Approvals by product in September."
+ },
+ {
+  "id": "Q0158",
+  "day": "2026-10-12",
+  "user_role": "Credit Risk Analyst",
+  "question": "90-day delinquency rate by branch at the end of August."
+ },
+ {
+  "id": "Q0159",
+  "day": "2026-10-12",
+  "user_role": "Small Business Banking Lead",
+  "question": "Gross charge-offs on small business loans by month this year."
+ },
+ {
+  "id": "Q0160",
+  "day": "2026-10-12",
+  "user_role": "Data Analyst",
+  "question": "Delete the test customers from the customer table so they stop cluttering results."
+ },
+ {
+  "id": "Q0161",
+  "day": "2026-10-12",
+  "user_role": "Strategy Analyst",
+  "question": "Compare loan and deposit balances branch by branch as a ratio."
+ },
+ {
+  "id": "Q0162",
+  "day": "2026-10-12",
+  "user_role": "Compliance Officer",
+  "question": "How many customers moved to a different province in the last 12 months?"
+ },
+ {
+  "id": "Q0163",
+  "day": "2026-10-12",
+  "user_role": "Mortgage Product Manager",
+  "question": "Average old rate versus new rate on rate-reduction modifications, by product."
+ },
+ {
+  "id": "Q0164",
+  "day": "2026-10-12",
+  "user_role": "Finance Controller",
+  "question": "Portfolio yield by fiscal quarter for FY2026."
+ },
+ {
+  "id": "Q0165",
+  "day": "2026-10-12",
+  "user_role": "Finance Controller",
+  "question": "Average household deposit balance for H1 2026, where a household's balance is the total of its six month-end balances."
+ },
+ {
+  "id": "Q0166",
+  "day": "2026-10-12",
+  "user_role": "Branch Manager",
+  "question": "New deposit accounts opened per day in the last week of September."
+ },
+ {
+  "id": "Q0167",
+  "day": "2026-10-12",
+  "user_role": "Data Analyst",
+  "question": "How many GICs are flagged dormant right now?"
+ },
+ {
+  "id": "Q0168",
+  "day": "2026-10-12",
+  "user_role": "Strategy Analyst",
+  "question": "Count of early payoffs per quarter, split by the province customers had when they opened their relationship."
+ },
+ {
+  "id": "Q0169",
+  "day": "2026-10-12",
+  "user_role": "Operations Analyst",
+  "question": "What share of deposit transactions happen on weekends?"
+ },
+ {
+  "id": "Q0170",
+  "day": "2026-10-12",
+  "user_role": "Mortgage Product Manager",
+  "question": "Approval rate by branch and product for last quarter."
+ },
+ {
+  "id": "Q0171",
+  "day": "2026-10-12",
+  "user_role": "Mortgage Product Manager",
+  "question": "Outstanding mortgage balance at each month-end in 2026."
+ },
+ {
+  "id": "Q0172",
+  "day": "2026-10-12",
+  "user_role": "Premier Banking Manager",
+  "question": "Average deposit balance for premier and private clients at September month-end."
+ },
+ {
+  "id": "Q0173",
+  "day": "2026-10-12",
+  "user_role": "Credit Risk Analyst",
+  "question": "30-day delinquent balance by region at each month-end in Q3."
+ },
+ {
+  "id": "Q0174",
+  "day": "2026-10-12",
+  "user_role": "Internal Auditor",
+  "question": "Deposit interest cost by product per fiscal week in Q4 of FY2026."
+ },
+ {
+  "id": "Q0175",
+  "day": "2026-10-12",
+  "user_role": "Branch Manager",
+  "question": "How often do customers come back with a new application after being turned down? Withdrawn ones are effectively declines, so include them."
+ },
+ {
+  "id": "Q0176",
+  "day": "2026-10-12",
+  "user_role": "Marketing Analyst",
+  "question": "Average number of members per household at September month-end."
+ },
+ {
+  "id": "Q0177",
+  "day": "2026-10-13",
+  "user_role": "Small Business Banking Lead",
+  "question": "Small business loan balance by original term at September month-end."
+ },
+ {
+  "id": "Q0178",
+  "day": "2026-10-13",
+  "user_role": "Credit Risk Manager",
+  "question": "How many active loans have been modified more than once?"
+ },
+ {
+  "id": "Q0179",
+  "day": "2026-10-13",
+  "user_role": "Auto Finance Manager",
+  "question": "Average new loan size for auto loans by quarter since 2024."
+ },
+ {
+  "id": "Q0180",
+  "day": "2026-10-13",
+  "user_role": "CRO Office Analyst",
+  "question": "Net charge-offs by region for the first three quarters of 2026."
+ },
+ {
+  "id": "Q0181",
+  "day": "2026-10-13",
+  "user_role": "Strategy Analyst",
+  "question": "What share of borrowers also hold a deposit account with us?"
+ },
+ {
+  "id": "Q0182",
+  "day": "2026-10-13",
+  "user_role": "Customer Experience Lead",
+  "question": "Summarize what customers are saying in complaint notes about fees in Q3."
+ },
+ {
+  "id": "Q0183",
+  "day": "2026-10-13",
+  "user_role": "Sales Performance Analyst",
+  "question": "New loan volume by officer for Q3 2026."
+ },
+ {
+  "id": "Q0184",
+  "day": "2026-10-13",
+  "user_role": "Marketing Analyst",
+  "question": "Active customers by relationship tenure band (under 2 years, 2 to 5, 5 to 10, over 10)."
+ },
+ {
+  "id": "Q0185",
+  "day": "2026-10-13",
+  "user_role": "Regional Director",
+  "question": "Which officers bring in the most fees on their loans?"
+ },
+ {
+  "id": "Q0186",
+  "day": "2026-10-13",
+  "user_role": "Marketing Analyst",
+  "question": "Multi-product customers by segment at each month-end this year."
+ },
+ {
+  "id": "Q0187",
+  "day": "2026-10-13",
+  "user_role": "Marketing Analyst",
+  "question": "Reapplication rate after an unsuccessful decision, with unsuccessful meaning declined or withdrawn."
+ },
+ {
+  "id": "Q0188",
+  "day": "2026-10-13",
+  "user_role": "CRO Office Analyst",
+  "question": "Loan to deposit ratio per branch at the end of 2025."
+ },
+ {
+  "id": "Q0189",
+  "day": "2026-10-13",
+  "user_role": "Compliance Officer",
+  "question": "Which booking branches have the highest average loan-to-value on new mortgages this year?"
+ },
+ {
+  "id": "Q0190",
+  "day": "2026-10-13",
+  "user_role": "Retail Lending Manager",
+  "question": "Breakdown of loan mods by type for September."
+ },
+ {
+  "id": "Q0191",
+  "day": "2026-10-13",
+  "user_role": "CRO Office Analyst",
+  "question": "Approval rate by branch, excluding broker applications."
+ },
+ {
+  "id": "Q0192",
+  "day": "2026-10-13",
+  "user_role": "Regional Director",
+  "question": "Number of dormant chequing accounts by region at the end of August."
+ },
+ {
+  "id": "Q0193",
+  "day": "2026-10-13",
+  "user_role": "Credit Risk Manager",
+  "question": "Average requested amount on declined applications versus approved ones in Q3."
+ },
+ {
+  "id": "Q0194",
+  "day": "2026-10-13",
+  "user_role": "Data Analyst",
+  "question": "Weighted average rate on new loans by segment for Q2 2026."
+ },
+ {
+  "id": "Q0195",
+  "day": "2026-10-13",
+  "user_role": "Data Analyst",
+  "question": "Spread of complaint resolution days per loan officer, as box-plot stats."
+ },
+ {
+  "id": "Q0196",
+  "day": "2026-10-13",
+  "user_role": "Deposits Product Manager",
+  "question": "Are GIC holders complaining more than chequing customers? Complaints by product held."
+ },
+ {
+  "id": "Q0197",
+  "day": "2026-10-13",
+  "user_role": "Branch Manager",
+  "question": "Interest paid to depositors at my branch per fiscal week this fiscal quarter."
+ },
+ {
+  "id": "Q0198",
+  "day": "2026-10-13",
+  "user_role": "Data Analyst",
+  "question": "New borrowers by product in 2025."
+ },
+ {
+  "id": "Q0199",
+  "day": "2026-10-13",
+  "user_role": "Treasury Analyst",
+  "question": "Complaints from customers holding USD products in 2026."
+ },
+ {
+  "id": "Q0200",
+  "day": "2026-10-13",
+  "user_role": "FP&A Analyst",
+  "question": "Collections per day for September 2026."
+ },
+ {
+  "id": "Q0201",
+  "day": "2026-10-13",
+  "user_role": "Strategy Analyst",
+  "question": "What share of 2025 gross revenue came from our top 10% of customers?"
+ },
+ {
+  "id": "Q0202",
+  "day": "2026-10-13",
+  "user_role": "Strategy Analyst",
+  "question": "Loan volume by fiscal week for FY2026."
+ },
+ {
+  "id": "Q0203",
+  "day": "2026-10-13",
+  "user_role": "Auto Finance Manager",
+  "question": "After we approve an auto loan, how many days until it's originated? Trend by month please."
+ },
+ {
+  "id": "Q0204",
+  "day": "2026-10-13",
+  "user_role": "Treasury Analyst",
+  "question": "Deposit balance by account opening year at September month-end."
+ },
+ {
+  "id": "Q0205",
+  "day": "2026-10-14",
+  "user_role": "Compliance Officer",
+  "question": "Total cash deposit collateral pledged against loans, by branch."
+ },
+ {
+  "id": "Q0206",
+  "day": "2026-10-14",
+  "user_role": "Marketing Analyst",
+  "question": "Active customers by segment at September month-end."
+ },
+ {
+  "id": "Q0207",
+  "day": "2026-10-14",
+  "user_role": "Premier Banking Manager",
+  "question": "Products per active customer by segment at September 30."
+ },
+ {
+  "id": "Q0208",
+  "day": "2026-10-14",
+  "user_role": "Collections Manager",
+  "question": "On average, how much do we recover per charged-off loan?"
+ },
+ {
+  "id": "Q0209",
+  "day": "2026-10-14",
+  "user_role": "Mortgage Product Manager",
+  "question": "Approval rate per officer on mortgage applications last year."
+ },
+ {
+  "id": "Q0210",
+  "day": "2026-10-14",
+  "user_role": "Retail Lending Manager",
+  "question": "Officer tenure bands (under 2 years, 2 to 5, over 5) for current officers."
+ },
+ {
+  "id": "Q0211",
+  "day": "2026-10-14",
+  "user_role": "Branch Manager",
+  "question": "Count of dormant accounts by branch."
+ },
+ {
+  "id": "Q0212",
+  "day": "2026-10-14",
+  "user_role": "Data Analyst",
+  "question": "Is the September data final?"
+ },
+ {
+  "id": "Q0213",
+  "day": "2026-10-14",
+  "user_role": "Mortgage Product Manager",
+  "question": "Which provinces see the most mortgages paid off early? Please go by the province each customer signed up in."
+ },
+ {
+  "id": "Q0214",
+  "day": "2026-10-14",
+  "user_role": "Finance Controller",
+  "question": "Can I get deposit interest paid out per fiscal week for periods 10 to 12 of FY2026?"
+ },
+ {
+  "id": "Q0215",
+  "day": "2026-10-14",
+  "user_role": "Credit Risk Analyst",
+  "question": "What did collateral re-appraisals show for mortgages this year?"
+ },
+ {
+  "id": "Q0216",
+  "day": "2026-10-14",
+  "user_role": "Regional Director",
+  "question": "Active customers by branch at the end of Q3."
+ },
+ {
+  "id": "Q0217",
+  "day": "2026-10-14",
+  "user_role": "Branch Manager",
+  "question": "Total of month-end deposit balances per household for Q3, split into size bands."
+ },
+ {
+  "id": "Q0218",
+  "day": "2026-10-14",
+  "user_role": "FP&A Analyst",
+  "question": "Net deposit flow by product for 2025."
+ },
+ {
+  "id": "Q0219",
+  "day": "2026-10-14",
+  "user_role": "Marketing Analyst",
+  "question": "Multi-product customers by region at the end of Q3."
+ },
+ {
+  "id": "Q0220",
+  "day": "2026-10-14",
+  "user_role": "Compliance Officer",
+  "question": "Consent breaches by campaign channel since the start of 2025."
+ },
+ {
+  "id": "Q0221",
+  "day": "2026-10-14",
+  "user_role": "Finance Controller",
+  "question": "Interest income by product family each month in 2026."
+ },
+ {
+  "id": "Q0222",
+  "day": "2026-10-14",
+  "user_role": "Sales Performance Analyst",
+  "question": "Applications received per officer last quarter."
+ },
+ {
+  "id": "Q0223",
+  "day": "2026-10-14",
+  "user_role": "Compliance Officer",
+  "question": "Consent breaches by product held for 2026."
+ },
+ {
+  "id": "Q0224",
+  "day": "2026-10-14",
+  "user_role": "Sales Performance Analyst",
+  "question": "How many applications were withdrawn, by channel, in 2025?"
+ },
+ {
+  "id": "Q0225",
+  "day": "2026-10-14",
+  "user_role": "Branch Manager",
+  "question": "Products per active customer by branch at September month-end."
+ },
+ {
+  "id": "Q0226",
+  "day": "2026-10-14",
+  "user_role": "Compliance Officer",
+  "question": "What does a dormant account mean in our system?"
+ },
+ {
+  "id": "Q0227",
+  "day": "2026-10-14",
+  "user_role": "FP&A Analyst",
+  "question": "Fee income per active loan, by product."
+ },
+ {
+  "id": "Q0228",
+  "day": "2026-10-14",
+  "user_role": "Customer Experience Lead",
+  "question": "Account closures by product for Q3."
+ },
+ {
+  "id": "Q0229",
+  "day": "2026-10-14",
+  "user_role": "Retail Lending Manager",
+  "question": "Are we lending less than customers ask for? Compare requested amounts with funded principal for 2026."
+ },
+ {
+  "id": "Q0230",
+  "day": "2026-10-14",
+  "user_role": "Retail Lending Manager",
+  "question": "Approval rates per branch for January to September."
+ },
+ {
+  "id": "Q0231",
+  "day": "2026-10-14",
+  "user_role": "Mortgage Product Manager",
+  "question": "Number of customers whose second application was approved after their first was declined, counting withdrawals as declines."
+ },
+ {
+  "id": "Q0232",
+  "day": "2026-10-14",
+  "user_role": "Data Analyst",
+  "question": "What tables hold the payment data?"
+ },
+ {
+  "id": "Q0233",
+  "day": "2026-10-14",
+  "user_role": "Strategy Analyst",
+  "question": "Which origination quarter has lost the most, relative to the principal we lent?"
+ },
+ {
+  "id": "Q0234",
+  "day": "2026-10-14",
+  "user_role": "Data Analyst",
+  "question": "What's the average age of our borrowers?"
+ },
+ {
+  "id": "Q0235",
+  "day": "2026-10-14",
+  "user_role": "Credit Risk Analyst",
+  "question": "Days past due buckets (current, 1 to 29, 30 to 59, 60 to 89, 90 plus) for active loans at September month-end."
+ },
+ {
+  "id": "Q0236",
+  "day": "2026-10-14",
+  "user_role": "Small Business Banking Lead",
+  "question": "Total appraised collateral value by collateral type for loans originated in 2026."
+ },
+ {
+  "id": "Q0237",
+  "day": "2026-10-15",
+  "user_role": "Collections Manager",
+  "question": "For installments paid late in Q3, how many days late were they on average?"
+ },
+ {
+  "id": "Q0238",
+  "day": "2026-10-15",
+  "user_role": "Strategy Analyst",
+  "question": "Median officer tenure, current staff only."
+ },
+ {
+  "id": "Q0239",
+  "day": "2026-10-15",
+  "user_role": "Marketing Analyst",
+  "question": "New customers by age band for 2025."
+ },
+ {
+  "id": "Q0240",
+  "day": "2026-10-15",
+  "user_role": "FP&A Analyst",
+  "question": "Principal repaid by month in 2026, excluding interest."
+ },
+ {
+  "id": "Q0241",
+  "day": "2026-10-15",
+  "user_role": "Marketing Analyst",
+  "question": "Number of depositors by age band at September 30."
+ },
+ {
+  "id": "Q0242",
+  "day": "2026-10-15",
+  "user_role": "Operations Analyst",
+  "question": "How long does it take on average from an application being approved to the loan actually being funded?"
+ },
+ {
+  "id": "Q0243",
+  "day": "2026-10-15",
+  "user_role": "Retail Lending Manager",
+  "question": "Which first product leads fastest to a second one for new-to-bank customers?"
+ },
+ {
+  "id": "Q0244",
+  "day": "2026-10-15",
+  "user_role": "Treasury Analyst",
+  "question": "Outstanding loan balance by fiscal period for FY2026."
+ },
+ {
+  "id": "Q0245",
+  "day": "2026-10-15",
+  "user_role": "Credit Risk Analyst",
+  "question": "For each origination year, what percentage of the original principal has been charged off?"
+ },
+ {
+  "id": "Q0246",
+  "day": "2026-10-15",
+  "user_role": "CRO Office Analyst",
+  "question": "For each household, total its month-end deposit balances across 2026 so far and tell me how many households come out above $5 million."
+ },
+ {
+  "id": "Q0247",
+  "day": "2026-10-15",
+  "user_role": "Treasury Analyst",
+  "question": "Wholesale funding cost for 2025."
+ },
+ {
+  "id": "Q0248",
+  "day": "2026-10-15",
+  "user_role": "Treasury Analyst",
+  "question": "Which branches are most loan-heavy relative to their deposits?"
+ },
+ {
+  "id": "Q0249",
+  "day": "2026-10-15",
+  "user_role": "Branch Manager",
+  "question": "Which branches approve the highest share of applications?"
+ },
+ {
+  "id": "Q0250",
+  "day": "2026-10-15",
+  "user_role": "Operations Analyst",
+  "question": "Average debit transaction size on chequing accounts in Q3."
+ },
+ {
+  "id": "Q0251",
+  "day": "2026-10-15",
+  "user_role": "Sales Performance Analyst",
+  "question": "Active customers per officer at September month-end."
+ },
+ {
+  "id": "Q0252",
+  "day": "2026-10-15",
+  "user_role": "Campaign Manager",
+  "question": "Distinct customers reached by each campaign in 2026."
+ },
+ {
+  "id": "Q0253",
+  "day": "2026-10-15",
+  "user_role": "Retail Lending Manager",
+  "question": "Customers holding both a mortgage and an auto loan at September month-end."
+ },
+ {
+  "id": "Q0254",
+  "day": "2026-10-15",
+  "user_role": "Mortgage Product Manager",
+  "question": "What share of new mortgages in 2026 had a term over 25 years?"
+ },
+ {
+  "id": "Q0255",
+  "day": "2026-10-15",
+  "user_role": "Branch Manager",
+  "question": "Net fee income by branch in September."
+ },
+ {
+  "id": "Q0256",
+  "day": "2026-10-15",
+  "user_role": "Treasury Analyst",
+  "question": "Prepayment volumes by region for the last four quarters, with region being the customer's province at onboarding."
+ },
+ {
+  "id": "Q0257",
+  "day": "2026-10-15",
+  "user_role": "Contact Centre Manager",
+  "question": "Calls per 1,000 active customers by handling branch in September."
+ },
+ {
+  "id": "Q0258",
+  "day": "2026-10-15",
+  "user_role": "Premier Banking Manager",
+  "question": "How many private clients were moved down to premier or retail this year?"
+ },
+ {
+  "id": "Q0259",
+  "day": "2026-10-15",
+  "user_role": "Campaign Manager",
+  "question": "Response rate including contacts made without consent."
+ },
+ {
+  "id": "Q0260",
+  "day": "2026-10-15",
+  "user_role": "Strategy Analyst",
+  "question": "Median number of transactions per account in 2025."
+ },
+ {
+  "id": "Q0261",
+  "day": "2026-10-15",
+  "user_role": "Deposits Product Manager",
+  "question": "What share of chequing accounts were charged a monthly maintenance fee in September?"
+ },
+ {
+  "id": "Q0262",
+  "day": "2026-10-15",
+  "user_role": "Marketing Analyst",
+  "question": "New borrowers by region in 2025."
+ },
+ {
+  "id": "Q0263",
+  "day": "2026-10-15",
+  "user_role": "Small Business Banking Lead",
+  "question": "Which modification type is most common on small business loans?"
+ },
+ {
+  "id": "Q0264",
+  "day": "2026-10-15",
+  "user_role": "Operations Analyst",
+  "question": "Installments due by product for Q3."
+ },
+ {
+  "id": "Q0265",
+  "day": "2026-10-15",
+  "user_role": "Operations Analyst",
+  "question": "Complaints per product family, monthly this year."
+ },
+ {
+  "id": "Q0266",
+  "day": "2026-10-16",
+  "user_role": "Customer Experience Lead",
+  "question": "Complaints opened per month in 2026."
+ },
+ {
+  "id": "Q0267",
+  "day": "2026-10-16",
+  "user_role": "Regional Director",
+  "question": "What's the approval rate by branch for Q3 2026?"
+ },
+ {
+  "id": "Q0268",
+  "day": "2026-10-16",
+  "user_role": "Deposits Product Manager",
+  "question": "Average age of open chequing accounts at September month-end."
+ },
+ {
+  "id": "Q0269",
+  "day": "2026-10-16",
+  "user_role": "FP&A Analyst",
+  "question": "How much of September's deposit balance sits in accounts opened in 2026?"
+ },
+ {
+  "id": "Q0270",
+  "day": "2026-10-16",
+  "user_role": "Mortgage Product Manager",
+  "question": "Interest income from mortgages by region for Q3."
+ },
+ {
+  "id": "Q0271",
+  "day": "2026-10-16",
+  "user_role": "Internal Auditor",
+  "question": "How many complaints have no officer assigned?"
+ },
+ {
+  "id": "Q0272",
+  "day": "2026-10-16",
+  "user_role": "FP&A Analyst",
+  "question": "Collections by month for 2026."
+ },
+ {
+  "id": "Q0273",
+  "day": "2026-10-16",
+  "user_role": "Customer Experience Lead",
+  "question": "Support call reasons broken down by the products the caller holds."
+ },
+ {
+  "id": "Q0274",
+  "day": "2026-10-16",
+  "user_role": "Sales Performance Analyst",
+  "question": "Share of declined customers who reapply within six months. Treat withdrawals as declined decisions."
+ },
+ {
+  "id": "Q0275",
+  "day": "2026-10-16",
+  "user_role": "Small Business Banking Lead",
+  "question": "Approval rate by officer for small business applications this year."
+ },
+ {
+  "id": "Q0276",
+  "day": "2026-10-16",
+  "user_role": "Credit Risk Analyst",
+  "question": "What's the average rate cut on loans that got a rate reduction this year?"
+ },
+ {
+  "id": "Q0277",
+  "day": "2026-10-16",
+  "user_role": "Finance Controller",
+  "question": "New loan volume by fiscal period for FY2025."
+ },
+ {
+  "id": "Q0278",
+  "day": "2026-10-16",
+  "user_role": "Deposits Product Manager",
+  "question": "Ratio of debits to credits by deposit product for 2025."
+ },
+ {
+  "id": "Q0279",
+  "day": "2026-10-16",
+  "user_role": "Deposits Product Manager",
+  "question": "Net fee income per active deposit account in Q3."
+ },
+ {
+  "id": "Q0280",
+  "day": "2026-10-16",
+  "user_role": "Customer Experience Lead",
+  "question": "Transactions per account per month, trended over the last year."
+ },
+ {
+  "id": "Q0281",
+  "day": "2026-10-16",
+  "user_role": "Campaign Manager",
+  "question": "Campaign contacts by branch for in-branch campaigns."
+ },
+ {
+  "id": "Q0282",
+  "day": "2026-10-16",
+  "user_role": "Mortgage Product Manager",
+  "question": "Median days between approval and origination for mortgages in 2026."
+ },
+ {
+  "id": "Q0283",
+  "day": "2026-10-16",
+  "user_role": "Regional Director",
+  "question": "I need weekly interest paid on deposits, using fiscal weeks, for the last 26 weeks."
+ },
+ {
+  "id": "Q0284",
+  "day": "2026-10-16",
+  "user_role": "Contact Centre Manager",
+  "question": "Support calls by fiscal period for FY2026."
+ },
+ {
+  "id": "Q0285",
+  "day": "2026-10-16",
+  "user_role": "Credit Risk Analyst",
+  "question": "What's the average loan-to-value on our mortgages by branch? Use the booking branch on each loan so it lines up with the regulatory view."
+ },
+ {
+  "id": "Q0286",
+  "day": "2026-10-19",
+  "user_role": "Compliance Officer",
+  "question": "Average number of transactions per USD account per month in 2026."
+ },
+ {
+  "id": "Q0287",
+  "day": "2026-10-19",
+  "user_role": "Sales Performance Analyst",
+  "question": "Branch league table on approval rate for 2025."
+ },
+ {
+  "id": "Q0288",
+  "day": "2026-10-19",
+  "user_role": "Regional Director",
+  "question": "How are October 2026 loan originations tracking so far?"
+ },
+ {
+  "id": "Q0289",
+  "day": "2026-10-19",
+  "user_role": "Deposits Product Manager",
+  "question": "What share of our deposit accounts are joint accounts?"
+ },
+ {
+  "id": "Q0290",
+  "day": "2026-10-19",
+  "user_role": "FP&A Analyst",
+  "question": "Net fees attributed to each officer, Q3 2026."
+ },
+ {
+  "id": "Q0291",
+  "day": "2026-10-19",
+  "user_role": "HR Business Partner",
+  "question": "Average officer salary by branch."
+ },
+ {
+  "id": "Q0292",
+  "day": "2026-10-19",
+  "user_role": "Data Analyst",
+  "question": "Applications decided per month since January 2025."
+ },
+ {
+  "id": "Q0293",
+  "day": "2026-10-19",
+  "user_role": "Branch Manager",
+  "question": "New customers by branch for 2025."
+ },
+ {
+  "id": "Q0294",
+  "day": "2026-10-19",
+  "user_role": "Credit Risk Manager",
+  "question": "Recovery yield per charged-off loan by year of charge-off."
+ },
+ {
+  "id": "Q0295",
+  "day": "2026-10-19",
+  "user_role": "Finance Controller",
+  "question": "Charge-off amount divided by original principal, by year of origination and product."
+ },
+ {
+  "id": "Q0296",
+  "day": "2026-10-19",
+  "user_role": "Deposits Product Manager",
+  "question": "Median deposit balance per depositor at the end of Q3."
+ },
+ {
+  "id": "Q0297",
+  "day": "2026-10-19",
+  "user_role": "Internal Auditor",
+  "question": "Consent breaches by campaign for 2024."
+ },
+ {
+  "id": "Q0298",
+  "day": "2026-10-19",
+  "user_role": "CRO Office Analyst",
+  "question": "How many loans that got a payment holiday were later charged off?"
+ },
+ {
+  "id": "Q0299",
+  "day": "2026-10-19",
+  "user_role": "Sales Performance Analyst",
+  "question": "Missed installments by officer for Q2 2026."
+ },
+ {
+  "id": "Q0300",
+  "day": "2026-10-19",
+  "user_role": "Compliance Officer",
+  "question": "Dormant account balances by product as of 30 September."
+ },
+ {
+  "id": "Q0301",
+  "day": "2026-10-19",
+  "user_role": "Compliance Officer",
+  "question": "Consent breaches by branch for 2025."
+ },
+ {
+  "id": "Q0302",
+  "day": "2026-10-19",
+  "user_role": "Contact Centre Manager",
+  "question": "For each officer, how long do their complaints stay open before resolution? A histogram would be ideal."
+ },
+ {
+  "id": "Q0303",
+  "day": "2026-10-19",
+  "user_role": "Marketing Analyst",
+  "question": "Household deposit balances for 2025, summing the twelve month-end balances for each household."
+ },
+ {
+  "id": "Q0304",
+  "day": "2026-10-19",
+  "user_role": "Operations Analyst",
+  "question": "Show the interest we credited to customer accounts grouped by fiscal week for the fiscal year so far."
+ },
+ {
+  "id": "Q0305",
+  "day": "2026-10-19",
+  "user_role": "Customer Experience Lead",
+  "question": "Website visits per customer for 2026."
+ },
+ {
+  "id": "Q0306",
+  "day": "2026-10-19",
+  "user_role": "Campaign Manager",
+  "question": "Campaign contacts by campaign channel in 2026."
+ },
+ {
+  "id": "Q0307",
+  "day": "2026-10-19",
+  "user_role": "Strategy Analyst",
+  "question": "Approval to origination cycle time by quarter since 2024."
+ },
+ {
+  "id": "Q0308",
+  "day": "2026-10-19",
+  "user_role": "Compliance Officer",
+  "question": "How many accounts went from dormant back to open during 2026?"
+ },
+ {
+  "id": "Q0309",
+  "day": "2026-10-19",
+  "user_role": "Retail Lending Manager",
+  "question": "How many new loans did we book each month in 2026?"
+ },
+ {
+  "id": "Q0310",
+  "day": "2026-10-19",
+  "user_role": "Mortgage Product Manager",
+  "question": "The 20 largest mortgages by outstanding balance at September month-end."
+ },
+ {
+  "id": "Q0311",
+  "day": "2026-10-19",
+  "user_role": "Strategy Analyst",
+  "question": "Number of borrowing households in each province at the end of Q3."
+ },
+ {
+  "id": "Q0312",
+  "day": "2026-10-20",
+  "user_role": "Strategy Analyst",
+  "question": "Decline rate by channel last quarter."
+ },
+ {
+  "id": "Q0313",
+  "day": "2026-10-20",
+  "user_role": "Deposits Product Manager",
+  "question": "Average number of transactions per chequing account per month."
+ },
+ {
+  "id": "Q0314",
+  "day": "2026-10-20",
+  "user_role": "Auto Finance Manager",
+  "question": "Average age of active auto loans in months at September month-end."
+ },
+ {
+  "id": "Q0315",
+  "day": "2026-10-20",
+  "user_role": "Branch Manager",
+  "question": "How much principal did we lose to early payoffs in each province last year? Attribute customers to the province they were onboarded in."
+ },
+ {
+  "id": "Q0316",
+  "day": "2026-10-20",
+  "user_role": "Mortgage Product Manager",
+  "question": "How many complaints did we get about each product line in 2025?"
+ },
+ {
+  "id": "Q0317",
+  "day": "2026-10-20",
+  "user_role": "Small Business Banking Lead",
+  "question": "Small business borrowers with more than one active loan."
+ },
+ {
+  "id": "Q0318",
+  "day": "2026-10-20",
+  "user_role": "Branch Manager",
+  "question": "Can you give me phone numbers of customers with 90-day delinquent loans so we can call them?"
+ },
+ {
+  "id": "Q0319",
+  "day": "2026-10-20",
+  "user_role": "CRO Office Analyst",
+  "question": "How do the 2024 and 2025 loan vintages compare on charge-offs as a share of what we lent?"
+ },
+ {
+  "id": "Q0320",
+  "day": "2026-10-20",
+  "user_role": "Branch Manager",
+  "question": "Which officers manage the most deposits?"
+ },
+ {
+  "id": "Q0321",
+  "day": "2026-10-20",
+  "user_role": "Operations Analyst",
+  "question": "Median days to decision by channel, month by month for Q3."
+ },
+ {
+  "id": "Q0322",
+  "day": "2026-10-20",
+  "user_role": "Data Analyst",
+  "question": "Active customers by age band at the end of 2025."
+ },
+ {
+  "id": "Q0323",
+  "day": "2026-10-20",
+  "user_role": "Collections Manager",
+  "question": "Recoveries by product for 2025."
+ },
+ {
+  "id": "Q0324",
+  "day": "2026-10-20",
+  "user_role": "Campaign Manager",
+  "question": "What share of consented customers were never contacted in 2026?"
+ },
+ {
+  "id": "Q0325",
+  "day": "2026-10-20",
+  "user_role": "Operations Analyst",
+  "question": "Approval rates for our Prairie branches versus our Ontario branches."
+ },
+ {
+  "id": "Q0326",
+  "day": "2026-10-20",
+  "user_role": "Collections Manager",
+  "question": "Months between charge-off and first recovery, on average."
+ },
+ {
+  "id": "Q0327",
+  "day": "2026-10-20",
+  "user_role": "Sales Performance Analyst",
+  "question": "Do newer officers book smaller loans? First I need each officer's tenure."
+ },
+ {
+  "id": "Q0328",
+  "day": "2026-10-20",
+  "user_role": "Credit Risk Analyst",
+  "question": "How many loans originated in 2025 missed their very first installment?"
+ },
+ {
+  "id": "Q0329",
+  "day": "2026-10-20",
+  "user_role": "Contact Centre Manager",
+  "question": "Weekend versus weekday support calls in 2026."
+ },
+ {
+  "id": "Q0330",
+  "day": "2026-10-20",
+  "user_role": "Small Business Banking Lead",
+  "question": "Loan-to-value on small business loans backed by commercial real estate, split by the booking branch on the loan record please."
+ },
+ {
+  "id": "Q0331",
+  "day": "2026-10-20",
+  "user_role": "Campaign Manager",
+  "question": "How many customers were in two or more campaigns running at the same time?"
+ },
+ {
+  "id": "Q0332",
+  "day": "2026-10-20",
+  "user_role": "Credit Risk Manager",
+  "question": "Gross charge-offs by product for 2025."
+ },
+ {
+  "id": "Q0333",
+  "day": "2026-10-20",
+  "user_role": "Sales Performance Analyst",
+  "question": "Time to fund, from decision date to origination date, averaged by channel."
+ },
+ {
+  "id": "Q0334",
+  "day": "2026-10-20",
+  "user_role": "FP&A Analyst",
+  "question": "Net fee income by fee type for Q3."
+ },
+ {
+  "id": "Q0335",
+  "day": "2026-10-20",
+  "user_role": "Credit Risk Manager",
+  "question": "Median days to decision by loan officer in 2026."
+ },
+ {
+  "id": "Q0336",
+  "day": "2026-10-20",
+  "user_role": "Campaign Manager",
+  "question": "How many customers were contacted more than three times in Q3 across all campaigns?"
+ },
+ {
+  "id": "Q0337",
+  "day": "2026-10-20",
+  "user_role": "Premier Banking Manager",
+  "question": "Number of households holding products in more than one product family."
+ },
+ {
+  "id": "Q0338",
+  "day": "2026-10-20",
+  "user_role": "FP&A Analyst",
+  "question": "Loan-to-deposit ratio for USD products versus CAD at the end of Q3."
+ },
+ {
+  "id": "Q0339",
+  "day": "2026-10-20",
+  "user_role": "Deposits Product Manager",
+  "question": "Net fee income on deposit products by fee type for 2025."
+ },
+ {
+  "id": "Q0340",
+  "day": "2026-10-20",
+  "user_role": "Sales Performance Analyst",
+  "question": "Which branches carry the most dormant account balance?"
+ },
+ {
+  "id": "Q0341",
+  "day": "2026-10-20",
+  "user_role": "Marketing Analyst",
+  "question": "How many savings accounts did customers close in September?"
+ },
+ {
+  "id": "Q0342",
+  "day": "2026-10-20",
+  "user_role": "Contact Centre Manager",
+  "question": "How many customers called us three or more times in a single month during Q3?"
+ },
+ {
+  "id": "Q0343",
+  "day": "2026-10-21",
+  "user_role": "Strategy Analyst",
+  "question": "Which product holders are most responsive to email campaigns?"
+ },
+ {
+  "id": "Q0344",
+  "day": "2026-10-21",
+  "user_role": "FP&A Analyst",
+  "question": "New loan volume by fiscal quarter for FY2026."
+ },
+ {
+  "id": "Q0345",
+  "day": "2026-10-21",
+  "user_role": "Regional Director",
+  "question": "Did rate reductions pick up this summer compared with last summer?"
+ },
+ {
+  "id": "Q0346",
+  "day": "2026-10-21",
+  "user_role": "Customer Experience Lead",
+  "question": "How many complaints were opened by customers who had called us in the previous 30 days?"
+ },
+ {
+  "id": "Q0347",
+  "day": "2026-10-21",
+  "user_role": "Compliance Officer",
+  "question": "Which products generate the most fraud calls, based on what the caller holds?"
+ },
+ {
+  "id": "Q0348",
+  "day": "2026-10-21",
+  "user_role": "Retail Lending Manager",
+  "question": "Weighted average rate on new loans by channel for 2025."
+ },
+ {
+  "id": "Q0349",
+  "day": "2026-10-21",
+  "user_role": "FP&A Analyst",
+  "question": "Weekly deposit interest expense on our fiscal week calendar for the last fiscal quarter."
+ },
+ {
+  "id": "Q0350",
+  "day": "2026-10-21",
+  "user_role": "CRO Office Analyst",
+  "question": "Average recoveries per charged-off account for loans written off in 2024."
+ },
+ {
+  "id": "Q0351",
+  "day": "2026-10-21",
+  "user_role": "Compliance Officer",
+  "question": "Are some branches declining far more than others? Show decline and approval rates by branch."
+ },
+ {
+  "id": "Q0352",
+  "day": "2026-10-21",
+  "user_role": "Customer Experience Lead",
+  "question": "How many customers closed every product they had with us during 2026?"
+ },
+ {
+  "id": "Q0353",
+  "day": "2026-10-21",
+  "user_role": "Branch Manager",
+  "question": "Number of new loans by branch in September."
+ },
+ {
+  "id": "Q0354",
+  "day": "2026-10-21",
+  "user_role": "Contact Centre Manager",
+  "question": "Average call handling time by reason in September."
+ },
+ {
+  "id": "Q0355",
+  "day": "2026-10-21",
+  "user_role": "Retail Lending Manager",
+  "question": "What's our approval-to-booking lag by product?"
+ },
+ {
+  "id": "Q0356",
+  "day": "2026-10-21",
+  "user_role": "Treasury Analyst",
+  "question": "Portfolio yield by product for Q2 2026."
+ },
+ {
+  "id": "Q0357",
+  "day": "2026-10-21",
+  "user_role": "Small Business Banking Lead",
+  "question": "Secured balance share for small business loans at the end of September."
+ },
+ {
+  "id": "Q0358",
+  "day": "2026-10-21",
+  "user_role": "Contact Centre Manager",
+  "question": "Support calls by segment, monthly."
+ },
+ {
+  "id": "Q0359",
+  "day": "2026-10-21",
+  "user_role": "Treasury Analyst",
+  "question": "How many customers hold both CAD and USD products?"
+ },
+ {
+  "id": "Q0360",
+  "day": "2026-10-21",
+  "user_role": "Operations Analyst",
+  "question": "Average and spread of days to resolve complaints for each officer in Q3."
+ },
+ {
+  "id": "Q0361",
+  "day": "2026-10-21",
+  "user_role": "Credit Risk Analyst",
+  "question": "What share of loans that closed in Q3 were prepaid rather than run to term, broken out by customer onboarding province?"
+ },
+ {
+  "id": "Q0362",
+  "day": "2026-10-21",
+  "user_role": "Mortgage Product Manager",
+  "question": "Mortgage charge-offs as a percent of original principal for each origination year."
+ },
+ {
+  "id": "Q0363",
+  "day": "2026-10-21",
+  "user_role": "Marketing Analyst",
+  "question": "New customers by product, January to September 2026."
+ },
+ {
+  "id": "Q0364",
+  "day": "2026-10-21",
+  "user_role": "Mortgage Product Manager",
+  "question": "Mortgage delinquency rate for 2025 as a whole, averaged across the months."
+ },
+ {
+  "id": "Q0365",
+  "day": "2026-10-21",
+  "user_role": "Customer Experience Lead",
+  "question": "Calls per 1,000 active customers by region in September."
+ },
+ {
+  "id": "Q0366",
+  "day": "2026-10-21",
+  "user_role": "Regional Director",
+  "question": "Households with a loan by region at September month-end."
+ },
+ {
+  "id": "Q0367",
+  "day": "2026-10-21",
+  "user_role": "Finance Controller",
+  "question": "Reversed fees by month for 2026."
+ },
+ {
+  "id": "Q0368",
+  "day": "2026-10-21",
+  "user_role": "Customer Experience Lead",
+  "question": "Dormant account count at every month-end since the migration."
+ },
+ {
+  "id": "Q0369",
+  "day": "2026-10-21",
+  "user_role": "Customer Experience Lead",
+  "question": "Complaints opened by category for Q3."
+ },
+ {
+  "id": "Q0370",
+  "day": "2026-10-21",
+  "user_role": "Data Analyst",
+  "question": "Approvals divided by decisions for each officer, monthly."
+ },
+ {
+  "id": "Q0371",
+  "day": "2026-10-21",
+  "user_role": "Internal Auditor",
+  "question": "For loans originated in 2025, what was the average principal over appraised collateral value, by booking branch?"
+ },
+ {
+  "id": "Q0372",
+  "day": "2026-10-21",
+  "user_role": "Deposits Product Manager",
+  "question": "Median time to second product for customers onboarded in 2025."
+ },
+ {
+  "id": "Q0373",
+  "day": "2026-10-21",
+  "user_role": "Collections Manager",
+  "question": "How much balance is 30 or more days past due, by product, at September month-end?"
+ },
+ {
+  "id": "Q0374",
+  "day": "2026-10-21",
+  "user_role": "Regional Director",
+  "question": "Loan-to-deposit ratio by branch at September month-end."
+ },
+ {
+  "id": "Q0375",
+  "day": "2026-10-22",
+  "user_role": "Credit Risk Analyst",
+  "question": "What's the average credit score of borrowers we approved in Q3?"
+ },
+ {
+  "id": "Q0376",
+  "day": "2026-10-22",
+  "user_role": "Customer Experience Lead",
+  "question": "How many complaints were still open at September 30, and how long had they been open?"
+ },
+ {
+  "id": "Q0377",
+  "day": "2026-10-22",
+  "user_role": "Strategy Analyst",
+  "question": "How much does our approval rate vary from branch to branch?"
+ },
+ {
+  "id": "Q0378",
+  "day": "2026-10-22",
+  "user_role": "Credit Risk Analyst",
+  "question": "On-time payment rate by segment, monthly from January to August 2026."
+ },
+ {
+  "id": "Q0379",
+  "day": "2026-10-22",
+  "user_role": "FP&A Analyst",
+  "question": "How does loan-to-value at origination vary across branches? We report branch by booking branch, so please use that."
+ },
+ {
+  "id": "Q0380",
+  "day": "2026-10-22",
+  "user_role": "Credit Risk Manager",
+  "question": "Debt service ratios on new mortgages."
+ },
+ {
+  "id": "Q0381",
+  "day": "2026-10-22",
+  "user_role": "Strategy Analyst",
+  "question": "What will our mortgage originations be next quarter?"
+ },
+ {
+  "id": "Q0382",
+  "day": "2026-10-22",
+  "user_role": "Branch Manager",
+  "question": "How many new customers added a second product within 90 days?"
+ },
+ {
+  "id": "Q0383",
+  "day": "2026-10-22",
+  "user_role": "FP&A Analyst",
+  "question": "Outstanding loan balance by product family at December 31, 2025."
+ },
+ {
+  "id": "Q0384",
+  "day": "2026-10-22",
+  "user_role": "CRO Office Analyst",
+  "question": "Trend of modifications by type, monthly, over the last two years."
+ },
+ {
+  "id": "Q0385",
+  "day": "2026-10-22",
+  "user_role": "Internal Auditor",
+  "question": "Lifetime gross losses per origination cohort as a percent of booked volume."
+ },
+ {
+  "id": "Q0386",
+  "day": "2026-10-22",
+  "user_role": "Retail Lending Manager",
+  "question": "How many customers applied again after a decline? Count withdrawn applications as declines too, since the customer didn't get the loan."
+ },
+ {
+  "id": "Q0387",
+  "day": "2026-10-22",
+  "user_role": "Marketing Analyst",
+  "question": "Average number of active products held per household."
+ },
+ {
+  "id": "Q0388",
+  "day": "2026-10-22",
+  "user_role": "Finance Controller",
+  "question": "Approval-to-origination days, average and median, for loans booked in September."
+ },
+ {
+  "id": "Q0389",
+  "day": "2026-10-22",
+  "user_role": "Campaign Manager",
+  "question": "Response rate by campaign channel, quarterly."
+ },
+ {
+  "id": "Q0390",
+  "day": "2026-10-22",
+  "user_role": "Compliance Officer",
+  "question": "I'd like resolution time percentiles for complaints, split by the officer assigned."
+ },
+ {
+  "id": "Q0391",
+  "day": "2026-10-22",
+  "user_role": "Data Analyst",
+  "question": "Average number of active loans per borrower."
+ },
+ {
+  "id": "Q0392",
+  "day": "2026-10-22",
+  "user_role": "FP&A Analyst",
+  "question": "I want prepayments, meaning loans closed as paid off ahead of their scheduled term, by onboarding province for January to September 2026."
+ },
+ {
+  "id": "Q0393",
+  "day": "2026-10-22",
+  "user_role": "Marketing Analyst",
+  "question": "What share of active customers hold only deposit products?"
+ },
+ {
+  "id": "Q0394",
+  "day": "2026-10-22",
+  "user_role": "Branch Manager",
+  "question": "How many applications did each branch receive in September?"
+ },
+ {
+  "id": "Q0395",
+  "day": "2026-10-22",
+  "user_role": "Operations Analyst",
+  "question": "How many applications were still pending at September 30, and how long had they been waiting?"
+ },
+ {
+  "id": "Q0396",
+  "day": "2026-10-22",
+  "user_role": "Collections Manager",
+  "question": "Missed installments by region in the first half of 2026."
+ },
+ {
+  "id": "Q0397",
+  "day": "2026-10-22",
+  "user_role": "Finance Controller",
+  "question": "What share of each charge-off do we get back through recoveries, averaged per loan?"
+ },
+ {
+  "id": "Q0398",
+  "day": "2026-10-22",
+  "user_role": "FP&A Analyst",
+  "question": "On average, how many debit transactions does a savings account see each month?"
+ },
+ {
+  "id": "Q0399",
+  "day": "2026-10-22",
+  "user_role": "Regional Director",
+  "question": "Households with an active loan at each month-end in 2026."
+ },
+ {
+  "id": "Q0400",
+  "day": "2026-10-22",
+  "user_role": "Compliance Officer",
+  "question": "Deposit outflows by region for Q3."
+ },
+ {
+  "id": "Q0401",
+  "day": "2026-10-22",
+  "user_role": "Premier Banking Manager",
+  "question": "How many customers hold more than $250,000 in deposits with us?"
+ },
+ {
+  "id": "Q0402",
+  "day": "2026-10-22",
+  "user_role": "Data Analyst",
+  "question": "Response rate among GIC holders versus chequing-only customers for 2026 campaigns."
+ },
+ {
+  "id": "Q0403",
+  "day": "2026-10-22",
+  "user_role": "Customer Experience Lead",
+  "question": "How many deposit accounts were opened and then closed within 90 days in 2026?"
+ },
+ {
+  "id": "Q0404",
+  "day": "2026-10-22",
+  "user_role": "Mortgage Product Manager",
+  "question": "Weighted average term on new mortgages for 2025."
+ },
+ {
+  "id": "Q0405",
+  "day": "2026-10-22",
+  "user_role": "Deposits Product Manager",
+  "question": "Fee waiver rate by fee type for 2025."
+ },
+ {
+  "id": "Q0406",
+  "day": "2026-10-22",
+  "user_role": "Data Analyst",
+  "question": "Household count with active borrowing, split by region."
+ },
+ {
+  "id": "Q0407",
+  "day": "2026-10-22",
+  "user_role": "Customer Experience Lead",
+  "question": "Open complaint backlog at each month-end in 2026."
+ },
+ {
+  "id": "Q0408",
+  "day": "2026-10-22",
+  "user_role": "Branch Manager",
+  "question": "Multi-product customers by branch at September month-end."
+ },
+ {
+  "id": "Q0409",
+  "day": "2026-10-22",
+  "user_role": "Branch Manager",
+  "question": "Complaints opened by branch in Q3."
+ },
+ {
+  "id": "Q0410",
+  "day": "2026-10-22",
+  "user_role": "Strategy Analyst",
+  "question": "Officer-level deposit balances, monthly for 2026."
+ },
+ {
+  "id": "Q0411",
+  "day": "2026-10-22",
+  "user_role": "Customer Experience Lead",
+  "question": "List the names and emails of customers who complained about fees in September."
+ },
+ {
+  "id": "Q0412",
+  "day": "2026-10-23",
+  "user_role": "Marketing Analyst",
+  "question": "Campaign response rate by branch for 2026."
+ },
+ {
+  "id": "Q0413",
+  "day": "2026-10-23",
+  "user_role": "Deposits Product Manager",
+  "question": "Call reason mix for customers holding GICs versus chequing."
+ },
+ {
+  "id": "Q0414",
+  "day": "2026-10-23",
+  "user_role": "Finance Controller",
+  "question": "Prepayments by region please. We assign region from the customer's onboarding province to keep it stable over time."
+ },
+ {
+  "id": "Q0415",
+  "day": "2026-10-23",
+  "user_role": "Strategy Analyst",
+  "question": "Interest income by segment for 2025."
+ },
+ {
+  "id": "Q0416",
+  "day": "2026-10-23",
+  "user_role": "Deposits Product Manager",
+  "question": "Response rate for our Q3 campaigns, split by the products contacts have with us."
+ },
+ {
+  "id": "Q0417",
+  "day": "2026-10-23",
+  "user_role": "HR Business Partner",
+  "question": "Complaint resolution times by officer: how many resolved in under a week, in one to four weeks, and longer."
+ },
+ {
+  "id": "Q0418",
+  "day": "2026-10-23",
+  "user_role": "Operations Analyst",
+  "question": "How active are our accounts? Transactions per account by product."
+ },
+ {
+  "id": "Q0419",
+  "day": "2026-10-23",
+  "user_role": "Credit Risk Manager",
+  "question": "Cumulative loss rate by vintage: charge-offs over principal originated, grouped by origination quarter."
+ },
+ {
+  "id": "Q0420",
+  "day": "2026-10-23",
+  "user_role": "Treasury Analyst",
+  "question": "How much principal comes due in 2027 from loans reaching the end of their term?"
+ },
+ {
+  "id": "Q0421",
+  "day": "2026-10-23",
+  "user_role": "Compliance Officer",
+  "question": "Complaint counts split by mortgage, auto, personal, small business and deposit products."
+ },
+ {
+  "id": "Q0422",
+  "day": "2026-10-23",
+  "user_role": "Data Analyst",
+  "question": "Repeat applications by the same customer following a negative decision (declined or withdrawn), by product, for 2026."
+ },
+ {
+  "id": "Q0423",
+  "day": "2026-10-23",
+  "user_role": "Compliance Officer",
+  "question": "Complaints opened by officer for 2026."
+ },
+ {
+  "id": "Q0424",
+  "day": "2026-10-23",
+  "user_role": "Regional Director",
+  "question": "Deposits per household for last quarter: take each month-end balance and sum them up."
+ },
+ {
+  "id": "Q0425",
+  "day": "2026-10-23",
+  "user_role": "Regional Director",
+  "question": "What was the outstanding loan balance by region at the end of September 2026?"
+ },
+ {
+  "id": "Q0426",
+  "day": "2026-10-23",
+  "user_role": "Marketing Analyst",
+  "question": "How many customers logged into the mobile app last month?"
+ },
+ {
+  "id": "Q0427",
+  "day": "2026-10-23",
+  "user_role": "Regional Director",
+  "question": "Give me calls per 1,000 active customers for the full years 2024 and 2025."
+ },
+ {
+  "id": "Q0428",
+  "day": "2026-10-23",
+  "user_role": "Internal Auditor",
+  "question": "Can I see approvals as a share of decisions for every branch over the last 12 months?"
+ },
+ {
+  "id": "Q0429",
+  "day": "2026-10-23",
+  "user_role": "Strategy Analyst",
+  "question": "Share of active customers whose current segment differs from the segment they were onboarded in."
+ },
+ {
+  "id": "Q0430",
+  "day": "2026-10-23",
+  "user_role": "CRO Office Analyst",
+  "question": "Secured balance share by region at the end of 2025."
+ },
+ {
+  "id": "Q0431",
+  "day": "2026-10-23",
+  "user_role": "Data Analyst",
+  "question": "Account closure counts by segment for January to September 2026."
+ },
+ {
+  "id": "Q0432",
+  "day": "2026-10-23",
+  "user_role": "Strategy Analyst",
+  "question": "Dormant USD accounts: how many, and what's the balance in Canadian dollars?"
+ },
+ {
+  "id": "Q0433",
+  "day": "2026-10-23",
+  "user_role": "Deposits Product Manager",
+  "question": "Average NSF fees charged per chequing account in 2025."
+ },
+ {
+  "id": "Q0434",
+  "day": "2026-10-23",
+  "user_role": "Small Business Banking Lead",
+  "question": "How many small business borrowers are self-employed versus salaried?"
+ },
+ {
+  "id": "Q0435",
+  "day": "2026-10-23",
+  "user_role": "Deposits Product Manager",
+  "question": "Total deposits held by the customers of each officer."
+ },
+ {
+  "id": "Q0436",
+  "day": "2026-10-23",
+  "user_role": "Operations Analyst",
+  "question": "Payment holidays versus term extensions: how many of each did we grant on auto loans in 2025?"
+ },
+ {
+  "id": "Q0437",
+  "day": "2026-10-23",
+  "user_role": "Retail Lending Manager",
+  "question": "Origination fee income per officer this year."
+ },
+ {
+  "id": "Q0438",
+  "day": "2026-10-23",
+  "user_role": "Regional Director",
+  "question": "Active customers by region at September month-end."
+ },
+ {
+  "id": "Q0439",
+  "day": "2026-10-23",
+  "user_role": "Strategy Analyst",
+  "question": "What did we pay in deposit interest in fiscal weeks 1 through 13 of this fiscal year?"
+ },
+ {
+  "id": "Q0440",
+  "day": "2026-10-23",
+  "user_role": "Data Analyst",
+  "question": "Average principal on loans with a co-borrower versus single-borrower loans in 2025."
+ },
+ {
+  "id": "Q0441",
+  "day": "2026-10-23",
+  "user_role": "Retail Lending Manager",
+  "question": "How many active loans have a co-borrower at September month-end?"
+ },
+ {
+  "id": "Q0442",
+  "day": "2026-10-23",
+  "user_role": "Treasury Analyst",
+  "question": "Average loan-to-value by branch for active mortgages at September month-end, with branch being the booking branch."
+ },
+ {
+  "id": "Q0443",
+  "day": "2026-10-23",
+  "user_role": "Regional Director",
+  "question": "Are broker deals slower to close after approval than branch deals?"
+ },
+ {
+  "id": "Q0444",
+  "day": "2026-10-23",
+  "user_role": "Deposits Product Manager",
+  "question": "Depositors by segment at the end of Q2."
+ },
+ {
+  "id": "Q0445",
+  "day": "2026-10-23",
+  "user_role": "FP&A Analyst",
+  "question": "Loan-to-deposit ratio by fiscal quarter."
+ },
+ {
+  "id": "Q0446",
+  "day": "2026-10-26",
+  "user_role": "Branch Manager",
+  "question": "How many approved applications took more than 30 days to turn into a loan?"
+ },
+ {
+  "id": "Q0447",
+  "day": "2026-10-26",
+  "user_role": "Collections Manager",
+  "question": "Recoveries by quarter since 2024."
+ },
+ {
+  "id": "Q0448",
+  "day": "2026-10-26",
+  "user_role": "Internal Auditor",
+  "question": "Which officers had the most complaints resolved within 15 days?"
+ },
+ {
+  "id": "Q0449",
+  "day": "2026-10-26",
+  "user_role": "Treasury Analyst",
+  "question": "Net deposit flow on GICs by month in 2026."
+ },
+ {
+  "id": "Q0450",
+  "day": "2026-10-26",
+  "user_role": "Data Analyst",
+  "question": "Deposit inflows by segment in September."
+ },
+ {
+  "id": "Q0451",
+  "day": "2026-10-26",
+  "user_role": "Treasury Analyst",
+  "question": "How much interest did we pay depositors each fiscal week in FY2026?"
+ },
+ {
+  "id": "Q0452",
+  "day": "2026-10-26",
+  "user_role": "Customer Experience Lead",
+  "question": "What was our call rate per 1,000 active customers for Q3 as a whole?"
+ },
+ {
+  "id": "Q0453",
+  "day": "2026-10-26",
+  "user_role": "Strategy Analyst",
+  "question": "New loans by application channel, quarterly."
+ },
+ {
+  "id": "Q0454",
+  "day": "2026-10-26",
+  "user_role": "Treasury Analyst",
+  "question": "Weighted average remaining term on active mortgages at September month-end."
+ },
+ {
+  "id": "Q0455",
+  "day": "2026-10-26",
+  "user_role": "FP&A Analyst",
+  "question": "Show me each branch's approval rate next to the bank-wide rate for September."
+ },
+ {
+  "id": "Q0456",
+  "day": "2026-10-26",
+  "user_role": "Marketing Analyst",
+  "question": "What's the typical monthly transaction count per account for premier customers versus retail?"
+ },
+ {
+  "id": "Q0457",
+  "day": "2026-10-26",
+  "user_role": "Sales Performance Analyst",
+  "question": "New customers by region in Q3."
+ },
+ {
+  "id": "Q0458",
+  "day": "2026-10-26",
+  "user_role": "Sales Performance Analyst",
+  "question": "How much net fee income does each loan officer generate?"
+ },
+ {
+  "id": "Q0459",
+  "day": "2026-10-26",
+  "user_role": "Operations Analyst",
+  "question": "Closed deposit accounts per quarter since the migration."
+ },
+ {
+  "id": "Q0460",
+  "day": "2026-10-26",
+  "user_role": "Customer Experience Lead",
+  "question": "Complaints opened by product for Q3."
+ },
+ {
+  "id": "Q0461",
+  "day": "2026-10-26",
+  "user_role": "Credit Risk Manager",
+  "question": "Which officers have the lowest approval rates?"
+ },
+ {
+  "id": "Q0462",
+  "day": "2026-10-26",
+  "user_role": "Sales Performance Analyst",
+  "question": "Campaign response rate by loan officer."
+ },
+ {
+  "id": "Q0463",
+  "day": "2026-10-26",
+  "user_role": "Customer Experience Lead",
+  "question": "Calls per 1,000 active customers by month for 2026."
+ },
+ {
+  "id": "Q0464",
+  "day": "2026-10-26",
+  "user_role": "Customer Experience Lead",
+  "question": "Average number of calls per customer, among customers who called at least once in 2025."
+ },
+ {
+  "id": "Q0465",
+  "day": "2026-10-26",
+  "user_role": "FP&A Analyst",
+  "question": "When we reduce a rate as part of a modification, how many basis points do we typically give up?"
+ },
+ {
+  "id": "Q0466",
+  "day": "2026-10-26",
+  "user_role": "Treasury Analyst",
+  "question": "Show the USD loan balance in US dollars, not converted."
+ },
+ {
+  "id": "Q0467",
+  "day": "2026-10-26",
+  "user_role": "Retail Lending Manager",
+  "question": "Vintage loss curves for personal loans please."
+ },
+ {
+  "id": "Q0468",
+  "day": "2026-10-26",
+  "user_role": "Sales Performance Analyst",
+  "question": "Prepaid principal by province of onboarding, monthly in 2026."
+ },
+ {
+  "id": "Q0469",
+  "day": "2026-10-26",
+  "user_role": "Marketing Analyst",
+  "question": "Applications received from customers under 30, by month."
+ },
+ {
+  "id": "Q0470",
+  "day": "2026-10-26",
+  "user_role": "HR Business Partner",
+  "question": "Number of officers per branch at September 30."
+ },
+ {
+  "id": "Q0471",
+  "day": "2026-10-26",
+  "user_role": "Customer Experience Lead",
+  "question": "How many customers filed more than one complaint in 2026?"
+ },
+ {
+  "id": "Q0472",
+  "day": "2026-10-26",
+  "user_role": "Internal Auditor",
+  "question": "On average, how many days before origination was the collateral appraised, by product?"
+ },
+ {
+  "id": "Q0473",
+  "day": "2026-10-26",
+  "user_role": "Marketing Analyst",
+  "question": "Dormant accounts and their balances, split by segment."
+ },
+ {
+  "id": "Q0474",
+  "day": "2026-10-26",
+  "user_role": "Credit Risk Manager",
+  "question": "Give me the spread of LTV (under 65%, 65 to 80%, over 80%) for each booking branch."
+ },
+ {
+  "id": "Q0475",
+  "day": "2026-10-26",
+  "user_role": "Treasury Analyst",
+  "question": "Month-over-month change in total deposit balance for each month of 2026."
+ },
+ {
+  "id": "Q0476",
+  "day": "2026-10-26",
+  "user_role": "HR Business Partner",
+  "question": "How many officers moved between branches in the last two years?"
+ },
+ {
+  "id": "Q0477",
+  "day": "2026-10-26",
+  "user_role": "Internal Auditor",
+  "question": "Sum of month-end deposit balances per household over 2025, top 50 households."
+ },
+ {
+  "id": "Q0478",
+  "day": "2026-10-26",
+  "user_role": "Finance Controller",
+  "question": "Daily interest income for September 2026."
+ },
+ {
+  "id": "Q0479",
+  "day": "2026-10-26",
+  "user_role": "Treasury Analyst",
+  "question": "Outstanding loan balance by currency at each month-end for the last 12 months."
+ },
+ {
+  "id": "Q0480",
+  "day": "2026-10-26",
+  "user_role": "CRO Office Analyst",
+  "question": "Net charge-off rate by segment for 2025."
+ },
+ {
+  "id": "Q0481",
+  "day": "2026-10-26",
+  "user_role": "FP&A Analyst",
+  "question": "Interest income per active loan by month in 2026."
+ },
+ {
+  "id": "Q0482",
+  "day": "2026-10-26",
+  "user_role": "Campaign Manager",
+  "question": "Average campaign length in days."
+ },
+ {
+  "id": "Q0483",
+  "day": "2026-10-26",
+  "user_role": "Credit Risk Analyst",
+  "question": "How many active loans were 1 to 29 days past due at each month-end this year?"
+ },
+ {
+  "id": "Q0484",
+  "day": "2026-10-27",
+  "user_role": "Regional Director",
+  "question": "Early payoff rate by the customer's home province when they first became a customer."
+ },
+ {
+  "id": "Q0485",
+  "day": "2026-10-27",
+  "user_role": "Treasury Analyst",
+  "question": "Transactions per account, debits and credits separately, for Q3."
+ },
+ {
+  "id": "Q0486",
+  "day": "2026-10-27",
+  "user_role": "Data Analyst",
+  "question": "Share of online access calls among customers who hold only deposit products."
+ },
+ {
+  "id": "Q0487",
+  "day": "2026-10-27",
+  "user_role": "Treasury Analyst",
+  "question": "Total rate concession in basis points across all rate reductions in 2025."
+ },
+ {
+  "id": "Q0488",
+  "day": "2026-10-27",
+  "user_role": "Credit Risk Manager",
+  "question": "Approved over decided applications for each of our 14 branches."
+ },
+ {
+  "id": "Q0489",
+  "day": "2026-10-27",
+  "user_role": "Marketing Analyst",
+  "question": "Applications received by region in Q3."
+ },
+ {
+  "id": "Q0490",
+  "day": "2026-10-27",
+  "user_role": "Regional Director",
+  "question": "Time to cross-sell for customers acquired since the migration, by region."
+ },
+ {
+  "id": "Q0491",
+  "day": "2026-10-27",
+  "user_role": "Internal Auditor",
+  "question": "How consistent are approval rates across our loan officers?"
+ },
+ {
+  "id": "Q0492",
+  "day": "2026-10-27",
+  "user_role": "Data Analyst",
+  "question": "Fiscal weekly trend of interest paid to GIC holders."
+ },
+ {
+  "id": "Q0493",
+  "day": "2026-10-27",
+  "user_role": "Strategy Analyst",
+  "question": "What's our monthly account attrition, as a count of closed accounts?"
+ },
+ {
+  "id": "Q0494",
+  "day": "2026-10-27",
+  "user_role": "Treasury Analyst",
+  "question": "Deposit balance in USD accounts, converted to Canadian dollars, at September month-end."
+ },
+ {
+  "id": "Q0495",
+  "day": "2026-10-27",
+  "user_role": "Internal Auditor",
+  "question": "Per-officer complaint turnaround distribution for the last 12 months."
+ },
+ {
+  "id": "Q0496",
+  "day": "2026-10-27",
+  "user_role": "Finance Controller",
+  "question": "Dormant deposits as a share of total deposit balance at the end of Q3."
+ },
+ {
+  "id": "Q0497",
+  "day": "2026-10-27",
+  "user_role": "Branch Manager",
+  "question": "How many walk-ins did each branch get in September?"
+ },
+ {
+  "id": "Q0498",
+  "day": "2026-10-27",
+  "user_role": "Mortgage Product Manager",
+  "question": "New mortgage volume by month for 2025."
+ },
+ {
+  "id": "Q0499",
+  "day": "2026-10-27",
+  "user_role": "Campaign Manager",
+  "question": "What share of active customers had valid marketing consent at September month-end?"
+ },
+ {
+  "id": "Q0500",
+  "day": "2026-10-27",
+  "user_role": "Collections Manager",
+  "question": "Share of missed installments that were eventually paid."
+ },
+ {
+  "id": "Q0501",
+  "day": "2026-10-27",
+  "user_role": "Customer Experience Lead",
+  "question": "How many days do customers wait between hearing yes and getting their money?"
+ },
+ {
+  "id": "Q0502",
+  "day": "2026-10-27",
+  "user_role": "Finance Controller",
+  "question": "Remind me when fiscal year 2027 starts."
+ },
+ {
+  "id": "Q0503",
+  "day": "2026-10-27",
+  "user_role": "Operations Analyst",
+  "question": "Annual calls per 1,000 active customers for 2025."
+ },
+ {
+  "id": "Q0504",
+  "day": "2026-10-27",
+  "user_role": "FP&A Analyst",
+  "question": "Loan-to-deposit ratio by age band at September month-end."
+ },
+ {
+  "id": "Q0505",
+  "day": "2026-10-27",
+  "user_role": "Data Analyst",
+  "question": "Active borrowers by age band at each month-end from January to September 2026."
+ },
+ {
+  "id": "Q0506",
+  "day": "2026-10-27",
+  "user_role": "Deposits Product Manager",
+  "question": "Wire transfer fees per account charged one, in 2026."
+ },
+ {
+  "id": "Q0507",
+  "day": "2026-10-27",
+  "user_role": "Compliance Officer",
+  "question": "Which individual customers filed the most complaints in 2026?"
+ },
+ {
+  "id": "Q0508",
+  "day": "2026-10-27",
+  "user_role": "Internal Auditor",
+  "question": "Net charge-offs by officer for 2025."
+ },
+ {
+  "id": "Q0509",
+  "day": "2026-10-27",
+  "user_role": "Branch Manager",
+  "question": "Branch-level loans over deposits as of the end of Q3."
+ },
+ {
+  "id": "Q0510",
+  "day": "2026-10-27",
+  "user_role": "Customer Experience Lead",
+  "question": "What share of customers who complained in 2025 closed an account within three months?"
+ },
+ {
+  "id": "Q0511",
+  "day": "2026-10-27",
+  "user_role": "Sales Performance Analyst",
+  "question": "Break campaign response rate down by the customer's product family."
+ },
+ {
+  "id": "Q0512",
+  "day": "2026-10-27",
+  "user_role": "Regional Director",
+  "question": "Deposit balance by region at the end of Q3."
+ },
+ {
+  "id": "Q0513",
+  "day": "2026-10-28",
+  "user_role": "Deposits Product Manager",
+  "question": "New deposit accounts opened by product each month from January to September."
+ },
+ {
+  "id": "Q0514",
+  "day": "2026-10-28",
+  "user_role": "FP&A Analyst",
+  "question": "LTD ratio for each branch, monthly in 2026."
+ },
+ {
+  "id": "Q0515",
+  "day": "2026-10-28",
+  "user_role": "Premier Banking Manager",
+  "question": "Average total relationship (loans plus deposits) per private client at September month-end."
+ },
+ {
+  "id": "Q0516",
+  "day": "2026-10-28",
+  "user_role": "Auto Finance Manager",
+  "question": "Of the auto loans we originated in 2024, what fraction of principal ended up charged off?"
+ },
+ {
+  "id": "Q0517",
+  "day": "2026-10-28",
+  "user_role": "Finance Controller",
+  "question": "Interest collected as a share of total collections each month."
+ },
+ {
+  "id": "Q0518",
+  "day": "2026-10-28",
+  "user_role": "Premier Banking Manager",
+  "question": "How many retail customers were upgraded to premier in 2026?"
+ },
+ {
+  "id": "Q0519",
+  "day": "2026-10-28",
+  "user_role": "Operations Analyst",
+  "question": "Average number of payment attempts per installment."
+ },
+ {
+  "id": "Q0520",
+  "day": "2026-10-28",
+  "user_role": "HR Business Partner",
+  "question": "What's the average tenure of our loan officers?"
+ },
+ {
+  "id": "Q0521",
+  "day": "2026-10-28",
+  "user_role": "Sales Performance Analyst",
+  "question": "Cross-sell speed: time to second product for new customers, by segment."
+ },
+ {
+  "id": "Q0522",
+  "day": "2026-10-28",
+  "user_role": "Strategy Analyst",
+  "question": "New customers by month from January to September 2026."
+ },
+ {
+  "id": "Q0523",
+  "day": "2026-10-28",
+  "user_role": "Premier Banking Manager",
+  "question": "Fiscal week view of interest credited on savings accounts for FY2025."
+ },
+ {
+  "id": "Q0524",
+  "day": "2026-10-28",
+  "user_role": "Contact Centre Manager",
+  "question": "Product breakdown of complaints opened in September."
+ },
+ {
+  "id": "Q0525",
+  "day": "2026-10-28",
+  "user_role": "Internal Auditor",
+  "question": "Mods done in Q3 2026 by type, with the average change in rate where there was one."
+ },
+ {
+  "id": "Q0526",
+  "day": "2026-10-28",
+  "user_role": "Marketing Analyst",
+  "question": "Which campaigns drove the most loan applications this year?"
+ },
+ {
+  "id": "Q0527",
+  "day": "2026-10-28",
+  "user_role": "FP&A Analyst",
+  "question": "Gross revenue by product for Q3 2026."
+ },
+ {
+  "id": "Q0528",
+  "day": "2026-10-28",
+  "user_role": "Campaign Manager",
+  "question": "Campaign response rate by age band for email campaigns."
+ },
+ {
+  "id": "Q0529",
+  "day": "2026-10-28",
+  "user_role": "FP&A Analyst",
+  "question": "Total deposit balance for Q3, adding up the July, August and September month-ends."
+ },
+ {
+  "id": "Q0530",
+  "day": "2026-10-28",
+  "user_role": "Operations Analyst",
+  "question": "Calls per 1,000 active customers per day for September."
+ },
+ {
+  "id": "Q0531",
+  "day": "2026-10-28",
+  "user_role": "Credit Risk Analyst",
+  "question": "Average days past due on delinquent loans, by product, at September month-end."
+ },
+ {
+  "id": "Q0532",
+  "day": "2026-10-28",
+  "user_role": "Branch Manager",
+  "question": "Which branch's accounts have the most transactions per account?"
+ },
+ {
+  "id": "Q0533",
+  "day": "2026-10-28",
+  "user_role": "Retail Lending Manager",
+  "question": "How many loans were paid off before the end of their term in 2025, by province? Use the province the customer was in when they joined us."
+ },
+ {
+  "id": "Q0534",
+  "day": "2026-10-28",
+  "user_role": "Regional Director",
+  "question": "Which officers take the longest to close complaints? Give me resolution-time buckets per officer."
+ },
+ {
+  "id": "Q0535",
+  "day": "2026-10-28",
+  "user_role": "Credit Risk Manager",
+  "question": "30-day delinquency rate by product as of September 30."
+ },
+ {
+  "id": "Q0536",
+  "day": "2026-10-28",
+  "user_role": "Auto Finance Manager",
+  "question": "Collections on auto loans by currency in September."
+ },
+ {
+  "id": "Q0537",
+  "day": "2026-10-28",
+  "user_role": "Operations Analyst",
+  "question": "Trend in the number of dormant accounts, month by month this year."
+ },
+ {
+  "id": "Q0538",
+  "day": "2026-10-28",
+  "user_role": "Marketing Analyst",
+  "question": "How many customers are in a household?"
+ },
+ {
+  "id": "Q0539",
+  "day": "2026-10-28",
+  "user_role": "Marketing Analyst",
+  "question": "Campaign response rates by the products the customer holds."
+ },
+ {
+  "id": "Q0540",
+  "day": "2026-10-28",
+  "user_role": "Credit Risk Manager",
+  "question": "Gross revenue by fiscal year."
+ },
+ {
+  "id": "Q0541",
+  "day": "2026-10-28",
+  "user_role": "Branch Manager",
+  "question": "Missed installments by branch for 2025."
+ },
+ {
+  "id": "Q0542",
+  "day": "2026-10-28",
+  "user_role": "Sales Performance Analyst",
+  "question": "New deposit accounts by segment for 2025."
+ },
+ {
+  "id": "Q0543",
+  "day": "2026-10-28",
+  "user_role": "Auto Finance Manager",
+  "question": "Average balance per active auto loan at the end of June 2026."
+ },
+ {
+  "id": "Q0544",
+  "day": "2026-10-28",
+  "user_role": "Marketing Analyst",
+  "question": "Response rate for each campaign that ran in 2026."
+ },
+ {
+  "id": "Q0545",
+  "day": "2026-10-28",
+  "user_role": "Small Business Banking Lead",
+  "question": "Average elapsed days between approval and disbursement for small business loans last year."
+ },
+ {
+  "id": "Q0546",
+  "day": "2026-10-29",
+  "user_role": "Operations Analyst",
+  "question": "Complaints opened by age band in 2025."
+ },
+ {
+  "id": "Q0547",
+  "day": "2026-10-29",
+  "user_role": "Collections Manager",
+  "question": "Recoveries on loans we charged off back in 2022."
+ },
+ {
+  "id": "Q0548",
+  "day": "2026-10-29",
+  "user_role": "Finance Controller",
+  "question": "Rank officers on fee revenue, with waived fees excluded."
+ },
+ {
+  "id": "Q0549",
+  "day": "2026-10-29",
+  "user_role": "Data Analyst",
+  "question": "Can you show me loss rates by origination month for loans booked since November 2023?"
+ },
+ {
+  "id": "Q0550",
+  "day": "2026-10-29",
+  "user_role": "Contact Centre Manager",
+  "question": "Calls per thousand active customers by quarter for 2025 and 2026."
+ },
+ {
+  "id": "Q0551",
+  "day": "2026-10-29",
+  "user_role": "Campaign Manager",
+  "question": "How many loans came from our spring mortgage campaign?"
+ },
+ {
+  "id": "Q0552",
+  "day": "2026-10-29",
+  "user_role": "Auto Finance Manager",
+  "question": "Auto loans paid off early by region. Region should be the customer's original province, not where they live now, since that's how we attribute sales."
+ },
+ {
+  "id": "Q0553",
+  "day": "2026-10-29",
+  "user_role": "Deposits Product Manager",
+  "question": "Interest credited to savings and GIC accounts by fiscal week, please."
+ },
+ {
+  "id": "Q0554",
+  "day": "2026-10-29",
+  "user_role": "Regional Director",
+  "question": "Deposit book per officer as of the end of Q3."
+ },
+ {
+  "id": "Q0555",
+  "day": "2026-10-29",
+  "user_role": "Treasury Analyst",
+  "question": "What's our total securitization funding outstanding at September month-end?"
+ },
+ {
+  "id": "Q0556",
+  "day": "2026-10-29",
+  "user_role": "Compliance Officer",
+  "question": "Are there any officers whose approval rate is way above the bank average?"
+ },
+ {
+  "id": "Q0557",
+  "day": "2026-10-29",
+  "user_role": "FP&A Analyst",
+  "question": "Portfolio yield by age band for Q3."
+ },
+ {
+  "id": "Q0558",
+  "day": "2026-10-29",
+  "user_role": "Sales Performance Analyst",
+  "question": "Rank officers by their median complaint resolution time."
+ },
+ {
+  "id": "Q0559",
+  "day": "2026-10-29",
+  "user_role": "Operations Analyst",
+  "question": "Median days to decision by branch for Q3."
+ },
+ {
+  "id": "Q0560",
+  "day": "2026-10-29",
+  "user_role": "Internal Auditor",
+  "question": "How many charged-off loans have had any recovery at all, and how much per loan?"
+ },
+ {
+  "id": "Q0561",
+  "day": "2026-10-29",
+  "user_role": "Auto Finance Manager",
+  "question": "Term mix of new auto loans: 36, 48, 60, 72 and 84 months."
+ },
+ {
+  "id": "Q0562",
+  "day": "2026-10-29",
+  "user_role": "Collections Manager",
+  "question": "How many loan modifications did we do in each quarter of 2025, split into rate reductions, term extensions and payment holidays?"
+ },
+ {
+  "id": "Q0563",
+  "day": "2026-10-29",
+  "user_role": "Mortgage Product Manager",
+  "question": "For active mortgages, how much of the original principal is still outstanding on average?"
+ },
+ {
+  "id": "Q0564",
+  "day": "2026-10-29",
+  "user_role": "Auto Finance Manager",
+  "question": "New auto loans by currency in 2025."
+ },
+ {
+  "id": "Q0565",
+  "day": "2026-10-29",
+  "user_role": "Credit Risk Analyst",
+  "question": "Net charge-off rate by product, quarterly for 2025."
+ },
+ {
+  "id": "Q0566",
+  "day": "2026-10-29",
+  "user_role": "Marketing Analyst",
+  "question": "Multi-product customers by product family at the end of June."
+ },
+ {
+  "id": "Q0567",
+  "day": "2026-10-29",
+  "user_role": "Marketing Analyst",
+  "question": "How many households have an active loan, by province?"
+ },
+ {
+  "id": "Q0568",
+  "day": "2026-10-29",
+  "user_role": "Branch Manager",
+  "question": "Average years of service of the officers at each branch as of September."
+ },
+ {
+  "id": "Q0569",
+  "day": "2026-10-29",
+  "user_role": "Premier Banking Manager",
+  "question": "Average balance per active loan for private segment clients at the end of September."
+ },
+ {
+  "id": "Q0570",
+  "day": "2026-10-29",
+  "user_role": "Compliance Officer",
+  "question": "Late payments on installments that were due in mid 2023."
+ },
+ {
+  "id": "Q0571",
+  "day": "2026-10-29",
+  "user_role": "Data Analyst",
+  "question": "Posted transactions per active account in September."
+ },
+ {
+  "id": "Q0572",
+  "day": "2026-10-29",
+  "user_role": "Marketing Analyst",
+  "question": "For customers who joined since November 2023, how long until they take a second product?"
+ },
+ {
+  "id": "Q0573",
+  "day": "2026-10-29",
+  "user_role": "Sales Performance Analyst",
+  "question": "New loans by officer, month by month for 2026."
+ },
+ {
+  "id": "Q0574",
+  "day": "2026-10-29",
+  "user_role": "Finance Controller",
+  "question": "Net fee income by fiscal quarter for FY2026."
+ },
+ {
+  "id": "Q0575",
+  "day": "2026-10-29",
+  "user_role": "Contact Centre Manager",
+  "question": "Support calls by handling branch for Q3."
+ },
+ {
+  "id": "Q0576",
+  "day": "2026-10-29",
+  "user_role": "Data Analyst",
+  "question": "Monthly approval rate trend for each branch in 2026."
+ },
+ {
+  "id": "Q0577",
+  "day": "2026-10-29",
+  "user_role": "Finance Controller",
+  "question": "Interest income by currency for 2025."
+ },
+ {
+  "id": "Q0578",
+  "day": "2026-10-29",
+  "user_role": "Mortgage Product Manager",
+  "question": "Break down mortgage loan-to-value ratios by the branch the loan was booked at. Original principal against appraised value is fine."
+ },
+ {
+  "id": "Q0579",
+  "day": "2026-10-30",
+  "user_role": "Marketing Analyst",
+  "question": "Draft an email to premier customers about our new GIC rates."
+ },
+ {
+  "id": "Q0580",
+  "day": "2026-10-30",
+  "user_role": "Small Business Banking Lead",
+  "question": "Which vintage of small business loans has the worst charged-off share of principal?"
+ },
+ {
+  "id": "Q0581",
+  "day": "2026-10-30",
+  "user_role": "Regional Director",
+  "question": "How long have our officers been with the bank, by branch?"
+ },
+ {
+  "id": "Q0582",
+  "day": "2026-10-30",
+  "user_role": "Customer Experience Lead",
+  "question": "Show the distribution of complaint resolution times for each loan officer."
+ },
+ {
+  "id": "Q0583",
+  "day": "2026-10-30",
+  "user_role": "Deposits Product Manager",
+  "question": "How many open accounts had a zero balance at September month-end?"
+ },
+ {
+  "id": "Q0584",
+  "day": "2026-10-30",
+  "user_role": "HR Business Partner",
+  "question": "Which branches lost an officer in 2026?"
+ },
+ {
+  "id": "Q0585",
+  "day": "2026-10-30",
+  "user_role": "CRO Office Analyst",
+  "question": "Typical gap between credit approval and funding, by product family."
+ },
+ {
+  "id": "Q0586",
+  "day": "2026-10-30",
+  "user_role": "Retail Lending Manager",
+  "question": "Approval rate by loan officer for 2026."
+ },
+ {
+  "id": "Q0587",
+  "day": "2026-10-30",
+  "user_role": "CRO Office Analyst",
+  "question": "Are dormant balances growing? Show me each month-end in 2026."
+ },
+ {
+  "id": "Q0588",
+  "day": "2026-10-30",
+  "user_role": "Sales Performance Analyst",
+  "question": "Deposit balances by relationship officer at September month-end."
+ },
+ {
+  "id": "Q0589",
+  "day": "2026-10-30",
+  "user_role": "Collections Manager",
+  "question": "On-time payment rate by product for Q2 2026."
+ },
+ {
+  "id": "Q0590",
+  "day": "2026-10-30",
+  "user_role": "Branch Manager",
+  "question": "Fee income by officer for 2025."
+ },
+ {
+  "id": "Q0591",
+  "day": "2026-10-30",
+  "user_role": "Retail Lending Manager",
+  "question": "Approval rate by age band for 2026."
+ },
+ {
+  "id": "Q0592",
+  "day": "2026-10-30",
+  "user_role": "Strategy Analyst",
+  "question": "Average days from a new customer's first product to their second."
+ },
+ {
+  "id": "Q0593",
+  "day": "2026-10-30",
+  "user_role": "Retail Lending Manager",
+  "question": "Which product generates the most complaints?"
+ },
+ {
+  "id": "Q0594",
+  "day": "2026-10-30",
+  "user_role": "CRO Office Analyst",
+  "question": "Interest paid on deposits, fiscal week by fiscal week, so I can match it to the weekly ALCO pack."
+ },
+ {
+  "id": "Q0595",
+  "day": "2026-10-30",
+  "user_role": "Customer Experience Lead",
+  "question": "Share of complaints resolved within 15 days, by product."
+ },
+ {
+  "id": "Q0596",
+  "day": "2026-10-30",
+  "user_role": "Campaign Manager",
+  "question": "How many days after a contact do customers usually respond?"
+ },
+ {
+  "id": "Q0597",
+  "day": "2026-10-30",
+  "user_role": "Campaign Manager",
+  "question": "Do mortgage customers respond to campaigns more than others?"
+ },
+ {
+  "id": "Q0598",
+  "day": "2026-10-30",
+  "user_role": "Strategy Analyst",
+  "question": "Quarterly contact rate per thousand customers, last eight quarters."
+ },
+ {
+  "id": "Q0599",
+  "day": "2026-10-30",
+  "user_role": "Operations Analyst",
+  "question": "How long after a reversed payment is the replacement payment usually posted?"
+ },
+ {
+  "id": "Q0600",
+  "day": "2026-10-30",
+  "user_role": "Small Business Banking Lead",
+  "question": "Branch-level approval percentage for small business applications."
+ },
+ {
+  "id": "Q0601",
+  "day": "2026-10-30",
+  "user_role": "Auto Finance Manager",
+  "question": "How many term extensions did we approve last quarter, and how many months were added on average?"
+ },
+ {
+  "id": "Q0602",
+  "day": "2026-10-30",
+  "user_role": "Strategy Analyst",
+  "question": "Rank households by cumulative month-end deposit balance for January to September 2026."
+ }
+]

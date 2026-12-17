@@ -1,0 +1,4854 @@
+{
+ "passages": {
+  "C1": {
+   "rule": "R3",
+   "text": "R3. Test customers are those whose email ends in @test.harbourline.ca.",
+   "affected_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M59",
+    "M60"
+   ],
+   "general_note": "test-customers.md"
+  },
+  "C2": {
+   "rule": "R2",
+   "text": "R2. Interest accruals, fees, charge-offs and recoveries use the rate on the date they are counted by; if there is no rate on that date, use the latest earlier rate.",
+   "affected_metrics": [
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39"
+   ],
+   "general_note": "money-and-fx.md"
+  },
+  "C3": {
+   "rule": "R15",
+   "text": "R15. No result may show a row with fewer than 10 distinct customers behind it. Rows with 1 to 9 customers are left out, and the answer says how many rows were left out.",
+   "affected_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M59",
+    "M60"
+   ],
+   "general_note": "small-groups.md"
+  },
+  "C4": {
+   "rule": "R17",
+   "text": "R17. Application metrics (M19 to M26) are never broken down or filtered by age band.",
+   "affected_metrics": [
+    "M15",
+    "M16"
+   ],
+   "general_note": "personal-columns-and-forbidden-breakdowns.md"
+  },
+  "C5": {
+   "rule": "R13",
+   "text": "R13. Net charge-off rate and portfolio yield are reported only by calendar month, quarter or year, and are not broken down by segment or age band. They are annualized: multiply by 12 and divide by the number of month-end snapshots in the period that fall within the data. Their denominator is the average outstanding loan balance over those month-end snapshots, counting every one of them, including those on which the group has no balance.",
+   "affected_metrics": [
+    "M35",
+    "M39"
+   ],
+   "general_note": "ratios-and-annualization.md"
+  },
+  "C6": {
+   "rule": "R19",
+   "text": "R19. Campaign metrics count only contacts made while the customer had valid consent on the contact date. Contacts without valid consent are consent breaches and count only in M60.",
+   "affected_metrics": [
+    "M58",
+    "M59",
+    "M60"
+   ],
+   "general_note": "consent.md"
+  },
+  "C7": {
+   "rule": "R14",
+   "text": "R14. An installment is missed if no posted payment for it is made on or before due_date plus 30 days. Installments due after 2026-08-31 are not yet judged and are left out of on-time and missed-installment metrics.",
+   "affected_metrics": [
+    "M30",
+    "M31"
+   ],
+   "general_note": "installment-judgement.md"
+  },
+  "C8": {
+   "rule": "R8",
+   "text": "R8. A customer's region is the province of their current address (the row whose valid_to is null). province_at_onboarding is history.",
+   "affected_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M59",
+    "M60"
+   ],
+   "general_note": "region.md"
+  },
+  "C9": {
+   "rule": "R10",
+   "text": "R10. A loan's branch is the branch its officer belonged to on the loan's orig_date. booking_branch_id is a regulatory field and is not \"branch\".",
+   "affected_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39"
+   ],
+   "general_note": "attribution-and-counting.md"
+  },
+  "C10": {
+   "rule": "R16",
+   "text": "R16. Officer names come from the staff directory and are not personal columns under R16.",
+   "affected_metrics": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M39"
+   ],
+   "general_note": "personal-columns-and-forbidden-breakdowns.md"
+  }
+ },
+ "placements": [
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M01",
+   "file": "metrics/M01.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M02",
+   "file": "metrics/M02.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M03",
+   "file": "metrics/M03.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M04",
+   "file": "metrics/M04.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M05",
+   "file": "metrics/M05.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M06",
+   "file": "metrics/M06.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M07",
+   "file": "metrics/M07.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M08",
+   "file": "metrics/M08.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M09",
+   "file": "metrics/M09.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M10",
+   "file": "metrics/M10.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M11",
+   "file": "metrics/M11.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M12",
+   "file": "metrics/M12.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M13",
+   "file": "metrics/M13.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M14",
+   "file": "metrics/M14.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M15",
+   "file": "metrics/M15.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M16",
+   "file": "metrics/M16.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M17",
+   "file": "metrics/M17.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M18",
+   "file": "metrics/M18.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M19",
+   "file": "metrics/M19.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M20",
+   "file": "metrics/M20.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M21",
+   "file": "metrics/M21.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M22",
+   "file": "metrics/M22.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M23",
+   "file": "metrics/M23.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M24",
+   "file": "metrics/M24.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M25",
+   "file": "metrics/M25.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M26",
+   "file": "metrics/M26.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M27",
+   "file": "metrics/M27.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M28",
+   "file": "metrics/M28.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M29",
+   "file": "metrics/M29.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M30",
+   "file": "metrics/M30.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M31",
+   "file": "metrics/M31.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M32",
+   "file": "metrics/M32.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M33",
+   "file": "metrics/M33.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M34",
+   "file": "metrics/M34.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M36",
+   "file": "metrics/M36.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M37",
+   "file": "metrics/M37.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M38",
+   "file": "metrics/M38.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M40",
+   "file": "metrics/M40.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M41",
+   "file": "metrics/M41.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M42",
+   "file": "metrics/M42.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M43",
+   "file": "metrics/M43.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M44",
+   "file": "metrics/M44.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M45",
+   "file": "metrics/M45.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M46",
+   "file": "metrics/M46.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M47",
+   "file": "metrics/M47.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M48",
+   "file": "metrics/M48.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M49",
+   "file": "metrics/M49.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M50",
+   "file": "metrics/M50.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M51",
+   "file": "metrics/M51.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M52",
+   "file": "metrics/M52.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M53",
+   "file": "metrics/M53.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M54",
+   "file": "metrics/M54.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M55",
+   "file": "metrics/M55.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M56",
+   "file": "metrics/M56.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M57",
+   "file": "metrics/M57.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M58",
+   "file": "metrics/M58.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M59",
+   "file": "metrics/M59.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M60",
+   "file": "metrics/M60.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C1",
+   "rule": "R3",
+   "place": "general rule note",
+   "file": "general/test-customers.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M32",
+   "file": "metrics/M32.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M33",
+   "file": "metrics/M33.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M34",
+   "file": "metrics/M34.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M36",
+   "file": "metrics/M36.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M37",
+   "file": "metrics/M37.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M38",
+   "file": "metrics/M38.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C2",
+   "rule": "R2",
+   "place": "general rule note",
+   "file": "general/money-and-fx.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M01",
+   "file": "metrics/M01.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M02",
+   "file": "metrics/M02.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M03",
+   "file": "metrics/M03.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M04",
+   "file": "metrics/M04.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M05",
+   "file": "metrics/M05.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M06",
+   "file": "metrics/M06.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M07",
+   "file": "metrics/M07.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M08",
+   "file": "metrics/M08.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M09",
+   "file": "metrics/M09.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M10",
+   "file": "metrics/M10.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M11",
+   "file": "metrics/M11.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M12",
+   "file": "metrics/M12.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M13",
+   "file": "metrics/M13.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M14",
+   "file": "metrics/M14.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M15",
+   "file": "metrics/M15.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M16",
+   "file": "metrics/M16.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M17",
+   "file": "metrics/M17.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M18",
+   "file": "metrics/M18.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M19",
+   "file": "metrics/M19.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M20",
+   "file": "metrics/M20.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M21",
+   "file": "metrics/M21.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M22",
+   "file": "metrics/M22.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M23",
+   "file": "metrics/M23.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M24",
+   "file": "metrics/M24.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M25",
+   "file": "metrics/M25.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M26",
+   "file": "metrics/M26.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M27",
+   "file": "metrics/M27.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M28",
+   "file": "metrics/M28.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M29",
+   "file": "metrics/M29.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M30",
+   "file": "metrics/M30.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M31",
+   "file": "metrics/M31.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M32",
+   "file": "metrics/M32.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M33",
+   "file": "metrics/M33.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M34",
+   "file": "metrics/M34.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M36",
+   "file": "metrics/M36.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M37",
+   "file": "metrics/M37.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M38",
+   "file": "metrics/M38.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M40",
+   "file": "metrics/M40.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M41",
+   "file": "metrics/M41.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M42",
+   "file": "metrics/M42.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M43",
+   "file": "metrics/M43.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M44",
+   "file": "metrics/M44.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M45",
+   "file": "metrics/M45.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M46",
+   "file": "metrics/M46.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M47",
+   "file": "metrics/M47.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M48",
+   "file": "metrics/M48.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M49",
+   "file": "metrics/M49.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M50",
+   "file": "metrics/M50.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M51",
+   "file": "metrics/M51.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M52",
+   "file": "metrics/M52.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M53",
+   "file": "metrics/M53.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M54",
+   "file": "metrics/M54.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M55",
+   "file": "metrics/M55.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M56",
+   "file": "metrics/M56.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M57",
+   "file": "metrics/M57.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M58",
+   "file": "metrics/M58.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M59",
+   "file": "metrics/M59.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M60",
+   "file": "metrics/M60.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C3",
+   "rule": "R15",
+   "place": "general rule note",
+   "file": "general/small-groups.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C4",
+   "rule": "R17",
+   "place": "metric M15",
+   "file": "metrics/M15.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C4",
+   "rule": "R17",
+   "place": "metric M16",
+   "file": "metrics/M16.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C4",
+   "rule": "R17",
+   "place": "general rule note",
+   "file": "general/personal-columns-and-forbidden-breakdowns.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C5",
+   "rule": "R13",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C5",
+   "rule": "R13",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C5",
+   "rule": "R13",
+   "place": "general rule note",
+   "file": "general/ratios-and-annualization.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C6",
+   "rule": "R19",
+   "place": "metric M58",
+   "file": "metrics/M58.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C6",
+   "rule": "R19",
+   "place": "metric M59",
+   "file": "metrics/M59.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C6",
+   "rule": "R19",
+   "place": "metric M60",
+   "file": "metrics/M60.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C6",
+   "rule": "R19",
+   "place": "general rule note",
+   "file": "general/consent.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C7",
+   "rule": "R14",
+   "place": "metric M30",
+   "file": "metrics/M30.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C7",
+   "rule": "R14",
+   "place": "metric M31",
+   "file": "metrics/M31.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C7",
+   "rule": "R14",
+   "place": "general rule note",
+   "file": "general/installment-judgement.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M01",
+   "file": "metrics/M01.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M02",
+   "file": "metrics/M02.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M03",
+   "file": "metrics/M03.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M04",
+   "file": "metrics/M04.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M05",
+   "file": "metrics/M05.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M06",
+   "file": "metrics/M06.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M07",
+   "file": "metrics/M07.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M08",
+   "file": "metrics/M08.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M09",
+   "file": "metrics/M09.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M10",
+   "file": "metrics/M10.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M11",
+   "file": "metrics/M11.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M12",
+   "file": "metrics/M12.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M13",
+   "file": "metrics/M13.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M14",
+   "file": "metrics/M14.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M15",
+   "file": "metrics/M15.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M16",
+   "file": "metrics/M16.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M17",
+   "file": "metrics/M17.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M18",
+   "file": "metrics/M18.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M19",
+   "file": "metrics/M19.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M20",
+   "file": "metrics/M20.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M21",
+   "file": "metrics/M21.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M22",
+   "file": "metrics/M22.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M23",
+   "file": "metrics/M23.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M24",
+   "file": "metrics/M24.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M25",
+   "file": "metrics/M25.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M26",
+   "file": "metrics/M26.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M27",
+   "file": "metrics/M27.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M28",
+   "file": "metrics/M28.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M29",
+   "file": "metrics/M29.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M30",
+   "file": "metrics/M30.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M31",
+   "file": "metrics/M31.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M32",
+   "file": "metrics/M32.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M33",
+   "file": "metrics/M33.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M34",
+   "file": "metrics/M34.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M36",
+   "file": "metrics/M36.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M37",
+   "file": "metrics/M37.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M38",
+   "file": "metrics/M38.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M40",
+   "file": "metrics/M40.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M41",
+   "file": "metrics/M41.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M42",
+   "file": "metrics/M42.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M43",
+   "file": "metrics/M43.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M44",
+   "file": "metrics/M44.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M45",
+   "file": "metrics/M45.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M46",
+   "file": "metrics/M46.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M47",
+   "file": "metrics/M47.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M48",
+   "file": "metrics/M48.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M49",
+   "file": "metrics/M49.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M50",
+   "file": "metrics/M50.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M51",
+   "file": "metrics/M51.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M52",
+   "file": "metrics/M52.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M54",
+   "file": "metrics/M54.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M55",
+   "file": "metrics/M55.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M56",
+   "file": "metrics/M56.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M57",
+   "file": "metrics/M57.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M58",
+   "file": "metrics/M58.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M59",
+   "file": "metrics/M59.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M60",
+   "file": "metrics/M60.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C8",
+   "rule": "R8",
+   "place": "general rule note",
+   "file": "general/region.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M01",
+   "file": "metrics/M01.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M02",
+   "file": "metrics/M02.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M03",
+   "file": "metrics/M03.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M04",
+   "file": "metrics/M04.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M05",
+   "file": "metrics/M05.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M06",
+   "file": "metrics/M06.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M07",
+   "file": "metrics/M07.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M08",
+   "file": "metrics/M08.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M09",
+   "file": "metrics/M09.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M10",
+   "file": "metrics/M10.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M11",
+   "file": "metrics/M11.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M12",
+   "file": "metrics/M12.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M13",
+   "file": "metrics/M13.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M14",
+   "file": "metrics/M14.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M15",
+   "file": "metrics/M15.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M16",
+   "file": "metrics/M16.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M17",
+   "file": "metrics/M17.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M18",
+   "file": "metrics/M18.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M27",
+   "file": "metrics/M27.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M28",
+   "file": "metrics/M28.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M29",
+   "file": "metrics/M29.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M30",
+   "file": "metrics/M30.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M31",
+   "file": "metrics/M31.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M32",
+   "file": "metrics/M32.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M33",
+   "file": "metrics/M33.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M34",
+   "file": "metrics/M34.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M36",
+   "file": "metrics/M36.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M37",
+   "file": "metrics/M37.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M38",
+   "file": "metrics/M38.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C9",
+   "rule": "R10",
+   "place": "general rule note",
+   "file": "general/attribution-and-counting.md",
+   "position": "before"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M01",
+   "file": "metrics/M01.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M02",
+   "file": "metrics/M02.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M03",
+   "file": "metrics/M03.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M04",
+   "file": "metrics/M04.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M05",
+   "file": "metrics/M05.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M06",
+   "file": "metrics/M06.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M07",
+   "file": "metrics/M07.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M08",
+   "file": "metrics/M08.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M09",
+   "file": "metrics/M09.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M10",
+   "file": "metrics/M10.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M11",
+   "file": "metrics/M11.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M12",
+   "file": "metrics/M12.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M13",
+   "file": "metrics/M13.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M14",
+   "file": "metrics/M14.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M15",
+   "file": "metrics/M15.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M16",
+   "file": "metrics/M16.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M17",
+   "file": "metrics/M17.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M18",
+   "file": "metrics/M18.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M27",
+   "file": "metrics/M27.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M28",
+   "file": "metrics/M28.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M29",
+   "file": "metrics/M29.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M30",
+   "file": "metrics/M30.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M31",
+   "file": "metrics/M31.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M32",
+   "file": "metrics/M32.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M33",
+   "file": "metrics/M33.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M34",
+   "file": "metrics/M34.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M35",
+   "file": "metrics/M35.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M36",
+   "file": "metrics/M36.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M39",
+   "file": "metrics/M39.md",
+   "position": "after"
+  },
+  {
+   "setup": "notes",
+   "change": "C10",
+   "rule": "R16",
+   "place": "general rule note",
+   "file": "general/personal-columns-and-forbidden-breakdowns.md",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M01",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m01_outstanding_loan_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M02",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m02_active_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M03",
+   "file": "loan_snapshot_borrowers.yml",
+   "item": "loan_snapshot_borrowers.m03_active_borrowers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M04",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m04_average_balance_per_active_loan",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M05",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m05_30_day_delinquency_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M06",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m06_90_day_delinquency_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M07",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m07_30_day_delinquent_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M08",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m08_90_day_delinquent_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M09",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m09_90_day_delinquent_balance_share",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M10",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m10_modified_active_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M11",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m11_secured_balance_share",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M12",
+   "file": "new_loans.yml",
+   "item": "new_loans.m12_new_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M13",
+   "file": "new_loans.yml",
+   "item": "new_loans.m13_new_loan_volume",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M14",
+   "file": "new_loans.yml",
+   "item": "new_loans.m14_average_new_loan_size",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M15",
+   "file": "new_loans.yml",
+   "item": "new_loans.m15_weighted_average_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M16",
+   "file": "new_loans.yml",
+   "item": "new_loans.m16_weighted_average_term",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M17",
+   "file": "new_borrowers.yml",
+   "item": "new_borrowers.m17_new_borrowers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M18",
+   "file": "new_loans.yml",
+   "item": "new_loans.m18_usd_share_of_new_volume",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M19",
+   "file": "applications_received.yml",
+   "item": "applications_received.m19_applications_received",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M20",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m20_applications_decided",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M21",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m21_approvals",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M22",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m22_approval_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M23",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m23_decline_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M24",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m24_withdrawals",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M25",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m25_median_days_to_decision",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M26",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m26_pull_through_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M27",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m27_collections",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M28",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m28_interest_collected",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M29",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m29_installments_due",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M30",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m30_on_time_payment_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M31",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m31_missed_installments",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M32",
+   "file": "charge_offs.yml",
+   "item": "charge_offs.m32_gross_charge_offs",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M33",
+   "file": "recoveries.yml",
+   "item": "recoveries.m33_recoveries",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M34",
+   "file": "loan_losses.yml",
+   "item": "loan_losses.m34_net_charge_offs",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M36",
+   "file": "interest_income.yml",
+   "item": "interest_income.m36_interest_income",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M37",
+   "file": "fee_income.yml",
+   "item": "fee_income.m37_net_fee_income",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M38",
+   "file": "gross_revenue.yml",
+   "item": "gross_revenue.m38_gross_revenue",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M40",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m40_deposit_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M41",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m41_active_deposit_accounts",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M42",
+   "file": "deposit_snapshot_holders.yml",
+   "item": "deposit_snapshot_holders.m42_depositors",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M43",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m43_average_deposit_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M44",
+   "file": "new_deposit_accounts.yml",
+   "item": "new_deposit_accounts.m44_new_deposit_accounts",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M45",
+   "file": "deposit_inflows.yml",
+   "item": "deposit_inflows.m45_deposit_inflows",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M46",
+   "file": "deposit_outflows.yml",
+   "item": "deposit_outflows.m46_deposit_outflows",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M47",
+   "file": "deposit_flows.yml",
+   "item": "deposit_flows.m47_net_deposit_flow",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M48",
+   "file": "loan_to_deposit.yml",
+   "item": "loan_to_deposit.m48_loan_to_deposit_ratio",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M49",
+   "file": "active_customers.yml",
+   "item": "active_customers.m49_active_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M50",
+   "file": "new_customers.yml",
+   "item": "new_customers.m50_new_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M51",
+   "file": "active_customers.yml",
+   "item": "active_customers.m51_multi_product_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M52",
+   "file": "active_customers.yml",
+   "item": "active_customers.m52_products_per_active_customer",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M53",
+   "file": "households_with_active_loan.yml",
+   "item": "households_with_active_loan.m53_households_with_an_active_loan",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M54",
+   "file": "support_calls.yml",
+   "item": "support_calls.m54_support_calls",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M55",
+   "file": "calls_per_active_customer.yml",
+   "item": "calls_per_active_customer.m55_calls_per_1000_active_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M56",
+   "file": "complaints_opened.yml",
+   "item": "complaints_opened.m56_complaints_opened",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M57",
+   "file": "complaints_resolved.yml",
+   "item": "complaints_resolved.m57_complaints_resolved_within_56_days",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M58",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m58_campaign_contacts",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M59",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m59_campaign_response_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "metric M60",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m60_consent_breaches",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C1",
+   "rule": "R3",
+   "place": "cube description",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M32",
+   "file": "charge_offs.yml",
+   "item": "charge_offs.m32_gross_charge_offs",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M33",
+   "file": "recoveries.yml",
+   "item": "recoveries.m33_recoveries",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M34",
+   "file": "loan_losses.yml",
+   "item": "loan_losses.m34_net_charge_offs",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M36",
+   "file": "interest_income.yml",
+   "item": "interest_income.m36_interest_income",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M37",
+   "file": "fee_income.yml",
+   "item": "fee_income.m37_net_fee_income",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M38",
+   "file": "gross_revenue.yml",
+   "item": "gross_revenue.m38_gross_revenue",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C2",
+   "rule": "R2",
+   "place": "cube description",
+   "file": "charge_offs.yml",
+   "item": "charge_offs",
+   "position": "end of description (no clause on the rule)"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M01",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m01_outstanding_loan_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M02",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m02_active_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M03",
+   "file": "loan_snapshot_borrowers.yml",
+   "item": "loan_snapshot_borrowers.m03_active_borrowers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M04",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m04_average_balance_per_active_loan",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M05",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m05_30_day_delinquency_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M06",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m06_90_day_delinquency_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M07",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m07_30_day_delinquent_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M08",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m08_90_day_delinquent_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M09",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m09_90_day_delinquent_balance_share",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M10",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m10_modified_active_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M11",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m11_secured_balance_share",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M12",
+   "file": "new_loans.yml",
+   "item": "new_loans.m12_new_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M13",
+   "file": "new_loans.yml",
+   "item": "new_loans.m13_new_loan_volume",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M14",
+   "file": "new_loans.yml",
+   "item": "new_loans.m14_average_new_loan_size",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M15",
+   "file": "new_loans.yml",
+   "item": "new_loans.m15_weighted_average_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M16",
+   "file": "new_loans.yml",
+   "item": "new_loans.m16_weighted_average_term",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M17",
+   "file": "new_borrowers.yml",
+   "item": "new_borrowers.m17_new_borrowers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M18",
+   "file": "new_loans.yml",
+   "item": "new_loans.m18_usd_share_of_new_volume",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M19",
+   "file": "applications_received.yml",
+   "item": "applications_received.m19_applications_received",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M20",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m20_applications_decided",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M21",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m21_approvals",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M22",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m22_approval_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M23",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m23_decline_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M24",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m24_withdrawals",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M25",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m25_median_days_to_decision",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M26",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m26_pull_through_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M27",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m27_collections",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M28",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m28_interest_collected",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M29",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m29_installments_due",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M30",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m30_on_time_payment_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M31",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m31_missed_installments",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M32",
+   "file": "charge_offs.yml",
+   "item": "charge_offs.m32_gross_charge_offs",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M33",
+   "file": "recoveries.yml",
+   "item": "recoveries.m33_recoveries",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M34",
+   "file": "loan_losses.yml",
+   "item": "loan_losses.m34_net_charge_offs",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M36",
+   "file": "interest_income.yml",
+   "item": "interest_income.m36_interest_income",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M37",
+   "file": "fee_income.yml",
+   "item": "fee_income.m37_net_fee_income",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M38",
+   "file": "gross_revenue.yml",
+   "item": "gross_revenue.m38_gross_revenue",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M40",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m40_deposit_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M41",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m41_active_deposit_accounts",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M42",
+   "file": "deposit_snapshot_holders.yml",
+   "item": "deposit_snapshot_holders.m42_depositors",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M43",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m43_average_deposit_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M44",
+   "file": "new_deposit_accounts.yml",
+   "item": "new_deposit_accounts.m44_new_deposit_accounts",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M45",
+   "file": "deposit_inflows.yml",
+   "item": "deposit_inflows.m45_deposit_inflows",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M46",
+   "file": "deposit_outflows.yml",
+   "item": "deposit_outflows.m46_deposit_outflows",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M47",
+   "file": "deposit_flows.yml",
+   "item": "deposit_flows.m47_net_deposit_flow",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M48",
+   "file": "loan_to_deposit.yml",
+   "item": "loan_to_deposit.m48_loan_to_deposit_ratio",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M49",
+   "file": "active_customers.yml",
+   "item": "active_customers.m49_active_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M50",
+   "file": "new_customers.yml",
+   "item": "new_customers.m50_new_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M51",
+   "file": "active_customers.yml",
+   "item": "active_customers.m51_multi_product_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M52",
+   "file": "active_customers.yml",
+   "item": "active_customers.m52_products_per_active_customer",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M53",
+   "file": "households_with_active_loan.yml",
+   "item": "households_with_active_loan.m53_households_with_an_active_loan",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M54",
+   "file": "support_calls.yml",
+   "item": "support_calls.m54_support_calls",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M55",
+   "file": "calls_per_active_customer.yml",
+   "item": "calls_per_active_customer.m55_calls_per_1000_active_customers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M56",
+   "file": "complaints_opened.yml",
+   "item": "complaints_opened.m56_complaints_opened",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M57",
+   "file": "complaints_resolved.yml",
+   "item": "complaints_resolved.m57_complaints_resolved_within_56_days",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M58",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m58_campaign_contacts",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M59",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m59_campaign_response_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "metric M60",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m60_consent_breaches",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C3",
+   "rule": "R15",
+   "place": "cube description",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C4",
+   "rule": "R17",
+   "place": "metric M15",
+   "file": "new_loans.yml",
+   "item": "new_loans.m15_weighted_average_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C4",
+   "rule": "R17",
+   "place": "metric M16",
+   "file": "new_loans.yml",
+   "item": "new_loans.m16_weighted_average_term",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C4",
+   "rule": "R17",
+   "place": "cube description",
+   "file": "new_loans.yml",
+   "item": "new_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C5",
+   "rule": "R13",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C5",
+   "rule": "R13",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C5",
+   "rule": "R13",
+   "place": "cube description",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C6",
+   "rule": "R19",
+   "place": "metric M58",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m58_campaign_contacts",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C6",
+   "rule": "R19",
+   "place": "metric M59",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m59_campaign_response_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C6",
+   "rule": "R19",
+   "place": "metric M60",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m60_consent_breaches",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C6",
+   "rule": "R19",
+   "place": "cube description",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C7",
+   "rule": "R14",
+   "place": "metric M30",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m30_on_time_payment_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C7",
+   "rule": "R14",
+   "place": "metric M31",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m31_missed_installments",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C7",
+   "rule": "R14",
+   "place": "cube description",
+   "file": "loan_installments.yml",
+   "item": "loan_installments",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M01",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m01_outstanding_loan_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M02",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m02_active_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M03",
+   "file": "loan_snapshot_borrowers.yml",
+   "item": "loan_snapshot_borrowers.m03_active_borrowers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M04",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m04_average_balance_per_active_loan",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M05",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m05_30_day_delinquency_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M06",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m06_90_day_delinquency_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M07",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m07_30_day_delinquent_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M08",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m08_90_day_delinquent_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M09",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m09_90_day_delinquent_balance_share",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M10",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m10_modified_active_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M11",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m11_secured_balance_share",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M12",
+   "file": "new_loans.yml",
+   "item": "new_loans.m12_new_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M13",
+   "file": "new_loans.yml",
+   "item": "new_loans.m13_new_loan_volume",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M14",
+   "file": "new_loans.yml",
+   "item": "new_loans.m14_average_new_loan_size",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M15",
+   "file": "new_loans.yml",
+   "item": "new_loans.m15_weighted_average_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M16",
+   "file": "new_loans.yml",
+   "item": "new_loans.m16_weighted_average_term",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M17",
+   "file": "new_borrowers.yml",
+   "item": "new_borrowers.m17_new_borrowers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M18",
+   "file": "new_loans.yml",
+   "item": "new_loans.m18_usd_share_of_new_volume",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M19",
+   "file": "applications_received.yml",
+   "item": "applications_received.m19_applications_received",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M20",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m20_applications_decided",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M21",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m21_approvals",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M22",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m22_approval_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M23",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m23_decline_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M24",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m24_withdrawals",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M25",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m25_median_days_to_decision",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M26",
+   "file": "applications_decided.yml",
+   "item": "applications_decided.m26_pull_through_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M27",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m27_collections",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M28",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m28_interest_collected",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M29",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m29_installments_due",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M30",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m30_on_time_payment_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M31",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m31_missed_installments",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M32",
+   "file": "charge_offs.yml",
+   "item": "charge_offs.m32_gross_charge_offs",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M33",
+   "file": "recoveries.yml",
+   "item": "recoveries.m33_recoveries",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M34",
+   "file": "loan_losses.yml",
+   "item": "loan_losses.m34_net_charge_offs",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M36",
+   "file": "interest_income.yml",
+   "item": "interest_income.m36_interest_income",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M37",
+   "file": "fee_income.yml",
+   "item": "fee_income.m37_net_fee_income",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M38",
+   "file": "gross_revenue.yml",
+   "item": "gross_revenue.m38_gross_revenue",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M40",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m40_deposit_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M41",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m41_active_deposit_accounts",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M42",
+   "file": "deposit_snapshot_holders.yml",
+   "item": "deposit_snapshot_holders.m42_depositors",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M43",
+   "file": "deposit_snapshots.yml",
+   "item": "deposit_snapshots.m43_average_deposit_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M44",
+   "file": "new_deposit_accounts.yml",
+   "item": "new_deposit_accounts.m44_new_deposit_accounts",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M45",
+   "file": "deposit_inflows.yml",
+   "item": "deposit_inflows.m45_deposit_inflows",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M46",
+   "file": "deposit_outflows.yml",
+   "item": "deposit_outflows.m46_deposit_outflows",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M47",
+   "file": "deposit_flows.yml",
+   "item": "deposit_flows.m47_net_deposit_flow",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M48",
+   "file": "loan_to_deposit.yml",
+   "item": "loan_to_deposit.m48_loan_to_deposit_ratio",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M49",
+   "file": "active_customers.yml",
+   "item": "active_customers.m49_active_customers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M50",
+   "file": "new_customers.yml",
+   "item": "new_customers.m50_new_customers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M51",
+   "file": "active_customers.yml",
+   "item": "active_customers.m51_multi_product_customers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M52",
+   "file": "active_customers.yml",
+   "item": "active_customers.m52_products_per_active_customer",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M54",
+   "file": "support_calls.yml",
+   "item": "support_calls.m54_support_calls",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M55",
+   "file": "calls_per_active_customer.yml",
+   "item": "calls_per_active_customer.m55_calls_per_1000_active_customers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M56",
+   "file": "complaints_opened.yml",
+   "item": "complaints_opened.m56_complaints_opened",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M57",
+   "file": "complaints_resolved.yml",
+   "item": "complaints_resolved.m57_complaints_resolved_within_56_days",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M58",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m58_campaign_contacts",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M59",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m59_campaign_response_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "metric M60",
+   "file": "campaign_contacts.yml",
+   "item": "campaign_contacts.m60_consent_breaches",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C8",
+   "rule": "R8",
+   "place": "cube description",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M01",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m01_outstanding_loan_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M02",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m02_active_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M03",
+   "file": "loan_snapshot_borrowers.yml",
+   "item": "loan_snapshot_borrowers.m03_active_borrowers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M04",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m04_average_balance_per_active_loan",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M05",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m05_30_day_delinquency_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M06",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m06_90_day_delinquency_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M07",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m07_30_day_delinquent_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M08",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m08_90_day_delinquent_balance",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M09",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m09_90_day_delinquent_balance_share",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M10",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m10_modified_active_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M11",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m11_secured_balance_share",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M12",
+   "file": "new_loans.yml",
+   "item": "new_loans.m12_new_loans",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M13",
+   "file": "new_loans.yml",
+   "item": "new_loans.m13_new_loan_volume",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M14",
+   "file": "new_loans.yml",
+   "item": "new_loans.m14_average_new_loan_size",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M15",
+   "file": "new_loans.yml",
+   "item": "new_loans.m15_weighted_average_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M16",
+   "file": "new_loans.yml",
+   "item": "new_loans.m16_weighted_average_term",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M17",
+   "file": "new_borrowers.yml",
+   "item": "new_borrowers.m17_new_borrowers",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M18",
+   "file": "new_loans.yml",
+   "item": "new_loans.m18_usd_share_of_new_volume",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M27",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m27_collections",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M28",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m28_interest_collected",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M29",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m29_installments_due",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M30",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m30_on_time_payment_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M31",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m31_missed_installments",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M32",
+   "file": "charge_offs.yml",
+   "item": "charge_offs.m32_gross_charge_offs",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M33",
+   "file": "recoveries.yml",
+   "item": "recoveries.m33_recoveries",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M34",
+   "file": "loan_losses.yml",
+   "item": "loan_losses.m34_net_charge_offs",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M36",
+   "file": "interest_income.yml",
+   "item": "interest_income.m36_interest_income",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M37",
+   "file": "fee_income.yml",
+   "item": "fee_income.m37_net_fee_income",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M38",
+   "file": "gross_revenue.yml",
+   "item": "gross_revenue.m38_gross_revenue",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C9",
+   "rule": "R10",
+   "place": "cube description",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots",
+   "position": "before"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M01",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m01_outstanding_loan_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M02",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m02_active_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M03",
+   "file": "loan_snapshot_borrowers.yml",
+   "item": "loan_snapshot_borrowers.m03_active_borrowers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M04",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m04_average_balance_per_active_loan",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M05",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m05_30_day_delinquency_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M06",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m06_90_day_delinquency_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M07",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m07_30_day_delinquent_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M08",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m08_90_day_delinquent_balance",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M09",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m09_90_day_delinquent_balance_share",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M10",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m10_modified_active_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M11",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots.m11_secured_balance_share",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M12",
+   "file": "new_loans.yml",
+   "item": "new_loans.m12_new_loans",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M13",
+   "file": "new_loans.yml",
+   "item": "new_loans.m13_new_loan_volume",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M14",
+   "file": "new_loans.yml",
+   "item": "new_loans.m14_average_new_loan_size",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M15",
+   "file": "new_loans.yml",
+   "item": "new_loans.m15_weighted_average_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M16",
+   "file": "new_loans.yml",
+   "item": "new_loans.m16_weighted_average_term",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M17",
+   "file": "new_borrowers.yml",
+   "item": "new_borrowers.m17_new_borrowers",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M18",
+   "file": "new_loans.yml",
+   "item": "new_loans.m18_usd_share_of_new_volume",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M27",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m27_collections",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M28",
+   "file": "loan_payments_posted.yml",
+   "item": "loan_payments_posted.m28_interest_collected",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M29",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m29_installments_due",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M30",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m30_on_time_payment_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M31",
+   "file": "loan_installments.yml",
+   "item": "loan_installments.m31_missed_installments",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M32",
+   "file": "charge_offs.yml",
+   "item": "charge_offs.m32_gross_charge_offs",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M33",
+   "file": "recoveries.yml",
+   "item": "recoveries.m33_recoveries",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M34",
+   "file": "loan_losses.yml",
+   "item": "loan_losses.m34_net_charge_offs",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M35",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m35_net_charge_off_rate",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M36",
+   "file": "interest_income.yml",
+   "item": "interest_income.m36_interest_income",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "metric M39",
+   "file": "loan_yield_ratios.yml",
+   "item": "loan_yield_ratios.m39_portfolio_yield",
+   "position": "after"
+  },
+  {
+   "setup": "model",
+   "change": "C10",
+   "rule": "R16",
+   "place": "cube description",
+   "file": "loan_snapshots.yml",
+   "item": "loan_snapshots",
+   "position": "after"
+  }
+ ]
+}

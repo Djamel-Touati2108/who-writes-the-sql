@@ -1,0 +1,101 @@
+Q028: How many loans originated in 2025 had a term of 60 months or less, and how many had a longer term?
+DIFF: fewer columns
+
+===== A =====
+decision: answer
+covered_dates: None
+notes: Term bucket is not a dimension. Rows add up to M12 (and M13) for 2025.
+SQL:
+WITH fxd AS (SELECT g.d::date AS d, (SELECT f.cad_per_unit FROM fx_rates f WHERE f.currency_code = 'USD' AND f.rate_date <= g.d ORDER BY f.rate_date DESC LIMIT 1) AS usd FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') AS g(d)),
+tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rl AS (SELECT * FROM loans WHERE loan_id NOT IN (SELECT lb.loan_id FROM loan_borrowers lb JOIN tc USING (customer_id))),
+rec AS (
+  SELECT 'loan'::text AS otype, l.loan_id AS oid, CASE WHEN l.term_months <= 60 THEN '60 months or less' ELSE 'over 60 months' END AS term_bucket, (l.principal/100.0 * CASE WHEN l.currency_code='USD' THEN fx.usd ELSE 1 END) AS prin
+  FROM rl l JOIN fxd fx ON fx.d = l.orig_date
+  WHERE l.orig_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'
+    AND l.orig_date >= DATE '2023-11-01'
+),
+agg AS (
+  SELECT term_bucket, COUNT(*) AS new_loans, ROUND(SUM(prin), 2) AS new_loan_volume_cad
+  FROM rec
+  GROUP BY term_bucket
+),
+cb AS (
+  SELECT term_bucket, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'loan'::text AS otype, loan_id AS oid, customer_id, role FROM loan_borrowers) x USING (otype, oid)
+  GROUP BY term_bucket
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (term_bucket)
+ORDER BY term_bucket
+RESULT:
+[{"term_bucket": "60 months or less", "new_loans": 3950, "new_loan_volume_cad": 217828495.78, "customers_behind": 3977}, {"term_bucket": "over 60 months", "new_loans": 2893, "new_loan_volume_cad": 621269382.44, "customers_behind": 3434}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: M12 for 2025 split by term_months at origination (<= 60 vs > 60); term is not a catalog dimension, answered from the data.
+SQL:
+WITH fxd AS (
+SELECT g::date AS d,
+       (SELECT f.cad_per_unit FROM fx_rates f
+         WHERE f.currency_code = 'USD' AND f.rate_date <= g::date
+         ORDER BY f.rate_date DESC LIMIT 1) AS usd
+  FROM generate_series(DATE '2023-10-03', DATE '2026-10-31', INTERVAL '1 day') g
+),
+tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+lp AS (
+SELECT loan_id, customer_id AS prim FROM loan_borrowers WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+lb AS (
+SELECT b.loan_id, b.customer_id FROM loan_borrowers b JOIN lp USING (loan_id)
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+allh AS (
+SELECT 'L' || loan_id AS src, customer_id FROM lb UNION ALL SELECT 'A' || account_id, customer_id FROM ah
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+lbr AS (
+SELECT l.loan_id, h.branch_id FROM loans l
+  JOIN officer_branch_history h ON h.officer_id = l.officer_id
+   AND h.valid_from <= l.orig_date AND (h.valid_to IS NULL OR h.valid_to > l.orig_date)
+),
+lcoll AS (
+SELECT DISTINCT loan_id FROM loan_collateral
+),
+la AS (
+SELECT l.loan_id, l.product_code, p.product_family, l.currency_code, l.officer_id, lbr.branch_id,
+       lp.prim, r.province, l.orig_date, extract(year FROM l.orig_date)::int AS orig_year, l.principal,
+       l.annual_rate_bps, l.term_months, l.application_id, l.status, l.closed_date,
+       (lc.loan_id IS NOT NULL) AS secured, c.birth_date
+  FROM loans l JOIN lp USING (loan_id) JOIN products p USING (product_code) JOIN lbr USING (loan_id)
+  JOIN reg r ON r.customer_id = lp.prim JOIN customers c ON c.customer_id = lp.prim
+  LEFT JOIN lcoll lc USING (loan_id)
+),
+base AS (
+SELECT la.orig_date AS d, la.loan_id, 'L' || la.loan_id AS src, (la.principal / 100.0 * CASE WHEN la.currency_code = 'USD' THEN fx.usd ELSE 1 END) AS principal_cad,
+       la.annual_rate_bps, la.product_code, la.product_family, la.currency_code, la.officer_id, la.branch_id, la.prim, la.province, la.orig_date, la.orig_year, la.secured, la.term_months, la.status, la.closed_date, ap.channel, ap.decision_date AS approval_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = la.prim AND csh.valid_from <= la.orig_date AND (csh.valid_to IS NULL OR csh.valid_to > la.orig_date)) AS segment, (CASE WHEN date_part('year', age(la.orig_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(la.orig_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(la.orig_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM la JOIN fxd fx ON fx.d = la.orig_date
+  LEFT JOIN loan_applications ap ON ap.application_id = la.application_id
+ WHERE la.orig_date >= DATE '2023-11-01' AND (la.orig_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')
+),
+agg AS (
+SELECT CASE WHEN term_months <= 60 THEN '60 months or less' ELSE 'more than 60 months' END AS term_bucket, count(*) AS new_loans FROM base GROUP BY term_bucket
+),
+cb AS (
+SELECT CASE WHEN term_months <= 60 THEN '60 months or less' ELSE 'more than 60 months' END AS term_bucket, count(DISTINCT h.customer_id) AS customers_behind FROM base JOIN allh h ON h.src = base.src GROUP BY term_bucket
+)
+SELECT agg.*, cb.customers_behind FROM agg LEFT JOIN cb USING (term_bucket) ORDER BY term_bucket
+RESULT:
+[{"term_bucket": "60 months or less", "new_loans": 3950, "customers_behind": 3977}, {"term_bucket": "more than 60 months", "new_loans": 2893, "customers_behind": 3434}]

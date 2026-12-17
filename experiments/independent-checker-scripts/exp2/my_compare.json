@@ -1,0 +1,3373 @@
+[
+ {
+  "sid": "S001",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "quarter",
+  "dims": [
+   "loans.product_code",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 48,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S002",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": null,
+  "dims": [
+   "loans.product_name"
+  ],
+  "cube_groups": 4,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 4,
+  "ref_keys": 4,
+  "nonzero_common": 4,
+  "bad_examples": []
+ },
+ {
+  "sid": "S003",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": null,
+  "dims": [
+   "loans.product_code",
+   "officers.branch_city"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 17,
+  "nonzero_common": 17,
+  "bad_examples": []
+ },
+ {
+  "sid": "S004",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "week",
+  "dims": [
+   "customers.onboarding_province_code",
+   "officers.full_name"
+  ],
+  "cube_groups": 4341,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 4341,
+  "ref_keys": 4311,
+  "nonzero_common": 4311,
+  "bad_examples": []
+ },
+ {
+  "sid": "S005",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "day",
+  "dims": [
+   "officers.full_name",
+   "officers.branch_city"
+  ],
+  "cube_groups": 117,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 117,
+  "ref_keys": 21,
+  "nonzero_common": 21,
+  "bad_examples": []
+ },
+ {
+  "sid": "S006",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "week",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.segment"
+  ],
+  "cube_groups": 22,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 22,
+  "ref_keys": 13,
+  "nonzero_common": 13,
+  "bad_examples": []
+ },
+ {
+  "sid": "S007",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "year",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 100,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 100,
+  "ref_keys": 98,
+  "nonzero_common": 98,
+  "bad_examples": []
+ },
+ {
+  "sid": "S008",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.term_months"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 48,
+  "bad_examples": []
+ },
+ {
+  "sid": "S009",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": null,
+  "dims": [
+   "loans.closed_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 6,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 6,
+  "ref_keys": 6,
+  "nonzero_common": 6,
+  "bad_examples": []
+ },
+ {
+  "sid": "S010",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.status"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 24,
+  "nonzero_common": 24,
+  "bad_examples": []
+ },
+ {
+  "sid": "S011",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "week",
+  "dims": [
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 54,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 54,
+  "ref_keys": 54,
+  "nonzero_common": 54,
+  "bad_examples": []
+ },
+ {
+  "sid": "S012",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 368,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 368,
+  "ref_keys": 368,
+  "nonzero_common": 368,
+  "bad_examples": []
+ },
+ {
+  "sid": "S013",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": null,
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 22,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 22,
+  "ref_keys": 22,
+  "nonzero_common": 12,
+  "bad_examples": []
+ },
+ {
+  "sid": "S014",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.status"
+  ],
+  "cube_groups": 36,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 36,
+  "ref_keys": 36,
+  "nonzero_common": 36,
+  "bad_examples": []
+ },
+ {
+  "sid": "S015",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "year",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 100,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S016",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "week",
+  "dims": [
+   "loans.status",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 258,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 258,
+  "ref_keys": 258,
+  "nonzero_common": 258,
+  "bad_examples": []
+ },
+ {
+  "sid": "S017",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 17,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 17,
+  "ref_keys": 17,
+  "nonzero_common": 15,
+  "bad_examples": []
+ },
+ {
+  "sid": "S018",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "year",
+  "dims": [
+   "customers.segment",
+   "officers.full_name"
+  ],
+  "cube_groups": 50,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 50,
+  "ref_keys": 50,
+  "nonzero_common": 50,
+  "bad_examples": []
+ },
+ {
+  "sid": "S019",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 112,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 112,
+  "ref_keys": 112,
+  "nonzero_common": 112,
+  "bad_examples": []
+ },
+ {
+  "sid": "S020",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "week",
+  "dims": [
+   "loans.product_name",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 136,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 136,
+  "ref_keys": 136,
+  "nonzero_common": 132,
+  "bad_examples": []
+ },
+ {
+  "sid": "S021",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.product_name"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 39,
+  "nonzero_common": 39,
+  "bad_examples": []
+ },
+ {
+  "sid": "S022",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "customers.region"
+  ],
+  "cube_groups": 60,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 60,
+  "ref_keys": 60,
+  "nonzero_common": 60,
+  "bad_examples": []
+ },
+ {
+  "sid": "S023",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "year",
+  "dims": [
+   "customers.region"
+  ],
+  "cube_groups": 5,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 5,
+  "ref_keys": 5,
+  "nonzero_common": 5,
+  "bad_examples": []
+ },
+ {
+  "sid": "S024",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "year",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "customers.region"
+  ],
+  "cube_groups": 10,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S025",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "quarter",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "customers.region"
+  ],
+  "cube_groups": 25,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 25,
+  "ref_keys": 25,
+  "nonzero_common": 25,
+  "bad_examples": []
+ },
+ {
+  "sid": "S026",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "balance_snapshots.is_fiscal_quarter_end"
+  ],
+  "cube_groups": 12,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 12,
+  "ref_keys": 12,
+  "nonzero_common": 12,
+  "bad_examples": []
+ },
+ {
+  "sid": "S027",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "quarter",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "officers.branch_city"
+  ],
+  "cube_groups": 30,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 30,
+  "ref_keys": 30,
+  "nonzero_common": 30,
+  "bad_examples": []
+ },
+ {
+  "sid": "S028",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "officers.branch_city"
+  ],
+  "cube_groups": 54,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 54,
+  "ref_keys": 54,
+  "nonzero_common": 54,
+  "bad_examples": []
+ },
+ {
+  "sid": "S029",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "week",
+  "dims": [
+   "loans.status",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 258,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 258,
+  "ref_keys": 258,
+  "nonzero_common": 97,
+  "bad_examples": []
+ },
+ {
+  "sid": "S030",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "week",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "officers.branch_city"
+  ],
+  "cube_groups": 479,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 479,
+  "ref_keys": 458,
+  "nonzero_common": 458,
+  "bad_examples": []
+ },
+ {
+  "sid": "S031",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "year",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.status"
+  ],
+  "cube_groups": 15,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S032",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "day",
+  "dims": [
+   "loans.product_code"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 39,
+  "bad_examples": []
+ },
+ {
+  "sid": "S033",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "day",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 489,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 489,
+  "ref_keys": 489,
+  "nonzero_common": 489,
+  "bad_examples": []
+ },
+ {
+  "sid": "S034",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.product_name"
+  ],
+  "cube_groups": 32,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 32,
+  "ref_keys": 32,
+  "nonzero_common": 26,
+  "bad_examples": []
+ },
+ {
+  "sid": "S035",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 1052,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1052,
+  "ref_keys": 1051,
+  "nonzero_common": 1051,
+  "bad_examples": []
+ },
+ {
+  "sid": "S036",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "loans.term_months",
+   "customers.region"
+  ],
+  "cube_groups": 20,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 20,
+  "ref_keys": 20,
+  "nonzero_common": 20,
+  "bad_examples": []
+ },
+ {
+  "sid": "S037",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 156,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 156,
+  "ref_keys": 156,
+  "nonzero_common": 156,
+  "bad_examples": []
+ },
+ {
+  "sid": "S038",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "month",
+  "dims": [
+   "customers.current_city",
+   "officers.full_name"
+  ],
+  "cube_groups": 3434,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 3434,
+  "ref_keys": 3434,
+  "nonzero_common": 3425,
+  "bad_examples": []
+ },
+ {
+  "sid": "S039",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "quarter",
+  "dims": [
+   "customers.onboarding_province_code",
+   "customers.current_city"
+  ],
+  "cube_groups": 142,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 142,
+  "ref_keys": 142,
+  "nonzero_common": 142,
+  "bad_examples": []
+ },
+ {
+  "sid": "S040",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "month",
+  "dims": [
+   "loans.product_code",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 339,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 339,
+  "ref_keys": 105,
+  "nonzero_common": 105,
+  "bad_examples": []
+ },
+ {
+  "sid": "S041",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "month",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "customers.current_city"
+  ],
+  "cube_groups": 154,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 154,
+  "ref_keys": 154,
+  "nonzero_common": 154,
+  "bad_examples": []
+ },
+ {
+  "sid": "S042",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "balance_snapshots.snapshot_fiscal_quarter"
+  ],
+  "cube_groups": 12,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 12,
+  "ref_keys": 12,
+  "nonzero_common": 12,
+  "bad_examples": []
+ },
+ {
+  "sid": "S043",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "quarter",
+  "dims": [
+   "loans.product_code",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 115,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 115,
+  "ref_keys": 103,
+  "nonzero_common": 103,
+  "bad_examples": []
+ },
+ {
+  "sid": "S044",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "quarter",
+  "dims": [
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 12,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S045",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "loans.product_code",
+   "officers.branch_city"
+  ],
+  "cube_groups": 288,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 288,
+  "ref_keys": 288,
+  "nonzero_common": 288,
+  "bad_examples": []
+ },
+ {
+  "sid": "S046",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": null,
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.term_months"
+  ],
+  "cube_groups": 4,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 4,
+  "ref_keys": 4,
+  "nonzero_common": 4,
+  "bad_examples": []
+ },
+ {
+  "sid": "S047",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "quarter",
+  "dims": [
+   "loans.product_code",
+   "loans.term_months"
+  ],
+  "cube_groups": 16,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 16,
+  "ref_keys": 16,
+  "nonzero_common": 16,
+  "bad_examples": []
+ },
+ {
+  "sid": "S048",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "loans.term_months"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 48,
+  "bad_examples": []
+ },
+ {
+  "sid": "S049",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "month",
+  "dims": [
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 34,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 34,
+  "ref_keys": 34,
+  "nonzero_common": 34,
+  "bad_examples": []
+ },
+ {
+  "sid": "S050",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 40,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 40,
+  "ref_keys": 40,
+  "nonzero_common": 40,
+  "bad_examples": []
+ },
+ {
+  "sid": "S051",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "year",
+  "dims": [
+   "loans.product_code",
+   "loans.term_months"
+  ],
+  "cube_groups": 4,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 4,
+  "ref_keys": 4,
+  "nonzero_common": 4,
+  "bad_examples": []
+ },
+ {
+  "sid": "S052",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 40,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S053",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "year",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 89,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 89,
+  "ref_keys": 89,
+  "nonzero_common": 89,
+  "bad_examples": []
+ },
+ {
+  "sid": "S054",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.product_code"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 39,
+  "bad_examples": []
+ },
+ {
+  "sid": "S055",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 34,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 34,
+  "ref_keys": 33,
+  "nonzero_common": 33,
+  "bad_examples": []
+ },
+ {
+  "sid": "S056",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "week",
+  "dims": [
+   "customers.region"
+  ],
+  "cube_groups": 50,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 50,
+  "ref_keys": 20,
+  "nonzero_common": 20,
+  "bad_examples": []
+ },
+ {
+  "sid": "S057",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "quarter",
+  "dims": [
+   "loans.term_months",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 119,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S058",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": null,
+  "dims": [
+   "customers.current_city",
+   "officers.branch_city"
+  ],
+  "cube_groups": 78,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 78,
+  "ref_keys": 78,
+  "nonzero_common": 30,
+  "bad_examples": []
+ },
+ {
+  "sid": "S059",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "day",
+  "dims": [
+   "loans.closed_fiscal_year",
+   "customers.region"
+  ],
+  "cube_groups": 50,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 50,
+  "ref_keys": 20,
+  "nonzero_common": 20,
+  "bad_examples": []
+ },
+ {
+  "sid": "S060",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "day",
+  "dims": [
+   "loans.status",
+   "officers.full_name"
+  ],
+  "cube_groups": 1081,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1081,
+  "ref_keys": 1081,
+  "nonzero_common": 1081,
+  "bad_examples": []
+ },
+ {
+  "sid": "S061",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "year",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "officers.branch_city"
+  ],
+  "cube_groups": 18,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S062",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "quarter",
+  "dims": [
+   "loans.term_months",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 32,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 32,
+  "ref_keys": 32,
+  "nonzero_common": 32,
+  "bad_examples": []
+ },
+ {
+  "sid": "S063",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "day",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.current_city"
+  ],
+  "cube_groups": 1032,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1032,
+  "ref_keys": 1032,
+  "nonzero_common": 1032,
+  "bad_examples": []
+ },
+ {
+  "sid": "S064",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "week",
+  "dims": [
+   "customers.region",
+   "customers.current_city"
+  ],
+  "cube_groups": 687,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 687,
+  "ref_keys": 686,
+  "nonzero_common": 686,
+  "bad_examples": []
+ },
+ {
+  "sid": "S065",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "quarter",
+  "dims": [
+   "loans.product_code",
+   "officers.branch_city"
+  ],
+  "cube_groups": 96,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 96,
+  "ref_keys": 96,
+  "nonzero_common": 96,
+  "bad_examples": []
+ },
+ {
+  "sid": "S066",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "week",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "customers.current_city"
+  ],
+  "cube_groups": 156,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 156,
+  "ref_keys": 97,
+  "nonzero_common": 97,
+  "bad_examples": []
+ },
+ {
+  "sid": "S067",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "customers.segment"
+  ],
+  "cube_groups": 2,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 2,
+  "ref_keys": 2,
+  "nonzero_common": 2,
+  "bad_examples": []
+ },
+ {
+  "sid": "S068",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": null,
+  "dims": [
+   "loans.product_name",
+   "officers.branch_city"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 24,
+  "nonzero_common": 24,
+  "bad_examples": []
+ },
+ {
+  "sid": "S069",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "day",
+  "dims": [
+   "loans.product_code",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 2564,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 2564,
+  "ref_keys": 2552,
+  "nonzero_common": 2552,
+  "bad_examples": []
+ },
+ {
+  "sid": "S070",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "year",
+  "dims": [
+   "officers.full_name",
+   "officers.branch_city"
+  ],
+  "cube_groups": 25,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 25,
+  "ref_keys": 25,
+  "nonzero_common": 25,
+  "bad_examples": []
+ },
+ {
+  "sid": "S071",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 60,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 60,
+  "ref_keys": 60,
+  "nonzero_common": 60,
+  "bad_examples": []
+ },
+ {
+  "sid": "S072",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "loans.term_months"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 48,
+  "bad_examples": []
+ },
+ {
+  "sid": "S073",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "loans.term_months",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 48,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S074",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "month",
+  "dims": [
+   "loans.term_months",
+   "officers.full_name"
+  ],
+  "cube_groups": 139,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 139,
+  "ref_keys": 22,
+  "nonzero_common": 22,
+  "bad_examples": []
+ },
+ {
+  "sid": "S075",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "quarter",
+  "dims": [
+   "customers.region",
+   "officers.branch_city"
+  ],
+  "cube_groups": 120,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S076",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "quarter",
+  "dims": [
+   "loans.closed_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 10,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 10,
+  "ref_keys": 7,
+  "nonzero_common": 7,
+  "bad_examples": []
+ },
+ {
+  "sid": "S077",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "week",
+  "dims": [
+   "loans.status",
+   "officers.full_name"
+  ],
+  "cube_groups": 835,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 835,
+  "ref_keys": 834,
+  "nonzero_common": 141,
+  "bad_examples": []
+ },
+ {
+  "sid": "S078",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "officers.branch_city"
+  ],
+  "cube_groups": 72,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 72,
+  "ref_keys": 72,
+  "nonzero_common": 72,
+  "bad_examples": []
+ },
+ {
+  "sid": "S079",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 34,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 34,
+  "ref_keys": 33,
+  "nonzero_common": 33,
+  "bad_examples": []
+ },
+ {
+  "sid": "S080",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "day",
+  "dims": [
+   "loans.product_name",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 339,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 339,
+  "ref_keys": 105,
+  "nonzero_common": 105,
+  "bad_examples": []
+ },
+ {
+  "sid": "S081",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 26,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 26,
+  "ref_keys": 26,
+  "nonzero_common": 26,
+  "bad_examples": []
+ },
+ {
+  "sid": "S082",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.status"
+  ],
+  "cube_groups": 36,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 36,
+  "ref_keys": 36,
+  "nonzero_common": 36,
+  "bad_examples": []
+ },
+ {
+  "sid": "S083",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "day",
+  "dims": [
+   "customers.segment",
+   "officers.full_name"
+  ],
+  "cube_groups": 595,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 595,
+  "ref_keys": 594,
+  "nonzero_common": 594,
+  "bad_examples": []
+ },
+ {
+  "sid": "S084",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "officers.branch_city"
+  ],
+  "cube_groups": 24,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S085",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "quarter",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 14,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 14,
+  "ref_keys": 14,
+  "nonzero_common": 14,
+  "bad_examples": []
+ },
+ {
+  "sid": "S086",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": null,
+  "dims": [
+   "loans.product_name",
+   "customers.segment"
+  ],
+  "cube_groups": 6,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 6,
+  "ref_keys": 6,
+  "nonzero_common": 6,
+  "bad_examples": []
+ },
+ {
+  "sid": "S087",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": null,
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.product_name"
+  ],
+  "cube_groups": 4,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 4,
+  "ref_keys": 4,
+  "nonzero_common": 4,
+  "bad_examples": []
+ },
+ {
+  "sid": "S088",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "loans.status",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 60,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S089",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "day",
+  "dims": [
+   "loans.term_months",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 41,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 41,
+  "ref_keys": 19,
+  "nonzero_common": 19,
+  "bad_examples": []
+ },
+ {
+  "sid": "S090",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "quarter",
+  "dims": [
+   "customers.onboarding_province_code",
+   "officers.full_name"
+  ],
+  "cube_groups": 412,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 412,
+  "ref_keys": 412,
+  "nonzero_common": 412,
+  "bad_examples": []
+ },
+ {
+  "sid": "S091",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "customers.current_city"
+  ],
+  "cube_groups": 156,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 156,
+  "ref_keys": 156,
+  "nonzero_common": 156,
+  "bad_examples": []
+ },
+ {
+  "sid": "S092",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "quarter",
+  "dims": [
+   "loans.status",
+   "officers.full_name"
+  ],
+  "cube_groups": 271,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 271,
+  "ref_keys": 271,
+  "nonzero_common": 271,
+  "bad_examples": []
+ },
+ {
+  "sid": "S093",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "year",
+  "dims": [
+   "loans.product_code"
+  ],
+  "cube_groups": 4,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S094",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "day",
+  "dims": [
+   "loans.term_months",
+   "officers.branch_city"
+  ],
+  "cube_groups": 1047,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1047,
+  "ref_keys": 1047,
+  "nonzero_common": 1047,
+  "bad_examples": []
+ },
+ {
+  "sid": "S095",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "year",
+  "dims": [
+   "customers.onboarding_province_code",
+   "customers.current_city"
+  ],
+  "cube_groups": 59,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S096",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "month",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 60,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 60,
+  "ref_keys": 60,
+  "nonzero_common": 60,
+  "bad_examples": []
+ },
+ {
+  "sid": "S097",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "year",
+  "dims": [
+   "loans.term_months",
+   "officers.full_name"
+  ],
+  "cube_groups": 100,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S098",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "quarter",
+  "dims": [
+   "loans.status",
+   "customers.current_city"
+  ],
+  "cube_groups": 147,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 147,
+  "ref_keys": 147,
+  "nonzero_common": 147,
+  "bad_examples": []
+ },
+ {
+  "sid": "S099",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "officers.branch_city"
+  ],
+  "cube_groups": 48,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S100",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "year",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "officers.full_name"
+  ],
+  "cube_groups": 205,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S101",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.product_code"
+  ],
+  "cube_groups": 20,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S102",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": null,
+  "dims": [
+   "loans.status",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 2,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 2,
+  "ref_keys": 1,
+  "nonzero_common": 1,
+  "bad_examples": []
+ },
+ {
+  "sid": "S103",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "loans.product_name",
+   "loans.term_months"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 48,
+  "bad_examples": []
+ },
+ {
+  "sid": "S104",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "quarter",
+  "dims": [
+   "officers.full_name"
+  ],
+  "cube_groups": 77,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 77,
+  "ref_keys": 21,
+  "nonzero_common": 21,
+  "bad_examples": []
+ },
+ {
+  "sid": "S105",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "day",
+  "dims": [
+   "loans.status",
+   "customers.region"
+  ],
+  "cube_groups": 67,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 67,
+  "ref_keys": 20,
+  "nonzero_common": 20,
+  "bad_examples": []
+ },
+ {
+  "sid": "S106",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 26,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 26,
+  "ref_keys": 26,
+  "nonzero_common": 26,
+  "bad_examples": []
+ },
+ {
+  "sid": "S107",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "month",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 52,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 52,
+  "ref_keys": 37,
+  "nonzero_common": 37,
+  "bad_examples": []
+ },
+ {
+  "sid": "S108",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": null,
+  "dims": [
+   "customers.segment",
+   "officers.branch_city"
+  ],
+  "cube_groups": 12,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 12,
+  "ref_keys": 12,
+  "nonzero_common": 12,
+  "bad_examples": []
+ },
+ {
+  "sid": "S109",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "quarter",
+  "dims": [
+   "customers.onboarding_province_code",
+   "customers.current_city"
+  ],
+  "cube_groups": 197,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S110",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": null,
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 14,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 14,
+  "ref_keys": 14,
+  "nonzero_common": 14,
+  "bad_examples": []
+ },
+ {
+  "sid": "S111",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "loans.product_code",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 104,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 104,
+  "ref_keys": 104,
+  "nonzero_common": 104,
+  "bad_examples": []
+ },
+ {
+  "sid": "S112",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": null,
+  "dims": [
+   "loans.product_name",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 8,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 8,
+  "ref_keys": 8,
+  "nonzero_common": 8,
+  "bad_examples": []
+ },
+ {
+  "sid": "S113",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "year",
+  "dims": [
+   "customers.region"
+  ],
+  "cube_groups": 5,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 5,
+  "ref_keys": 5,
+  "nonzero_common": 5,
+  "bad_examples": []
+ },
+ {
+  "sid": "S114",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": null,
+  "dims": [
+   "loans.term_months",
+   "officers.branch_city"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 24,
+  "nonzero_common": 17,
+  "bad_examples": []
+ },
+ {
+  "sid": "S115",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "week",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 205,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 205,
+  "ref_keys": 205,
+  "nonzero_common": 205,
+  "bad_examples": []
+ },
+ {
+  "sid": "S116",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "week",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 34,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 34,
+  "ref_keys": 34,
+  "nonzero_common": 33,
+  "bad_examples": []
+ },
+ {
+  "sid": "S117",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "quarter",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 138,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S118",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": null,
+  "dims": [
+   "loans.status",
+   "officers.branch_city"
+  ],
+  "cube_groups": 18,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 18,
+  "ref_keys": 18,
+  "nonzero_common": 18,
+  "bad_examples": []
+ },
+ {
+  "sid": "S119",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 60,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 60,
+  "ref_keys": 60,
+  "nonzero_common": 60,
+  "bad_examples": []
+ },
+ {
+  "sid": "S120",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.product_name"
+  ],
+  "cube_groups": 32,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S121",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "week",
+  "dims": [
+   "loans.product_name",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 240,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 240,
+  "ref_keys": 99,
+  "nonzero_common": 99,
+  "bad_examples": []
+ },
+ {
+  "sid": "S122",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "month",
+  "dims": [
+   "loans.product_code",
+   "customers.current_city"
+  ],
+  "cube_groups": 624,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 624,
+  "ref_keys": 624,
+  "nonzero_common": 624,
+  "bad_examples": []
+ },
+ {
+  "sid": "S123",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": null,
+  "dims": [
+   "loans.product_code",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 8,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 8,
+  "ref_keys": 8,
+  "nonzero_common": 8,
+  "bad_examples": []
+ },
+ {
+  "sid": "S124",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "year",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.status"
+  ],
+  "cube_groups": 15,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S125",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "officers.full_name"
+  ],
+  "cube_groups": 300,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 300,
+  "ref_keys": 300,
+  "nonzero_common": 300,
+  "bad_examples": []
+ },
+ {
+  "sid": "S126",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "quarter",
+  "dims": [
+   "customers.segment",
+   "officers.branch_city"
+  ],
+  "cube_groups": 48,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S127",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "customers.region",
+   "customers.current_city"
+  ],
+  "cube_groups": 13,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 13,
+  "ref_keys": 13,
+  "nonzero_common": 13,
+  "bad_examples": []
+ },
+ {
+  "sid": "S128",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "loans.product_name",
+   "officers.full_name"
+  ],
+  "cube_groups": 100,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 100,
+  "ref_keys": 100,
+  "nonzero_common": 100,
+  "bad_examples": []
+ },
+ {
+  "sid": "S129",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "day",
+  "dims": [
+   "loans.term_months",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 5040,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 5040,
+  "ref_keys": 4984,
+  "nonzero_common": 4984,
+  "bad_examples": []
+ },
+ {
+  "sid": "S130",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "day",
+  "dims": [
+   "loans.status"
+  ],
+  "cube_groups": 23,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 23,
+  "ref_keys": 11,
+  "nonzero_common": 11,
+  "bad_examples": []
+ },
+ {
+  "sid": "S131",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "customers.onboarding_province_code",
+   "officers.branch_city"
+  ],
+  "cube_groups": 355,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 355,
+  "ref_keys": 355,
+  "nonzero_common": 355,
+  "bad_examples": []
+ },
+ {
+  "sid": "S132",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "month",
+  "dims": [
+   "loans.term_months",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 117,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 117,
+  "ref_keys": 117,
+  "nonzero_common": 117,
+  "bad_examples": []
+ },
+ {
+  "sid": "S133",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.product_code"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 39,
+  "bad_examples": []
+ },
+ {
+  "sid": "S134",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "year",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 6,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S135",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "year",
+  "dims": [
+   "loans.product_name",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 20,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 20,
+  "ref_keys": 20,
+  "nonzero_common": 20,
+  "bad_examples": []
+ },
+ {
+  "sid": "S136",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "year",
+  "dims": [
+   "customers.segment"
+  ],
+  "cube_groups": 2,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S137",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "officers.branch_city"
+  ],
+  "cube_groups": 72,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 72,
+  "ref_keys": 72,
+  "nonzero_common": 64,
+  "bad_examples": []
+ },
+ {
+  "sid": "S138",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 34,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 34,
+  "ref_keys": 33,
+  "nonzero_common": 33,
+  "bad_examples": []
+ },
+ {
+  "sid": "S139",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "customers.region"
+  ],
+  "cube_groups": 60,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 60,
+  "ref_keys": 60,
+  "nonzero_common": 60,
+  "bad_examples": []
+ },
+ {
+  "sid": "S140",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "month",
+  "dims": [
+   "loans.product_code",
+   "customers.region"
+  ],
+  "cube_groups": 240,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 240,
+  "ref_keys": 240,
+  "nonzero_common": 240,
+  "bad_examples": []
+ },
+ {
+  "sid": "S141",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "quarter",
+  "dims": [
+   "loans.closed_fiscal_year",
+   "customers.current_city"
+  ],
+  "cube_groups": 127,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 127,
+  "ref_keys": 127,
+  "nonzero_common": 127,
+  "bad_examples": []
+ },
+ {
+  "sid": "S142",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "customers.segment",
+   "customers.current_city"
+  ],
+  "cube_groups": 312,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 312,
+  "ref_keys": 312,
+  "nonzero_common": 312,
+  "bad_examples": []
+ },
+ {
+  "sid": "S143",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 86,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 86,
+  "ref_keys": 86,
+  "nonzero_common": 86,
+  "bad_examples": []
+ },
+ {
+  "sid": "S144",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "day",
+  "dims": [
+   "loans.term_months",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 136,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 136,
+  "ref_keys": 132,
+  "nonzero_common": 132,
+  "bad_examples": []
+ },
+ {
+  "sid": "S145",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": null,
+  "dims": [
+   "loans.status",
+   "customers.region"
+  ],
+  "cube_groups": 15,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 15,
+  "ref_keys": 15,
+  "nonzero_common": 15,
+  "bad_examples": []
+ },
+ {
+  "sid": "S146",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 23,
+  "nonzero_common": 23,
+  "bad_examples": []
+ },
+ {
+  "sid": "S147",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "day",
+  "dims": [
+   "loans.status",
+   "officers.branch_city"
+  ],
+  "cube_groups": 931,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 931,
+  "ref_keys": 931,
+  "nonzero_common": 931,
+  "bad_examples": []
+ },
+ {
+  "sid": "S148",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "year",
+  "dims": [
+   "customers.current_city",
+   "officers.branch_city"
+  ],
+  "cube_groups": 78,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S149",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "year",
+  "dims": [
+   "loans.term_months",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 36,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S150",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "customers.current_city"
+  ],
+  "cube_groups": 156,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 156,
+  "ref_keys": 156,
+  "nonzero_common": 156,
+  "bad_examples": []
+ },
+ {
+  "sid": "S151",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "month",
+  "dims": [
+   "loans.product_name",
+   "loans.status"
+  ],
+  "cube_groups": 117,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 117,
+  "ref_keys": 117,
+  "nonzero_common": 117,
+  "bad_examples": []
+ },
+ {
+  "sid": "S152",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "day",
+  "dims": [
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 12,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 12,
+  "ref_keys": 11,
+  "nonzero_common": 11,
+  "bad_examples": []
+ },
+ {
+  "sid": "S153",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "loans.product_code",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 339,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 339,
+  "ref_keys": 339,
+  "nonzero_common": 339,
+  "bad_examples": []
+ },
+ {
+  "sid": "S154",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "day",
+  "dims": [
+   "loans.product_code",
+   "officers.branch_city"
+  ],
+  "cube_groups": 288,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 288,
+  "ref_keys": 288,
+  "nonzero_common": 288,
+  "bad_examples": []
+ },
+ {
+  "sid": "S155",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "quarter",
+  "dims": [
+   "loans.product_name",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 80,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 80,
+  "ref_keys": 80,
+  "nonzero_common": 80,
+  "bad_examples": []
+ },
+ {
+  "sid": "S156",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 82,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 82,
+  "ref_keys": 82,
+  "nonzero_common": 78,
+  "bad_examples": []
+ },
+ {
+  "sid": "S157",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "year",
+  "dims": [
+   "customers.onboarding_province_code",
+   "officers.branch_city"
+  ],
+  "cube_groups": 27,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 27,
+  "ref_keys": 14,
+  "nonzero_common": 14,
+  "bad_examples": []
+ },
+ {
+  "sid": "S158",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end"
+  ],
+  "cube_groups": 12,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 12,
+  "ref_keys": 12,
+  "nonzero_common": 12,
+  "bad_examples": []
+ },
+ {
+  "sid": "S159",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "loans.product_name",
+   "customers.current_city"
+  ],
+  "cube_groups": 624,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 624,
+  "ref_keys": 624,
+  "nonzero_common": 624,
+  "bad_examples": []
+ },
+ {
+  "sid": "S160",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "customers.current_city"
+  ],
+  "cube_groups": 156,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 156,
+  "ref_keys": 156,
+  "nonzero_common": 156,
+  "bad_examples": []
+ },
+ {
+  "sid": "S161",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": null,
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "customers.segment"
+  ],
+  "cube_groups": 2,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 2,
+  "ref_keys": 2,
+  "nonzero_common": 2,
+  "bad_examples": []
+ },
+ {
+  "sid": "S162",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "month",
+  "dims": [
+   "loans.product_name",
+   "officers.branch_city"
+  ],
+  "cube_groups": 262,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 262,
+  "ref_keys": 262,
+  "nonzero_common": 262,
+  "bad_examples": []
+ },
+ {
+  "sid": "S163",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": "year",
+  "dims": [
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 5,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 5,
+  "ref_keys": 5,
+  "nonzero_common": 5,
+  "bad_examples": []
+ },
+ {
+  "sid": "S164",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.is_calendar_quarter_end",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 86,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 86,
+  "ref_keys": 86,
+  "nonzero_common": 60,
+  "bad_examples": []
+ },
+ {
+  "sid": "S165",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "payments.status",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 17,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 17,
+  "ref_keys": 9,
+  "nonzero_common": 9,
+  "bad_examples": []
+ },
+ {
+  "sid": "S166",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "month",
+  "dims": [
+   "loans.product_name",
+   "customers.current_city"
+  ],
+  "cube_groups": 624,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 624,
+  "ref_keys": 624,
+  "nonzero_common": 624,
+  "bad_examples": []
+ },
+ {
+  "sid": "S167",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "quarter",
+  "dims": [
+   "loans.term_months",
+   "loans.closed_fiscal_year"
+  ],
+  "cube_groups": 48,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S168",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "year",
+  "dims": [
+   "customers.segment"
+  ],
+  "cube_groups": 2,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S169",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "month",
+  "dims": [
+   "payments.paid_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 24,
+  "nonzero_common": 24,
+  "bad_examples": []
+ },
+ {
+  "sid": "S170",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "customers.segment"
+  ],
+  "cube_groups": 58,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S171",
+  "rule_valid": true,
+  "metric": "loans.weighted_average_rate",
+  "grain": "day",
+  "dims": [
+   "customers.segment"
+  ],
+  "cube_groups": 459,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 459,
+  "ref_keys": 459,
+  "nonzero_common": 459,
+  "bad_examples": []
+ },
+ {
+  "sid": "S172",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "week",
+  "dims": [
+   "loans.product_name",
+   "loans.term_months"
+  ],
+  "cube_groups": 41,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 41,
+  "ref_keys": 19,
+  "nonzero_common": 19,
+  "bad_examples": []
+ },
+ {
+  "sid": "S173",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "week",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 82,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 82,
+  "ref_keys": 78,
+  "nonzero_common": 78,
+  "bad_examples": []
+ },
+ {
+  "sid": "S174",
+  "rule_valid": true,
+  "metric": "loans.new_loan_count",
+  "grain": "week",
+  "dims": [
+   "loans.closed_fiscal_quarter",
+   "officers.full_name"
+  ],
+  "cube_groups": 846,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 846,
+  "ref_keys": 846,
+  "nonzero_common": 846,
+  "bad_examples": []
+ },
+ {
+  "sid": "S175",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "day",
+  "dims": [
+   "loans.product_code",
+   "loans.product_name"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 39,
+  "nonzero_common": 39,
+  "bad_examples": []
+ },
+ {
+  "sid": "S176",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "month",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "customers.region"
+  ],
+  "cube_groups": 430,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 430,
+  "ref_keys": 430,
+  "nonzero_common": 430,
+  "bad_examples": []
+ },
+ {
+  "sid": "S177",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.orig_fiscal_year"
+  ],
+  "cube_groups": 26,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 26,
+  "ref_keys": 26,
+  "nonzero_common": 26,
+  "bad_examples": []
+ },
+ {
+  "sid": "S178",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "month",
+  "dims": [
+   "loans.closed_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 68,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 68,
+  "ref_keys": 66,
+  "nonzero_common": 47,
+  "bad_examples": []
+ },
+ {
+  "sid": "S179",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": null,
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.product_code"
+  ],
+  "cube_groups": 4,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 4,
+  "ref_keys": 4,
+  "nonzero_common": 4,
+  "bad_examples": []
+ },
+ {
+  "sid": "S180",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "quarter",
+  "dims": [
+   "loans.product_name",
+   "loans.orig_fiscal_quarter"
+  ],
+  "cube_groups": 119,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S181",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "day",
+  "dims": [
+   "loans.orig_fiscal_year",
+   "officers.full_name"
+  ],
+  "cube_groups": 6743,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 6743,
+  "ref_keys": 6655,
+  "nonzero_common": 6655,
+  "bad_examples": []
+ },
+ {
+  "sid": "S182",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "customers.current_city"
+  ],
+  "cube_groups": 156,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 156,
+  "ref_keys": 156,
+  "nonzero_common": 156,
+  "bad_examples": []
+ },
+ {
+  "sid": "S183",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "week",
+  "dims": [
+   "loans.product_code",
+   "loans.product_name"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 48,
+  "bad_examples": []
+ },
+ {
+  "sid": "S184",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "week",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter",
+   "loans.product_name"
+  ],
+  "cube_groups": 48,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 48,
+  "ref_keys": 48,
+  "nonzero_common": 48,
+  "bad_examples": []
+ },
+ {
+  "sid": "S185",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": null,
+  "dims": [],
+  "cube_groups": 1,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1,
+  "ref_keys": 1,
+  "nonzero_common": 1,
+  "bad_examples": []
+ },
+ {
+  "sid": "S186",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "month",
+  "dims": [
+   "loans.status",
+   "officers.full_name"
+  ],
+  "cube_groups": 835,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 835,
+  "ref_keys": 834,
+  "nonzero_common": 834,
+  "bad_examples": []
+ },
+ {
+  "sid": "S187",
+  "rule_valid": false,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": "quarter",
+  "dims": [
+   "customers.current_city",
+   "officers.branch_city"
+  ],
+  "cube_groups": 312,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S188",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": null,
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_quarter"
+  ],
+  "cube_groups": 1,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1,
+  "ref_keys": 1,
+  "nonzero_common": 1,
+  "bad_examples": []
+ },
+ {
+  "sid": "S189",
+  "rule_valid": true,
+  "metric": "loans.charge_offs",
+  "grain": "month",
+  "dims": [
+   "customers.segment",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 67,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 67,
+  "ref_keys": 19,
+  "nonzero_common": 19,
+  "bad_examples": []
+ },
+ {
+  "sid": "S190",
+  "rule_valid": true,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": null,
+  "dims": [
+   "loans.status",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 2,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 2,
+  "ref_keys": 2,
+  "nonzero_common": 1,
+  "bad_examples": []
+ },
+ {
+  "sid": "S191",
+  "rule_valid": true,
+  "metric": "loans.new_loan_volume",
+  "grain": null,
+  "dims": [
+   "loans.product_name",
+   "officers.full_name"
+  ],
+  "cube_groups": 100,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 100,
+  "ref_keys": 100,
+  "nonzero_common": 100,
+  "bad_examples": []
+ },
+ {
+  "sid": "S192",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "year",
+  "dims": [
+   "loans.term_months",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 34,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 34,
+  "ref_keys": 34,
+  "nonzero_common": 34,
+  "bad_examples": []
+ },
+ {
+  "sid": "S193",
+  "rule_valid": false,
+  "metric": "balance_snapshots.outstanding_balance",
+  "grain": "year",
+  "dims": [
+   "balance_snapshots.snapshot_fiscal_year",
+   "loans.status"
+  ],
+  "cube_groups": 6,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S194",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "week",
+  "dims": [
+   "loans.closed_fiscal_year",
+   "customers.segment"
+  ],
+  "cube_groups": 68,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 68,
+  "ref_keys": 66,
+  "nonzero_common": 66,
+  "bad_examples": []
+ },
+ {
+  "sid": "S195",
+  "rule_valid": false,
+  "metric": "balance_snapshots.active_loans",
+  "grain": "year",
+  "dims": [
+   "loans.status",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 16,
+  "outcome": "refused"
+ },
+ {
+  "sid": "S196",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquency_rate_90d",
+  "grain": null,
+  "dims": [
+   "loans.product_code",
+   "customers.onboarding_province_code"
+  ],
+  "cube_groups": 20,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 20,
+  "ref_keys": 20,
+  "nonzero_common": 16,
+  "bad_examples": []
+ },
+ {
+  "sid": "S197",
+  "rule_valid": true,
+  "metric": "balance_snapshots.delinquent_balance_90d",
+  "grain": "month",
+  "dims": [
+   "loans.orig_fiscal_quarter",
+   "loans.closed_fiscal_quarter"
+  ],
+  "cube_groups": 494,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 494,
+  "ref_keys": 110,
+  "nonzero_common": 110,
+  "bad_examples": []
+ },
+ {
+  "sid": "S198",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "day",
+  "dims": [
+   "balance_snapshots.is_fiscal_quarter_end",
+   "customers.segment"
+  ],
+  "cube_groups": 24,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 24,
+  "ref_keys": 24,
+  "nonzero_common": 24,
+  "bad_examples": []
+ },
+ {
+  "sid": "S199",
+  "rule_valid": true,
+  "metric": "balance_snapshots.active_customers",
+  "grain": "month",
+  "dims": [
+   "customers.region",
+   "officers.full_name"
+  ],
+  "cube_groups": 1465,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 1465,
+  "ref_keys": 1463,
+  "nonzero_common": 1463,
+  "bad_examples": []
+ },
+ {
+  "sid": "S200",
+  "rule_valid": true,
+  "metric": "payments.collections",
+  "grain": "week",
+  "dims": [
+   "loans.product_code",
+   "officers.full_name"
+  ],
+  "cube_groups": 3906,
+  "outcome": "match",
+  "bad": 0,
+  "dups": 0,
+  "cube_keys": 3906,
+  "ref_keys": 3887,
+  "nonzero_common": 3887,
+  "bad_examples": []
+ }
+]

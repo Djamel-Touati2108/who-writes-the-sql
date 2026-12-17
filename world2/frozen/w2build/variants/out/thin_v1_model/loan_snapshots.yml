@@ -1,0 +1,201 @@
+cubes:
+- name: loan_snapshots
+  sql: |-
+    WITH fx AS (
+      SELECT g.d::date AS rate_date,
+             (SELECT r.cad_per_unit FROM public.fx_rates r
+               WHERE r.currency_code = 'USD' AND r.rate_date <= g.d::date
+               ORDER BY r.rate_date DESC LIMIT 1) AS usd_cad
+      FROM generate_series(DATE '2023-10-03', DATE '2026-09-30', INTERVAL '1 day') AS g(d)
+    ),
+    test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    loan_attr AS (
+      SELECT l.loan_id, l.application_id, l.product_code, pr.product_name, pr.product_family,
+             l.currency_code, l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.officer_id, o.full_name AS officer_name, obh.branch_id, br.branch_name,
+             lb.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             app.channel AS application_channel,
+             EXISTS (SELECT 1 FROM public.loan_collateral lc WHERE lc.loan_id = l.loan_id) AS has_collateral,
+             (SELECT string_agg(b3.customer_id::text, ',') FROM public.loan_borrowers b3 WHERE b3.loan_id = l.loan_id) AS party_ids
+      FROM public.loans l
+      JOIN public.loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'
+      JOIN cust cu ON cu.customer_id = lb.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = l.product_code
+      LEFT JOIN public.officers o ON o.officer_id = l.officer_id
+      LEFT JOIN public.officer_branch_history obh
+             ON obh.officer_id = l.officer_id AND l.orig_date >= obh.valid_from
+            AND (obh.valid_to IS NULL OR l.orig_date < obh.valid_to)
+      LEFT JOIN public.branches br ON br.branch_id = obh.branch_id
+      LEFT JOIN public.loan_applications app ON app.application_id = l.application_id
+      WHERE l.loan_id NOT IN (SELECT b2.loan_id FROM public.loan_borrowers b2
+                              WHERE b2.customer_id IN (SELECT customer_id FROM test_cust))
+    )
+    SELECT s.snapshot_date::text || '-' || s.loan_id::text AS pk,
+           la.party_ids AS party_ids,
+           s.snapshot_date, s.loan_id, s.balance, s.days_past_due,
+           (s.balance / 100.0 * CASE WHEN la.currency_code = 'CAD' THEN 1 ELSE fx.usd_cad END) AS balance_cad,
+           la.product_code, la.product_name, la.product_family, la.currency_code,
+           la.region_code, la.region_name, la.branch_id, la.branch_name, la.officer_id, la.officer_name,
+           la.has_collateral,
+           sh.segment, CASE WHEN date_part('year', age(s.snapshot_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(s.snapshot_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(s.snapshot_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band,
+           EXISTS (SELECT 1 FROM public.loan_modifications m
+                   WHERE m.loan_id = s.loan_id AND m.mod_date <= s.snapshot_date) AS is_modified
+    FROM public.loan_balance_snapshots s
+    JOIN loan_attr la ON la.loan_id = s.loan_id
+    LEFT JOIN fx ON fx.rate_date = s.snapshot_date
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = la.primary_customer_id AND s.snapshot_date >= sh.valid_from AND (sh.valid_to IS NULL OR s.snapshot_date < sh.valid_to)
+  joins:
+  - name: loan_collateral_types
+    relationship: one_to_many
+    sql: '{CUBE}.loan_id = {loan_collateral_types}.loan_id'
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: snapshot_date
+    sql: snapshot_date
+    type: time
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  - name: branch_id
+    sql: branch_id
+    type: number
+  - name: branch_name
+    sql: branch_name
+    type: string
+  - name: officer_id
+    sql: officer_id
+    type: number
+  - name: officer_name
+    sql: officer_name
+    type: string
+  measures:
+  - name: m01_outstanding_loan_balance
+    type: sum
+    description: 'M01 Outstanding loan balance. Definition: Sum of loan balance. Counted by: snapshot date.'
+    sql: balance_cad
+  - name: m02_active_loans
+    type: count
+    description: 'M02 Active loans. Definition: Loans with balance greater than 0. Counted by: snapshot date.'
+    filters:
+    - sql: '{CUBE}.balance > 0'
+  - name: active_balance_cad
+    type: sum
+    sql: balance_cad
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    public: false
+  - name: m04_average_balance_per_active_loan
+    type: number
+    description: 'M04 Average balance per active loan. Definition: M01 over active loans / M02. Counted by: snapshot date.'
+    sql: '{active_balance_cad} / NULLIF({m02_active_loans}, 0)'
+  - name: dlq30_loans
+    type: count
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    - sql: '{CUBE}.days_past_due >= 30'
+    public: false
+  - name: dlq90_loans
+    type: count
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    - sql: '{CUBE}.days_past_due >= 90'
+    public: false
+  - name: m05_30_day_delinquency_rate
+    type: number
+    description: 'M05 30-day delinquency rate. Definition: Active loans with days_past_due of 30 or more / M02, percentage (count-based). Counted by: snapshot date.'
+    sql: 100.0 * {dlq30_loans} / NULLIF({m02_active_loans}, 0)
+  - name: m06_90_day_delinquency_rate
+    type: number
+    description: 'M06 90-day delinquency rate. Definition: As M05, 90 or more. Counted by: snapshot date.'
+    sql: 100.0 * {dlq90_loans} / NULLIF({m02_active_loans}, 0)
+  - name: m07_30_day_delinquent_balance
+    type: sum
+    description: 'M07 30-day delinquent balance. Definition: Balance of active loans with days_past_due of 30 or more. Counted by: snapshot date.'
+    sql: CASE WHEN {CUBE}.balance > 0 AND {CUBE}.days_past_due >= 30 THEN {CUBE}.balance_cad ELSE 0 END
+  - name: m08_90_day_delinquent_balance
+    type: sum
+    description: 'M08 90-day delinquent balance. Definition: Same, 90 or more. Counted by: snapshot date.'
+    sql: CASE WHEN {CUBE}.balance > 0 AND {CUBE}.days_past_due >= 90 THEN {CUBE}.balance_cad ELSE 0 END
+  - name: m09_90_day_delinquent_balance_share
+    type: number
+    description: 'M09 90-day delinquent balance share. Definition: M08 / M01, percentage (balance-based). Counted by: snapshot date.'
+    sql: 100.0 * {m08_90_day_delinquent_balance} / NULLIF({m01_outstanding_loan_balance}, 0)
+  - name: m10_modified_active_loans
+    type: count
+    description: 'M10 Modified active loans. Definition: Active loans with at least one modification with mod_date on or before the snapshot date. Counted by: snapshot date.'
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    - sql: '{CUBE}.is_modified'
+  - name: secured_balance_cad
+    type: sum
+    sql: CASE WHEN {CUBE}.balance > 0 AND {CUBE}.has_collateral THEN {CUBE}.balance_cad ELSE 0 END
+    public: false
+  - name: m11_secured_balance_share
+    type: number
+    description: 'M11 Secured balance share. Definition: Balance of active loans with at least one collateral item / M01, percentage. A loan counts once. Counted by: snapshot date.'
+    sql: 100.0 * {secured_balance_cad} / NULLIF({m01_outstanding_loan_balance}, 0)
+  - name: r15_m01_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)
+  - name: r15_m02_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m04_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m05_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m06_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m07_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m08_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m09_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)
+  - name: r15_m10_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m11_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

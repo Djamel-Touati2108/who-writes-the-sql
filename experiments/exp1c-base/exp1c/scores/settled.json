@@ -1,0 +1,46 @@
+{
+ "S1_c08_r1|Q111": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c08_r1|Q081": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c08_r3|Q111": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c08_r3|Q081": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c08_r4|Q081": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c08_r5|Q111": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c08_r5|Q081": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c09_r1|Q073": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c09_r2|Q073": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S1_c09_r5|Q073": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ },
+ "S2_c08_r4|Q111": {
+  "outcome": "correct",
+  "why": "context column only differs (count or denominator the question did not ask for); rescorer D4"
+ }
+}

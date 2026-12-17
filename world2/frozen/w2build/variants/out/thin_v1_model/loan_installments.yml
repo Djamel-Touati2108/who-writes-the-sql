@@ -1,0 +1,145 @@
+cubes:
+- name: loan_installments
+  sql: |-
+    WITH test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    loan_attr AS (
+      SELECT l.loan_id, l.application_id, l.product_code, pr.product_name, pr.product_family,
+             l.currency_code, l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.officer_id, o.full_name AS officer_name, obh.branch_id, br.branch_name,
+             lb.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             app.channel AS application_channel,
+             EXISTS (SELECT 1 FROM public.loan_collateral lc WHERE lc.loan_id = l.loan_id) AS has_collateral,
+             (SELECT string_agg(b3.customer_id::text, ',') FROM public.loan_borrowers b3 WHERE b3.loan_id = l.loan_id) AS party_ids
+      FROM public.loans l
+      JOIN public.loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'
+      JOIN cust cu ON cu.customer_id = lb.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = l.product_code
+      LEFT JOIN public.officers o ON o.officer_id = l.officer_id
+      LEFT JOIN public.officer_branch_history obh
+             ON obh.officer_id = l.officer_id AND l.orig_date >= obh.valid_from
+            AND (obh.valid_to IS NULL OR l.orig_date < obh.valid_to)
+      LEFT JOIN public.branches br ON br.branch_id = obh.branch_id
+      LEFT JOIN public.loan_applications app ON app.application_id = l.application_id
+      WHERE l.loan_id NOT IN (SELECT b2.loan_id FROM public.loan_borrowers b2
+                              WHERE b2.customer_id IN (SELECT customer_id FROM test_cust))
+    ),
+    inst AS (
+      SELECT p.loan_id, p.installment_no, MIN(p.due_date) AS due_date,
+             BOOL_OR(p.status = 'posted' AND p.paid_date <= p.due_date + 5) AS paid_within_5,
+             BOOL_OR(p.status = 'posted' AND p.paid_date <= p.due_date + 30) AS paid_within_30
+      FROM public.loan_payments p
+      GROUP BY p.loan_id, p.installment_no
+    )
+    SELECT i.loan_id::text || '-' || i.installment_no::text AS pk, la.party_ids AS party_ids,
+           i.loan_id, i.installment_no, i.due_date, i.paid_within_5, i.paid_within_30,
+           (i.due_date <= DATE '2026-08-31') AS is_judged,
+           la.product_code, la.product_name, la.product_family, la.currency_code,
+           la.region_code, la.region_name, la.branch_id, la.branch_name, la.officer_id, la.officer_name,
+           sh.segment, CASE WHEN date_part('year', age(i.due_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(i.due_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(i.due_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band,
+           fc.fiscal_year, fc.fiscal_quarter, fc.fiscal_period
+    FROM inst i
+    JOIN loan_attr la ON la.loan_id = i.loan_id
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = la.primary_customer_id AND i.due_date >= sh.valid_from AND (sh.valid_to IS NULL OR i.due_date < sh.valid_to)
+    LEFT JOIN public.fiscal_calendar fc ON fc.calendar_date = i.due_date
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    primary_key: true
+    public: false
+  - name: due_date
+    sql: due_date
+    type: time
+  - name: fiscal_year
+    sql: fiscal_year
+    type: number
+  - name: fiscal_quarter
+    sql: fiscal_quarter
+    type: number
+  - name: fiscal_period
+    sql: fiscal_period
+    type: number
+  - name: product_code
+    sql: product_code
+    type: string
+  - name: product_name
+    sql: product_name
+    type: string
+  - name: product_family
+    sql: product_family
+    type: string
+  - name: currency_code
+    sql: currency_code
+    type: string
+  - name: region_code
+    sql: region_code
+    type: string
+  - name: region_name
+    sql: region_name
+    type: string
+  - name: segment
+    sql: segment
+    type: string
+  - name: age_band
+    sql: age_band
+    type: string
+  - name: branch_id
+    sql: branch_id
+    type: number
+  - name: branch_name
+    sql: branch_name
+    type: string
+  - name: officer_id
+    sql: officer_id
+    type: number
+  - name: officer_name
+    sql: officer_name
+    type: string
+  measures:
+  - name: m29_installments_due
+    type: count
+    description: 'M29 Installments due. Definition: Distinct installments (loan_id, installment_no). Counted by: due_date.'
+  - name: judged_installments
+    type: count
+    filters:
+    - sql: '{CUBE}.is_judged'
+    public: false
+  - name: on_time_installments
+    type: count
+    filters:
+    - sql: '{CUBE}.is_judged'
+    - sql: '{CUBE}.paid_within_5'
+    public: false
+  - name: m30_on_time_payment_rate
+    type: number
+    description: 'M30 On-time payment rate. Definition: Of judged installments (R14), the share with a posted payment on or before due_date plus 5 days, percentage. Counted by: due_date.'
+    sql: 100.0 * {on_time_installments} / NULLIF({judged_installments}, 0)
+  - name: missed_judged_installments
+    type: count
+    filters:
+    - sql: '{CUBE}.is_judged'
+    - sql: NOT {CUBE}.paid_within_30
+    public: false
+  - name: m31_missed_installments
+    type: number
+    description: 'M31 Missed installments. Definition: Judged installments with no posted payment on or before due_date plus 30 days (R14). Counted by: due_date.'
+    sql: CASE WHEN {judged_installments} = 0 THEN NULL ELSE {missed_judged_installments} END
+  - name: r15_m29_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)
+  - name: r15_m30_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.is_judged THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_m31_customers
+    type: number
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.is_judged THEN {CUBE}.party_ids END, ','), ',')) AS p)

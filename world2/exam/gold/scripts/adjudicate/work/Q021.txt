@@ -1,0 +1,105 @@
+Q021: How many new deposit accounts were opened in 2024, and how many deposit accounts were closed that year?
+FP: How many new deposit accounts were opened in 2024?
+DIFF: first part: match; full: row count differs (3 vs 1)
+
+===== A =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M44 (opened_date in 2024). Closures are not a catalog metric; answered from the data as accounts with closed_date in 2024.
+first_part_sql: WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+o AS (
+SELECT aa.opened_date AS d, aa.account_id, 'A' || aa.account_id AS src, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= aa.opened_date AND (csh.valid_to IS NULL OR csh.valid_to > aa.opened_date)) AS segment, (CASE WHEN date_part('year', age(aa.opened_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(aa.opened_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(aa.opened_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM aa WHERE aa.opened_date >= DATE '2023-11-01' AND (aa.opened_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31')
+)
+SELECT count(*) AS new_deposit_accounts_2024 FROM o
+first_part_result: [{'new_deposit_accounts_2024': 2523}]
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+aa AS (
+SELECT a.account_id, a.product_code, p.product_family, a.currency_code, a.branch_id, ap.prim,
+       r.province, a.opened_date, a.closed_date, c.birth_date
+  FROM deposit_accounts a JOIN ap USING (account_id) JOIN products p USING (product_code)
+  JOIN reg r ON r.customer_id = ap.prim JOIN customers c ON c.customer_id = ap.prim
+),
+o AS (
+SELECT aa.opened_date AS d, aa.account_id, 'A' || aa.account_id AS src, aa.product_code, aa.product_family, aa.currency_code, aa.branch_id, aa.prim, aa.province, aa.opened_date, aa.closed_date,
+       (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = aa.prim AND csh.valid_from <= aa.opened_date AND (csh.valid_to IS NULL OR csh.valid_to > aa.opened_date)) AS segment, (CASE WHEN date_part('year', age(aa.opened_date, aa.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(aa.opened_date, aa.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(aa.opened_date, aa.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM aa WHERE aa.opened_date >= DATE '2023-11-01' AND (aa.opened_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31')
+),
+c AS (
+SELECT aa.account_id FROM aa WHERE aa.closed_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'
+)
+SELECT (SELECT count(*) FROM o) AS new_deposit_accounts_2024, (SELECT count(*) FROM c) AS deposit_accounts_closed_2024
+RESULT:
+[{"new_deposit_accounts_2024": 2523, "deposit_accounts_closed_2024": 828}]
+
+===== B =====
+decision: answer
+first_part_sql: WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+aprim AS (SELECT account_id, customer_id FROM account_holders WHERE role = 'primary'),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid
+  FROM ra a JOIN aprim p ON p.account_id = a.account_id
+  WHERE a.opened_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'
+    AND a.opened_date >= DATE '2023-11-01'
+),
+agg AS (
+  SELECT COUNT(*) AS new_deposit_accounts
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'new_deposit_accounts': 2523, 'customers_behind': 2948}]
+notes: Full answer given by product; the total closed is the sum of rows.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+ra AS (SELECT * FROM deposit_accounts WHERE account_id NOT IN (SELECT ah.account_id FROM account_holders ah JOIN tc USING (customer_id))),
+rec AS (
+  SELECT 'acct'::text AS otype, a.account_id AS oid, a.product_code AS product_code
+  FROM ra a
+  WHERE a.closed_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'
+),
+agg AS (
+  SELECT product_code, COUNT(*) AS accounts_closed
+  FROM rec
+  GROUP BY product_code
+),
+cb AS (
+  SELECT product_code, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'acct'::text AS otype, account_id AS oid, customer_id, role FROM account_holders) x USING (otype, oid)
+  GROUP BY product_code
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (product_code)
+ORDER BY product_code
+RESULT:
+[{"product_code": "CHQ", "accounts_closed": 269, "customers_behind": 319}, {"product_code": "GIC", "accounts_closed": 419, "customers_behind": 500}, {"product_code": "SAV", "accounts_closed": 140, "customers_behind": 167}]

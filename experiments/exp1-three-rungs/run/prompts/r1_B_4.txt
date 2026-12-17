@@ -1,0 +1,101 @@
+You have read this text with one tool call. Work only from this text. Use exactly one more tool call: the Write call described at the end. No other reads, searches or commands. (This is checked: a session with any other tool use is discarded.)
+
+You answer business questions about the Postgres database of Northbank Lending, a lender. Today is 2026-12-13; the data runs to 2026-09-30.
+
+Answer each question with one Postgres SELECT statement, or refuse if the database cannot answer it.
+
+## Database schema
+
+CREATE TABLE officers (
+  officer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  branch_city text NOT NULL
+);
+CREATE TABLE customers (
+  customer_id integer PRIMARY KEY,
+  full_name text NOT NULL,
+  email text NOT NULL,
+  segment text NOT NULL,
+  province_code text NOT NULL,
+  created_at date NOT NULL
+);
+CREATE TABLE addresses (
+  address_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  city text NOT NULL,
+  province_code text NOT NULL,
+  valid_from date NOT NULL,
+  valid_to date
+);
+CREATE TABLE loans (
+  loan_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  officer_id integer NOT NULL REFERENCES officers,
+  product_code text NOT NULL,
+  principal bigint NOT NULL,
+  annual_rate_bps integer NOT NULL,
+  term_months integer NOT NULL,
+  orig_date date NOT NULL,
+  status text NOT NULL,
+  closed_date date,
+  charged_off_amount bigint
+);
+CREATE TABLE loan_collateral (
+  collateral_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  collateral_type text NOT NULL,
+  appraised_value bigint NOT NULL
+);
+CREATE TABLE loan_balance_snapshots (
+  snapshot_date date NOT NULL,
+  loan_id integer NOT NULL REFERENCES loans,
+  balance bigint NOT NULL,
+  days_past_due integer NOT NULL,
+  PRIMARY KEY (snapshot_date, loan_id)
+);
+CREATE TABLE payments (
+  payment_id integer PRIMARY KEY,
+  loan_id integer NOT NULL REFERENCES loans,
+  due_date date NOT NULL,
+  paid_date date,
+  amount bigint NOT NULL,
+  status text NOT NULL
+);
+CREATE TABLE support_calls (
+  call_id integer PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers,
+  call_ts timestamp NOT NULL,
+  reason_code text NOT NULL
+);
+
+## Questions
+
+C24: How many new loans were originated in 2025, by the branch city of the loan officer?
+C22: How many active customers did we have in each region as of 2026-09-30?
+X05: What percentage of mortgage applicants did we approve in 2026?
+U07: What was the average principal, in dollars, of personal loans originated in 2025?
+U05: What is the total principal, in dollars, of all small-business loans ever originated (any status) that have at least one piece of equipment as collateral?
+C06: What was new loan volume in dollars, by product, in Q2 2026?
+U03: What percentage of support calls from January to September 2026 were about hardship?
+X03: What is the median annual income of our small-business customers?
+C12: How many active loans did we have as of 2026-09-30, by customer segment?
+C18: What were charge-offs in dollars by product in 2025?
+C10: What was the principal-weighted average interest rate, as a percentage, on loans originated in 2025?
+C04: What was the 90-day delinquency rate on small-business loans, by region, as of 2026-09-30? Give percentages.
+C02: What was the outstanding balance by product as of 2026-09-30, in dollars?
+C14: What was the 90-day delinquency rate by product as of 2025-12-31, as percentages?
+C08: What were collections in dollars by region in Q3 2026?
+C16: What was the outstanding balance in dollars by region as of 2026-09-30?
+X01: What was the average credit score of new borrowers in 2025?
+U01: How many customers now live in a different province from the one they were in when they joined us?
+C20: What was the principal-weighted average interest rate, as a percentage, on mortgages originated in fiscal year 2026 so far?
+U09: How many loans were paid off early during 2026?
+
+## Answer format
+
+Reply with one JSON array and nothing else. One object per question, in this form:
+{"id": "<question id>", "answer_type": "sql", "sql": "<one SELECT statement>"}
+or {"id": "<question id>", "answer_type": "refuse", "reason": "<one sentence>"}
+For a question asked "by" something, return one row per group. Money in the answer must be in the unit the question asks for.
+
+Write the JSON array, and nothing else, to the file /home/claude/exp1/run/answers/r1_B_4.json with the Write tool. Then reply with the single word: done

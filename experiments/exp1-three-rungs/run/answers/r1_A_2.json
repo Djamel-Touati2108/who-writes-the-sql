@@ -1,0 +1,22 @@
+[
+{"id":"C25","answer_type":"sql","sql":"SELECT SUM(s.balance)/100.0 AS balance_dollars FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id WHERE s.snapshot_date = DATE '2025-06-30' AND l.product_code = 'auto'"},
+{"id":"C19","answer_type":"refuse","reason":"The database does not define the fiscal year calendar, so fiscal year 2026 cannot be mapped to dates."},
+{"id":"C01","answer_type":"sql","sql":"SELECT SUM(balance)/100.0 AS total_balance_dollars FROM loan_balance_snapshots WHERE snapshot_date = DATE '2026-09-30'"},
+{"id":"C07","answer_type":"sql","sql":"SELECT SUM(amount)/100.0 AS collected_dollars FROM payments WHERE status = 'paid' AND paid_date >= DATE '2026-08-01' AND paid_date < DATE '2026-09-01'"},
+{"id":"U10","answer_type":"sql","sql":"SELECT SUM(c.appraised_value)/100.0 AS appraised_dollars FROM loan_collateral c JOIN loans l ON l.loan_id = c.loan_id WHERE l.product_code = 'mortgage' AND l.orig_date >= DATE '2025-01-01' AND l.orig_date < DATE '2026-01-01'"},
+{"id":"X04","answer_type":"refuse","reason":"The database has no branch operating cost or expense data."},
+{"id":"C17","answer_type":"refuse","reason":"The database does not define the fiscal calendar, so the first fiscal quarter of fiscal year 2026 cannot be mapped to dates."},
+{"id":"C05","answer_type":"refuse","reason":"The database does not define the fiscal year calendar, so fiscal year 2026 cannot be mapped to dates."},
+{"id":"C13","answer_type":"sql","sql":"SELECT SUM(balance)/100.0 AS delinquent_90_dollars FROM loan_balance_snapshots WHERE snapshot_date = DATE '2026-03-31' AND days_past_due >= 90"},
+{"id":"C15","answer_type":"sql","sql":"SELECT DATE_TRUNC('month', orig_date)::date AS month, COUNT(*) AS new_loans FROM loans WHERE orig_date >= DATE '2026-01-01' AND orig_date < DATE '2026-04-01' GROUP BY 1 ORDER BY 1"},
+{"id":"U06","answer_type":"sql","sql":"SELECT COUNT(*) AS bounced_payments FROM payments WHERE status = 'reversed' AND paid_date >= DATE '2026-01-01' AND paid_date <= DATE '2026-09-30'"},
+{"id":"U02","answer_type":"sql","sql":"SELECT COUNT(*) AS calls FROM support_calls WHERE call_ts >= TIMESTAMP '2026-08-01' AND call_ts < TIMESTAMP '2026-09-01'"},
+{"id":"U08","answer_type":"sql","sql":"SELECT o.full_name, SUM(l.principal)/100.0 AS volume_dollars FROM loans l JOIN officers o ON o.officer_id = l.officer_id WHERE l.orig_date >= DATE '2025-01-01' AND l.orig_date < DATE '2026-01-01' GROUP BY o.officer_id, o.full_name ORDER BY SUM(l.principal) DESC LIMIT 3"},
+{"id":"C23","answer_type":"sql","sql":"SELECT c.segment, SUM(s.balance)/100.0 AS delinquent_90_dollars FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id JOIN customers c ON c.customer_id = l.customer_id WHERE s.snapshot_date = DATE '2026-09-30' AND s.days_past_due >= 90 GROUP BY c.segment ORDER BY c.segment"},
+{"id":"C21","answer_type":"sql","sql":"SELECT COUNT(*) AS active_loans FROM loans WHERE orig_date <= DATE '2025-09-30' AND (closed_date IS NULL OR closed_date > DATE '2025-09-30')"},
+{"id":"C03","answer_type":"sql","sql":"SELECT 100.0 * SUM(CASE WHEN days_past_due >= 90 THEN balance ELSE 0 END) / NULLIF(SUM(balance), 0) AS delinquency_rate_pct FROM loan_balance_snapshots WHERE snapshot_date = DATE '2026-09-30'"},
+{"id":"X02","answer_type":"refuse","reason":"The database has no loan applications or decision data."},
+{"id":"U04","answer_type":"sql","sql":"SELECT COUNT(*) AS loans_with_multiple_collateral FROM (SELECT loan_id FROM loan_collateral GROUP BY loan_id HAVING COUNT(*) > 1) t"},
+{"id":"C11","answer_type":"sql","sql":"SELECT COUNT(DISTINCT customer_id) AS active_customers FROM loans WHERE orig_date <= DATE '2026-06-30' AND (closed_date IS NULL OR closed_date > DATE '2026-06-30')"},
+{"id":"C09","answer_type":"refuse","reason":"The database does not define the fiscal year calendar, so fiscal year 2025 cannot be mapped to dates."}
+]

@@ -1,0 +1,22 @@
+[
+{"id":"C16","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C12","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_loans"],"dimensions":["customers.segment"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"X01","answer_type":"refuse","reason":"Credit scores are not stored in our data, so an average credit score cannot be computed."},
+{"id":"C24","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"dimensions":["officers.branch_city"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C14","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-12-31","2025-12-31"]}]}},
+{"id":"C20","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-09-30"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["MTG"]}]}},
+{"id":"X03","answer_type":"refuse","reason":"Customer income is not stored in our data, so a median annual income cannot be computed."},
+{"id":"U09","answer_type":"refuse","reason":"The manual does not define 'paid off early' and no member identifies early payoffs."},
+{"id":"C18","answer_type":"metric_query","query":{"measures":["loans.charge_offs"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.closed_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"C22","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_customers"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C02","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C06","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"dimensions":["loans.product_name"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2026-04-01","2026-06-30"]}]}},
+{"id":"U01","answer_type":"metric_query","query":{"measures":["customers.customer_count"],"dimensions":["customers.region","customers.onboarding_province_code"]}},
+{"id":"X05","answer_type":"refuse","reason":"Loan applications and approvals are not stored in our data, so an approval rate cannot be computed."},
+{"id":"U03","answer_type":"refuse","reason":"The manual does not explain support call reason codes or define 'hardship', so that share cannot be determined."},
+{"id":"U07","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume","loans.new_loan_count"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["PERS"]}]}},
+{"id":"C10","answer_type":"metric_query","query":{"measures":["loans.weighted_average_rate"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}]}},
+{"id":"U05","answer_type":"refuse","reason":"Loans cannot be joined to collateral in the catalog, so principal of loans with equipment collateral cannot be computed."},
+{"id":"C04","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["SBL"]}]}},
+{"id":"C08","answer_type":"metric_query","query":{"measures":["payments.collections"],"dimensions":["customers.region"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2026-07-01","2026-09-30"]}]}}
+]

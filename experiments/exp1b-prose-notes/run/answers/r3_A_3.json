@@ -1,0 +1,22 @@
+[
+{"id":"C19","answer_type":"metric_query","query":{"measures":["payments.collections"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2025-11-01","2026-09-30"]}],"filters":[{"member":"customers.segment","operator":"equals","values":["small_business"]}]}},
+{"id":"X02","answer_type":"refuse","reason":"We hold no loan application data, so declined applications cannot be counted."},
+{"id":"C09","answer_type":"metric_query","query":{"measures":["loans.charge_offs"],"timeDimensions":[{"dimension":"loans.closed_date","dateRange":["2024-11-01","2025-10-31"]}]}},
+{"id":"C01","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"C21","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_loans"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-09-30","2025-09-30"]}]}},
+{"id":"C23","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquent_balance_90d"],"dimensions":["customers.segment"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"U02","answer_type":"metric_query","query":{"measures":["support_calls.call_count"],"timeDimensions":[{"dimension":"support_calls.call_ts","dateRange":["2026-08-01","2026-08-31"]}]}},
+{"id":"C05","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-09-30"]}]}},
+{"id":"C15","answer_type":"metric_query","query":{"measures":["loans.new_loan_count"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2026-01-01","2026-03-31"],"granularity":"month"}]}},
+{"id":"C25","answer_type":"metric_query","query":{"measures":["balance_snapshots.outstanding_balance"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2025-06-30","2025-06-30"]}],"filters":[{"member":"loans.product_code","operator":"equals","values":["AUTO"]}]}},
+{"id":"U06","answer_type":"refuse","reason":"The payments cube has no count measure, only collections in dollars, so the number of reversed payments cannot be computed."},
+{"id":"C11","answer_type":"metric_query","query":{"measures":["balance_snapshots.active_customers"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-06-30","2026-06-30"]}]}},
+{"id":"U10","answer_type":"refuse","reason":"The loan_collateral cube has no join to loans, so collateral value cannot be filtered to mortgages originated in 2025."},
+{"id":"C17","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-11-01","2026-01-31"]}]}},
+{"id":"C07","answer_type":"metric_query","query":{"measures":["payments.collections"],"timeDimensions":[{"dimension":"payments.paid_date","dateRange":["2026-08-01","2026-08-31"]}]}},
+{"id":"X04","answer_type":"refuse","reason":"We hold no branch cost data, so the cost of running the Toronto branch cannot be answered."},
+{"id":"C03","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquency_rate_90d"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-09-30","2026-09-30"]}]}},
+{"id":"U04","answer_type":"refuse","reason":"The loan_collateral cube has no join to loans, so loans cannot be counted by their number of collateral items."},
+{"id":"U08","answer_type":"metric_query","query":{"measures":["loans.new_loan_volume"],"dimensions":["officers.full_name"],"timeDimensions":[{"dimension":"loans.orig_date","dateRange":["2025-01-01","2025-12-31"]}],"order":{"loans.new_loan_volume":"desc"},"limit":3}},
+{"id":"C13","answer_type":"metric_query","query":{"measures":["balance_snapshots.delinquent_balance_90d"],"timeDimensions":[{"dimension":"balance_snapshots.snapshot_date","dateRange":["2026-03-31","2026-03-31"]}]}}
+]

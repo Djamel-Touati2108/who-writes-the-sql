@@ -1,0 +1,5914 @@
+[
+ {
+  "id": "C01",
+  "metrics": "M01, M02, M05, M09 by product, snapshot 2025-06-30",
+  "cube_query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance",
+    "loan_snapshots.m02_active_loans",
+    "loan_snapshots.m05_30_day_delinquency_rate",
+    "loan_snapshots.m09_90_day_delinquent_balance_share"
+   ],
+   "dimensions": [
+    "loan_snapshots.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-06-30",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT l.product_code,\n  SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)),\n  COUNT(*) FILTER (WHERE s.balance > 0),\n  100.0 * COUNT(*) FILTER (WHERE s.balance > 0 AND s.days_past_due >= 30) / COUNT(*) FILTER (WHERE s.balance > 0),\n  100.0 * SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)) FILTER (WHERE s.balance > 0 AND s.days_past_due >= 90)\n        / SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END))\nFROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id\nWHERE s.snapshot_date = DATE '2025-06-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca')\nGROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "180354349.92668200000000000000",
+     "6176",
+     "0.85816062176165803109",
+     "0.21633719271900794351"
+    ],
+    [
+     "180354349.92668200000000000000",
+     "6176",
+     "0.85816062176165803109",
+     "0.21633719271900794351"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "2435179105.930000000000",
+     "6575",
+     "0.18250950570342205323",
+     "0.10730244907394962325"
+    ],
+    [
+     "2435179105.930000000000",
+     "6575",
+     "0.18250950570342205323",
+     "0.10730244907394962325"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "51331184.56467200000000000000",
+     "4218",
+     "2.4182076813655761",
+     "0.50402926849278958579"
+    ],
+    [
+     "51331184.56467200000000000000",
+     "4218",
+     "2.4182076813655761",
+     "0.50402926849278958579"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "454132920.63982200000000000000",
+     "3587",
+     "1.0315026484527460",
+     "0.27115972509701794437"
+    ],
+    [
+     "454132920.63982200000000000000",
+     "3587",
+     "1.0315026484527460",
+     "0.27115972509701794437"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C02",
+  "metrics": "M04, M07, M08, M10, M11 by segment (primary, on snapshot date), snapshot 2024-03-31",
+  "cube_query": {
+   "measures": [
+    "loan_snapshots.m04_average_balance_per_active_loan",
+    "loan_snapshots.m07_30_day_delinquent_balance",
+    "loan_snapshots.m08_90_day_delinquent_balance",
+    "loan_snapshots.m10_modified_active_loans",
+    "loan_snapshots.m11_secured_balance_share"
+   ],
+   "dimensions": [
+    "loan_snapshots.segment"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2024-03-31",
+      "2024-03-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (\n  SELECT s.*, l.currency_code, s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END) AS bal,\n         (SELECT h.segment FROM customer_segment_history h WHERE h.customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = s.loan_id AND b.role = 'primary') AND h.valid_from <= s.snapshot_date AND COALESCE(h.valid_to, DATE '9999-12-31') > s.snapshot_date) AS segment,\n         (SELECT COUNT(*) FROM loan_modifications m WHERE m.loan_id = s.loan_id AND m.mod_date <= s.snapshot_date) > 0 AS modified,\n         (SELECT COUNT(*) FROM loan_collateral k WHERE k.loan_id = s.loan_id) > 0 AS secured\n  FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id\n  WHERE s.snapshot_date = DATE '2024-03-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT segment,\n  SUM(bal) FILTER (WHERE balance > 0) / COUNT(*) FILTER (WHERE balance > 0),\n  COALESCE(SUM(bal) FILTER (WHERE balance > 0 AND days_past_due >= 30), 0),\n  COALESCE(SUM(bal) FILTER (WHERE balance > 0 AND days_past_due >= 90), 0),\n  COUNT(*) FILTER (WHERE balance > 0 AND modified),\n  100.0 * SUM(bal) FILTER (WHERE balance > 0 AND secured) / SUM(bal)\nFROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "premier"
+    ],
+    [
+     "174922.75439614721969006381",
+     "1587379.2821730000000000",
+     "972649.770000000000",
+     "42",
+     "94.735854681133661649102"
+    ],
+    [
+     "174922.75439614721969006381",
+     "1587379.2821730000000000",
+     "972649.770000000000",
+     "42",
+     "94.735854681133661649102"
+    ]
+   ],
+   [
+    [
+     "private"
+    ],
+    [
+     "161635.38343833642691415313",
+     "20369.2684680000000000",
+     "0",
+     "5",
+     "93.416168294101788088311"
+    ],
+    [
+     "161635.38343833642691415313",
+     "20369.2684680000000000",
+     "0",
+     "5",
+     "93.416168294101788088311"
+    ]
+   ],
+   [
+    [
+     "retail"
+    ],
+    [
+     "167498.59435430540337307982",
+     "3862266.60603600000000000000",
+     "2051642.7400000000000000",
+     "171",
+     "95.159474218221257158357"
+    ],
+    [
+     "167498.59435430540337307982",
+     "3862266.60603600000000000000",
+     "2051642.7400000000000000",
+     "171",
+     "95.159474218221257158357"
+    ]
+   ],
+   [
+    [
+     "small_business"
+    ],
+    [
+     "146731.68787511772315653299",
+     "2237422.87279000000000000000",
+     "588190.270000000000",
+     "66",
+     "59.300690525816779055213"
+    ],
+    [
+     "146731.68787511772315653299",
+     "2237422.87279000000000000000",
+     "588190.270000000000",
+     "66",
+     "59.300690525816779055213"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C03",
+  "metrics": "M03 by region (each borrower's own current province), snapshot 2025-06-30",
+  "cube_query": {
+   "measures": [
+    "loan_snapshot_borrowers.m03_active_borrowers"
+   ],
+   "dimensions": [
+    "loan_snapshot_borrowers.region_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshot_borrowers.snapshot_date",
+     "dateRange": [
+      "2025-06-30",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT (SELECT a.province_code FROM addresses a WHERE a.customer_id = b.customer_id AND a.valid_to IS NULL) AS reg, COUNT(DISTINCT b.customer_id)\nFROM loan_balance_snapshots s JOIN loan_borrowers b ON b.loan_id = s.loan_id JOIN customers c ON c.customer_id = b.customer_id\nWHERE s.snapshot_date = DATE '2025-06-30' AND s.balance > 0 AND NOT (right(c.email, 20) = '@test.harbourline.ca')\nGROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AB"
+    ],
+    [
+     "1453"
+    ],
+    [
+     "1453"
+    ]
+   ],
+   [
+    [
+     "BC"
+    ],
+    [
+     "1647"
+    ],
+    [
+     "1647"
+    ]
+   ],
+   [
+    [
+     "MB"
+    ],
+    [
+     "414"
+    ],
+    [
+     "414"
+    ]
+   ],
+   [
+    [
+     "NB"
+    ],
+    [
+     "242"
+    ],
+    [
+     "242"
+    ]
+   ],
+   [
+    [
+     "NL"
+    ],
+    [
+     "162"
+    ],
+    [
+     "162"
+    ]
+   ],
+   [
+    [
+     "NS"
+    ],
+    [
+     "295"
+    ],
+    [
+     "295"
+    ]
+   ],
+   [
+    [
+     "NT"
+    ],
+    [
+     "17"
+    ],
+    [
+     "17"
+    ]
+   ],
+   [
+    [
+     "NU"
+    ],
+    [
+     "17"
+    ],
+    [
+     "17"
+    ]
+   ],
+   [
+    [
+     "ON"
+    ],
+    [
+     "4348"
+    ],
+    [
+     "4348"
+    ]
+   ],
+   [
+    [
+     "PE"
+    ],
+    [
+     "54"
+    ],
+    [
+     "54"
+    ]
+   ],
+   [
+    [
+     "QC"
+    ],
+    [
+     "2448"
+    ],
+    [
+     "2448"
+    ]
+   ],
+   [
+    [
+     "SK"
+    ],
+    [
+     "339"
+    ],
+    [
+     "339"
+    ]
+   ],
+   [
+    [
+     "YT"
+    ],
+    [
+     "18"
+    ],
+    [
+     "18"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C04",
+  "metrics": "M01, M06 by branch (officer's branch on orig_date, R10), snapshot 2026-09-30",
+  "cube_query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance",
+    "loan_snapshots.m06_90_day_delinquency_rate"
+   ],
+   "dimensions": [
+    "loan_snapshots.branch_id"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT (SELECT o.branch_id FROM officer_branch_history o WHERE o.officer_id = l.officer_id AND o.valid_from <= l.orig_date AND COALESCE(o.valid_to, DATE '9999-12-31') > l.orig_date) AS br,\n  SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)),\n  100.0 * COUNT(*) FILTER (WHERE s.balance > 0 AND s.days_past_due >= 90) / COUNT(*) FILTER (WHERE s.balance > 0)\nFROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id\nWHERE s.snapshot_date = DATE '2026-09-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca')\nGROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "101"
+    ],
+    [
+     "644298953.34865600000000000000",
+     "0.26783540297053810567"
+    ],
+    [
+     "644298953.34865600000000000000",
+     "0.26783540297053810567"
+    ]
+   ],
+   [
+    [
+     "102"
+    ],
+    [
+     "342710369.45211900000000000000",
+     "0.13146362839614373357"
+    ],
+    [
+     "342710369.45211900000000000000",
+     "0.13146362839614373357"
+    ]
+   ],
+   [
+    [
+     "103"
+    ],
+    [
+     "491424833.31774600000000000000",
+     "0.21580793094146209873"
+    ],
+    [
+     "491424833.31774600000000000000",
+     "0.21580793094146209873"
+    ]
+   ],
+   [
+    [
+     "104"
+    ],
+    [
+     "462586408.18403600000000000000",
+     "0.28204324663115010968"
+    ],
+    [
+     "462586408.18403600000000000000",
+     "0.28204324663115010968"
+    ]
+   ],
+   [
+    [
+     "105"
+    ],
+    [
+     "323118869.99531500000000000000",
+     "0.30355594102341717259"
+    ],
+    [
+     "323118869.99531500000000000000",
+     "0.30355594102341717259"
+    ]
+   ],
+   [
+    [
+     "106"
+    ],
+    [
+     "387977395.08623600000000000000",
+     "0.19105846388995032480"
+    ],
+    [
+     "387977395.08623600000000000000",
+     "0.19105846388995032480"
+    ]
+   ],
+   [
+    [
+     "107"
+    ],
+    [
+     "167659487.01658700000000000000",
+     "0.08503401360544217687"
+    ],
+    [
+     "167659487.01658700000000000000",
+     "0.08503401360544217687"
+    ]
+   ],
+   [
+    [
+     "108"
+    ],
+    [
+     "299375777.95297600000000000000",
+     "0.22696323195642305946"
+    ],
+    [
+     "299375777.95297600000000000000",
+     "0.22696323195642305946"
+    ]
+   ],
+   [
+    [
+     "109"
+    ],
+    [
+     "183603222.79208100000000000000",
+     "0.16792611251049538203"
+    ],
+    [
+     "183603222.79208100000000000000",
+     "0.16792611251049538203"
+    ]
+   ],
+   [
+    [
+     "110"
+    ],
+    [
+     "132640482.68905000000000000000",
+     "0.21459227467811158798"
+    ],
+    [
+     "132640482.68905000000000000000",
+     "0.21459227467811158798"
+    ]
+   ],
+   [
+    [
+     "111"
+    ],
+    [
+     "111419677.41182900000000000000",
+     "0.52631578947368421053"
+    ],
+    [
+     "111419677.41182900000000000000",
+     "0.52631578947368421053"
+    ]
+   ],
+   [
+    [
+     "112"
+    ],
+    [
+     "104621158.18182700000000000000",
+     "0.13440860215053763441"
+    ],
+    [
+     "104621158.18182700000000000000",
+     "0.13440860215053763441"
+    ]
+   ],
+   [
+    [
+     "113"
+    ],
+    [
+     "79744838.19686200000000000000",
+     "0.37037037037037037037"
+    ],
+    [
+     "79744838.19686200000000000000",
+     "0.37037037037037037037"
+    ]
+   ],
+   [
+    [
+     "114"
+    ],
+    [
+     "49152280.58151100000000000000",
+     "0.28169014084507042254"
+    ],
+    [
+     "49152280.58151100000000000000",
+     "0.28169014084507042254"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C05",
+  "metrics": "M12, M13, M14, M15, M16, M18 by age band (primary, on orig_date), calendar 2025-Q1",
+  "cube_query": {
+   "measures": [
+    "new_loans.m12_new_loans",
+    "new_loans.m13_new_loan_volume",
+    "new_loans.m14_average_new_loan_size",
+    "new_loans.m15_weighted_average_rate",
+    "new_loans.m16_weighted_average_term",
+    "new_loans.m18_usd_share_of_new_volume"
+   ],
+   "dimensions": [
+    "new_loans.age_band"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "new_loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-03-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT l.*, l.principal / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= l.orig_date ORDER BY r.rate_date DESC LIMIT 1) END) AS p,\n                 (CASE WHEN extract(year FROM age(l.orig_date, (SELECT birth_date FROM customers WHERE customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary')))) >= 60 THEN '60 and over' WHEN extract(year FROM age(l.orig_date, (SELECT birth_date FROM customers WHERE customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary')))) >= 45 THEN '45 to 59' WHEN extract(year FROM age(l.orig_date, (SELECT birth_date FROM customers WHERE customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary')))) >= 30 THEN '30 to 44' ELSE 'under 30' END) AS ab\n  FROM loans l WHERE l.orig_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT ab, COUNT(*), SUM(p), SUM(p) / COUNT(*), SUM(annual_rate_bps * p) / SUM(p) / 100, SUM(term_months * p) / SUM(p),\n       100.0 * COALESCE(SUM(p) FILTER (WHERE currency_code = 'USD'), 0) / SUM(p)\nFROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "30 to 44"
+    ],
+    [
+     "537",
+     "73204555.95000000000000000000",
+     "136321.33324022346368715084",
+     "6.19794249467064761288",
+     "204.13831614533548714190",
+     "8.067607095429693676053"
+    ],
+    [
+     "537",
+     "73204555.95000000000000000000",
+     "136321.33324022346368715084",
+     "6.19794249467064761288",
+     "204.13831614533548714190",
+     "8.067607095429693676053"
+    ]
+   ],
+   [
+    [
+     "45 to 59"
+    ],
+    [
+     "546",
+     "75157225.67000000000000000000",
+     "137650.59646520146520146520",
+     "6.09064343220187946568",
+     "217.79595267330202397557",
+     "5.973644756011920523569"
+    ],
+    [
+     "546",
+     "75157225.67000000000000000000",
+     "137650.59646520146520146520",
+     "6.09064343220187946568",
+     "217.79595267330202397557",
+     "5.973644756011920523569"
+    ]
+   ],
+   [
+    [
+     "60 and over"
+    ],
+    [
+     "368",
+     "32265380.21000000000000000000",
+     "87677.66361413043478260870",
+     "6.78569098834431494214",
+     "163.83265925010464954939",
+     "11.272702154220174924757"
+    ],
+    [
+     "368",
+     "32265380.21000000000000000000",
+     "87677.66361413043478260870",
+     "6.78569098834431494214",
+     "163.83265925010464954939",
+     "11.272702154220174924757"
+    ]
+   ],
+   [
+    [
+     "under 30"
+    ],
+    [
+     "196",
+     "18161050.46000000000000000000",
+     "92658.42071428571428571429",
+     "6.48225421311890347559",
+     "185.50845094452757772911",
+     "15.803879111076485605448"
+    ],
+    [
+     "196",
+     "18161050.46000000000000000000",
+     "92658.42071428571428571429",
+     "6.48225421311890347559",
+     "185.50845094452757772911",
+     "15.803879111076485605448"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C06",
+  "metrics": "M17 new borrowers by fiscal quarter, fiscal year 2025",
+  "cube_query": {
+   "measures": [
+    "new_borrowers.m17_new_borrowers"
+   ],
+   "dimensions": [
+    "new_borrowers.fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "new_borrowers.fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2025"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH fl AS (SELECT b.customer_id, MIN(l.orig_date) AS d FROM loan_borrowers b JOIN loans l ON l.loan_id = b.loan_id\n            JOIN customers c ON c.customer_id = b.customer_id WHERE NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1)\nSELECT f.fiscal_quarter, COUNT(*) FROM fl JOIN fiscal_calendar f ON f.calendar_date = fl.d\nWHERE f.fiscal_year = 2025 AND fl.d >= DATE '2023-11-01' GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "1"
+    ],
+    [
+     "501"
+    ],
+    [
+     "501"
+    ]
+   ],
+   [
+    [
+     "2"
+    ],
+    [
+     "483"
+    ],
+    [
+     "483"
+    ]
+   ],
+   [
+    [
+     "3"
+    ],
+    [
+     "521"
+    ],
+    [
+     "521"
+    ]
+   ],
+   [
+    [
+     "4"
+    ],
+    [
+     "516"
+    ],
+    [
+     "516"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C07",
+  "metrics": "M19 applications received by channel, calendar year 2025",
+  "cube_query": {
+   "measures": [
+    "applications_received.m19_applications_received"
+   ],
+   "dimensions": [
+    "applications_received.channel"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_received.received_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT a.channel, COUNT(*) FROM loan_applications a JOIN customers c ON c.customer_id = a.customer_id\nWHERE a.received_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "branch"
+    ],
+    [
+     "7011"
+    ],
+    [
+     "7011"
+    ]
+   ],
+   [
+    [
+     "broker"
+    ],
+    [
+     "3294"
+    ],
+    [
+     "3294"
+    ]
+   ],
+   [
+    [
+     "online"
+    ],
+    [
+     "5415"
+    ],
+    [
+     "5415"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C08",
+  "metrics": "M20, M21, M22, M23, M24 by channel, calendar year 2025 (decision_date)",
+  "cube_query": {
+   "measures": [
+    "applications_decided.m20_applications_decided",
+    "applications_decided.m21_approvals",
+    "applications_decided.m22_approval_rate",
+    "applications_decided.m23_decline_rate",
+    "applications_decided.m24_withdrawals"
+   ],
+   "dimensions": [
+    "applications_decided.channel"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT a.channel, COUNT(*) FILTER (WHERE decision IN ('approved', 'declined')), COUNT(*) FILTER (WHERE decision = 'approved'),\n  100.0 * COUNT(*) FILTER (WHERE decision = 'approved') / COUNT(*) FILTER (WHERE decision IN ('approved', 'declined')),\n  100.0 * COUNT(*) FILTER (WHERE decision = 'declined') / COUNT(*) FILTER (WHERE decision IN ('approved', 'declined')),\n  COUNT(*) FILTER (WHERE decision = 'withdrawn')\nFROM loan_applications a JOIN customers c ON c.customer_id = a.customer_id\nWHERE a.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "branch"
+    ],
+    [
+     "6360",
+     "3282",
+     "51.6037735849056604",
+     "48.3962264150943396",
+     "577"
+    ],
+    [
+     "6360",
+     "3282",
+     "51.6037735849056604",
+     "48.3962264150943396",
+     "577"
+    ]
+   ],
+   [
+    [
+     "broker"
+    ],
+    [
+     "2998",
+     "1778",
+     "59.3062041360907272",
+     "40.6937958639092728",
+     "269"
+    ],
+    [
+     "2998",
+     "1778",
+     "59.3062041360907272",
+     "40.6937958639092728",
+     "269"
+    ]
+   ],
+   [
+    [
+     "online"
+    ],
+    [
+     "4945",
+     "2515",
+     "50.8594539939332659",
+     "49.1405460060667341",
+     "467"
+    ],
+    [
+     "4945",
+     "2515",
+     "50.8594539939332659",
+     "49.1405460060667341",
+     "467"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C09",
+  "metrics": "M25 median days to decision by product, July 2024",
+  "cube_query": {
+   "measures": [
+    "applications_decided.m25_median_days_to_decision"
+   ],
+   "dimensions": [
+    "applications_decided.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "dateRange": [
+      "2024-07-01",
+      "2024-07-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT a.product_code, a.decision_date - a.received_date AS d,\n          ROW_NUMBER() OVER (PARTITION BY a.product_code ORDER BY a.decision_date - a.received_date) AS rn,\n          COUNT(*) OVER (PARTITION BY a.product_code) AS n\n  FROM loan_applications a JOIN customers c ON c.customer_id = a.customer_id\n  WHERE a.decision IN ('approved', 'declined') AND a.decision_date BETWEEN DATE '2024-07-01' AND DATE '2024-07-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca'))\nSELECT product_code, AVG(d) FROM x WHERE rn IN ((n + 1) / 2, (n + 2) / 2) GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "2"
+    ],
+    [
+     "2.0000000000000000"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "8"
+    ],
+    [
+     "8.0000000000000000"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "1"
+    ],
+    [
+     "1.00000000000000000000"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "17"
+    ],
+    [
+     "17.0000000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C10",
+  "metrics": "M26 pull-through rate by product, calendar year 2025",
+  "cube_query": {
+   "measures": [
+    "applications_decided.m26_pull_through_rate"
+   ],
+   "dimensions": [
+    "applications_decided.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT a.product_code, 100.0 * COUNT(l.loan_id) / COUNT(*)\nFROM loan_applications a JOIN customers c ON c.customer_id = a.customer_id\nLEFT JOIN loans l ON l.application_id = a.application_id AND l.orig_date <= DATE '2026-09-30'\nWHERE a.decision = 'approved' AND a.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "89.5256916996047431"
+    ],
+    [
+     "89.5256916996047431"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "89.9839743589743590"
+    ],
+    [
+     "89.9839743589743590"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "90.2242152466367713"
+    ],
+    [
+     "90.2242152466367713"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "89.9170389278876835"
+    ],
+    [
+     "89.9170389278876835"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C11",
+  "metrics": "M27, M28 by currency, fiscal year 2026 period 3",
+  "cube_query": {
+   "measures": [
+    "loan_payments_posted.m27_collections",
+    "loan_payments_posted.m28_interest_collected"
+   ],
+   "dimensions": [
+    "loan_payments_posted.currency_code"
+   ],
+   "filters": [
+    {
+     "member": "loan_payments_posted.fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2026"
+     ]
+    },
+    {
+     "member": "loan_payments_posted.fiscal_period",
+     "operator": "equals",
+     "values": [
+      "3"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT l.currency_code, SUM(p.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= p.paid_date ORDER BY r.rate_date DESC LIMIT 1) END)),\n       SUM(p.interest_part / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= p.paid_date ORDER BY r.rate_date DESC LIMIT 1) END))\nFROM loan_payments p JOIN loans l ON l.loan_id = p.loan_id\nJOIN fiscal_calendar f ON f.calendar_date = p.paid_date\nWHERE p.status = 'posted' AND f.fiscal_year = 2026 AND f.fiscal_period = 3 AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "CAD"
+    ],
+    [
+     "46349884.3200000000000000",
+     "15664356.21000000000000000000"
+    ],
+    [
+     "46349884.3200000000000000",
+     "15664356.21000000000000000000"
+    ]
+   ],
+   [
+    [
+     "USD"
+    ],
+    [
+     "4726997.30049900000000000000",
+     "1021765.38325900000000000000"
+    ],
+    [
+     "4726997.30049900000000000000",
+     "1021765.38325900000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C12",
+  "metrics": "M29, M30, M31 by month, July to September 2026 (R14: September all unjudged, so no rate and no missed count)",
+  "cube_query": {
+   "measures": [
+    "loan_installments.m29_installments_due",
+    "loan_installments.m30_on_time_payment_rate",
+    "loan_installments.m31_missed_installments"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_installments.due_date",
+     "granularity": "month",
+     "dateRange": [
+      "2026-07-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH i AS (SELECT p.loan_id, p.installment_no, p.due_date,\n          EXISTS (SELECT 1 FROM loan_payments q WHERE q.loan_id = p.loan_id AND q.installment_no = p.installment_no\n                  AND q.status = 'posted' AND q.paid_date - q.due_date <= 5) AS ot,\n          EXISTS (SELECT 1 FROM loan_payments q WHERE q.loan_id = p.loan_id AND q.installment_no = p.installment_no\n                  AND q.status = 'posted' AND q.paid_date - q.due_date <= 30) AS p30\n  FROM (SELECT DISTINCT loan_id, installment_no, due_date FROM loan_payments\n        WHERE due_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30') p\n  JOIN loans l ON l.loan_id = p.loan_id WHERE NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT to_char(date_trunc('month', due_date), 'YYYY-MM-DD') || 'T00:00:00.000', COUNT(*),\n  100.0 * COUNT(*) FILTER (WHERE ot AND due_date <= DATE '2026-08-31') / NULLIF(COUNT(*) FILTER (WHERE due_date <= DATE '2026-08-31'), 0),\n  CASE WHEN COUNT(*) FILTER (WHERE due_date <= DATE '2026-08-31') = 0 THEN NULL\n       ELSE COUNT(*) FILTER (WHERE NOT p30 AND due_date <= DATE '2026-08-31') END\nFROM i GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "2026-07-01T00:00:00.000"
+    ],
+    [
+     "21969",
+     "92.3073421639583049",
+     "316"
+    ],
+    [
+     "21969",
+     "92.3073421639583049",
+     "316"
+    ]
+   ],
+   [
+    [
+     "2026-08-01T00:00:00.000"
+    ],
+    [
+     "22133",
+     "92.2649437491528487",
+     "301"
+    ],
+    [
+     "22133",
+     "92.2649437491528487",
+     "301"
+    ]
+   ],
+   [
+    [
+     "2026-09-01T00:00:00.000"
+    ],
+    [
+     "22511",
+     "None",
+     "None"
+    ],
+    [
+     "22511",
+     "None",
+     "None"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C13",
+  "metrics": "M32 (charge_offs), M33 (recoveries), M34 (loan_losses) by branch, calendar year 2024: three queries joined on branch",
+  "cube_query": [
+   {
+    "measures": [
+     "charge_offs.m32_gross_charge_offs"
+    ],
+    "dimensions": [
+     "charge_offs.branch_id"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "charge_offs.event_date",
+      "dateRange": [
+       "2024-01-01",
+       "2024-12-31"
+      ]
+     }
+    ]
+   },
+   {
+    "measures": [
+     "recoveries.m33_recoveries"
+    ],
+    "dimensions": [
+     "recoveries.branch_id"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "recoveries.event_date",
+      "dateRange": [
+       "2024-01-01",
+       "2024-12-31"
+      ]
+     }
+    ]
+   },
+   {
+    "measures": [
+     "loan_losses.m34_net_charge_offs"
+    ],
+    "dimensions": [
+     "loan_losses.branch_id"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "loan_losses.event_date",
+      "dateRange": [
+       "2024-01-01",
+       "2024-12-31"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql": "WITH co AS (SELECT (SELECT o.branch_id FROM officer_branch_history o WHERE o.officer_id = l.officer_id AND o.valid_from <= l.orig_date AND COALESCE(o.valid_to, DATE '9999-12-31') > l.orig_date) AS br, SUM(x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.charge_off_date ORDER BY r.rate_date DESC LIMIT 1) END)) v\n            FROM charge_offs x JOIN loans l ON l.loan_id = x.loan_id\n            WHERE x.charge_off_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1),\n     re AS (SELECT (SELECT o.branch_id FROM officer_branch_history o WHERE o.officer_id = l.officer_id AND o.valid_from <= l.orig_date AND COALESCE(o.valid_to, DATE '9999-12-31') > l.orig_date) AS br, SUM(x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.recovery_date ORDER BY r.rate_date DESC LIMIT 1) END)) v\n            FROM recoveries x JOIN loans l ON l.loan_id = x.loan_id\n            WHERE x.recovery_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1)\nSELECT COALESCE(co.br, re.br), co.v, re.v, COALESCE(co.v, 0) - COALESCE(re.v, 0) FROM co FULL JOIN re ON re.br = co.br",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "101"
+    ],
+    [
+     "2366404.08905500000000000000",
+     "629845.24456000000000000000",
+     "1736558.84449500000000000000"
+    ],
+    [
+     "2366404.08905500000000000000",
+     "629845.24456000000000000000",
+     "1736558.84449500000000000000"
+    ]
+   ],
+   [
+    [
+     "102"
+    ],
+    [
+     "887837.30440700000000000000",
+     "340803.27710600000000000000",
+     "547034.02730100000000000000"
+    ],
+    [
+     "887837.30440700000000000000",
+     "340803.27710600000000000000",
+     "547034.02730100000000000000"
+    ]
+   ],
+   [
+    [
+     "103"
+    ],
+    [
+     "484317.7129290000000000",
+     "62964.2661000000000000",
+     "421353.4468290000000000"
+    ],
+    [
+     "484317.7129290000000000",
+     "62964.2661000000000000",
+     "421353.4468290000000000"
+    ]
+   ],
+   [
+    [
+     "104"
+    ],
+    [
+     "1063957.46280000000000000000",
+     "185909.60691600000000000000",
+     "878047.85588400000000000000"
+    ],
+    [
+     "1063957.46280000000000000000",
+     "185909.60691600000000000000",
+     "878047.85588400000000000000"
+    ]
+   ],
+   [
+    [
+     "105"
+    ],
+    [
+     "1210774.6600000000000000",
+     "380002.130000000000",
+     "830772.5300000000000000"
+    ],
+    [
+     "1210774.6600000000000000",
+     "380002.130000000000",
+     "830772.5300000000000000"
+    ]
+   ],
+   [
+    [
+     "106"
+    ],
+    [
+     "1064083.06052800000000000000",
+     "87637.41885600000000000000",
+     "976445.64167200000000000000"
+    ],
+    [
+     "1064083.06052800000000000000",
+     "87637.41885600000000000000",
+     "976445.64167200000000000000"
+    ]
+   ],
+   [
+    [
+     "107"
+    ],
+    [
+     "538641.1800000000000000",
+     "69557.6600000000000000",
+     "469083.5200000000000000"
+    ],
+    [
+     "538641.1800000000000000",
+     "69557.6600000000000000",
+     "469083.5200000000000000"
+    ]
+   ],
+   [
+    [
+     "108"
+    ],
+    [
+     "719687.30325000000000000000",
+     "29934.4200000000000000",
+     "689752.88325000000000000000"
+    ],
+    [
+     "719687.30325000000000000000",
+     "29934.4200000000000000",
+     "689752.88325000000000000000"
+    ]
+   ],
+   [
+    [
+     "109"
+    ],
+    [
+     "418948.69775200000000000000",
+     "49521.75142800000000000000",
+     "369426.94632400000000000000"
+    ],
+    [
+     "418948.69775200000000000000",
+     "49521.75142800000000000000",
+     "369426.94632400000000000000"
+    ]
+   ],
+   [
+    [
+     "110"
+    ],
+    [
+     "1144931.8100000000000000",
+     "29526.0800000000000000",
+     "1115405.7300000000000000"
+    ],
+    [
+     "1144931.8100000000000000",
+     "29526.0800000000000000",
+     "1115405.7300000000000000"
+    ]
+   ],
+   [
+    [
+     "111"
+    ],
+    [
+     "103859.0926900000000000",
+     "53566.2754370000000000",
+     "50292.8172530000000000"
+    ],
+    [
+     "103859.0926900000000000",
+     "53566.2754370000000000",
+     "50292.8172530000000000"
+    ]
+   ],
+   [
+    [
+     "112"
+    ],
+    [
+     "708737.1900000000000000",
+     "3157.8100000000000000",
+     "705579.3800000000000000"
+    ],
+    [
+     "708737.1900000000000000",
+     "3157.8100000000000000",
+     "705579.3800000000000000"
+    ]
+   ],
+   [
+    [
+     "113"
+    ],
+    [
+     "11687.7200000000000000",
+     "5502.9900000000000000",
+     "6184.7300000000000000"
+    ],
+    [
+     "11687.7200000000000000",
+     "5502.9900000000000000",
+     "6184.7300000000000000"
+    ]
+   ],
+   [
+    [
+     "114"
+    ],
+    [
+     "175679.120000000000",
+     "23246.1200000000000000",
+     "152433.0000000000000000"
+    ],
+    [
+     "175679.120000000000",
+     "23246.1200000000000000",
+     "152433.0000000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C14",
+  "metrics": "M35, M39 by product family, calendar 2025-Q2 (R13)",
+  "cube_query": {
+   "measures": [
+    "loan_yield_ratios.m35_net_charge_off_rate",
+    "loan_yield_ratios.m39_portfolio_yield"
+   ],
+   "dimensions": [
+    "loan_yield_ratios.product_family"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_yield_ratios.period_date",
+     "dateRange": [
+      "2025-04-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH ok AS (SELECT l.* FROM loans l WHERE NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca')),\n fam AS (SELECT DISTINCT product_family FROM products WHERE product_family <> 'deposits'),\n bal AS (SELECT pr.product_family, SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)) / 3 AS avg_bal\n         FROM loan_balance_snapshots s JOIN ok l ON l.loan_id = s.loan_id JOIN products pr ON pr.product_code = l.product_code\n         WHERE s.snapshot_date IN (DATE '2025-04-30', DATE '2025-05-31', DATE '2025-06-30') GROUP BY 1),\n nco AS (SELECT pr.product_family, SUM(v) v FROM (\n           SELECT l.product_code, x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.charge_off_date ORDER BY r.rate_date DESC LIMIT 1) END) v FROM charge_offs x JOIN ok l ON l.loan_id = x.loan_id\n           WHERE x.charge_off_date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'\n           UNION ALL\n           SELECT l.product_code, -x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.recovery_date ORDER BY r.rate_date DESC LIMIT 1) END) FROM recoveries x JOIN ok l ON l.loan_id = x.loan_id\n           WHERE x.recovery_date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30') z\n         JOIN products pr ON pr.product_code = z.product_code GROUP BY 1),\n ii AS (SELECT pr.product_family, SUM(x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.accrual_month_end ORDER BY r.rate_date DESC LIMIT 1) END)) v\n        FROM interest_accruals x JOIN ok l ON l.loan_id = x.loan_id JOIN products pr ON pr.product_code = l.product_code\n        WHERE x.accrual_month_end BETWEEN DATE '2025-04-01' AND DATE '2025-06-30' GROUP BY 1)\nSELECT bal.product_family, 100.0 * (COALESCE(nco.v, 0) * 12 / 3) / bal.avg_bal, 100.0 * (ii.v * 12 / 3) / bal.avg_bal\nFROM bal LEFT JOIN nco USING (product_family) LEFT JOIN ii USING (product_family)",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "business lending"
+    ],
+    [
+     "1.30351216294404582800",
+     "8.615326230077979135462"
+    ],
+    [
+     "1.30351216294404582800",
+     "8.615326230077979135462"
+    ]
+   ],
+   [
+    [
+     "consumer lending"
+    ],
+    [
+     "1.056159302508327719228",
+     "8.8137185464018646822500392"
+    ],
+    [
+     "1.056159302508327719228",
+     "8.8137185464018646822500392"
+    ]
+   ],
+   [
+    [
+     "mortgage lending"
+    ],
+    [
+     "-0.02384294008942432193",
+     "4.28846141840168647"
+    ],
+    [
+     "-0.02384294008942432193",
+     "4.28846141840168647"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C15",
+  "metrics": "M36 interest income by product, March 2025",
+  "cube_query": {
+   "measures": [
+    "interest_income.m36_interest_income"
+   ],
+   "dimensions": [
+    "interest_income.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "interest_income.accrual_month_end",
+     "dateRange": [
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT l.product_code, SUM(x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.accrual_month_end ORDER BY r.rate_date DESC LIMIT 1) END))\nFROM interest_accruals x JOIN loans l ON l.loan_id = x.loan_id\nWHERE x.accrual_month_end = DATE '2025-03-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "1117226.868484000000000000000000"
+    ],
+    [
+     "1117226.868484000000000000000000"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "8562931.2700000000000000"
+    ],
+    [
+     "8562931.2700000000000000"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "539454.268260000000000000000000"
+    ],
+    [
+     "539454.268260000000000000000000"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "3145875.97094600000000000000"
+    ],
+    [
+     "3145875.97094600000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C16",
+  "metrics": "M37 net fee income by product family, March 2025",
+  "cube_query": {
+   "measures": [
+    "fee_income.m37_net_fee_income"
+   ],
+   "dimensions": [
+    "fee_income.product_family"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "fee_income.fee_date",
+     "dateRange": [
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT pr.product_family, SUM(f.amount / 100.0 * (CASE WHEN f.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= f.fee_date ORDER BY r.rate_date DESC LIMIT 1) END))\nFROM fees f\nLEFT JOIN loans l ON f.source_type = 'loan' AND l.loan_id = f.source_id\nLEFT JOIN deposit_accounts a ON f.source_type = 'deposit_account' AND a.account_id = f.source_id\nJOIN products pr ON pr.product_code = COALESCE(l.product_code, a.product_code)\nWHERE f.status = 'charged' AND f.waived = false AND f.fee_date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'\n  AND (l.loan_id IS NULL OR NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca')) AND (a.account_id IS NULL OR NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca'))\nGROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "business lending"
+    ],
+    [
+     "287722.92450000000000000000"
+    ],
+    [
+     "287722.92450000000000000000"
+    ]
+   ],
+   [
+    [
+     "consumer lending"
+    ],
+    [
+     "19825.19970000000000000000"
+    ],
+    [
+     "19825.19970000000000000000"
+    ]
+   ],
+   [
+    [
+     "deposits"
+    ],
+    [
+     "29689.55831000000000000000"
+    ],
+    [
+     "29689.55831000000000000000"
+    ]
+   ],
+   [
+    [
+     "mortgage lending"
+    ],
+    [
+     "103585.6200000000000000"
+    ],
+    [
+     "103585.6200000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C17",
+  "metrics": "M38 gross revenue by segment (each part on its own date), March 2025",
+  "cube_query": {
+   "measures": [
+    "gross_revenue.m38_gross_revenue"
+   ],
+   "dimensions": [
+    "gross_revenue.segment"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "gross_revenue.revenue_date",
+     "dateRange": [
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT sg, SUM(v) FROM (\n  SELECT (SELECT h.segment FROM customer_segment_history h WHERE h.customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = x.loan_id AND b.role = 'primary') AND h.valid_from <= x.accrual_month_end AND COALESCE(h.valid_to, DATE '9999-12-31') > x.accrual_month_end) sg, x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.accrual_month_end ORDER BY r.rate_date DESC LIMIT 1) END) v\n  FROM interest_accruals x JOIN loans l ON l.loan_id = x.loan_id\n  WHERE x.accrual_month_end = DATE '2025-03-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca')\n  UNION ALL\n  SELECT (SELECT h.segment FROM customer_segment_history h WHERE h.customer_id = COALESCE((SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary'), (SELECT h.customer_id FROM account_holders h WHERE h.account_id = a.account_id AND h.role = 'primary')) AND h.valid_from <= f.fee_date AND COALESCE(h.valid_to, DATE '9999-12-31') > f.fee_date), f.amount / 100.0 * (CASE WHEN f.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= f.fee_date ORDER BY r.rate_date DESC LIMIT 1) END)\n  FROM fees f\n  LEFT JOIN loans l ON f.source_type = 'loan' AND l.loan_id = f.source_id\n  LEFT JOIN deposit_accounts a ON f.source_type = 'deposit_account' AND a.account_id = f.source_id\n  WHERE f.status = 'charged' AND NOT f.waived AND f.fee_date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'\n    AND (l.loan_id IS NULL OR NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca')) AND (a.account_id IS NULL OR NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca'))) z\nGROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "premier"
+    ],
+    [
+     "2155284.98344000000000000000"
+    ],
+    [
+     "2155284.98344000000000000000"
+    ]
+   ],
+   [
+    [
+     "private"
+    ],
+    [
+     "393500.20570000000000000000"
+    ],
+    [
+     "393500.20570000000000000000"
+    ]
+   ],
+   [
+    [
+     "retail"
+    ],
+    [
+     "7975735.414802000000000000000000"
+    ],
+    [
+     "7975735.414802000000000000000000"
+    ]
+   ],
+   [
+    [
+     "small_business"
+    ],
+    [
+     "3281791.07625800000000000000"
+    ],
+    [
+     "3281791.07625800000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C18",
+  "metrics": "M40, M41, M43 by currency, snapshot 2025-12-31",
+  "cube_query": {
+   "measures": [
+    "deposit_snapshots.m40_deposit_balance",
+    "deposit_snapshots.m41_active_deposit_accounts",
+    "deposit_snapshots.m43_average_deposit_balance"
+   ],
+   "dimensions": [
+    "deposit_snapshots.currency_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "deposit_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT a.currency_code, SUM(s.balance / 100.0 * (CASE WHEN a.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)),\n  COUNT(*) FILTER (WHERE s.status = 'open' AND s.balance > 0),\n  SUM(s.balance / 100.0 * (CASE WHEN a.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)) FILTER (WHERE s.status = 'open' AND s.balance > 0)\n    / COUNT(*) FILTER (WHERE s.status = 'open' AND s.balance > 0)\nFROM deposit_balance_snapshots s JOIN deposit_accounts a ON a.account_id = s.account_id\nWHERE s.snapshot_date = DATE '2025-12-31' AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "CAD"
+    ],
+    [
+     "348144444.57000000000000000000",
+     "16875",
+     "20359.5359994074074074"
+    ],
+    [
+     "348144444.57000000000000000000",
+     "16875",
+     "20359.5359994074074074"
+    ]
+   ],
+   [
+    [
+     "USD"
+    ],
+    [
+     "49066860.607884000000000000000000",
+     "2263",
+     "21454.62885003977021652673"
+    ],
+    [
+     "49066860.607884000000000000000000",
+     "2263",
+     "21454.62885003977021652673"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C19",
+  "metrics": "M48 loan-to-deposit ratio by currency, snapshot 2025-12-31",
+  "cube_query": {
+   "measures": [
+    "loan_to_deposit.m48_loan_to_deposit_ratio"
+   ],
+   "dimensions": [
+    "loan_to_deposit.currency_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_to_deposit.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH lb AS (SELECT l.currency_code, SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)) v\n   FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id WHERE s.snapshot_date = DATE '2025-12-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1),\n db AS (SELECT a.currency_code, SUM(s.balance / 100.0 * (CASE WHEN a.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)) v\n   FROM deposit_balance_snapshots s JOIN deposit_accounts a ON a.account_id = s.account_id WHERE s.snapshot_date = DATE '2025-12-31' AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1)\nSELECT lb.currency_code, 100.0 * lb.v / db.v FROM lb JOIN db USING (currency_code)",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "CAD"
+    ],
+    [
+     "936.88410533984009222417"
+    ],
+    [
+     "936.88410533984009222417"
+    ]
+   ],
+   [
+    [
+     "USD"
+    ],
+    [
+     "261.100011697571038563171289"
+    ],
+    [
+     "261.100011697571038563171289"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C20",
+  "metrics": "M42 depositors by product (customer counts once per product, R11), snapshot 2025-06-30",
+  "cube_query": {
+   "measures": [
+    "deposit_snapshot_holders.m42_depositors"
+   ],
+   "dimensions": [
+    "deposit_snapshot_holders.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "deposit_snapshot_holders.snapshot_date",
+     "dateRange": [
+      "2025-06-30",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT a.product_code, COUNT(DISTINCT h.customer_id)\nFROM deposit_balance_snapshots s JOIN deposit_accounts a ON a.account_id = s.account_id\nJOIN account_holders h ON h.account_id = s.account_id JOIN customers c ON c.customer_id = h.customer_id\nWHERE s.snapshot_date = DATE '2025-06-30' AND s.status = 'open' AND s.balance > 0 AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "CHQ"
+    ],
+    [
+     "9864"
+    ],
+    [
+     "9864"
+    ]
+   ],
+   [
+    [
+     "GIC"
+    ],
+    [
+     "2486"
+    ],
+    [
+     "2486"
+    ]
+   ],
+   [
+    [
+     "SAV"
+    ],
+    [
+     "5595"
+    ],
+    [
+     "5595"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C21",
+  "metrics": "M45 (deposit_inflows), M46 (deposit_outflows), M47 (deposit_flows) by region (primary holder), February 2024",
+  "cube_query": [
+   {
+    "measures": [
+     "deposit_inflows.m45_deposit_inflows"
+    ],
+    "dimensions": [
+     "deposit_inflows.region_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "deposit_inflows.txn_date",
+      "dateRange": [
+       "2024-02-01",
+       "2024-02-29"
+      ]
+     }
+    ]
+   },
+   {
+    "measures": [
+     "deposit_outflows.m46_deposit_outflows"
+    ],
+    "dimensions": [
+     "deposit_outflows.region_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "deposit_outflows.txn_date",
+      "dateRange": [
+       "2024-02-01",
+       "2024-02-29"
+      ]
+     }
+    ]
+   },
+   {
+    "measures": [
+     "deposit_flows.m47_net_deposit_flow"
+    ],
+    "dimensions": [
+     "deposit_flows.region_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "deposit_flows.txn_date",
+      "dateRange": [
+       "2024-02-01",
+       "2024-02-29"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql": "WITH ac AS (SELECT da.account_id, da.currency_code, (SELECT a.province_code FROM addresses a WHERE a.customer_id = (SELECT h.customer_id FROM account_holders h WHERE h.account_id = da.account_id AND h.role = 'primary') AND a.valid_to IS NULL) reg FROM deposit_accounts da WHERE NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = da.account_id AND right(c.email, 20) = '@test.harbourline.ca')),\n r AS (SELECT rate_date, cad_per_unit FROM fx_rates WHERE currency_code = 'USD')\nSELECT ac.reg,\n  SUM(t.amount / 100.0 * CASE WHEN ac.currency_code = 'CAD' THEN 1 ELSE (SELECT cad_per_unit FROM r WHERE r.rate_date <= t.txn_date ORDER BY rate_date DESC LIMIT 1) END) FILTER (WHERE t.direction = 'credit'),\n  SUM(t.amount / 100.0 * CASE WHEN ac.currency_code = 'CAD' THEN 1 ELSE (SELECT cad_per_unit FROM r WHERE r.rate_date <= t.txn_date ORDER BY rate_date DESC LIMIT 1) END) FILTER (WHERE t.direction = 'debit'),\n  SUM(CASE WHEN t.direction = 'credit' THEN 1 ELSE -1 END * t.amount / 100.0 * CASE WHEN ac.currency_code = 'CAD' THEN 1 ELSE (SELECT cad_per_unit FROM r WHERE r.rate_date <= t.txn_date ORDER BY rate_date DESC LIMIT 1) END)\nFROM deposit_transactions t JOIN ac ON ac.account_id = t.account_id\nWHERE t.status = 'posted' AND t.txn_date BETWEEN DATE '2024-02-01' AND DATE '2024-02-29' GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AB"
+    ],
+    [
+     "8820708.922793000000000000000000",
+     "9177697.96100100000000000000",
+     "-356989.038208000000000000000000"
+    ],
+    [
+     "8820708.922793000000000000000000",
+     "9177697.96100100000000000000",
+     "-356989.038208000000000000000000"
+    ]
+   ],
+   [
+    [
+     "BC"
+    ],
+    [
+     "11263801.25148800000000000000",
+     "11475712.81801600000000000000",
+     "-211911.56652800000000000000"
+    ],
+    [
+     "11263801.25148800000000000000",
+     "11475712.81801600000000000000",
+     "-211911.56652800000000000000"
+    ]
+   ],
+   [
+    [
+     "MB"
+    ],
+    [
+     "2493531.85055900000000000000",
+     "2617021.03304200000000000000",
+     "-123489.18248300000000000000"
+    ],
+    [
+     "2493531.85055900000000000000",
+     "2617021.03304200000000000000",
+     "-123489.18248300000000000000"
+    ]
+   ],
+   [
+    [
+     "NB"
+    ],
+    [
+     "1517848.29750100000000000000",
+     "1590223.40857000000000000000",
+     "-72375.11106900000000000000"
+    ],
+    [
+     "1517848.29750100000000000000",
+     "1590223.40857000000000000000",
+     "-72375.11106900000000000000"
+    ]
+   ],
+   [
+    [
+     "NL"
+    ],
+    [
+     "947959.386731000000000000000000",
+     "984353.09969500000000000000",
+     "-36393.712964000000000000000000"
+    ],
+    [
+     "947959.386731000000000000000000",
+     "984353.09969500000000000000",
+     "-36393.712964000000000000000000"
+    ]
+   ],
+   [
+    [
+     "NS"
+    ],
+    [
+     "1805507.29683700000000000000",
+     "1838244.36627300000000000000",
+     "-32737.06943600000000000000"
+    ],
+    [
+     "1805507.29683700000000000000",
+     "1838244.36627300000000000000",
+     "-32737.06943600000000000000"
+    ]
+   ],
+   [
+    [
+     "NT"
+    ],
+    [
+     "80502.3700000000000000",
+     "81233.4000000000000000",
+     "-731.0300000000000000"
+    ],
+    [
+     "80502.3700000000000000",
+     "81233.4000000000000000",
+     "-731.0300000000000000"
+    ]
+   ],
+   [
+    [
+     "NU"
+    ],
+    [
+     "162290.2500000000000000",
+     "139772.5800000000000000",
+     "22517.6700000000000000"
+    ],
+    [
+     "162290.2500000000000000",
+     "139772.5800000000000000",
+     "22517.6700000000000000"
+    ]
+   ],
+   [
+    [
+     "ON"
+    ],
+    [
+     "28363910.785906000000000000000000",
+     "29539519.69548900000000000000",
+     "-1175608.909583000000000000000000"
+    ],
+    [
+     "28363910.785906000000000000000000",
+     "29539519.69548900000000000000",
+     "-1175608.909583000000000000000000"
+    ]
+   ],
+   [
+    [
+     "PE"
+    ],
+    [
+     "451491.52404300000000000000",
+     "483487.81910400000000000000",
+     "-31996.29506100000000000000"
+    ],
+    [
+     "451491.52404300000000000000",
+     "483487.81910400000000000000",
+     "-31996.29506100000000000000"
+    ]
+   ],
+   [
+    [
+     "QC"
+    ],
+    [
+     "15061667.455815000000000000000000",
+     "15596210.98052800000000000000",
+     "-534543.524713000000000000000000"
+    ],
+    [
+     "15061667.455815000000000000000000",
+     "15596210.98052800000000000000",
+     "-534543.524713000000000000000000"
+    ]
+   ],
+   [
+    [
+     "SK"
+    ],
+    [
+     "2352620.112130000000000000000000",
+     "2217440.31998100000000000000",
+     "135179.792149000000000000000000"
+    ],
+    [
+     "2352620.112130000000000000000000",
+     "2217440.31998100000000000000",
+     "135179.792149000000000000000000"
+    ]
+   ],
+   [
+    [
+     "YT"
+    ],
+    [
+     "143784.68000000000000000000",
+     "218826.0000000000000000",
+     "-75041.32000000000000000000"
+    ],
+    [
+     "143784.68000000000000000000",
+     "218826.0000000000000000",
+     "-75041.32000000000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C22",
+  "metrics": "M49, M51, M52 by segment (customer's own, on snapshot date), snapshot 2026-09-30",
+  "cube_query": {
+   "measures": [
+    "active_customers.m49_active_customers",
+    "active_customers.m51_multi_product_customers",
+    "active_customers.m52_products_per_active_customer"
+   ],
+   "dimensions": [
+    "active_customers.segment"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "active_customers.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH h AS (\n  SELECT b.customer_id, l.product_code FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id\n  JOIN loan_borrowers b ON b.loan_id = s.loan_id WHERE s.snapshot_date = DATE '2026-09-30' AND s.balance > 0\n  UNION\n  SELECT ah.customer_id, a.product_code FROM deposit_balance_snapshots s JOIN deposit_accounts a ON a.account_id = s.account_id\n  JOIN account_holders ah ON ah.account_id = s.account_id WHERE s.snapshot_date = DATE '2026-09-30' AND s.status = 'open' AND s.balance > 0),\n pc AS (SELECT h.customer_id, COUNT(DISTINCT product_code) n FROM h JOIN customers c ON c.customer_id = h.customer_id WHERE NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1)\nSELECT (SELECT h.segment FROM customer_segment_history h WHERE h.customer_id = pc.customer_id AND h.valid_from <= DATE '2026-09-30' AND COALESCE(h.valid_to, DATE '9999-12-31') > DATE '2026-09-30') sg, COUNT(*), COUNT(*) FILTER (WHERE n >= 2), SUM(n)::numeric / COUNT(*)\nFROM pc GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "premier"
+    ],
+    [
+     "3419",
+     "2489",
+     "2.4548113483474700"
+    ],
+    [
+     "3419",
+     "2489",
+     "2.4548113483474700"
+    ]
+   ],
+   [
+    [
+     "private"
+    ],
+    [
+     "764",
+     "527",
+     "2.3651832460732984"
+    ],
+    [
+     "764",
+     "527",
+     "2.3651832460732984"
+    ]
+   ],
+   [
+    [
+     "retail"
+    ],
+    [
+     "12065",
+     "8455",
+     "2.3969332780770825"
+    ],
+    [
+     "12065",
+     "8455",
+     "2.3969332780770825"
+    ]
+   ],
+   [
+    [
+     "small_business"
+    ],
+    [
+     "2063",
+     "1600",
+     "2.6863790596219098"
+    ],
+    [
+     "2063",
+     "1600",
+     "2.6863790596219098"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C23",
+  "metrics": "M53 households with an active loan, snapshot 2024-11-30",
+  "cube_query": {
+   "measures": [
+    "households_with_active_loan.m53_households_with_an_active_loan"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "households_with_active_loan.snapshot_date",
+     "dateRange": [
+      "2024-11-30",
+      "2024-11-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT 'all', COUNT(DISTINCT m.household_id)\nFROM loan_balance_snapshots s JOIN loan_borrowers b ON b.loan_id = s.loan_id JOIN customers c ON c.customer_id = b.customer_id\nJOIN household_members m ON m.customer_id = b.customer_id AND m.valid_from <= s.snapshot_date AND COALESCE(m.valid_to, DATE '9999-12-31') > s.snapshot_date\nWHERE s.snapshot_date = DATE '2024-11-30' AND s.balance > 0 AND NOT (right(c.email, 20) = '@test.harbourline.ca')",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "all"
+    ],
+    [
+     "3722"
+    ],
+    [
+     "3722"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C24",
+  "metrics": "M54 support calls by reason code, January 2025",
+  "cube_query": {
+   "measures": [
+    "support_calls.m54_support_calls"
+   ],
+   "dimensions": [
+    "support_calls.reason_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "support_calls.call_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-01-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT s.reason_code, COUNT(*) FROM support_calls s JOIN customers c ON c.customer_id = s.customer_id\nWHERE s.call_ts >= TIMESTAMP '2025-01-01' AND s.call_ts < TIMESTAMP '2025-02-01' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "ACCOUNT_UPDATE"
+    ],
+    [
+     "73"
+    ],
+    [
+     "73"
+    ]
+   ],
+   [
+    [
+     "BALANCE"
+    ],
+    [
+     "118"
+    ],
+    [
+     "118"
+    ]
+   ],
+   [
+    [
+     "CARD"
+    ],
+    [
+     "75"
+    ],
+    [
+     "75"
+    ]
+   ],
+   [
+    [
+     "COMPLAINT"
+    ],
+    [
+     "21"
+    ],
+    [
+     "21"
+    ]
+   ],
+   [
+    [
+     "FRAUD"
+    ],
+    [
+     "32"
+    ],
+    [
+     "32"
+    ]
+   ],
+   [
+    [
+     "LOAN"
+    ],
+    [
+     "58"
+    ],
+    [
+     "58"
+    ]
+   ],
+   [
+    [
+     "ONLINE_ACCESS"
+    ],
+    [
+     "75"
+    ],
+    [
+     "75"
+    ]
+   ],
+   [
+    [
+     "OTHER"
+    ],
+    [
+     "23"
+    ],
+    [
+     "23"
+    ]
+   ],
+   [
+    [
+     "PAYMENT"
+    ],
+    [
+     "111"
+    ],
+    [
+     "111"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C25",
+  "metrics": "M55 calls per 1,000 active customers by age band, January 2025",
+  "cube_query": {
+   "measures": [
+    "calls_per_active_customer.m55_calls_per_1000_active_customers"
+   ],
+   "dimensions": [
+    "calls_per_active_customer.age_band"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "calls_per_active_customer.period_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-01-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH act AS (\n  SELECT b.customer_id FROM loan_balance_snapshots s JOIN loan_borrowers b ON b.loan_id = s.loan_id WHERE s.snapshot_date = DATE '2025-01-31' AND s.balance > 0\n  UNION\n  SELECT ah.customer_id FROM deposit_balance_snapshots s JOIN account_holders ah ON ah.account_id = s.account_id WHERE s.snapshot_date = DATE '2025-01-31' AND s.status = 'open' AND s.balance > 0),\n a AS (SELECT (CASE WHEN extract(year FROM age(DATE '2025-01-31', (SELECT birth_date FROM customers WHERE customer_id = act.customer_id))) >= 60 THEN '60 and over' WHEN extract(year FROM age(DATE '2025-01-31', (SELECT birth_date FROM customers WHERE customer_id = act.customer_id))) >= 45 THEN '45 to 59' WHEN extract(year FROM age(DATE '2025-01-31', (SELECT birth_date FROM customers WHERE customer_id = act.customer_id))) >= 30 THEN '30 to 44' ELSE 'under 30' END) ab, COUNT(*) n FROM act JOIN customers c ON c.customer_id = act.customer_id WHERE NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1),\n k AS (SELECT (CASE WHEN extract(year FROM age(s.call_ts::date, (SELECT birth_date FROM customers WHERE customer_id = s.customer_id))) >= 60 THEN '60 and over' WHEN extract(year FROM age(s.call_ts::date, (SELECT birth_date FROM customers WHERE customer_id = s.customer_id))) >= 45 THEN '45 to 59' WHEN extract(year FROM age(s.call_ts::date, (SELECT birth_date FROM customers WHERE customer_id = s.customer_id))) >= 30 THEN '30 to 44' ELSE 'under 30' END) ab, COUNT(*) n FROM support_calls s JOIN customers c ON c.customer_id = s.customer_id\n       WHERE s.call_ts::date BETWEEN DATE '2025-01-01' AND DATE '2025-01-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1)\nSELECT a.ab, 1000.0 * k.n / a.n FROM a JOIN k USING (ab)",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "30 to 44"
+    ],
+    [
+     "39.5239164608129351"
+    ],
+    [
+     "39.5239164608129351"
+    ]
+   ],
+   [
+    [
+     "45 to 59"
+    ],
+    [
+     "44.0829797265440830"
+    ],
+    [
+     "44.0829797265440830"
+    ]
+   ],
+   [
+    [
+     "60 and over"
+    ],
+    [
+     "40.7227615965480043"
+    ],
+    [
+     "40.7227615965480043"
+    ]
+   ],
+   [
+    [
+     "under 30"
+    ],
+    [
+     "45.3115166771554437"
+    ],
+    [
+     "45.3115166771554437"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C26",
+  "metrics": "M56 complaints opened and M57 resolved within 15 days by category, calendar year 2025",
+  "cube_query": {
+   "measures": [
+    "complaints_opened.m56_complaints_opened"
+   ],
+   "dimensions": [
+    "complaints_opened.category"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "complaints_opened.opened_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT k.category, COUNT(*) FROM complaints k JOIN customers c ON c.customer_id = k.customer_id\nWHERE k.opened_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "account_access"
+    ],
+    [
+     "112"
+    ],
+    [
+     "112"
+    ]
+   ],
+   [
+    [
+     "branch_experience"
+    ],
+    [
+     "72"
+    ],
+    [
+     "72"
+    ]
+   ],
+   [
+    [
+     "fees"
+    ],
+    [
+     "243"
+    ],
+    [
+     "243"
+    ]
+   ],
+   [
+    [
+     "fraud_dispute"
+    ],
+    [
+     "96"
+    ],
+    [
+     "96"
+    ]
+   ],
+   [
+    [
+     "loan_servicing"
+    ],
+    [
+     "188"
+    ],
+    [
+     "188"
+    ]
+   ],
+   [
+    [
+     "other"
+    ],
+    [
+     "78"
+    ],
+    [
+     "78"
+    ]
+   ],
+   [
+    [
+     "service_quality"
+    ],
+    [
+     "187"
+    ],
+    [
+     "187"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C27",
+  "metrics": "M57 complaints resolved within 15 days by category, calendar year 2025",
+  "cube_query": {
+   "measures": [
+    "complaints_resolved.m57_complaints_resolved_within_15_days"
+   ],
+   "dimensions": [
+    "complaints_resolved.category"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "complaints_resolved.resolved_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT k.category, 100.0 * COUNT(*) FILTER (WHERE k.resolved_date - k.opened_date <= 15) / COUNT(*)\nFROM complaints k JOIN customers c ON c.customer_id = k.customer_id\nWHERE k.resolved_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "account_access"
+    ],
+    [
+     "66.3366336633663366"
+    ],
+    [
+     "66.3366336633663366"
+    ]
+   ],
+   [
+    [
+     "branch_experience"
+    ],
+    [
+     "72.3076923076923077"
+    ],
+    [
+     "72.3076923076923077"
+    ]
+   ],
+   [
+    [
+     "fees"
+    ],
+    [
+     "69.3333333333333333"
+    ],
+    [
+     "69.3333333333333333"
+    ]
+   ],
+   [
+    [
+     "fraud_dispute"
+    ],
+    [
+     "61.7021276595744681"
+    ],
+    [
+     "61.7021276595744681"
+    ]
+   ],
+   [
+    [
+     "loan_servicing"
+    ],
+    [
+     "63.8888888888888889"
+    ],
+    [
+     "63.8888888888888889"
+    ]
+   ],
+   [
+    [
+     "other"
+    ],
+    [
+     "67.6923076923076923"
+    ],
+    [
+     "67.6923076923076923"
+    ]
+   ],
+   [
+    [
+     "service_quality"
+    ],
+    [
+     "68.7500000000000000"
+    ],
+    [
+     "68.7500000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C28",
+  "metrics": "M58, M59, M60 by campaign channel, calendar 2024-Q4",
+  "cube_query": {
+   "measures": [
+    "campaign_contacts.m58_campaign_contacts",
+    "campaign_contacts.m59_campaign_response_rate",
+    "campaign_contacts.m60_consent_breaches"
+   ],
+   "dimensions": [
+    "campaign_contacts.campaign_channel"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "campaign_contacts.contact_date",
+     "dateRange": [
+      "2024-10-01",
+      "2024-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT cp.channel, k.responded,\n     COALESCE((SELECT bool_or(m.consent_given) FROM marketing_consents m WHERE m.customer_id = k.customer_id\n               AND m.valid_from <= k.contact_date AND COALESCE(m.valid_to, DATE '9999-12-31') > k.contact_date), false) AS ok\n   FROM campaign_contacts k JOIN campaigns cp ON cp.campaign_id = k.campaign_id JOIN customers c ON c.customer_id = k.customer_id\n   WHERE k.contact_date BETWEEN DATE '2024-10-01' AND DATE '2024-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca'))\nSELECT channel, COUNT(*) FILTER (WHERE ok), 100.0 * COUNT(*) FILTER (WHERE ok AND responded) / NULLIF(COUNT(*) FILTER (WHERE ok), 0),\n       COUNT(*) FILTER (WHERE NOT ok) FROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "email"
+    ],
+    [
+     "3426",
+     "3.0647985989492119",
+     "81"
+    ],
+    [
+     "3426",
+     "3.0647985989492119",
+     "81"
+    ]
+   ],
+   [
+    [
+     "mail"
+    ],
+    [
+     "2569",
+     "1.8684312962242118",
+     "90"
+    ],
+    [
+     "2569",
+     "1.8684312962242118",
+     "90"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C29",
+  "metrics": "M44 new deposit accounts by fiscal quarter, fiscal year 2025",
+  "cube_query": {
+   "measures": [
+    "new_deposit_accounts.m44_new_deposit_accounts"
+   ],
+   "dimensions": [
+    "new_deposit_accounts.fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "new_deposit_accounts.fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2025"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT f.fiscal_quarter, COUNT(*) FROM deposit_accounts a JOIN fiscal_calendar f ON f.calendar_date = a.opened_date\nWHERE f.fiscal_year = 2025 AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "1"
+    ],
+    [
+     "731"
+    ],
+    [
+     "731"
+    ]
+   ],
+   [
+    [
+     "2"
+    ],
+    [
+     "753"
+    ],
+    [
+     "753"
+    ]
+   ],
+   [
+    [
+     "3"
+    ],
+    [
+     "769"
+    ],
+    [
+     "769"
+    ]
+   ],
+   [
+    [
+     "4"
+    ],
+    [
+     "809"
+    ],
+    [
+     "809"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C30",
+  "metrics": "M50 new customers by fiscal quarter, fiscal year 2024 (FY2024 starts 2023-10-29: R4 drops 2023-10-29 to 2023-10-31)",
+  "cube_query": {
+   "measures": [
+    "new_customers.m50_new_customers"
+   ],
+   "dimensions": [
+    "new_customers.fiscal_quarter"
+   ],
+   "filters": [
+    {
+     "member": "new_customers.fiscal_year",
+     "operator": "equals",
+     "values": [
+      "2024"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT f.fiscal_quarter, COUNT(*) FROM customers c JOIN fiscal_calendar f ON f.calendar_date = c.created_at\nWHERE f.fiscal_year = 2024 AND c.created_at >= DATE '2023-11-01' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "1"
+    ],
+    [
+     "404"
+    ],
+    [
+     "404"
+    ]
+   ],
+   [
+    [
+     "2"
+    ],
+    [
+     "509"
+    ],
+    [
+     "509"
+    ]
+   ],
+   [
+    [
+     "3"
+    ],
+    [
+     "587"
+    ],
+    [
+     "587"
+    ]
+   ],
+   [
+    [
+     "4"
+    ],
+    [
+     "670"
+    ],
+    [
+     "670"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C31",
+  "metrics": "M01, M02 by collateral type (loan counted under each type it holds; 'none' = no collateral), snapshot 2025-06-30",
+  "cube_query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance",
+    "loan_snapshots.m02_active_loans"
+   ],
+   "dimensions": [
+    "loan_collateral_types.collateral_type"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-06-30",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH t AS (SELECT DISTINCT loan_id, collateral_type FROM loan_collateral)\nSELECT COALESCE(t.collateral_type, 'none'), SUM(s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END)), COUNT(*) FILTER (WHERE s.balance > 0)\nFROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id LEFT JOIN t ON t.loan_id = s.loan_id\nWHERE s.snapshot_date = DATE '2025-06-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "cash_deposit"
+    ],
+    [
+     "146762752.72710600000000000000",
+     "970"
+    ],
+    [
+     "146762752.72710600000000000000",
+     "970"
+    ]
+   ],
+   [
+    [
+     "commercial_real_estate"
+    ],
+    [
+     "22436902.44049000000000000000",
+     "184"
+    ],
+    [
+     "22436902.44049000000000000000",
+     "184"
+    ]
+   ],
+   [
+    [
+     "equipment"
+    ],
+    [
+     "23477162.5148300000000000",
+     "181"
+    ],
+    [
+     "23477162.5148300000000000",
+     "181"
+    ]
+   ],
+   [
+    [
+     "none"
+    ],
+    [
+     "441222486.68136800000000000000",
+     "7286"
+    ],
+    [
+     "441222486.68136800000000000000",
+     "7286"
+    ]
+   ],
+   [
+    [
+     "real_estate"
+    ],
+    [
+     "2435179105.930000000000",
+     "6575"
+    ],
+    [
+     "2435179105.930000000000",
+     "6575"
+    ]
+   ],
+   [
+    [
+     "receivables"
+    ],
+    [
+     "23184384.7920320000000000",
+     "189"
+    ],
+    [
+     "23184384.7920320000000000",
+     "189"
+    ]
+   ],
+   [
+    [
+     "vehicle"
+    ],
+    [
+     "180354349.92668200000000000000",
+     "6176"
+    ],
+    [
+     "180354349.92668200000000000000",
+     "6176"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C32",
+  "metrics": "R15 helpers r15_m12 (loans originated) with M12 by region, June 2025",
+  "cube_query": {
+   "measures": [
+    "new_loans.m12_new_loans",
+    "new_loans.r15_m12_customers"
+   ],
+   "dimensions": [
+    "new_loans.region_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "new_loans.orig_date",
+     "dateRange": [
+      "2025-06-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT (SELECT a.province_code FROM addresses a WHERE a.customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary') AND a.valid_to IS NULL) reg, COUNT(DISTINCT l.loan_id), COUNT(DISTINCT b.customer_id)\nFROM loans l JOIN loan_borrowers b ON b.loan_id = l.loan_id\nWHERE l.orig_date BETWEEN DATE '2025-06-01' AND DATE '2025-06-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AB"
+    ],
+    [
+     "76",
+     "93"
+    ],
+    [
+     "76",
+     "93"
+    ]
+   ],
+   [
+    [
+     "BC"
+    ],
+    [
+     "67",
+     "85"
+    ],
+    [
+     "67",
+     "85"
+    ]
+   ],
+   [
+    [
+     "MB"
+    ],
+    [
+     "18",
+     "22"
+    ],
+    [
+     "18",
+     "22"
+    ]
+   ],
+   [
+    [
+     "NB"
+    ],
+    [
+     "16",
+     "21"
+    ],
+    [
+     "16",
+     "21"
+    ]
+   ],
+   [
+    [
+     "NL"
+    ],
+    [
+     "8",
+     "9"
+    ],
+    [
+     "8",
+     "9"
+    ]
+   ],
+   [
+    [
+     "NS"
+    ],
+    [
+     "10",
+     "12"
+    ],
+    [
+     "10",
+     "12"
+    ]
+   ],
+   [
+    [
+     "NT"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ],
+   [
+    [
+     "NU"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1"
+    ]
+   ],
+   [
+    [
+     "ON"
+    ],
+    [
+     "225",
+     "277"
+    ],
+    [
+     "225",
+     "277"
+    ]
+   ],
+   [
+    [
+     "PE"
+    ],
+    [
+     "3",
+     "3"
+    ],
+    [
+     "3",
+     "3"
+    ]
+   ],
+   [
+    [
+     "QC"
+    ],
+    [
+     "115",
+     "138"
+    ],
+    [
+     "115",
+     "138"
+    ]
+   ],
+   [
+    [
+     "SK"
+    ],
+    [
+     "17",
+     "24"
+    ],
+    [
+     "17",
+     "24"
+    ]
+   ],
+   [
+    [
+     "YT"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C33",
+  "metrics": "M40 deposit balance grouped by month (one row per month-end), January to March 2024",
+  "cube_query": {
+   "measures": [
+    "deposit_snapshots.m40_deposit_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "deposit_snapshots.snapshot_date",
+     "granularity": "month",
+     "dateRange": [
+      "2024-01-01",
+      "2024-03-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT to_char(s.snapshot_date, 'YYYY-MM') || '-01T00:00:00.000', SUM(s.balance / 100.0 * (CASE WHEN a.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END))\nFROM deposit_balance_snapshots s JOIN deposit_accounts a ON a.account_id = s.account_id\nWHERE s.snapshot_date BETWEEN DATE '2024-01-01' AND DATE '2024-03-31' AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "2024-01-01T00:00:00.000"
+    ],
+    [
+     "338938586.476524000000000000000000"
+    ],
+    [
+     "338938586.476524000000000000000000"
+    ]
+   ],
+   [
+    [
+     "2024-02-01T00:00:00.000"
+    ],
+    [
+     "337705379.295968000000000000000000"
+    ],
+    [
+     "337705379.295968000000000000000000"
+    ]
+   ],
+   [
+    [
+     "2024-03-01T00:00:00.000"
+    ],
+    [
+     "344959661.508949000000000000000000"
+    ],
+    [
+     "344959661.508949000000000000000000"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C34",
+  "metrics": "M26 by decision day, 2026-07-29 to 2026-08-04 (judged up to 2026-08-01, not from 2026-08-02)",
+  "cube_query": {
+   "measures": [
+    "applications_decided.m26_pull_through_rate"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "granularity": "day",
+     "dateRange": [
+      "2026-07-29",
+      "2026-08-04"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT to_char(a.decision_date, 'YYYY-MM-DD') || 'T00:00:00.000',\n  100.0 * COUNT(l.loan_id) FILTER (WHERE a.decision = 'approved' AND a.decision_date < DATE '2026-08-02')\n        / NULLIF(COUNT(*) FILTER (WHERE a.decision = 'approved' AND a.decision_date < DATE '2026-08-02'), 0)\nFROM loan_applications a JOIN customers c ON c.customer_id = a.customer_id\nLEFT JOIN loans l ON l.application_id = a.application_id\nWHERE a.decision_date BETWEEN DATE '2026-07-29' AND DATE '2026-08-04' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "2026-07-29T00:00:00.000"
+    ],
+    [
+     "90.9090909090909091"
+    ],
+    [
+     "90.9090909090909091"
+    ]
+   ],
+   [
+    [
+     "2026-07-30T00:00:00.000"
+    ],
+    [
+     "87.5000000000000000"
+    ],
+    [
+     "87.5000000000000000"
+    ]
+   ],
+   [
+    [
+     "2026-07-31T00:00:00.000"
+    ],
+    [
+     "82.3529411764705882"
+    ],
+    [
+     "82.3529411764705882"
+    ]
+   ],
+   [
+    [
+     "2026-08-01T00:00:00.000"
+    ],
+    [
+     "85.7142857142857143"
+    ],
+    [
+     "85.7142857142857143"
+    ]
+   ],
+   [
+    [
+     "2026-08-02T00:00:00.000"
+    ],
+    [
+     "None"
+    ],
+    [
+     "None"
+    ]
+   ],
+   [
+    [
+     "2026-08-03T00:00:00.000"
+    ],
+    [
+     "None"
+    ],
+    [
+     "None"
+    ]
+   ],
+   [
+    [
+     "2026-08-04T00:00:00.000"
+    ],
+    [
+     "None"
+    ],
+    [
+     "None"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C35",
+  "metrics": "M30, M31 by product, September 2026 (all installments unjudged: null in every row, R14)",
+  "cube_query": {
+   "measures": [
+    "loan_installments.m29_installments_due",
+    "loan_installments.m30_on_time_payment_rate",
+    "loan_installments.m31_missed_installments"
+   ],
+   "dimensions": [
+    "loan_installments.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_installments.due_date",
+     "dateRange": [
+      "2026-09-01",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT l.product_code, COUNT(DISTINCT (p.loan_id, p.installment_no)), NULL, NULL\nFROM loan_payments p JOIN loans l ON l.loan_id = p.loan_id\nWHERE p.due_date BETWEEN DATE '2026-09-01' AND DATE '2026-09-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "7905",
+     "None",
+     "None"
+    ],
+    [
+     "7905",
+     "None",
+     "None"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "7795",
+     "None",
+     "None"
+    ],
+    [
+     "7795",
+     "None",
+     "None"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "5271",
+     "None",
+     "None"
+    ],
+    [
+     "5271",
+     "None",
+     "None"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "1540",
+     "None",
+     "None"
+    ],
+    [
+     "1540",
+     "None",
+     "None"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C36",
+  "metrics": "M17 by product (loans originated on the customer's first orig_date), calendar 2025",
+  "cube_query": {
+   "measures": [
+    "new_borrowers.m17_new_borrowers"
+   ],
+   "dimensions": [
+    "new_borrowers.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "new_borrowers.first_orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH bl AS (SELECT b.customer_id, l.loan_id, l.product_code, l.orig_date FROM loan_borrowers b JOIN loans l ON l.loan_id = b.loan_id\n            JOIN customers c ON c.customer_id = b.customer_id WHERE NOT (right(c.email, 20) = '@test.harbourline.ca')),\n f AS (SELECT customer_id, MIN(orig_date) d FROM bl GROUP BY 1)\nSELECT bl.product_code, COUNT(DISTINCT bl.customer_id) FROM bl JOIN f ON f.customer_id = bl.customer_id AND bl.orig_date = f.d\nWHERE f.d BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "717"
+    ],
+    [
+     "717"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "395"
+    ],
+    [
+     "395"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "589"
+    ],
+    [
+     "589"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "373"
+    ],
+    [
+     "373"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C37",
+  "metrics": "R25: M07, M08, M09 by officer at 2026-09-30 (0, not null, for officers with active loans and no delinquency), with r15_m08",
+  "cube_query": {
+   "measures": [
+    "loan_snapshots.m07_30_day_delinquent_balance",
+    "loan_snapshots.m08_90_day_delinquent_balance",
+    "loan_snapshots.m09_90_day_delinquent_balance_share",
+    "loan_snapshots.r15_m08_customers"
+   ],
+   "dimensions": [
+    "loan_snapshots.officer_id"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT s.*, l.officer_id, s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END) AS bal\n  FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id\n  WHERE s.snapshot_date = DATE '2026-09-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT x.officer_id,\n  COALESCE(SUM(bal) FILTER (WHERE balance > 0 AND days_past_due >= 30), 0),\n  COALESCE(SUM(bal) FILTER (WHERE balance > 0 AND days_past_due >= 90), 0),\n  100.0 * COALESCE(SUM(bal) FILTER (WHERE balance > 0 AND days_past_due >= 90), 0) / SUM(bal),\n  (SELECT COUNT(DISTINCT b.customer_id) FROM loan_borrowers b JOIN x x2 ON x2.loan_id = b.loan_id\n    WHERE x2.officer_id = x.officer_id AND x2.balance > 0)\nFROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "301"
+    ],
+    [
+     "52286.3773680000000000",
+     "10740.720000000000",
+     "0.01530731329267622540",
+     "592"
+    ],
+    [
+     "52286.3773680000000000",
+     "10740.720000000000",
+     "0.01530731329267622540",
+     "592"
+    ]
+   ],
+   [
+    [
+     "302"
+    ],
+    [
+     "619845.56373500000000000000",
+     "585588.6626650000000000",
+     "0.59879542532002845715",
+     "853"
+    ],
+    [
+     "619845.56373500000000000000",
+     "585588.6626650000000000",
+     "0.59879542532002845715",
+     "853"
+    ]
+   ],
+   [
+    [
+     "303"
+    ],
+    [
+     "12222.9900000000000000",
+     "5159.5400000000000000",
+     "0.02228492136814406548",
+     "207"
+    ],
+    [
+     "12222.9900000000000000",
+     "5159.5400000000000000",
+     "0.02228492136814406548",
+     "207"
+    ]
+   ],
+   [
+    [
+     "304"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "47"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "47"
+    ]
+   ],
+   [
+    [
+     "305"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "61"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "61"
+    ]
+   ],
+   [
+    [
+     "306"
+    ],
+    [
+     "673198.8438730000000000",
+     "0",
+     "0E-24",
+     "798"
+    ],
+    [
+     "673198.8438730000000000",
+     "0",
+     "0E-24",
+     "798"
+    ]
+   ],
+   [
+    [
+     "307"
+    ],
+    [
+     "1834.9000000000000000",
+     "0",
+     "0E-24",
+     "329"
+    ],
+    [
+     "1834.9000000000000000",
+     "0",
+     "0E-24",
+     "329"
+    ]
+   ],
+   [
+    [
+     "308"
+    ],
+    [
+     "439180.69527200000000000000",
+     "424124.710000000000",
+     "0.70558599885582357407",
+     "454"
+    ],
+    [
+     "439180.69527200000000000000",
+     "424124.710000000000",
+     "0.70558599885582357407",
+     "454"
+    ]
+   ],
+   [
+    [
+     "309"
+    ],
+    [
+     "602024.2423030000000000",
+     "487394.6023030000000000",
+     "0.64747212434864393348",
+     "562"
+    ],
+    [
+     "602024.2423030000000000",
+     "487394.6023030000000000",
+     "0.64747212434864393348",
+     "562"
+    ]
+   ],
+   [
+    [
+     "310"
+    ],
+    [
+     "706435.4800000000000000",
+     "513288.770000000000",
+     "0.87785084582797377918",
+     "354"
+    ],
+    [
+     "706435.4800000000000000",
+     "513288.770000000000",
+     "0.87785084582797377918",
+     "354"
+    ]
+   ],
+   [
+    [
+     "311"
+    ],
+    [
+     "253708.4862690000000000",
+     "124740.080000000000",
+     "0.17295532133322143272",
+     "581"
+    ],
+    [
+     "253708.4862690000000000",
+     "124740.080000000000",
+     "0.17295532133322143272",
+     "581"
+    ]
+   ],
+   [
+    [
+     "312"
+    ],
+    [
+     "87138.9700000000000000",
+     "17139.590000000000",
+     "0.02749997584725082505",
+     "513"
+    ],
+    [
+     "87138.9700000000000000",
+     "17139.590000000000",
+     "0.02749997584725082505",
+     "513"
+    ]
+   ],
+   [
+    [
+     "313"
+    ],
+    [
+     "35579.78376900000000000000",
+     "0",
+     "0E-24",
+     "531"
+    ],
+    [
+     "35579.78376900000000000000",
+     "0",
+     "0E-24",
+     "531"
+    ]
+   ],
+   [
+    [
+     "314"
+    ],
+    [
+     "875573.4195160000000000",
+     "871783.2695160000000000",
+     "1.08739719733770242014",
+     "678"
+    ],
+    [
+     "875573.4195160000000000",
+     "871783.2695160000000000",
+     "1.08739719733770242014",
+     "678"
+    ]
+   ],
+   [
+    [
+     "315"
+    ],
+    [
+     "592404.68904300000000000000",
+     "570869.380000000000",
+     "0.67290883368729947180",
+     "652"
+    ],
+    [
+     "592404.68904300000000000000",
+     "570869.380000000000",
+     "0.67290883368729947180",
+     "652"
+    ]
+   ],
+   [
+    [
+     "316"
+    ],
+    [
+     "426312.0200000000000000",
+     "368382.620000000000",
+     "0.35500756522559912803",
+     "862"
+    ],
+    [
+     "426312.0200000000000000",
+     "368382.620000000000",
+     "0.35500756522559912803",
+     "862"
+    ]
+   ],
+   [
+    [
+     "317"
+    ],
+    [
+     "85036.6200000000000000",
+     "0",
+     "0E-24",
+     "549"
+    ],
+    [
+     "85036.6200000000000000",
+     "0",
+     "0E-24",
+     "549"
+    ]
+   ],
+   [
+    [
+     "318"
+    ],
+    [
+     "418168.1600000000000000",
+     "280066.2900000000000000",
+     "0.54755661165855728659",
+     "341"
+    ],
+    [
+     "418168.1600000000000000",
+     "280066.2900000000000000",
+     "0.54755661165855728659",
+     "341"
+    ]
+   ],
+   [
+    [
+     "319"
+    ],
+    [
+     "57909.500000000000",
+     "0",
+     "0E-24",
+     "254"
+    ],
+    [
+     "57909.500000000000",
+     "0",
+     "0E-24",
+     "254"
+    ]
+   ],
+   [
+    [
+     "320"
+    ],
+    [
+     "103593.8800000000000000",
+     "0",
+     "0E-24",
+     "357"
+    ],
+    [
+     "103593.8800000000000000",
+     "0",
+     "0E-24",
+     "357"
+    ]
+   ],
+   [
+    [
+     "321"
+    ],
+    [
+     "118710.99872600000000000000",
+     "0",
+     "0E-24",
+     "587"
+    ],
+    [
+     "118710.99872600000000000000",
+     "0",
+     "0E-24",
+     "587"
+    ]
+   ],
+   [
+    [
+     "322"
+    ],
+    [
+     "275771.8500170000000000",
+     "0",
+     "0E-24",
+     "536"
+    ],
+    [
+     "275771.8500170000000000",
+     "0",
+     "0E-24",
+     "536"
+    ]
+   ],
+   [
+    [
+     "323"
+    ],
+    [
+     "106060.3597130000000000",
+     "90108.6400000000000000",
+     "0.11776738628696986971",
+     "595"
+    ],
+    [
+     "106060.3597130000000000",
+     "90108.6400000000000000",
+     "0.11776738628696986971",
+     "595"
+    ]
+   ],
+   [
+    [
+     "324"
+    ],
+    [
+     "640404.08430100000000000000",
+     "475566.0340330000000000",
+     "0.48464908001383331707",
+     "806"
+    ],
+    [
+     "640404.08430100000000000000",
+     "475566.0340330000000000",
+     "0.48464908001383331707",
+     "806"
+    ]
+   ],
+   [
+    [
+     "325"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "109"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "109"
+    ]
+   ],
+   [
+    [
+     "326"
+    ],
+    [
+     "20961.940000000000",
+     "0",
+     "0E-24",
+     "556"
+    ],
+    [
+     "20961.940000000000",
+     "0",
+     "0E-24",
+     "556"
+    ]
+   ],
+   [
+    [
+     "327"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "26"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "26"
+    ]
+   ],
+   [
+    [
+     "328"
+    ],
+    [
+     "423800.3823440000000000",
+     "17964.570000000000",
+     "0.02561631098913142905",
+     "553"
+    ],
+    [
+     "423800.3823440000000000",
+     "17964.570000000000",
+     "0.02561631098913142905",
+     "553"
+    ]
+   ],
+   [
+    [
+     "329"
+    ],
+    [
+     "795445.5300000000000000",
+     "6024.0800000000000000",
+     "0.00538086044912258419",
+     "850"
+    ],
+    [
+     "795445.5300000000000000",
+     "6024.0800000000000000",
+     "0.00538086044912258419",
+     "850"
+    ]
+   ],
+   [
+    [
+     "330"
+    ],
+    [
+     "31512.030000000000",
+     "0",
+     "0E-24",
+     "557"
+    ],
+    [
+     "31512.030000000000",
+     "0",
+     "0E-24",
+     "557"
+    ]
+   ],
+   [
+    [
+     "331"
+    ],
+    [
+     "44483.6800000000000000",
+     "1964.5200000000000000",
+     "0.00227522547267665585",
+     "744"
+    ],
+    [
+     "44483.6800000000000000",
+     "1964.5200000000000000",
+     "0.00227522547267665585",
+     "744"
+    ]
+   ],
+   [
+    [
+     "332"
+    ],
+    [
+     "85784.4100000000000000",
+     "7378.5700000000000000",
+     "0.01583872250197667370",
+     "305"
+    ],
+    [
+     "85784.4100000000000000",
+     "7378.5700000000000000",
+     "0.01583872250197667370",
+     "305"
+    ]
+   ],
+   [
+    [
+     "333"
+    ],
+    [
+     "141227.5600000000000000",
+     "0",
+     "0E-24",
+     "778"
+    ],
+    [
+     "141227.5600000000000000",
+     "0",
+     "0E-24",
+     "778"
+    ]
+   ],
+   [
+    [
+     "334"
+    ],
+    [
+     "682836.1100000000000000",
+     "273265.760000000000",
+     "0.37240156435203215880",
+     "564"
+    ],
+    [
+     "682836.1100000000000000",
+     "273265.760000000000",
+     "0.37240156435203215880",
+     "564"
+    ]
+   ],
+   [
+    [
+     "335"
+    ],
+    [
+     "249004.8356300000000000",
+     "19058.230000000000",
+     "0.02746707149511771017",
+     "583"
+    ],
+    [
+     "249004.8356300000000000",
+     "19058.230000000000",
+     "0.02746707149511771017",
+     "583"
+    ]
+   ],
+   [
+    [
+     "336"
+    ],
+    [
+     "354951.93593100000000000000",
+     "131174.87593100000000000000",
+     "0.145523250062766260721",
+     "807"
+    ],
+    [
+     "354951.93593100000000000000",
+     "131174.87593100000000000000",
+     "0.145523250062766260721",
+     "807"
+    ]
+   ],
+   [
+    [
+     "337"
+    ],
+    [
+     "42097.9482990000000000",
+     "0",
+     "0E-24",
+     "348"
+    ],
+    [
+     "42097.9482990000000000",
+     "0",
+     "0E-24",
+     "348"
+    ]
+   ],
+   [
+    [
+     "338"
+    ],
+    [
+     "739351.550000000000",
+     "512351.550000000000",
+     "0.44590582591438447061",
+     "870"
+    ],
+    [
+     "739351.550000000000",
+     "512351.550000000000",
+     "0.44590582591438447061",
+     "870"
+    ]
+   ],
+   [
+    [
+     "339"
+    ],
+    [
+     "546505.4194370000000000",
+     "330.0200000000000000",
+     "0.00063718456109861392",
+     "331"
+    ],
+    [
+     "546505.4194370000000000",
+     "330.0200000000000000",
+     "0.00063718456109861392",
+     "331"
+    ]
+   ],
+   [
+    [
+     "340"
+    ],
+    [
+     "103453.9200000000000000",
+     "0",
+     "0E-24",
+     "581"
+    ],
+    [
+     "103453.9200000000000000",
+     "0",
+     "0E-24",
+     "581"
+    ]
+   ],
+   [
+    [
+     "341"
+    ],
+    [
+     "118738.2400000000000000",
+     "2812.0900000000000000",
+     "0.00282487629327739829",
+     "794"
+    ],
+    [
+     "118738.2400000000000000",
+     "2812.0900000000000000",
+     "0.00282487629327739829",
+     "794"
+    ]
+   ],
+   [
+    [
+     "342"
+    ],
+    [
+     "388827.760000000000",
+     "123200.000000000000",
+     "0.19584041403475917376",
+     "511"
+    ],
+    [
+     "388827.760000000000",
+     "123200.000000000000",
+     "0.19584041403475917376",
+     "511"
+    ]
+   ],
+   [
+    [
+     "343"
+    ],
+    [
+     "66562.2193100000000000",
+     "0",
+     "0E-24",
+     "137"
+    ],
+    [
+     "66562.2193100000000000",
+     "0",
+     "0E-24",
+     "137"
+    ]
+   ],
+   [
+    [
+     "344"
+    ],
+    [
+     "278619.2148740000000000",
+     "69387.560000000000",
+     "0.07118325105445260109",
+     "724"
+    ],
+    [
+     "278619.2148740000000000",
+     "69387.560000000000",
+     "0.07118325105445260109",
+     "724"
+    ]
+   ],
+   [
+    [
+     "345"
+    ],
+    [
+     "119533.830000000000",
+     "0",
+     "0E-24",
+     "201"
+    ],
+    [
+     "119533.830000000000",
+     "0",
+     "0E-24",
+     "201"
+    ]
+   ],
+   [
+    [
+     "346"
+    ],
+    [
+     "141415.4400000000000000",
+     "0",
+     "0E-24",
+     "731"
+    ],
+    [
+     "141415.4400000000000000",
+     "0",
+     "0E-24",
+     "731"
+    ]
+   ],
+   [
+    [
+     "347"
+    ],
+    [
+     "481394.62356100000000000000",
+     "419754.740000000000",
+     "0.52102710950155467323",
+     "663"
+    ],
+    [
+     "481394.62356100000000000000",
+     "419754.740000000000",
+     "0.52102710950155467323",
+     "663"
+    ]
+   ],
+   [
+    [
+     "348"
+    ],
+    [
+     "415915.8720860000000000",
+     "76205.5620860000000000",
+     "0.09146810724034229587",
+     "734"
+    ],
+    [
+     "415915.8720860000000000",
+     "76205.5620860000000000",
+     "0.09146810724034229587",
+     "734"
+    ]
+   ],
+   [
+    [
+     "349"
+    ],
+    [
+     "296696.8500000000000000",
+     "34484.980000000000",
+     "0.05505281997909674750",
+     "588"
+    ],
+    [
+     "296696.8500000000000000",
+     "34484.980000000000",
+     "0.05505281997909674750",
+     "588"
+    ]
+   ],
+   [
+    [
+     "350"
+    ],
+    [
+     "125540.0400000000000000",
+     "87635.950000000000",
+     "0.11350377268862105575",
+     "627"
+    ],
+    [
+     "125540.0400000000000000",
+     "87635.950000000000",
+     "0.11350377268862105575",
+     "627"
+    ]
+   ],
+   [
+    [
+     "351"
+    ],
+    [
+     "48319.0400000000000000",
+     "0",
+     "0E-24",
+     "666"
+    ],
+    [
+     "48319.0400000000000000",
+     "0",
+     "0E-24",
+     "666"
+    ]
+   ],
+   [
+    [
+     "352"
+    ],
+    [
+     "263495.3919820000000000",
+     "0",
+     "0E-24",
+     "575"
+    ],
+    [
+     "263495.3919820000000000",
+     "0",
+     "0E-24",
+     "575"
+    ]
+   ],
+   [
+    [
+     "353"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "141"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "141"
+    ]
+   ],
+   [
+    [
+     "354"
+    ],
+    [
+     "373450.3900000000000000",
+     "317176.110000000000",
+     "0.46494648517734194558",
+     "655"
+    ],
+    [
+     "373450.3900000000000000",
+     "317176.110000000000",
+     "0.46494648517734194558",
+     "655"
+    ]
+   ],
+   [
+    [
+     "355"
+    ],
+    [
+     "238582.9895920000000000",
+     "0",
+     "0E-24",
+     "387"
+    ],
+    [
+     "238582.9895920000000000",
+     "0",
+     "0E-24",
+     "387"
+    ]
+   ],
+   [
+    [
+     "356"
+    ],
+    [
+     "672271.7900000000000000",
+     "638326.3900000000000000",
+     "1.26361051862941331671",
+     "491"
+    ],
+    [
+     "672271.7900000000000000",
+     "638326.3900000000000000",
+     "1.26361051862941331671",
+     "491"
+    ]
+   ],
+   [
+    [
+     "357"
+    ],
+    [
+     "87807.2840500000000000",
+     "0",
+     "0E-24",
+     "485"
+    ],
+    [
+     "87807.2840500000000000",
+     "0",
+     "0E-24",
+     "485"
+    ]
+   ],
+   [
+    [
+     "358"
+    ],
+    [
+     "40822.6400000000000000",
+     "2657.2200000000000000",
+     "0.00808007822317429504",
+     "323"
+    ],
+    [
+     "40822.6400000000000000",
+     "2657.2200000000000000",
+     "0.00808007822317429504",
+     "323"
+    ]
+   ],
+   [
+    [
+     "359"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "101"
+    ],
+    [
+     "0",
+     "0",
+     "0E-24",
+     "101"
+    ]
+   ],
+   [
+    [
+     "360"
+    ],
+    [
+     "469938.18958800000000000000",
+     "425659.890000000000",
+     "1.01546968489344385502",
+     "452"
+    ],
+    [
+     "469938.18958800000000000000",
+     "425659.890000000000",
+     "1.01546968489344385502",
+     "452"
+    ]
+   ],
+   [
+    [
+     "361"
+    ],
+    [
+     "269453.53465000000000000000",
+     "246857.110000000000",
+     "0.70842920301387643309",
+     "341"
+    ],
+    [
+     "269453.53465000000000000000",
+     "246857.110000000000",
+     "0.70842920301387643309",
+     "341"
+    ]
+   ],
+   [
+    [
+     "362"
+    ],
+    [
+     "14475.930000000000",
+     "0",
+     "0E-24",
+     "103"
+    ],
+    [
+     "14475.930000000000",
+     "0",
+     "0E-24",
+     "103"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C38",
+  "metrics": "R25: M11 by product at 2026-09-30 (PERS has no collateral: 0, not null), with r15_m11",
+  "cube_query": {
+   "measures": [
+    "loan_snapshots.m11_secured_balance_share",
+    "loan_snapshots.r15_m11_customers"
+   ],
+   "dimensions": [
+    "loan_snapshots.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT s.*, l.product_code, s.balance / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= s.snapshot_date ORDER BY r.rate_date DESC LIMIT 1) END) AS bal,\n          EXISTS (SELECT 1 FROM loan_collateral k WHERE k.loan_id = s.loan_id) sec\n  FROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id\n  WHERE s.snapshot_date = DATE '2026-09-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT product_code, 100.0 * COALESCE(SUM(bal) FILTER (WHERE balance > 0 AND sec), 0) / SUM(bal),\n  (SELECT COUNT(DISTINCT b.customer_id) FROM loan_borrowers b JOIN x x2 ON x2.loan_id = b.loan_id WHERE x2.product_code = x.product_code)\nFROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "100.000000000000000000000",
+     "7144"
+    ],
+    [
+     "100.000000000000000000000",
+     "7144"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "100.0000000000000000",
+     "7921"
+    ],
+    [
+     "100.0000000000000000",
+     "7921"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "0E-24",
+     "4913"
+    ],
+    [
+     "0E-24",
+     "4913"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "14.230415575063418851458",
+     "4105"
+    ],
+    [
+     "14.230415575063418851458",
+     "4105"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C39",
+  "metrics": "R25: M18 by product, calendar 2025 (products without USD loans: 0, not null), with r15_m18",
+  "cube_query": {
+   "measures": [
+    "new_loans.m18_usd_share_of_new_volume",
+    "new_loans.r15_m18_customers"
+   ],
+   "dimensions": [
+    "new_loans.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "new_loans.orig_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT l.*, l.principal / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= l.orig_date ORDER BY r.rate_date DESC LIMIT 1) END) AS p FROM loans l\n  WHERE l.orig_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT product_code, 100.0 * COALESCE(SUM(p) FILTER (WHERE currency_code = 'USD'), 0) / SUM(p),\n  (SELECT COUNT(DISTINCT b.customer_id) FROM loan_borrowers b JOIN x x2 ON x2.loan_id = b.loan_id WHERE x2.product_code = x.product_code)\nFROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "17.96302432890570211",
+     "2504"
+    ],
+    [
+     "17.96302432890570211",
+     "2504"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "0E-28",
+     "1592"
+    ],
+    [
+     "0E-28",
+     "1592"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "18.609820351627404553876",
+     "2059"
+    ],
+    [
+     "18.609820351627404553876",
+     "2059"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "16.77211647477139951",
+     "1618"
+    ],
+    [
+     "16.77211647477139951",
+     "1618"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C40",
+  "metrics": "R25: M32 queried alone by region and month, Jan to Mar 2025 (no row where the group has no charge-offs), with r15_m32",
+  "cube_query": [
+   {
+    "measures": [
+     "charge_offs.m32_gross_charge_offs",
+     "charge_offs.r15_m32_customers"
+    ],
+    "dimensions": [
+     "charge_offs.region_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "charge_offs.event_date",
+      "granularity": "month",
+      "dateRange": [
+       "2025-01-01",
+       "2025-03-31"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql": "WITH e AS (SELECT x.loan_id, (SELECT a.province_code FROM addresses a WHERE a.customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary') AND a.valid_to IS NULL) reg, to_char(date_trunc('month', x.charge_off_date), 'YYYY-MM-DD') || 'T00:00:00.000' mon,\n          x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.charge_off_date ORDER BY r.rate_date DESC LIMIT 1) END) v\n   FROM charge_offs x JOIN loans l ON l.loan_id = x.loan_id\n   WHERE x.charge_off_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT reg, mon, SUM(v), (SELECT COUNT(DISTINCT b.customer_id) FROM loan_borrowers b JOIN e e2 ON e2.loan_id = b.loan_id WHERE e2.reg = e.reg AND e2.mon = e.mon)\nFROM e GROUP BY 1, 2",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AB",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "13727.79191300000000000000",
+     "1"
+    ],
+    [
+     "13727.79191300000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "AB",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "149447.990000000000",
+     "5"
+    ],
+    [
+     "149447.990000000000",
+     "5"
+    ]
+   ],
+   [
+    [
+     "AB",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "458741.2632900000000000",
+     "9"
+    ],
+    [
+     "458741.2632900000000000",
+     "9"
+    ]
+   ],
+   [
+    [
+     "BC",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "129649.8086300000000000",
+     "4"
+    ],
+    [
+     "129649.8086300000000000",
+     "4"
+    ]
+   ],
+   [
+    [
+     "BC",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "10099.7400000000000000",
+     "1"
+    ],
+    [
+     "10099.7400000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "BC",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "504867.9216130000000000",
+     "2"
+    ],
+    [
+     "504867.9216130000000000",
+     "2"
+    ]
+   ],
+   [
+    [
+     "MB",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "79226.330000000000",
+     "1"
+    ],
+    [
+     "79226.330000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "MB",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "92586.080000000000",
+     "1"
+    ],
+    [
+     "92586.080000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "NB",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "10042.4900000000000000",
+     "1"
+    ],
+    [
+     "10042.4900000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "NS",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "5821.6600000000000000",
+     "1"
+    ],
+    [
+     "5821.6600000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "ON",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "104261.8800000000000000",
+     "6"
+    ],
+    [
+     "104261.8800000000000000",
+     "6"
+    ]
+   ],
+   [
+    [
+     "ON",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "135676.94095200000000000000",
+     "5"
+    ],
+    [
+     "135676.94095200000000000000",
+     "5"
+    ]
+   ],
+   [
+    [
+     "ON",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "304340.6556300000000000",
+     "7"
+    ],
+    [
+     "304340.6556300000000000",
+     "7"
+    ]
+   ],
+   [
+    [
+     "QC",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "40695.300000000000",
+     "2"
+    ],
+    [
+     "40695.300000000000",
+     "2"
+    ]
+   ],
+   [
+    [
+     "QC",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "690371.0800000000000000",
+     "7"
+    ],
+    [
+     "690371.0800000000000000",
+     "7"
+    ]
+   ],
+   [
+    [
+     "QC",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "216886.660000000000",
+     "3"
+    ],
+    [
+     "216886.660000000000",
+     "3"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C41",
+  "metrics": "R25: M33 queried alone by region and month, Jan to Mar 2025 (no row without recoveries), with r15_m33",
+  "cube_query": [
+   {
+    "measures": [
+     "recoveries.m33_recoveries",
+     "recoveries.r15_m33_customers"
+    ],
+    "dimensions": [
+     "recoveries.region_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "recoveries.event_date",
+      "granularity": "month",
+      "dateRange": [
+       "2025-01-01",
+       "2025-03-31"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql": "WITH e AS (SELECT x.loan_id, (SELECT a.province_code FROM addresses a WHERE a.customer_id = (SELECT b.customer_id FROM loan_borrowers b WHERE b.loan_id = l.loan_id AND b.role = 'primary') AND a.valid_to IS NULL) reg, to_char(date_trunc('month', x.recovery_date), 'YYYY-MM-DD') || 'T00:00:00.000' mon,\n          x.amount / 100.0 * (CASE WHEN l.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= x.recovery_date ORDER BY r.rate_date DESC LIMIT 1) END) v\n   FROM recoveries x JOIN loans l ON l.loan_id = x.loan_id\n   WHERE x.recovery_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT reg, mon, SUM(v), (SELECT COUNT(DISTINCT b.customer_id) FROM loan_borrowers b JOIN e e2 ON e2.loan_id = b.loan_id WHERE e2.reg = e.reg AND e2.mon = e.mon)\nFROM e GROUP BY 1, 2",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AB",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "31553.920000000000",
+     "2"
+    ],
+    [
+     "31553.920000000000",
+     "2"
+    ]
+   ],
+   [
+    [
+     "AB",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "31946.7400000000000000",
+     "2"
+    ],
+    [
+     "31946.7400000000000000",
+     "2"
+    ]
+   ],
+   [
+    [
+     "AB",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "534.5000000000000000",
+     "1"
+    ],
+    [
+     "534.5000000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "BC",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "230.5100000000000000",
+     "1"
+    ],
+    [
+     "230.5100000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "BC",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "575.2900000000000000",
+     "3"
+    ],
+    [
+     "575.2900000000000000",
+     "3"
+    ]
+   ],
+   [
+    [
+     "BC",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "20217.7206400000000000",
+     "1"
+    ],
+    [
+     "20217.7206400000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "MB",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "236.6300000000000000",
+     "1"
+    ],
+    [
+     "236.6300000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "MB",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "9549.5400000000000000",
+     "1"
+    ],
+    [
+     "9549.5400000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "NS",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "95101.200000000000",
+     "1"
+    ],
+    [
+     "95101.200000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "NS",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "1365.2000000000000000",
+     "1"
+    ],
+    [
+     "1365.2000000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "ON",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "20923.5200000000000000",
+     "5"
+    ],
+    [
+     "20923.5200000000000000",
+     "5"
+    ]
+   ],
+   [
+    [
+     "ON",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "745259.43098700000000000000",
+     "6"
+    ],
+    [
+     "745259.43098700000000000000",
+     "6"
+    ]
+   ],
+   [
+    [
+     "ON",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "167507.9500000000000000",
+     "6"
+    ],
+    [
+     "167507.9500000000000000",
+     "6"
+    ]
+   ],
+   [
+    [
+     "QC",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "181387.29463200000000000000",
+     "5"
+    ],
+    [
+     "181387.29463200000000000000",
+     "5"
+    ]
+   ],
+   [
+    [
+     "QC",
+     "2025-02-01T00:00:00.000"
+    ],
+    [
+     "1032.0600000000000000",
+     "2"
+    ],
+    [
+     "1032.0600000000000000",
+     "2"
+    ]
+   ],
+   [
+    [
+     "QC",
+     "2025-03-01T00:00:00.000"
+    ],
+    [
+     "5111.44175200000000000000",
+     "3"
+    ],
+    [
+     "5111.44175200000000000000",
+     "3"
+    ]
+   ],
+   [
+    [
+     "SK",
+     "2025-01-01T00:00:00.000"
+    ],
+    [
+     "960.3400000000000000",
+     "1"
+    ],
+    [
+     "960.3400000000000000",
+     "1"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C42",
+  "metrics": "R25: M46 by product and day, 2025-06-01 to 06-07 (no row on days without posted debits), with r15_m46",
+  "cube_query": [
+   {
+    "measures": [
+     "deposit_outflows.m46_deposit_outflows",
+     "deposit_outflows.r15_m46_customers"
+    ],
+    "dimensions": [
+     "deposit_outflows.product_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "deposit_outflows.txn_date",
+      "granularity": "day",
+      "dateRange": [
+       "2025-06-01",
+       "2025-06-07"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql": "SELECT da.product_code, to_char(t.txn_date, 'YYYY-MM-DD') || 'T00:00:00.000',\n  SUM(t.amount / 100.0 * (CASE WHEN da.currency_code = 'CAD' THEN 1 ELSE (SELECT r.cad_per_unit FROM fx_rates r WHERE r.currency_code = 'USD' AND r.rate_date <= t.txn_date ORDER BY r.rate_date DESC LIMIT 1) END)),\n  (SELECT COUNT(DISTINCT h.customer_id) FROM account_holders h WHERE h.account_id IN (\n     SELECT t2.account_id FROM deposit_transactions t2 JOIN deposit_accounts d2 ON d2.account_id = t2.account_id\n     WHERE t2.txn_date = t.txn_date AND d2.product_code = da.product_code AND t2.status = 'posted' AND t2.direction = 'debit'\n       AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = d2.account_id AND right(c.email, 20) = '@test.harbourline.ca')))\nFROM deposit_transactions t JOIN deposit_accounts da ON da.account_id = t.account_id\nWHERE t.status = 'posted' AND t.direction = 'debit' AND t.txn_date BETWEEN DATE '2025-06-01' AND DATE '2025-06-07'\n  AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = da.account_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY da.product_code, t.txn_date",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "CHQ",
+     "2025-06-01T00:00:00.000"
+    ],
+    [
+     "3582066.77260000000000000000",
+     "1598"
+    ],
+    [
+     "3582066.77260000000000000000",
+     "1598"
+    ]
+   ],
+   [
+    [
+     "CHQ",
+     "2025-06-02T00:00:00.000"
+    ],
+    [
+     "3548518.44796600000000000000",
+     "1655"
+    ],
+    [
+     "3548518.44796600000000000000",
+     "1655"
+    ]
+   ],
+   [
+    [
+     "CHQ",
+     "2025-06-03T00:00:00.000"
+    ],
+    [
+     "3404098.89673900000000000000",
+     "1598"
+    ],
+    [
+     "3404098.89673900000000000000",
+     "1598"
+    ]
+   ],
+   [
+    [
+     "CHQ",
+     "2025-06-04T00:00:00.000"
+    ],
+    [
+     "3550688.80208000000000000000",
+     "1614"
+    ],
+    [
+     "3550688.80208000000000000000",
+     "1614"
+    ]
+   ],
+   [
+    [
+     "CHQ",
+     "2025-06-05T00:00:00.000"
+    ],
+    [
+     "3472641.11826400000000000000",
+     "1566"
+    ],
+    [
+     "3472641.11826400000000000000",
+     "1566"
+    ]
+   ],
+   [
+    [
+     "CHQ",
+     "2025-06-06T00:00:00.000"
+    ],
+    [
+     "3391319.55022600000000000000",
+     "1523"
+    ],
+    [
+     "3391319.55022600000000000000",
+     "1523"
+    ]
+   ],
+   [
+    [
+     "CHQ",
+     "2025-06-07T00:00:00.000"
+    ],
+    [
+     "3439542.54798700000000000000",
+     "1612"
+    ],
+    [
+     "3439542.54798700000000000000",
+     "1612"
+    ]
+   ],
+   [
+    [
+     "GIC",
+     "2025-06-01T00:00:00.000"
+    ],
+    [
+     "41676.760000000000",
+     "1"
+    ],
+    [
+     "41676.760000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "GIC",
+     "2025-06-02T00:00:00.000"
+    ],
+    [
+     "1516.1700000000000000",
+     "1"
+    ],
+    [
+     "1516.1700000000000000",
+     "1"
+    ]
+   ],
+   [
+    [
+     "GIC",
+     "2025-06-04T00:00:00.000"
+    ],
+    [
+     "52937.780000000000",
+     "2"
+    ],
+    [
+     "52937.780000000000",
+     "2"
+    ]
+   ],
+   [
+    [
+     "GIC",
+     "2025-06-05T00:00:00.000"
+    ],
+    [
+     "162739.140000000000",
+     "4"
+    ],
+    [
+     "162739.140000000000",
+     "4"
+    ]
+   ],
+   [
+    [
+     "GIC",
+     "2025-06-07T00:00:00.000"
+    ],
+    [
+     "70392.570000000000",
+     "3"
+    ],
+    [
+     "70392.570000000000",
+     "3"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-01T00:00:00.000"
+    ],
+    [
+     "66900.63780000000000000000",
+     "51"
+    ],
+    [
+     "66900.63780000000000000000",
+     "51"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-02T00:00:00.000"
+    ],
+    [
+     "29637.12656600000000000000",
+     "32"
+    ],
+    [
+     "29637.12656600000000000000",
+     "32"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-03T00:00:00.000"
+    ],
+    [
+     "85151.31620400000000000000",
+     "47"
+    ],
+    [
+     "85151.31620400000000000000",
+     "47"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-04T00:00:00.000"
+    ],
+    [
+     "53235.45418000000000000000",
+     "48"
+    ],
+    [
+     "53235.45418000000000000000",
+     "48"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-05T00:00:00.000"
+    ],
+    [
+     "59604.12180800000000000000",
+     "44"
+    ],
+    [
+     "59604.12180800000000000000",
+     "44"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-06T00:00:00.000"
+    ],
+    [
+     "79776.42380800000000000000",
+     "68"
+    ],
+    [
+     "79776.42380800000000000000",
+     "68"
+    ]
+   ],
+   [
+    [
+     "SAV",
+     "2025-06-07T00:00:00.000"
+    ],
+    [
+     "64821.22851900000000000000",
+     "43"
+    ],
+    [
+     "64821.22851900000000000000",
+     "43"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C43",
+  "metrics": "R15 helpers r15_m30 / r15_m31 (customers on judged installments' loans) and r15_m29 by product, August 2026",
+  "cube_query": {
+   "measures": [
+    "loan_installments.r15_m29_customers",
+    "loan_installments.r15_m30_customers",
+    "loan_installments.r15_m31_customers"
+   ],
+   "dimensions": [
+    "loan_installments.product_code"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_installments.due_date",
+     "dateRange": [
+      "2026-08-15",
+      "2026-09-15"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH i AS (SELECT DISTINCT p.loan_id, p.due_date, l.product_code FROM loan_payments p JOIN loans l ON l.loan_id = p.loan_id\n   WHERE p.due_date BETWEEN DATE '2026-08-15' AND DATE '2026-09-15' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca'))\nSELECT i.product_code, COUNT(DISTINCT b.customer_id),\n  COUNT(DISTINCT b.customer_id) FILTER (WHERE i.due_date <= DATE '2026-08-31'),\n  COUNT(DISTINCT b.customer_id) FILTER (WHERE i.due_date <= DATE '2026-08-31')\nFROM i JOIN loan_borrowers b ON b.loan_id = i.loan_id GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "AUTO"
+    ],
+    [
+     "6974",
+     "4291",
+     "4291"
+    ],
+    [
+     "6974",
+     "4291",
+     "4291"
+    ]
+   ],
+   [
+    [
+     "MTG"
+    ],
+    [
+     "7813",
+     "5087",
+     "5087"
+    ],
+    [
+     "7813",
+     "5087",
+     "5087"
+    ]
+   ],
+   [
+    [
+     "PERS"
+    ],
+    [
+     "4815",
+     "2908",
+     "2908"
+    ],
+    [
+     "4815",
+     "2908",
+     "2908"
+    ]
+   ],
+   [
+    [
+     "SBL"
+    ],
+    [
+     "1692",
+     "979",
+     "979"
+    ],
+    [
+     "1692",
+     "979",
+     "979"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C44",
+  "metrics": "R15 helpers r15_m58 / r15_m60 (consented vs non-consented contacted customers) by campaign channel, 2024-Q4",
+  "cube_query": {
+   "measures": [
+    "campaign_contacts.r15_m58_customers",
+    "campaign_contacts.r15_m60_customers"
+   ],
+   "dimensions": [
+    "campaign_contacts.campaign_channel"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "campaign_contacts.contact_date",
+     "dateRange": [
+      "2024-10-01",
+      "2024-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "WITH x AS (SELECT cp.channel, k.customer_id,\n     EXISTS (SELECT 1 FROM marketing_consents m WHERE m.customer_id = k.customer_id AND m.consent_given\n             AND m.valid_from <= k.contact_date AND COALESCE(m.valid_to, DATE '9999-12-31') > k.contact_date) AS ok\n   FROM campaign_contacts k JOIN campaigns cp ON cp.campaign_id = k.campaign_id JOIN customers c ON c.customer_id = k.customer_id\n   WHERE k.contact_date BETWEEN DATE '2024-10-01' AND DATE '2024-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca'))\nSELECT channel, COUNT(DISTINCT customer_id) FILTER (WHERE ok), COUNT(DISTINCT customer_id) FILTER (WHERE NOT ok) FROM x GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "email"
+    ],
+    [
+     "3357",
+     "81"
+    ],
+    [
+     "3357",
+     "81"
+    ]
+   ],
+   [
+    [
+     "mail"
+    ],
+    [
+     "2446",
+     "90"
+    ],
+    [
+     "2446",
+     "90"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C45",
+  "metrics": "R15 helpers r15_m35 / r15_m39 (customers on loans in the month-end balances) by product family, 2025-Q2",
+  "cube_query": {
+   "measures": [
+    "loan_yield_ratios.r15_m35_customers",
+    "loan_yield_ratios.r15_m39_customers"
+   ],
+   "dimensions": [
+    "loan_yield_ratios.product_family"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_yield_ratios.period_date",
+     "dateRange": [
+      "2025-04-01",
+      "2025-06-30"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT pr.product_family, COUNT(DISTINCT b.customer_id), COUNT(DISTINCT b.customer_id)\nFROM loan_balance_snapshots s JOIN loans l ON l.loan_id = s.loan_id JOIN products pr ON pr.product_code = l.product_code\nJOIN loan_borrowers b ON b.loan_id = s.loan_id\nWHERE s.snapshot_date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30' AND NOT EXISTS (SELECT 1 FROM loan_borrowers b JOIN customers c USING (customer_id) WHERE b.loan_id = l.loan_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "business lending"
+    ],
+    [
+     "3073",
+     "3073"
+    ],
+    [
+     "3073",
+     "3073"
+    ]
+   ],
+   [
+    [
+     "consumer lending"
+    ],
+    [
+     "8096",
+     "8096"
+    ],
+    [
+     "8096",
+     "8096"
+    ]
+   ],
+   [
+    [
+     "mortgage lending"
+    ],
+    [
+     "6796",
+     "6796"
+    ],
+    [
+     "6796",
+     "6796"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C46",
+  "metrics": "R15 helpers r15_m22 (decided) and r15_m24 (withdrawn) by channel, calendar 2025",
+  "cube_query": {
+   "measures": [
+    "applications_decided.r15_m22_customers",
+    "applications_decided.r15_m24_customers"
+   ],
+   "dimensions": [
+    "applications_decided.channel"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "sql": "SELECT a.channel, COUNT(DISTINCT a.customer_id) FILTER (WHERE decision IN ('approved', 'declined')),\n       COUNT(DISTINCT a.customer_id) FILTER (WHERE decision = 'withdrawn')\nFROM loan_applications a JOIN customers c ON c.customer_id = a.customer_id\nWHERE a.decision_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' AND NOT (right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "branch"
+    ],
+    [
+     "4999",
+     "565"
+    ],
+    [
+     "4999",
+     "565"
+    ]
+   ],
+   [
+    [
+     "broker"
+    ],
+    [
+     "2699",
+     "267"
+    ],
+    [
+     "2699",
+     "267"
+    ]
+   ],
+   [
+    [
+     "online"
+    ],
+    [
+     "4235",
+     "456"
+    ],
+    [
+     "4235",
+     "456"
+    ]
+   ]
+  ],
+  "mismatches": []
+ },
+ {
+  "id": "C47",
+  "metrics": "R15 helpers r15_m40 (all accounts) and r15_m43 (active accounts) by currency, 2025-12-31; r15_m48 (deposit side)",
+  "cube_query": [
+   {
+    "measures": [
+     "deposit_snapshots.r15_m40_customers",
+     "deposit_snapshots.r15_m43_customers"
+    ],
+    "dimensions": [
+     "deposit_snapshots.currency_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "deposit_snapshots.snapshot_date",
+      "dateRange": [
+       "2025-12-31",
+       "2025-12-31"
+      ]
+     }
+    ]
+   },
+   {
+    "measures": [
+     "loan_to_deposit.r15_m48_customers"
+    ],
+    "dimensions": [
+     "loan_to_deposit.currency_code"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "loan_to_deposit.snapshot_date",
+      "dateRange": [
+       "2025-12-31",
+       "2025-12-31"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql": "SELECT a.currency_code, COUNT(DISTINCT h.customer_id), COUNT(DISTINCT h.customer_id) FILTER (WHERE s.status = 'open' AND s.balance > 0),\n       COUNT(DISTINCT h.customer_id)\nFROM deposit_balance_snapshots s JOIN deposit_accounts a ON a.account_id = s.account_id JOIN account_holders h ON h.account_id = s.account_id\nWHERE s.snapshot_date = DATE '2025-12-31' AND NOT EXISTS (SELECT 1 FROM account_holders h JOIN customers c USING (customer_id) WHERE h.account_id = a.account_id AND right(c.email, 20) = '@test.harbourline.ca') GROUP BY 1",
+  "status": "MATCH",
+  "rows": [
+   [
+    [
+     "CAD"
+    ],
+    [
+     "13728",
+     "13401",
+     "13728"
+    ],
+    [
+     "13728",
+     "13401",
+     "13728"
+    ]
+   ],
+   [
+    [
+     "USD"
+    ],
+    [
+     "1986",
+     "1931",
+     "1986"
+    ],
+    [
+     "1986",
+     "1931",
+     "1986"
+    ]
+   ]
+  ],
+  "mismatches": []
+ }
+]

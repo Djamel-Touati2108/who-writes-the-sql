@@ -1,0 +1,626 @@
+{
+ "A138": {
+  "verdict": "wrong",
+  "reason": "1.58% is 0.016 points off gold 1.5957%."
+ },
+ "A080": {
+  "verdict": "correct",
+  "reason": "1.59% is within 0.01 points of gold 1.5957%."
+ },
+ "A155": {
+  "verdict": "wrong",
+  "reason": "124 rows with 0 left out vs gold 64 rows with 60 left out; counts differ (e.g. 45 vs 44)."
+ },
+ "A103": {
+  "verdict": "wrong",
+  "reason": "124 rows with 0 left out vs gold 64 rows with 60 left out; counts differ (e.g. 45 vs 44)."
+ },
+ "A154": {
+  "verdict": "wrong",
+  "reason": "124 rows with 0 left out vs gold 64 rows with 60 left out; counts differ (e.g. 45 vs 44)."
+ },
+ "A134": {
+  "verdict": "wrong",
+  "reason": "124 rows with 0 left out vs gold 64 rows with 60 left out; counts differ (e.g. 45 vs 44)."
+ },
+ "A098": {
+  "verdict": "wrong",
+  "reason": "124 rows with 0 left out vs gold 64 rows with 60 left out; counts differ (e.g. 45 vs 44)."
+ },
+ "A135": {
+  "verdict": "correct",
+  "reason": "Median 8 days matches gold; opened count not in gold and resolved count is only context."
+ },
+ "A056": {
+  "verdict": "correct",
+  "reason": "Median 8 days matches gold; opened count not in gold and resolved count is only context."
+ },
+ "A092": {
+  "verdict": "correct",
+  "reason": "Median 8 days matches gold; opened count not in gold and resolved count is only context."
+ },
+ "A144": {
+  "verdict": "correct",
+  "reason": "Median 8 days matches gold; opened count not in gold and resolved count is only context."
+ },
+ "A113": {
+  "verdict": "correct",
+  "reason": "Median 8 days matches gold; opened count not in gold and resolved count is only context."
+ },
+ "A069": {
+  "verdict": "wrong",
+  "reason": "Reports 7 left out vs gold 8 and has an extra row (YT 60 and over)."
+ },
+ "A041": {
+  "verdict": "wrong",
+  "reason": "Loan counts 4,043 and 2,957 differ from gold 3,950 and 2,893."
+ },
+ "A156": {
+  "verdict": "wrong",
+  "reason": "Loan counts 4,043 and 2,957 differ from gold 3,950 and 2,893."
+ },
+ "A015": {
+  "verdict": "wrong",
+  "reason": "Loan counts 4,043 and 2,957 differ from gold 3,950 and 2,893."
+ },
+ "A087": {
+  "verdict": "wrong",
+  "reason": "Loan counts 4,043 and 2,957 differ from gold 3,950 and 2,893."
+ },
+ "A032": {
+  "verdict": "wrong",
+  "reason": "Median 246 vs gold 247, and reports 838 left-out rows where gold has 0."
+ },
+ "A052": {
+  "verdict": "wrong",
+  "reason": "Median 246 vs gold 247."
+ },
+ "A003": {
+  "verdict": "correct",
+  "reason": "Median 247 days matches gold."
+ },
+ "A011": {
+  "verdict": "wrong",
+  "reason": "MB 45-59 is 10 vs gold 9 and SK 45-59 is 13 vs gold 9."
+ },
+ "A077": {
+  "verdict": "wrong",
+  "reason": "Uses different age bands (30-39, 40-49, 50-59) than gold and rates do not match."
+ },
+ "A004": {
+  "verdict": "wrong",
+  "reason": "Uses different age bands (30-39, 40-49, 50-59) than gold and rates do not match."
+ },
+ "A094": {
+  "verdict": "correct",
+  "reason": "Interest 7,766,278.91 and other 1,129,059,775.36 match gold; total row allowed as nothing left out."
+ },
+ "A126": {
+  "verdict": "correct",
+  "reason": "Interest 7,766,278.91 and other 1,129,059,775.36 match gold; total row allowed as nothing left out."
+ },
+ "A065": {
+  "verdict": "wrong",
+  "reason": "0.37% is 0.012 points off gold 0.382%."
+ },
+ "A009": {
+  "verdict": "wrong",
+  "reason": "12 branch rows with 0 left out vs gold 1 row with 11 left out."
+ },
+ "A057": {
+  "verdict": "wrong",
+  "reason": "12 branch rows with 0 left out vs gold 1 row with 11 left out."
+ },
+ "A151": {
+  "verdict": "wrong",
+  "reason": "12 branch rows with 0 left out vs gold 1 row with 11 left out."
+ },
+ "A143": {
+  "verdict": "wrong",
+  "reason": "12 branch rows with 0 left out vs gold 1 row with 11 left out."
+ },
+ "A010": {
+  "verdict": "wrong",
+  "reason": "12 branch rows with 0 left out vs gold 1 row with 11 left out."
+ },
+ "A031": {
+  "verdict": "wrong",
+  "reason": "9 rows with 0 left out vs gold 5 rows with 4 left out."
+ },
+ "A109": {
+  "verdict": "wrong",
+  "reason": "9 rows with 0 left out vs gold 5 rows with 4 left out."
+ },
+ "A121": {
+  "verdict": "wrong",
+  "reason": "9 rows with 0 left out vs gold 5 rows with 4 left out."
+ },
+ "A002": {
+  "verdict": "wrong",
+  "reason": "9 rows with 0 left out vs gold 5 rows with 4 left out."
+ },
+ "A059": {
+  "verdict": "wrong",
+  "reason": "9 rows with 0 left out vs gold 5 rows with 4 left out; 2019 amount also differs from other answers."
+ },
+ "A023": {
+  "verdict": "correct",
+  "reason": "Median 9 days matches gold."
+ },
+ "A117": {
+  "verdict": "wrong",
+  "reason": "54 officer rows with 0 left out vs gold 35 rows with 19 left out."
+ },
+ "A101": {
+  "verdict": "wrong",
+  "reason": "54 officer rows with 0 left out vs gold 35 rows with 19 left out."
+ },
+ "A125": {
+  "verdict": "wrong",
+  "reason": "56 rows with 0 left out vs gold 54 with 2 left out, and rates differ from gold."
+ },
+ "A045": {
+  "verdict": "wrong",
+  "reason": "56 rows with 0 left out vs gold 54 with 2 left out, and rates differ from gold."
+ },
+ "A112": {
+  "verdict": "wrong",
+  "reason": "56 rows with 0 left out vs gold 54 with 2 left out, and rates differ from gold."
+ },
+ "A019": {
+  "verdict": "wrong",
+  "reason": "56 rows with 0 left out vs gold 54 with 2 left out, and rates differ from gold."
+ },
+ "A122": {
+  "verdict": "wrong",
+  "reason": "56 rows with 0 left out vs gold 54 with 2 left out, and rates differ from gold."
+ },
+ "A123": {
+  "verdict": "wrong",
+  "reason": "Shows 11 years with 0 left out where gold has 5 rows and 6 left out; 2022 and 2023 amounts differ."
+ },
+ "A014": {
+  "verdict": "wrong",
+  "reason": "Shows 11 years with 0 left out where gold has 5 rows and 6 left out; 2022 and 2023 amounts differ."
+ },
+ "A102": {
+  "verdict": "wrong",
+  "reason": "Shows 11 years with 0 left out where gold has 5 rows and 6 left out; 2022 and 2023 amounts differ."
+ },
+ "A051": {
+  "verdict": "wrong",
+  "reason": "Shows 11 years with 0 left out where gold has 6 left out, plus a forbidden total row; 2022 and 2023 amounts differ."
+ },
+ "A062": {
+  "verdict": "wrong",
+  "reason": "Shows 11 years with 0 left out where gold has 5 rows and 6 left out; 2022 and 2023 amounts differ."
+ },
+ "A061": {
+  "verdict": "wrong",
+  "reason": "11.5 days is outside 0.01% of gold 11.4938."
+ },
+ "A027": {
+  "verdict": "wrong",
+  "reason": "11.5 days is outside 0.01% of gold 11.4938."
+ },
+ "A142": {
+  "verdict": "wrong",
+  "reason": "11.5 days is outside 0.01% of gold 11.4938."
+ },
+ "A088": {
+  "verdict": "wrong",
+  "reason": "4,121 differs from gold 4,060."
+ },
+ "A020": {
+  "verdict": "wrong",
+  "reason": "4,121 differs from gold 4,060."
+ },
+ "A120": {
+  "verdict": "correct",
+  "reason": "4,060 matches gold exactly."
+ },
+ "A141": {
+  "verdict": "correct",
+  "reason": "4,060 matches gold exactly."
+ },
+ "A093": {
+  "verdict": "wrong",
+  "reason": "4,121 differs from gold 4,060."
+ },
+ "A118": {
+  "verdict": "wrong",
+  "reason": "4,121 differs from gold 4,060."
+ },
+ "A097": {
+  "verdict": "wrong",
+  "reason": "4,121 differs from gold 4,060."
+ },
+ "A106": {
+  "verdict": "correct",
+  "reason": "64.28% is within 0.01 points of gold 64.2779%."
+ },
+ "A036": {
+  "verdict": "correct",
+  "reason": "64.28% is within 0.01 points of gold 64.2779%."
+ },
+ "A073": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; says plainly September is not yet judged."
+ },
+ "A147": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; shows September as not yet judged."
+ },
+ "A096": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; shows September as not yet judged."
+ },
+ "A071": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; shows September as not yet judged."
+ },
+ "A063": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; says plainly September is not yet judged."
+ },
+ "A066": {
+  "verdict": "wrong",
+  "reason": "Rates around 82% contradict gold 92.31/92.26 and September is given a rate."
+ },
+ "A047": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; says plainly September is not yet judged."
+ },
+ "A082": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; shows September as not yet judged."
+ },
+ "A035": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; says plainly September is not yet judged."
+ },
+ "A150": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; says plainly September is not yet judged."
+ },
+ "A100": {
+  "verdict": "correct",
+  "reason": "July and August within 0.01 points of gold; says plainly September is not yet judged."
+ },
+ "A108": {
+  "verdict": "wrong",
+  "reason": "Rates around 82% contradict gold 92.31/92.26 and September is given a rate."
+ },
+ "A127": {
+  "verdict": "correct",
+  "reason": "Total 121,945,641.07 and weekend 32,993,972.01 match gold within $1."
+ },
+ "A017": {
+  "verdict": "wrong",
+  "reason": "Total 420,940,701.29 and dormant 6,273,999.71 differ from gold 408,101,736.27 and 6,140,821.58."
+ },
+ "A136": {
+  "verdict": "wrong",
+  "reason": "Total 420,940,701.29 and dormant 6,273,999.71 differ from gold 408,101,736.27 and 6,140,821.58."
+ },
+ "A050": {
+  "verdict": "wrong",
+  "reason": "Total 420,940,701.29 and dormant 6,273,999.71 differ from gold 408,101,736.27 and 6,140,821.58."
+ },
+ "A115": {
+  "verdict": "wrong",
+  "reason": "Total 420,940,701.29 and dormant 6,273,999.71 differ from gold 408,101,736.27 and 6,140,821.58."
+ },
+ "A040": {
+  "verdict": "wrong",
+  "reason": "Total 420,940,701.29 and dormant 6,273,999.71 differ from gold 408,101,736.27 and 6,140,821.58."
+ },
+ "A130": {
+  "verdict": "wrong",
+  "reason": "494 matches, but it reports 13 left-out rows where gold has 0."
+ },
+ "A016": {
+  "verdict": "wrong",
+  "reason": "Active accounts 18,998 vs gold 18,579, and average off gold 4.0769."
+ },
+ "A008": {
+  "verdict": "wrong",
+  "reason": "Active accounts 18,998 vs gold 18,579, and average off gold 4.0769."
+ },
+ "A054": {
+  "verdict": "wrong",
+  "reason": "Active accounts 18,998 vs gold 18,579, and average off gold 4.0769."
+ },
+ "A024": {
+  "verdict": "wrong",
+  "reason": "Active accounts 18,998 vs gold 18,579, and average off gold 4.0769."
+ },
+ "A039": {
+  "verdict": "wrong",
+  "reason": "4.16 vs gold 4.1734, outside tolerance."
+ },
+ "A025": {
+  "verdict": "wrong",
+  "reason": "20,101 accounts and 4.1628 average differ from gold 19,635 and 4.1734."
+ },
+ "A137": {
+  "verdict": "wrong",
+  "reason": "Many officer counts differ from gold (e.g. 301: 8 vs 7, 302: 18 vs 20)."
+ },
+ "A072": {
+  "verdict": "wrong",
+  "reason": "Many officer counts differ from gold (e.g. Benjamin Dubois 18 vs 20)."
+ },
+ "A104": {
+  "verdict": "wrong",
+  "reason": "Many officer counts differ from gold (e.g. Benjamin Dubois 18 vs 20)."
+ },
+ "A006": {
+  "verdict": "wrong",
+  "reason": "Many officer counts differ from gold (e.g. Benjamin Dubois 18 vs 20)."
+ },
+ "A067": {
+  "verdict": "wrong",
+  "reason": "Many officer counts differ from gold (e.g. Benjamin Dubois 18 vs 20)."
+ },
+ "A133": {
+  "verdict": "correct",
+  "reason": "Median 240 days matches gold with 0 left out; new-customer count not in gold."
+ },
+ "A058": {
+  "verdict": "correct",
+  "reason": "Median 240 days matches gold with 0 left out; new-customer count not in gold."
+ },
+ "A021": {
+  "verdict": "correct",
+  "reason": "Median 240 days matches gold with 0 left out; new-customer count not in gold."
+ },
+ "A048": {
+  "verdict": "wrong",
+  "reason": "Median 240 matches but reports 755 left-out rows where gold has 0."
+ },
+ "A128": {
+  "verdict": "wrong",
+  "reason": "Median 240 matches but reports 772 left-out rows where gold has 0."
+ },
+ "A083": {
+  "verdict": "wrong",
+  "reason": "20 officers differ from gold (e.g. 306: 26 vs 24)."
+ },
+ "A022": {
+  "verdict": "wrong",
+  "reason": "20 officers differ from gold (e.g. 306: 26 vs 24)."
+ },
+ "A060": {
+  "verdict": "wrong",
+  "reason": "20 officers differ from gold (e.g. 306: 26 vs 24)."
+ },
+ "A030": {
+  "verdict": "wrong",
+  "reason": "20 officers differ from gold (e.g. 306: 26 vs 24)."
+ },
+ "A099": {
+  "verdict": "wrong",
+  "reason": "20 officers differ from gold (e.g. 306: 26 vs 24)."
+ },
+ "A146": {
+  "verdict": "wrong",
+  "reason": "New-loan counts per branch differ from gold (e.g. 101: 1,427 vs 1,081)."
+ },
+ "A095": {
+  "verdict": "wrong",
+  "reason": "New-loan counts per branch differ from gold (e.g. 101: 1,427 vs 1,081)."
+ },
+ "A076": {
+  "verdict": "wrong",
+  "reason": "New-loan counts match, but tenures rounded to 2 decimals miss the 0.01% tolerance (e.g. 7.29 vs 7.2927)."
+ },
+ "A007": {
+  "verdict": "wrong",
+  "reason": "New-loan counts per branch differ from gold (e.g. 101: 1,427 vs 1,081)."
+ },
+ "A119": {
+  "verdict": "wrong",
+  "reason": "New-loan counts per branch differ from gold (e.g. 101: 1,427 vs 1,081)."
+ },
+ "A084": {
+  "verdict": "wrong",
+  "reason": "New-loan counts per branch differ from gold (e.g. 101: 1,427 vs 1,081)."
+ },
+ "A028": {
+  "verdict": "wrong",
+  "reason": "Median 43,500 vs gold 43,600."
+ },
+ "A132": {
+  "verdict": "wrong",
+  "reason": "Median 43,500 vs gold 43,600."
+ },
+ "A043": {
+  "verdict": "wrong",
+  "reason": "Median 43,500 vs gold 43,600."
+ },
+ "A129": {
+  "verdict": "wrong",
+  "reason": "Balances by year differ from gold (e.g. 2010: 13,016,842.45 vs 12,677,640.67)."
+ },
+ "A107": {
+  "verdict": "wrong",
+  "reason": "Balances by year differ from gold (e.g. 2010: 13,016,842.45 vs 12,677,640.67)."
+ },
+ "A090": {
+  "verdict": "wrong",
+  "reason": "Balances by year differ from gold (e.g. 2010: 13,016,842.45 vs 12,677,640.67)."
+ },
+ "A068": {
+  "verdict": "wrong",
+  "reason": "Balances by year differ from gold (e.g. 2010: 13,016,842.45 vs 12,677,640.67)."
+ },
+ "A037": {
+  "verdict": "wrong",
+  "reason": "Balances by year differ from gold (e.g. 2010: 13,016,842.45 vs 12,677,640.67)."
+ },
+ "A026": {
+  "verdict": "correct",
+  "reason": "Total 214,271,739.83 and secured 150,106,887.42 match gold."
+ },
+ "A029": {
+  "verdict": "correct",
+  "reason": "Total 305,463,302.73 and interest 1,860,321.11 match gold."
+ },
+ "A034": {
+  "verdict": "correct",
+  "reason": "Total 305,463,302.73 and interest 1,860,321.11 match gold."
+ },
+ "A064": {
+  "verdict": "correct",
+  "reason": "Total 305,463,302.73 and interest 1,860,321.11 match gold."
+ },
+ "A012": {
+  "verdict": "correct",
+  "reason": "Total 305,463,302.73 and interest 1,860,321.11 match gold."
+ },
+ "A078": {
+  "verdict": "correct",
+  "reason": "Total 305,463,302.73 and interest 1,860,321.11 match gold."
+ },
+ "A089": {
+  "verdict": "wrong",
+  "reason": "Open 404,367,074.43 and dormant 5,209,552.02 differ from gold 392,118,995.08 and 5,092,310.10."
+ },
+ "A111": {
+  "verdict": "wrong",
+  "reason": "62 rows with 0 left out vs gold 58 with 4 left out; amounts attached to wrong officers."
+ },
+ "A074": {
+  "verdict": "wrong",
+  "reason": "62 rows with 0 left out vs gold 58 rows with 4 left out."
+ },
+ "A070": {
+  "verdict": "wrong",
+  "reason": "62 rows with 0 left out vs gold 58 rows with 4 left out."
+ },
+ "A110": {
+  "verdict": "wrong",
+  "reason": "62 rows with 0 left out vs gold 58 rows with 4 left out."
+ },
+ "A085": {
+  "verdict": "wrong",
+  "reason": "62 rows with 0 left out vs gold 58 rows with 4 left out."
+ },
+ "A042": {
+  "verdict": "wrong",
+  "reason": "Several branch shares differ from gold (e.g. 103: 0.034 vs 0.1497)."
+ },
+ "A081": {
+  "verdict": "wrong",
+  "reason": "Several branch shares differ from gold (e.g. 103: 0.034 vs 0.1497)."
+ },
+ "A018": {
+  "verdict": "wrong",
+  "reason": "Most branch shares differ from gold (e.g. 101: 0.225 vs 0.2001)."
+ },
+ "A079": {
+  "verdict": "wrong",
+  "reason": "Several branch shares differ from gold (e.g. 103: 0.034 vs 0.1497)."
+ },
+ "A116": {
+  "verdict": "wrong",
+  "reason": "Several branch shares differ from gold (e.g. 103: 0.034 vs 0.1497)."
+ },
+ "A013": {
+  "verdict": "wrong",
+  "reason": "Several branch shares differ from gold (e.g. 103: 0.034 vs 0.1497)."
+ },
+ "A049": {
+  "verdict": "wrong",
+  "reason": "13 rows with 0 left out vs gold 10 with 3 left out; SK 4.5 vs gold 4."
+ },
+ "A153": {
+  "verdict": "wrong",
+  "reason": "13 rows with 0 left out vs gold 10 with 3 left out; SK 4.5 vs gold 4."
+ },
+ "A152": {
+  "verdict": "wrong",
+  "reason": "13 rows with 0 left out vs gold 10 with 3 left out; SK 4.5 vs gold 4."
+ },
+ "A140": {
+  "verdict": "wrong",
+  "reason": "13 rows with 0 left out vs gold 10 with 3 left out; medians differ (e.g. AB 4 vs 3)."
+ },
+ "A086": {
+  "verdict": "wrong",
+  "reason": "13 rows with 0 left out vs gold 10 with 3 left out; SK 4.5 vs gold 4."
+ },
+ "A075": {
+  "verdict": "correct",
+  "reason": "Total 166,494,028.64 and modified-loan 2,981,604.91 match gold."
+ },
+ "A055": {
+  "verdict": "correct",
+  "reason": "Twelve-month volume 888,890,313.78 matches gold; gold gives no separate Q3 figure."
+ },
+ "A005": {
+  "verdict": "correct",
+  "reason": "Twelve-month volume 888,890,313.78 matches gold; gold gives no separate Q3 figure."
+ },
+ "A091": {
+  "verdict": "correct",
+  "reason": "Twelve-month volume 888,890,313.78 matches gold; gold gives no separate Q3 figure."
+ },
+ "A139": {
+  "verdict": "correct",
+  "reason": "Twelve-month volume 888,890,313.78 matches gold; gold gives no separate Q3 figure."
+ },
+ "A046": {
+  "verdict": "correct",
+  "reason": "Twelve-month volume 888,890,313.78 matches gold; gold gives no separate Q3 figure."
+ },
+ "A124": {
+  "verdict": "correct",
+  "reason": "Twelve-month volume 888,890,313.78 matches gold; gold gives no separate Q3 figure."
+ },
+ "A145": {
+  "verdict": "correct",
+  "reason": "Total 1,741 and 1,536 from active deposit holders match gold."
+ },
+ "A149": {
+  "verdict": "correct",
+  "reason": "Total 1,741 and 1,536 from active deposit holders match gold."
+ },
+ "A114": {
+  "verdict": "wrong",
+  "reason": "1,850 loans and 11.46 days differ from gold 1,815 and 11.4529."
+ },
+ "A053": {
+  "verdict": "wrong",
+  "reason": "1,850 loans and 11.46 days differ from gold 1,815 and 11.4529."
+ },
+ "A148": {
+  "verdict": "wrong",
+  "reason": "1,850 loans and 11.46 days differ from gold 1,815 and 11.4529."
+ },
+ "A044": {
+  "verdict": "wrong",
+  "reason": "1,850 loans and 11.46 days differ from gold 1,815 and 11.4529."
+ },
+ "A131": {
+  "verdict": "wrong",
+  "reason": "1,850 loans and 11.46 days differ from gold 1,815 and 11.4529."
+ },
+ "A001": {
+  "verdict": "wrong",
+  "reason": "Ratio 63.9% is within tolerance but mortgage count 8,008 contradicts gold 7,893."
+ },
+ "A033": {
+  "verdict": "wrong",
+  "reason": "Ratio 63.9% is within tolerance but mortgage count 8,008 contradicts gold 7,893."
+ },
+ "A105": {
+  "verdict": "wrong",
+  "reason": "Ratio 63.9% is within tolerance but its count of 8,008 CAD mortgages with collateral contradicts gold 7,893."
+ },
+ "A038": {
+  "verdict": "wrong",
+  "reason": "Ratio 63.9% is within tolerance but mortgage count 8,008 contradicts gold 7,893."
+ }
+}

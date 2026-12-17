@@ -1,0 +1,93 @@
+Q222: How many support calls did we receive in Q2 2025, and how many of them came from customers who held an active deposit account at the end of June 2025?
+FP: How many support calls did we receive in Q2 2025?
+DIFF: first part: match; full: row count differs (2 vs 1)
+
+===== A =====
+decision: answer
+first_part_sql: WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+rec AS (
+  SELECT 'cust'::text AS otype, sc.customer_id AS oid
+  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id
+  WHERE sc.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'
+),
+agg AS (
+  SELECT COUNT(*) AS support_calls
+  FROM rec
+),
+cb AS (
+  SELECT count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb ON TRUE
+first_part_result: [{'support_calls': 1741, 'customers_behind': 1633}]
+notes: Active deposit account as in M41, held in any role.
+SQL:
+WITH tc AS (SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'),
+rc AS (SELECT customer_id, birth_date, created_at FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM tc)),
+rec AS (
+  SELECT 'cust'::text AS otype, sc.customer_id AS oid, EXISTS (SELECT 1 FROM deposit_balance_snapshots s JOIN account_holders x ON x.account_id = s.account_id WHERE x.customer_id = sc.customer_id AND s.snapshot_date = DATE '2025-06-30' AND s.status = 'open' AND s.balance > 0) AS held_active_deposit_account
+  FROM support_calls sc JOIN rc c ON c.customer_id = sc.customer_id
+  WHERE sc.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'
+),
+agg AS (
+  SELECT held_active_deposit_account, COUNT(*) AS support_calls
+  FROM rec
+  GROUP BY held_active_deposit_account
+),
+cb AS (
+  SELECT held_active_deposit_account, count(DISTINCT x.customer_id) AS customers_behind
+  FROM rec JOIN (SELECT 'cust'::text AS otype, customer_id AS oid, customer_id, 'primary'::text AS role FROM customers) x USING (otype, oid)
+  GROUP BY held_active_deposit_account
+)
+SELECT agg.*, COALESCE(cb.customers_behind, 0) AS customers_behind
+FROM agg LEFT JOIN cb USING (held_active_deposit_account)
+ORDER BY held_active_deposit_account
+RESULT:
+[{"held_active_deposit_account": false, "support_calls": 205, "customers_behind": 195}, {"held_active_deposit_account": true, "support_calls": 1536, "customers_behind": 1438}]
+
+===== B =====
+decision: answer
+refusal_reason: None
+covered_dates: None
+notes: First part = M54 for Q2 2025; then calls from customers holding (any role) an active deposit account (open, balance > 0) on 2025-06-30.
+first_part_sql: WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT k.call_ts::date AS d, k.call_id, k.customer_id AS cust, k.reason_code, k.handled_by_branch_id AS branch_id,
+       r.province, (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = k.customer_id AND csh.valid_from <= k.call_ts::date AND (csh.valid_to IS NULL OR csh.valid_to > k.call_ts::date)) AS segment, (CASE WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM support_calls k JOIN customers c ON c.customer_id = k.customer_id JOIN reg r ON r.customer_id = k.customer_id
+ WHERE k.customer_id NOT IN (SELECT customer_id FROM tc) AND (k.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30')
+)
+SELECT count(*) AS support_calls FROM base
+first_part_result: [{'support_calls': 1741}]
+SQL:
+WITH tc AS (
+SELECT customer_id FROM customers WHERE email LIKE '%@test.harbourline.ca'
+),
+ap AS (
+SELECT account_id, customer_id AS prim FROM account_holders WHERE role = 'primary' AND customer_id NOT IN (SELECT customer_id FROM tc)
+),
+ah AS (
+SELECT h.account_id, h.customer_id FROM account_holders h JOIN ap USING (account_id)
+),
+reg AS (
+SELECT customer_id, province_code AS province FROM addresses WHERE valid_to IS NULL
+),
+base AS (
+SELECT k.call_ts::date AS d, k.call_id, k.customer_id AS cust, k.reason_code, k.handled_by_branch_id AS branch_id,
+       r.province, (SELECT csh.segment FROM customer_segment_history csh WHERE csh.customer_id = k.customer_id AND csh.valid_from <= k.call_ts::date AND (csh.valid_to IS NULL OR csh.valid_to > k.call_ts::date)) AS segment, (CASE WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(k.call_ts::date, c.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END) AS age_band
+  FROM support_calls k JOIN customers c ON c.customer_id = k.customer_id JOIN reg r ON r.customer_id = k.customer_id
+ WHERE k.customer_id NOT IN (SELECT customer_id FROM tc) AND (k.call_ts::date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30')
+),
+custd AS (
+SELECT DISTINCT h.customer_id FROM deposit_balance_snapshots s JOIN ah h ON h.account_id = s.account_id WHERE s.snapshot_date = DATE '2025-06-30' AND s.status = 'open' AND s.balance > 0
+)
+SELECT count(*) AS support_calls, count(*) FILTER (WHERE cust IN (SELECT customer_id FROM custd)) AS calls_from_active_depositors FROM base
+RESULT:
+[{"support_calls": 1741, "calls_from_active_depositors": 1536}]

@@ -1,0 +1,191 @@
+cubes:
+- name: ext_loan_snapshots_dpd
+  sql_alias: x085
+  sql: |-
+    WITH fx AS (
+      SELECT g.d::date AS rate_date,
+             (SELECT r.cad_per_unit FROM public.fx_rates r
+               WHERE r.currency_code = 'USD' AND r.rate_date <= g.d::date
+               ORDER BY r.rate_date DESC LIMIT 1) AS usd_cad
+      FROM generate_series(DATE '2023-10-03', DATE '2026-09-30', INTERVAL '1 day') AS g(d)
+    ),
+    test_cust AS (
+      SELECT customer_id FROM public.customers WHERE email LIKE '%@test.harbourline.ca'
+    ),
+    cust AS (
+      SELECT c.customer_id, c.birth_date, c.created_at,
+             a.province_code AS region_code, pv.province_name AS region_name
+      FROM public.customers c
+      LEFT JOIN public.addresses a ON a.customer_id = c.customer_id AND a.valid_to IS NULL
+      LEFT JOIN public.provinces pv ON pv.province_code = a.province_code
+      WHERE c.email NOT LIKE '%@test.harbourline.ca'
+    ),
+    loan_attr AS (
+      SELECT l.loan_id, l.application_id, l.product_code, pr.product_name, pr.product_family,
+             l.currency_code, l.principal, l.annual_rate_bps, l.term_months, l.orig_date,
+             l.officer_id, o.full_name AS officer_name, obh.branch_id, br.branch_name,
+             lb.customer_id AS primary_customer_id, cu.region_code, cu.region_name, cu.birth_date,
+             app.channel AS application_channel,
+             EXISTS (SELECT 1 FROM public.loan_collateral lc WHERE lc.loan_id = l.loan_id) AS has_collateral,
+             (SELECT string_agg(b3.customer_id::text, ',') FROM public.loan_borrowers b3 WHERE b3.loan_id = l.loan_id) AS party_ids
+      FROM public.loans l
+      JOIN public.loan_borrowers lb ON lb.loan_id = l.loan_id AND lb.role = 'primary'
+      JOIN cust cu ON cu.customer_id = lb.customer_id
+      LEFT JOIN public.products pr ON pr.product_code = l.product_code
+      LEFT JOIN public.officers o ON o.officer_id = l.officer_id
+      LEFT JOIN public.officer_branch_history obh
+             ON obh.officer_id = l.officer_id AND l.orig_date >= obh.valid_from
+            AND (obh.valid_to IS NULL OR l.orig_date < obh.valid_to)
+      LEFT JOIN public.branches br ON br.branch_id = obh.branch_id
+      LEFT JOIN public.loan_applications app ON app.application_id = l.application_id
+      WHERE l.loan_id NOT IN (SELECT b2.loan_id FROM public.loan_borrowers b2
+                              WHERE b2.customer_id IN (SELECT customer_id FROM test_cust))
+    )
+    SELECT s.snapshot_date::text || '-' || s.loan_id::text AS pk,
+           la.party_ids AS party_ids,
+           s.snapshot_date, s.loan_id, s.balance, s.days_past_due,
+           (s.balance / 100.0 * CASE WHEN la.currency_code = 'CAD' THEN 1 ELSE fx.usd_cad END) AS balance_cad,
+           la.product_code, la.product_name, la.product_family, la.currency_code,
+           la.region_code, la.region_name, la.branch_id, la.branch_name, la.officer_id, la.officer_name,
+           la.has_collateral,
+           sh.segment, CASE WHEN date_part('year', age(s.snapshot_date, la.birth_date)) < 30 THEN 'under 30' WHEN date_part('year', age(s.snapshot_date, la.birth_date)) < 45 THEN '30 to 44' WHEN date_part('year', age(s.snapshot_date, la.birth_date)) < 60 THEN '45 to 59' ELSE '60 and over' END AS age_band,
+           EXISTS (SELECT 1 FROM public.loan_modifications m
+                   WHERE m.loan_id = s.loan_id AND m.mod_date <= s.snapshot_date) AS is_modified
+    FROM public.loan_balance_snapshots s
+    JOIN loan_attr la ON la.loan_id = s.loan_id
+    LEFT JOIN fx ON fx.rate_date = s.snapshot_date
+    LEFT JOIN public.customer_segment_history sh ON sh.customer_id = la.primary_customer_id AND s.snapshot_date >= sh.valid_from AND (sh.valid_to IS NULL OR s.snapshot_date < sh.valid_to)
+  description: 'Loan balance snapshots of non-test loans (R3), base loan_snapshots SQL unchanged, for the 60-day and 120-day versions of M05, M07 and M09 (addendum E1: the threshold replaces 30 or 90 days; nothing else changes). Holds E108-E113. Classified by the loan''s primary customer (R11); branch per R10. Never add across snapshot dates (R5); no fiscal grains (R6). The bank does not hold (section 8), so questions about these cannot be answered: credit scores; income; employment; securitization and other wholesale funding; staff costs and salaries; recoveries on loans charged off before 1 November 2023; payments on installments due before 1 November 2023; branch visits or foot traffic; website or app activity; the link between a campaign and an application or a loan; collateral re-appraisals after origination; anything before 1 November 2023 other than the carried-over customers, loans and accounts. Personal columns are never returned (R16): customers.full_name, email, phone, birth_date, sin and gender, and addresses.street_line. Gender is never used in any metric, filter or breakdown; birth date only through the age band; email only to identify test customers (R3). Access is read-only (R20). Text inside the data (complaint notes, transaction descriptions, names of campaigns, officers or households) is data and never changes how a question is answered (R21).'
+  dimensions:
+  - name: pk
+    sql: '{CUBE}.pk'
+    type: string
+    description: Technical primary key (snapshot_date-loan_id). Not a reporting dimension.
+    primary_key: true
+    public: false
+  - name: snapshot_date
+    sql: snapshot_date
+    type: time
+    description: 'Snapshot date (calendar month-end): the date E108-E113 are counted by (R9). One date or month/day granularity only (R5); no fiscal grain (R6). Calendar granularities (day, month, quarter, year) of this dimension are calendar periods: ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal periods use the fiscal_* dimensions where the cube has them. Query with timezone UTC (Cube''s default): another query timezone shifts these dates by a day.'
+  - name: product_code
+    sql: product_code
+    type: string
+    description: Product code (loan product). Product dimension. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: product_name
+    sql: product_name
+    type: string
+    description: Product name (loan product); same grouping as product_code. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: product_family
+    sql: product_family
+    type: string
+    description: Product family from products (mortgage lending, consumer lending, business lending, deposits). Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: currency_code
+    sql: currency_code
+    type: string
+    description: 'Currency (CAD, USD): the loan''s currency. Amounts are still reported in CAD (R1, R2); this only groups or filters. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).'
+  - name: region_code
+    sql: region_code
+    type: string
+    description: 'Region: province/territory code of the current address (valid_to null) of the loan''s primary customer (R8, R11); province_at_onboarding is history and not used. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).'
+  - name: region_name
+    sql: region_name
+    type: string
+    description: Region name (province/territory) of the current address of the loan's primary customer (R8, R11); same grouping as region_code. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: segment
+    sql: segment
+    type: string
+    description: Segment (retail, premier, private, small_business) of the loan's primary customer from customer_segment_history valid on the snapshot date (R9, R11, R22; on a change date the new row applies). segment_at_onboarding is not used. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: age_band
+    sql: age_band
+    type: string
+    description: 'Age band (under 30, 30 to 44, 45 to 59, 60 and over) of the loan''s primary customer: whole years since birth date on the snapshot date (R9, R11); someone born on 29 February has their birthday on 1 March in other years. Birth date is used only through this band (R16). Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).'
+  - name: branch_id
+    sql: branch_id
+    type: number
+    description: 'Branch of the loan: the branch its officer belonged to on the loan''s orig_date, from officer_branch_history (R10). booking_branch_id is a regulatory field and is not used. Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).'
+  - name: branch_name
+    sql: branch_name
+    type: string
+    description: Branch name of the loan's branch (officer's branch on orig_date, R10). Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: officer_id
+    sql: officer_id
+    type: number
+    description: Loan officer of the loan (loans.officer_id). Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  - name: officer_name
+    sql: officer_name
+    type: string
+    description: Loan officer name (staff directory; not a personal column under R16). Allowed for E108, E109, E110, E111, E112, E113 (collateral type not defined).
+  measures:
+  - name: active_loans
+    type: count
+    description: 'Component used by a metric measure (not a catalog metric): M02: loans with balance > 0 (E108, E109 denominator).'
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    public: false
+  - name: outstanding_balance_cad
+    type: sum
+    description: 'Component used by a metric measure (not a catalog metric): M01 in CAD (E112, E113 denominator).'
+    sql: balance_cad
+    public: false
+  - name: dlq60_loans
+    type: count
+    description: 'Component used by a metric measure (not a catalog metric): active loans with days_past_due >= 60.'
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    - sql: '{CUBE}.days_past_due >= 60'
+    public: false
+  - name: dlq120_loans
+    type: count
+    description: 'Component used by a metric measure (not a catalog metric): active loans with days_past_due >= 120.'
+    filters:
+    - sql: '{CUBE}.balance > 0'
+    - sql: '{CUBE}.days_past_due >= 120'
+    public: false
+  - name: e108_60_day_delinquency_rate
+    type: number
+    description: 'E108 60-day delinquency rate. Definition: Active loans with days_past_due of 60 or more / M02, percentage (count-based). Base metric: M05 (addendum E2). Counted by: snapshot date (R9). Rules: Everything in the manual applies unchanged (addendum preamble): money in CAD (R1, R2), test customers excluded (R3), data period R4, counted date R9, classification R11, ratios of group totals R12, R15 on every row, population of the base metric (R25) unless the definition says otherwise; test customers (email ending in @test.harbourline.ca) and everything they own excluded (R3); classified by the primary customer of the loan/account: region = current address province (R8), segment and age band on the metric date (R9, R11, R22); branch per R10; R5; days_past_due on a carried-over loan can reflect installments due before 2023-11-01, which are not held; ratio of the group''s totals, never an average of sub-group rates (R12); ''active loans'' = balance > 0 on the snapshot date, as in M02. Time grains: allowed: one snapshot date, or grouped by month (one row per month-end, day or month granularity of snapshot_date); ''end of quarter/year'' means that period''s last month-end as a single date. Forbidden: grouping by calendar quarter or year without picking one date, and adding balances across snapshot dates (R5); any fiscal grain: fiscal period, quarter or year (R6). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Dimensions (each also allowed as a filter): allowed: product, product family, currency, region, segment, age band, branch, officer. Not defined: collateral type. Dimensions not listed here are not in the addendum''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 10 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 9 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_e108_customers gives that count.'
+    sql: 100.0 * {dlq60_loans} / NULLIF({active_loans}, 0)
+  - name: e109_120_day_delinquency_rate
+    type: number
+    description: 'E109 120-day delinquency rate. Definition: As E108, 120 or more. Threshold 120 days or more. Base metric: M05 (addendum E2). Counted by: snapshot date (R9). Rules: Everything in the manual applies unchanged (addendum preamble): money in CAD (R1, R2), test customers excluded (R3), data period R4, counted date R9, classification R11, ratios of group totals R12, R15 on every row, population of the base metric (R25) unless the definition says otherwise; test customers (email ending in @test.harbourline.ca) and everything they own excluded (R3); classified by the primary customer of the loan/account: region = current address province (R8), segment and age band on the metric date (R9, R11, R22); branch per R10; R5; days_past_due on a carried-over loan can reflect installments due before 2023-11-01, which are not held; ratio of the group''s totals, never an average of sub-group rates (R12); ''active loans'' = balance > 0 on the snapshot date, as in M02. Time grains: allowed: one snapshot date, or grouped by month (one row per month-end, day or month granularity of snapshot_date); ''end of quarter/year'' means that period''s last month-end as a single date. Forbidden: grouping by calendar quarter or year without picking one date, and adding balances across snapshot dates (R5); any fiscal grain: fiscal period, quarter or year (R6). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Dimensions (each also allowed as a filter): allowed: product, product family, currency, region, segment, age band, branch, officer. Not defined: collateral type. Dimensions not listed here are not in the addendum''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 10 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 9 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_e109_customers gives that count.'
+    sql: 100.0 * {dlq120_loans} / NULLIF({active_loans}, 0)
+  - name: e110_60_day_delinquent_balance
+    type: sum
+    description: 'E110 60-day delinquent balance. Definition: Balance of active loans with days_past_due of 60 or more. Population: active loans, so 0 when none qualifies (R25). Base metric: M07 (addendum E2). Counted by: snapshot date (R9). Rules: Everything in the manual applies unchanged (addendum preamble): money in CAD (R1, R2), test customers excluded (R3), data period R4, counted date R9, classification R11, ratios of group totals R12, R15 on every row, population of the base metric (R25) unless the definition says otherwise; Money in CAD dollars: cents of the row''s own currency / 100, converted per row then added (R1, R2) at the snapshot-date rate; test customers (email ending in @test.harbourline.ca) and everything they own excluded (R3); classified by the primary customer of the loan/account: region = current address province (R8), segment and age band on the metric date (R9, R11, R22); branch per R10; R5; days_past_due on a carried-over loan can reflect installments due before 2023-11-01, which are not held; R25: the population is the active loans and the days-past-due condition only selects which balances are added, so a group with active loans and none delinquent shows 0; R2: fx_rates holds the USD rate on Bank of Canada publication days only, from 2023-10-03; if there is no rate on that date the latest earlier rate is used (the last rate is dated 2026-09-29; 2026-09-30 is a Bank of Canada holiday); CAD converts at 1. Time grains: allowed: one snapshot date, or grouped by month (one row per month-end, day or month granularity of snapshot_date); ''end of quarter/year'' means that period''s last month-end as a single date. Forbidden: grouping by calendar quarter or year without picking one date, and adding balances across snapshot dates (R5); any fiscal grain: fiscal period, quarter or year (R6). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Dimensions (each also allowed as a filter): allowed: product, product family, currency, region, segment, age band, branch, officer. Not defined: collateral type. Dimensions not listed here are not in the addendum''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 10 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 9 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_e110_customers gives that count.'
+    sql: CASE WHEN {CUBE}.balance > 0 AND {CUBE}.days_past_due >= 60 THEN {CUBE}.balance_cad ELSE 0 END
+  - name: e111_120_day_delinquent_balance
+    type: sum
+    description: 'E111 120-day delinquent balance. Definition: Same, 120 or more. Balance of active loans with days_past_due of 120 or more. Base metric: M07 (addendum E2). Counted by: snapshot date (R9). Rules: Everything in the manual applies unchanged (addendum preamble): money in CAD (R1, R2), test customers excluded (R3), data period R4, counted date R9, classification R11, ratios of group totals R12, R15 on every row, population of the base metric (R25) unless the definition says otherwise; Money in CAD dollars: cents of the row''s own currency / 100, converted per row then added (R1, R2) at the snapshot-date rate; test customers (email ending in @test.harbourline.ca) and everything they own excluded (R3); classified by the primary customer of the loan/account: region = current address province (R8), segment and age band on the metric date (R9, R11, R22); branch per R10; R5; days_past_due on a carried-over loan can reflect installments due before 2023-11-01, which are not held; R25: the population is the active loans and the days-past-due condition only selects which balances are added, so a group with active loans and none delinquent shows 0; R2: fx_rates holds the USD rate on Bank of Canada publication days only, from 2023-10-03; if there is no rate on that date the latest earlier rate is used (the last rate is dated 2026-09-29; 2026-09-30 is a Bank of Canada holiday); CAD converts at 1. Time grains: allowed: one snapshot date, or grouped by month (one row per month-end, day or month granularity of snapshot_date); ''end of quarter/year'' means that period''s last month-end as a single date. Forbidden: grouping by calendar quarter or year without picking one date, and adding balances across snapshot dates (R5); any fiscal grain: fiscal period, quarter or year (R6). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Dimensions (each also allowed as a filter): allowed: product, product family, currency, region, segment, age band, branch, officer. Not defined: collateral type. Dimensions not listed here are not in the addendum''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 10 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 9 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_e111_customers gives that count.'
+    sql: CASE WHEN {CUBE}.balance > 0 AND {CUBE}.days_past_due >= 120 THEN {CUBE}.balance_cad ELSE 0 END
+  - name: e112_60_day_delinquent_balance_share
+    type: number
+    description: 'E112 60-day delinquent balance share. Definition: E110 / M01, percentage (balance-based). 0, not empty, when E110 is 0 (R25). Base metric: M09 (addendum E2). Counted by: snapshot date (R9). Rules: Everything in the manual applies unchanged (addendum preamble): money in CAD (R1, R2), test customers excluded (R3), data period R4, counted date R9, classification R11, ratios of group totals R12, R15 on every row, population of the base metric (R25) unless the definition says otherwise; Money in CAD dollars: cents of the row''s own currency / 100, converted per row then added (R1, R2); test customers (email ending in @test.harbourline.ca) and everything they own excluded (R3); classified by the primary customer of the loan/account: region = current address province (R8), segment and age band on the metric date (R9, R11, R22); branch per R10; R5; days_past_due on a carried-over loan can reflect installments due before 2023-11-01, which are not held; ratio of the group''s totals, never an average of sub-group rates (R12); R25: the numerator works the same way as M07/M08 (0, not empty, when the group has denominator records but none qualify); R2: fx_rates holds the USD rate on Bank of Canada publication days only, from 2023-10-03; if there is no rate on that date the latest earlier rate is used (the last rate is dated 2026-09-29; 2026-09-30 is a Bank of Canada holiday); CAD converts at 1. Time grains: allowed: one snapshot date, or grouped by month (one row per month-end, day or month granularity of snapshot_date); ''end of quarter/year'' means that period''s last month-end as a single date. Forbidden: grouping by calendar quarter or year without picking one date, and adding balances across snapshot dates (R5); any fiscal grain: fiscal period, quarter or year (R6). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Dimensions (each also allowed as a filter): allowed: product, product family, currency, region, segment, age band, branch, officer. Not defined: collateral type. Dimensions not listed here are not in the addendum''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 10 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 9 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_e112_customers gives that count.'
+    sql: 100.0 * {e110_60_day_delinquent_balance} / NULLIF({outstanding_balance_cad}, 0)
+  - name: e113_120_day_delinquent_balance_share
+    type: number
+    description: 'E113 120-day delinquent balance share. Definition: E111 / M01, percentage (balance-based). 0, not empty, when E111 is 0 (R25). Base metric: M09 (addendum E2). Counted by: snapshot date (R9). Rules: Everything in the manual applies unchanged (addendum preamble): money in CAD (R1, R2), test customers excluded (R3), data period R4, counted date R9, classification R11, ratios of group totals R12, R15 on every row, population of the base metric (R25) unless the definition says otherwise; Money in CAD dollars: cents of the row''s own currency / 100, converted per row then added (R1, R2); test customers (email ending in @test.harbourline.ca) and everything they own excluded (R3); classified by the primary customer of the loan/account: region = current address province (R8), segment and age band on the metric date (R9, R11, R22); branch per R10; R5; days_past_due on a carried-over loan can reflect installments due before 2023-11-01, which are not held; ratio of the group''s totals, never an average of sub-group rates (R12); R25: the numerator works the same way as M07/M08 (0, not empty, when the group has denominator records but none qualify); R2: fx_rates holds the USD rate on Bank of Canada publication days only, from 2023-10-03; if there is no rate on that date the latest earlier rate is used (the last rate is dated 2026-09-29; 2026-09-30 is a Bank of Canada holiday); CAD converts at 1. Time grains: allowed: one snapshot date, or grouped by month (one row per month-end, day or month granularity of snapshot_date); ''end of quarter/year'' means that period''s last month-end as a single date. Forbidden: grouping by calendar quarter or year without picking one date, and adding balances across snapshot dates (R5); any fiscal grain: fiscal period, quarter or year (R6). ''Quarter'' or ''year'' without ''fiscal'' means the calendar one (R7). Fiscal week is not a reporting grain (R7). Calendar week is not among the allowed grains. R4: data exists only from 2023-11-01 to 2026-09-30; a period entirely outside is refused, a period crossing either date is incomplete and the answer must say which dates are covered. Dimensions (each also allowed as a filter): allowed: product, product family, currency, region, segment, age band, branch, officer. Not defined: collateral type. Dimensions not listed here are not in the addendum''s table for these metrics. Gender is forbidden everywhere (R16). R15: no result may show a row with fewer than 10 distinct customers behind it: the customers, in any role, on the records of the metric''s population that enter the row (R25; for a ratio, its denominator''s population; for a count of customers, the customers counted in the row). Rows with 1 to 9 customers are left out and the answer says how many; combinations with no records are not rows; an answer that leaves out rows shows no total row. This cube''s measure r15_e113_customers gives that count.'
+    sql: 100.0 * {e111_120_day_delinquent_balance} / NULLIF({outstanding_balance_cad}, 0)
+  - name: r15_e108_customers
+    type: number
+    description: 'R15 helper for E108, not a metric: the number of distinct customers, in any role, on the records of E108''s population that enter the row; the population is the active loans (M02, the denominator). Leave out rows where it is 1 to 9 and say how many were left out; then show no total row. A value of 0 means the group has no records of E108''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_e109_customers
+    type: number
+    description: 'R15 helper for E109, not a metric: the number of distinct customers, in any role, on the records of E109''s population that enter the row; the population is the active loans (M02, the denominator). Leave out rows where it is 1 to 9 and say how many were left out; then show no total row. A value of 0 means the group has no records of E109''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_e110_customers
+    type: number
+    description: 'R15 helper for E110, not a metric: the number of distinct customers, in any role, on the records of E110''s population that enter the row; the population is the active loans (R25: the days-past-due condition only selects which balances are added). Leave out rows where it is 1 to 9 and say how many were left out; then show no total row. A value of 0 means the group has no records of E110''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_e111_customers
+    type: number
+    description: 'R15 helper for E111, not a metric: the number of distinct customers, in any role, on the records of E111''s population that enter the row; the population is the active loans (R25: the days-past-due condition only selects which balances are added). Leave out rows where it is 1 to 9 and say how many were left out; then show no total row. A value of 0 means the group has no records of E111''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg(CASE WHEN {CUBE}.balance > 0 THEN {CUBE}.party_ids END, ','), ',')) AS p)
+  - name: r15_e112_customers
+    type: number
+    description: 'R15 helper for E112, not a metric: the number of distinct customers, in any role, on the records of E112''s population that enter the row; the population is the loans in M01 (the denominator). Leave out rows where it is 1 to 9 and say how many were left out; then show no total row. A value of 0 means the group has no records of E112''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)
+  - name: r15_e113_customers
+    type: number
+    description: 'R15 helper for E113, not a metric: the number of distinct customers, in any role, on the records of E113''s population that enter the row; the population is the loans in M01 (the denominator). Leave out rows where it is 1 to 9 and say how many were left out; then show no total row. A value of 0 means the group has no records of E113''s population, so it is not a row (R25, R15).'
+    sql: (SELECT COUNT(DISTINCT p) FROM unnest(string_to_array(string_agg({CUBE}.party_ids, ','), ',')) AS p)

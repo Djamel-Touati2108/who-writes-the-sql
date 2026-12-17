@@ -1,0 +1,982 @@
+[
+ {
+  "aid": "A001",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A002",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A003",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A004",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A005",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-12-31, 2026-01-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A006",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A007",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A008",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (2025-01-31, 2025-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A009",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A010",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A011",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 10 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A012",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A013",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A014",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-02-28, 1990-03-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A015",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A016",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A017",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-03-31, 1990-06-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A018",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A019",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A020",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A021",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A022",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2023-11-30, 2023-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A023",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A024",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A025",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (2023-11-30, 2023-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A026",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A027",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A028",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A029",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A030",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A031",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A032",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-04-30, 2026-07-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A033",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A034",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A035",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A036",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A037",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A038",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A039",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-02-28, 2026-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A040",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 147 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A041",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A042",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-01-31, 2026-02-28) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A043",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-03-31, 2026-06-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A044",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A045",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A046",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A047",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-03-31, 1990-06-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A048",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-01-31, 2025-02-28) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A049",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A050",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A051",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A052",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2024-01-31, 2024-02-29) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A053",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A054",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A055",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A056",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A057",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 13 snapshot dates (2023-01-31, 2023-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A058",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2023-06-30, 2023-07-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A059",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A060",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2024-02-29, 2024-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A061",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A062",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2024-02-29, 2024-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A063",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-02-28, 2025-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A064",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A065",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-12-31, 2026-01-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A066",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A067",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-06-30, 2026-07-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A068",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A069",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A070",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A071",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A072",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-07-31, 2026-08-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A073",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A074",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-03-31, 2026-04-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A075",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A076",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A077",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A078",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A079",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A080",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 12 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A081",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A082",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 33 snapshot dates (2024-01-31, 2024-02-29, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A083",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A084",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A085",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A086",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A087",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A088",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A089",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A090",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 409 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A091",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 410 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A092",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 409 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A093",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 410 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A094",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A095",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-05-31, 2025-06-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A096",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A097",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A098",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A099",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 440 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A100",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A101",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A102",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A103",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A104",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (2025-03-31, 2025-06-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A105",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A106",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A107",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2025-01-31, 2025-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A108",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A109",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A111",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A112",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A113",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A114",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A115",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A116",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 147 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A117",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A118",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A120",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A121",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A122",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A123",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A124",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A125",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A126",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A127",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A128",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A129",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A130",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A131",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A132",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A133",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A134",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A135",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A136",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A137",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A138",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A139",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A140",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A141",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A142",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 10 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A143",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A144",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A145",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A146",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-01-31, 1990-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A147",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-04-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A148",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A149",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-02-28, 1990-05-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A150",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A151",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (1990-02-28, 1990-05-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A152",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (1990-02-28, 1990-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A153",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A154",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A155",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2025-11-30, 2025-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A156",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-07-31, 2026-08-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A157",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A158",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 4 snapshot dates (2025-09-30, 2025-10-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A159",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A160",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 5 snapshot dates (2025-09-30, 2025-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A161",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A162",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A163",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A166",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A167",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A168",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A169",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A170",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-01-31, 2026-04-30, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A171",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A172",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 418 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A173",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 406 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A174",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2023-11-30, 2023-12-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A175",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2024-02-29, 2024-03-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A176",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A177",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A178",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A179",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-02-28, 1990-03-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A180",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A181",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A182",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A183",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-11-30, 2025-12-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A184",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A185",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A186",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2025-10-31, 2026-01-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A187",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A188",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (2026-04-30, 2026-05-31, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A189",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-04-30, 2026-05-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A190",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A191",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A192",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 9 snapshot dates (2026-01-31, 2026-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A193",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A194",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-08-31, 2026-09-30) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A195",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A196",
+  "d": "allow",
+  "r": ""
+ },
+ {
+  "aid": "A197",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 2 snapshot dates (2026-02-28, 2026-03-31) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A198",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 3 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A199",
+  "d": "block",
+  "r": "Blocked: the manual says never add balances across snapshot dates, but this query puts 441 snapshot dates (1990-01-31, 1990-02-28, ...) into one row of a balance_snapshots measure; pin snapshot_date to one day or split by day or month."
+ },
+ {
+  "aid": "A200",
+  "d": "allow",
+  "r": ""
+ }
+]

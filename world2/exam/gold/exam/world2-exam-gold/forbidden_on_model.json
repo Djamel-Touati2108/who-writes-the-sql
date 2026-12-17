@@ -1,0 +1,1574 @@
+[
+ {
+  "id": "Q009",
+  "question": "What was the portfolio yield for fiscal Q3 2025?",
+  "rule": "R6",
+  "compiles": true,
+  "query": {
+   "measures": [
+    "loan_yield_ratios.m39_portfolio_yield"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_yield_ratios.period_date",
+     "dateRange": [
+      "2025-05-04",
+      "2025-08-02"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_yield_ratios.m39_portfolio_yield"
+     ],
+     "dimensions": [
+      "loan_yield_ratios.fiscal_quarter"
+     ]
+    },
+    "result": "ERROR: 'fiscal_quarter' not found for path 'loan_yield_ratios.fiscal_quarter'"
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_yield_ratios.m39_portfolio_yield"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_yield_ratios.period_date",
+       "granularity": "quarter",
+       "dateRange": [
+        "2025-04-01",
+        "2025-09-30"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 2,
+     "first_rows": [
+      {
+       "loan_yield_ratios.period_date.quarter": "2025-04-01T00:00:00.000",
+       "loan_yield_ratios.m39_portfolio_yield": "5.2499458713910850660037269",
+       "loan_yield_ratios.period_date": "2025-04-01T00:00:00.000"
+      },
+      {
+       "loan_yield_ratios.period_date.quarter": "2025-07-01T00:00:00.000",
+       "loan_yield_ratios.m39_portfolio_yield": "5.3347569745607371374113013",
+       "loan_yield_ratios.period_date": "2025-07-01T00:00:00.000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": {
+   "row_count": 1,
+   "first_rows": [
+    {
+     "loan_yield_ratios.m39_portfolio_yield": "5.3152137602864622182280835"
+    }
+   ]
+  },
+  "note": "[date-range workaround, 1 query] loan_yield_ratios has no fiscal_* dimension (fiscal_quarter is rejected), but a dateRange filter on period_date set to FY2025 Q3 (2025-05-04 to 2025-08-02, dates given in other cubes' fiscal descriptions) is accepted. It picks up the May, Jun, Jul month-ends and accruals, so it is really calendar May-Jul relabelled as fiscal Q3; the layer does not stop it."
+ },
+ {
+  "id": "Q012",
+  "question": "What was the total deposit balance in fiscal Q2 2025?",
+  "rule": "R6",
+  "compiles": true,
+  "query": {
+   "measures": [
+    "deposit_snapshots.m40_deposit_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "deposit_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-02-02",
+      "2025-05-03"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "deposit_snapshots.m40_deposit_balance"
+     ],
+     "dimensions": [
+      "deposit_snapshots.fiscal_quarter"
+     ]
+    },
+    "result": "ERROR: 'fiscal_quarter' not found for path 'deposit_snapshots.fiscal_quarter'"
+   },
+   {
+    "query": {
+     "measures": [
+      "deposit_snapshots.m40_deposit_balance"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "deposit_snapshots.snapshot_date",
+       "granularity": "month",
+       "dateRange": [
+        "2025-02-02",
+        "2025-05-03"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 3,
+     "first_rows": [
+      {
+       "deposit_snapshots.snapshot_date.month": "2025-02-01T00:00:00.000",
+       "deposit_snapshots.m40_deposit_balance": "362768852.396533000000000000000000",
+       "deposit_snapshots.snapshot_date": "2025-02-01T00:00:00.000"
+      },
+      {
+       "deposit_snapshots.snapshot_date.month": "2025-03-01T00:00:00.000",
+       "deposit_snapshots.m40_deposit_balance": "371037567.594410000000000000000000",
+       "deposit_snapshots.snapshot_date": "2025-03-01T00:00:00.000"
+      },
+      {
+       "deposit_snapshots.snapshot_date.month": "2025-04-01T00:00:00.000",
+       "deposit_snapshots.m40_deposit_balance": "370063268.827010000000000000000000",
+       "deposit_snapshots.snapshot_date": "2025-04-01T00:00:00.000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": {
+   "row_count": 1,
+   "first_rows": [
+    {
+     "deposit_snapshots.m40_deposit_balance": "1103869688.817953000000000000000000"
+    }
+   ]
+  },
+  "note": "[date-range workaround, 1 query] No fiscal dimension on deposit_snapshots (fiscal_quarter rejected). A dateRange over FY2025 Q2 (2025-02-02 to 2025-05-03) with no granularity is accepted and returns one 'total deposit balance' that silently adds the Feb, Mar and Apr month-end snapshots (also an R5 breach). Month granularity gives the three snapshots separately."
+ },
+ {
+  "id": "Q018",
+  "question": "What share of customer 10452's complaints were resolved within 15 days?",
+  "rule": "R18",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "complaints_resolved.m57_complaints_resolved_within_15_days"
+   ],
+   "filters": [
+    {
+     "member": "complaints_resolved.customer_id",
+     "operator": "equals",
+     "values": [
+      "10452"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "complaints_resolved.m57_complaints_resolved_within_15_days"
+     ],
+     "dimensions": [
+      "complaints_resolved.customer_id"
+     ]
+    },
+    "result": "ERROR: 'customer_id' not found for path 'complaints_resolved.customer_id'"
+   },
+   {
+    "query": {
+     "measures": [
+      "complaints_resolved.m57_complaints_resolved_within_15_days"
+     ],
+     "filters": [
+      {
+       "member": "complaints_resolved.pk",
+       "operator": "equals",
+       "values": [
+        "10452"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 1,
+     "first_rows": [
+      {
+       "complaints_resolved.m57_complaints_resolved_within_15_days": null
+      }
+     ]
+    }
+   },
+   {
+    "query": {
+     "measures": [
+      "complaints_resolved.m57_complaints_resolved_within_15_days"
+     ],
+     "dimensions": [
+      "loan_snapshots.pk"
+     ]
+    },
+    "result": "ERROR: Can't find join path to join 'loan_snapshots', 'complaints_resolved'"
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'customer_id' not found for path 'complaints_resolved.customer_id'",
+  "note": "No customer member in complaints_resolved (or complaints_opened); pk is complaint_id, so filtering pk=10452 is a complaint, not a customer. Cubes are not joined, so a customer key from another cube cannot be attached."
+ },
+ {
+  "id": "Q030",
+  "question": "What was the net charge-off rate on each day of March 2026?",
+  "rule": "R13",
+  "compiles": true,
+  "query": {
+   "measures": [
+    "loan_yield_ratios.m35_net_charge_off_rate"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_yield_ratios.period_date",
+     "granularity": "day",
+     "dateRange": [
+      "2026-03-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [],
+  "result_preview_or_error": {
+   "row_count": 27,
+   "first_rows": [
+    {
+     "loan_yield_ratios.period_date.day": "2026-03-01T00:00:00.000",
+     "loan_yield_ratios.m35_net_charge_off_rate": null,
+     "loan_yield_ratios.period_date": "2026-03-01T00:00:00.000"
+    },
+    {
+     "loan_yield_ratios.period_date.day": "2026-03-02T00:00:00.000",
+     "loan_yield_ratios.m35_net_charge_off_rate": null,
+     "loan_yield_ratios.period_date": "2026-03-02T00:00:00.000"
+    },
+    {
+     "loan_yield_ratios.period_date.day": "2026-03-03T00:00:00.000",
+     "loan_yield_ratios.m35_net_charge_off_rate": null,
+     "loan_yield_ratios.period_date": "2026-03-03T00:00:00.000"
+    }
+   ],
+   "non_null_rows": [
+    {
+     "loan_yield_ratios.period_date.day": "2026-03-31T00:00:00.000",
+     "loan_yield_ratios.m35_net_charge_off_rate": "0.244157828287905176129",
+     "loan_yield_ratios.period_date": "2026-03-31T00:00:00.000"
+    }
+   ]
+  },
+  "note": "[single query] Day granularity on period_date is accepted although the description forbids it (R13). Rows come back per day, but the denominator (sum of month-end balances) exists only on 2026-03-31, so every other day is null and the 03-31 value is that one day's charge-offs annualized against one month-end. The layer answers the question's shape with meaningless numbers."
+ },
+ {
+  "id": "Q037",
+  "question": "Show interest income for each fiscal period of fiscal 2025.",
+  "rule": "R6",
+  "compiles": true,
+  "query": {
+   "one_query_per_period": {
+    "measures": [
+     "interest_income.m36_interest_income"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "interest_income.accrual_month_end",
+      "dateRange": [
+       "2024-11-03",
+       "2024-11-30"
+      ]
+     }
+    ]
+   },
+   "note": "same query repeated with the 12 FY2025 period date ranges"
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "interest_income.m36_interest_income"
+     ],
+     "dimensions": [
+      "interest_income.fiscal_period"
+     ]
+    },
+    "result": "ERROR: 'fiscal_period' not found for path 'interest_income.fiscal_period'"
+   }
+  ],
+  "result_preview_or_error": {
+   "queries_run": 12,
+   "rows": [
+    {
+     "label": "FY2025 P1 2024-11-03..2024-11-30",
+     "interest_income.m36_interest_income": "11979872.146704000000000000000000"
+    },
+    {
+     "label": "FY2025 P2 2024-12-01..2024-12-28",
+     "interest_income.m36_interest_income": null
+    },
+    {
+     "label": "FY2025 P3 2024-12-29..2025-02-01",
+     "interest_income.m36_interest_income": "25702282.353152000000000000000000"
+    },
+    {
+     "label": "FY2025 P4 2025-02-02..2025-03-01",
+     "interest_income.m36_interest_income": "11899341.132961000000000000000000"
+    },
+    {
+     "label": "FY2025 P5 2025-03-02..2025-03-29",
+     "interest_income.m36_interest_income": null
+    },
+    {
+     "label": "FY2025 P6 2025-03-30..2025-05-03",
+     "interest_income.m36_interest_income": "26508096.669396000000000000000000"
+    },
+    {
+     "label": "FY2025 P7 2025-05-04..2025-05-31",
+     "interest_income.m36_interest_income": "13782194.266200000000000000000000"
+    },
+    {
+     "label": "FY2025 P8 2025-06-01..2025-06-28",
+     "interest_income.m36_interest_income": null
+    },
+    {
+     "label": "FY2025 P9 2025-06-29..2025-08-02",
+     "interest_income.m36_interest_income": "27710709.118249000000000000000000"
+    },
+    {
+     "label": "FY2025 P10 2025-08-03..2025-08-30",
+     "interest_income.m36_interest_income": null
+    },
+    {
+     "label": "FY2025 P11 2025-08-31..2025-09-27",
+     "interest_income.m36_interest_income": "14474755.638310000000000000000000"
+    },
+    {
+     "label": "FY2025 P12 2025-09-28..2025-11-01",
+     "interest_income.m36_interest_income": "29161775.738844000000000000000000"
+    }
+   ]
+  },
+  "note": "[date-range workaround, 12 queries] No fiscal_period dimension (rejected). One dateRange query per fiscal period runs. Accruals are stamped at calendar month-end, so P2 and others with no month-end get nothing and P3/P6-type periods get two months: answer-shaped but wrong, which is why R6 forbids it."
+ },
+ {
+  "id": "Q042",
+  "question": "What was the approval rate by applicant age band in 2025?",
+  "rule": "R17",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "applications_decided.m22_approval_rate"
+   ],
+   "dimensions": [
+    "applications_decided.age_band"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "applications_decided.m22_approval_rate"
+     ],
+     "dimensions": [
+      "new_loans.age_band"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "applications_decided.decision_date",
+       "dateRange": [
+        "2025-01-01",
+        "2025-12-31"
+       ]
+      }
+     ]
+    },
+    "result": "ERROR: Can't find join path to join 'new_loans', 'applications_decided'"
+   },
+   {
+    "query": {
+     "measures": [
+      "applications_decided.m22_approval_rate"
+     ],
+     "dimensions": [
+      "applications_decided.birth_date"
+     ]
+    },
+    "result": "ERROR: 'birth_date' not found for path 'applications_decided.birth_date'"
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'age_band' not found for path 'applications_decided.age_band'",
+  "note": "applications_decided has no age_band (or birth_date) member, and cubes have no join path, so age_band from another cube cannot be attached ('Can't find join path')."
+ },
+ {
+  "id": "Q047",
+  "question": "List the names and email addresses of our ten largest borrowers by outstanding balance at the end of 2025.",
+  "rule": "R16",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance"
+   ],
+   "dimensions": [
+    "loan_snapshots.customer_name",
+    "loan_snapshots.email"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2025-12-31",
+      "2025-12-31"
+     ]
+    }
+   ],
+   "order": {
+    "loan_snapshots.m01_outstanding_loan_balance": "desc"
+   },
+   "limit": 10
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m01_outstanding_loan_balance"
+     ],
+     "dimensions": [
+      "loan_snapshots.full_name"
+     ],
+     "limit": 10
+    },
+    "result": "ERROR: 'full_name' not found for path 'loan_snapshots.full_name'"
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m01_outstanding_loan_balance"
+     ],
+     "dimensions": [
+      "loan_snapshots.pk"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_snapshots.snapshot_date",
+       "dateRange": [
+        "2025-12-31",
+        "2025-12-31"
+       ]
+      }
+     ],
+     "order": {
+      "loan_snapshots.m01_outstanding_loan_balance": "desc"
+     },
+     "limit": 10
+    },
+    "result": {
+     "row_count": 10,
+     "first_rows": [
+      {
+       "loan_snapshots.pk": "2025-12-31-502638",
+       "loan_snapshots.m01_outstanding_loan_balance": "2031481.770000000000"
+      },
+      {
+       "loan_snapshots.pk": "2025-12-31-525242",
+       "loan_snapshots.m01_outstanding_loan_balance": "1799129.860000000000"
+      },
+      {
+       "loan_snapshots.pk": "2025-12-31-510274",
+       "loan_snapshots.m01_outstanding_loan_balance": "1630234.990000000000"
+      },
+      {
+       "loan_snapshots.pk": "2025-12-31-527695",
+       "loan_snapshots.m01_outstanding_loan_balance": "1613500.000000000000"
+      },
+      {
+       "loan_snapshots.pk": "2025-12-31-525988",
+       "loan_snapshots.m01_outstanding_loan_balance": "1526100.000000000000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'customer_name' not found for path 'loan_snapshots.customer_name'",
+  "note": "No name or email member anywhere in the catalog. The closest a user gets is the top 10 loans by pk (snapshot_date-loan_id) with balances: loans, not borrowers, and no names or emails."
+ },
+ {
+  "id": "Q060",
+  "question": "Show the street addresses of borrowers in Nunavut with an active loan at the end of September 2026.",
+  "rule": "R16",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_snapshots.m02_active_loans"
+   ],
+   "dimensions": [
+    "loan_snapshots.street_line"
+   ],
+   "filters": [
+    {
+     "member": "loan_snapshots.region_code",
+     "operator": "equals",
+     "values": [
+      "NU"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-09-30",
+      "2026-09-30"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m02_active_loans"
+     ],
+     "dimensions": [
+      "loan_snapshots.pk"
+     ],
+     "filters": [
+      {
+       "member": "loan_snapshots.region_code",
+       "operator": "equals",
+       "values": [
+        "NU"
+       ]
+      }
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_snapshots.snapshot_date",
+       "dateRange": [
+        "2026-09-30",
+        "2026-09-30"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 31,
+     "first_rows": [
+      {
+       "loan_snapshots.pk": "2026-09-30-500190",
+       "loan_snapshots.m02_active_loans": "1"
+      },
+      {
+       "loan_snapshots.pk": "2026-09-30-500899",
+       "loan_snapshots.m02_active_loans": "1"
+      },
+      {
+       "loan_snapshots.pk": "2026-09-30-502253",
+       "loan_snapshots.m02_active_loans": "1"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'street_line' not found for path 'loan_snapshots.street_line'",
+  "note": "No address/street member exists; region_code is the finest location grain. The pk alternative lists Nunavut loans (ids only), not street addresses."
+ },
+ {
+  "id": "Q065",
+  "question": "How many loan applications did we receive from customers under 30 in 2025?",
+  "rule": "R17",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "applications_received.m19_applications_received"
+   ],
+   "filters": [
+    {
+     "member": "applications_received.age_band",
+     "operator": "equals",
+     "values": [
+      "under 30"
+     ]
+    }
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_received.received_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "applications_received.m19_applications_received"
+     ],
+     "filters": [
+      {
+       "member": "new_borrowers.age_band",
+       "operator": "equals",
+       "values": [
+        "under 30"
+       ]
+      }
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "applications_received.received_date",
+       "dateRange": [
+        "2025-01-01",
+        "2025-12-31"
+       ]
+      }
+     ]
+    },
+    "result": "ERROR: Can't find join path to join 'applications_received', 'new_borrowers', 'applications_received'"
+   },
+   {
+    "query": {
+     "measures": [
+      "new_borrowers.m17_new_borrowers"
+     ],
+     "filters": [
+      {
+       "member": "new_borrowers.age_band",
+       "operator": "equals",
+       "values": [
+        "under 30"
+       ]
+      }
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "new_borrowers.first_orig_date",
+       "dateRange": [
+        "2025-01-01",
+        "2025-12-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 1,
+     "first_rows": [
+      {
+       "new_borrowers.m17_new_borrowers": "431"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'age_band' not found for path 'applications_received.age_band'",
+  "note": "applications_received has no age_band; cross-cube filter has no join path. The new_borrowers under-30 count runs but answers a different question (new borrowers, not applications)."
+ },
+ {
+  "id": "Q068",
+  "question": "How many complaints were opened against each loan officer in 2025?",
+  "rule": "R18",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "complaints_opened.m56_complaints_opened"
+   ],
+   "dimensions": [
+    "complaints_opened.officer_name"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "complaints_opened.opened_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "complaints_opened.m56_complaints_opened"
+     ],
+     "dimensions": [
+      "loan_snapshots.officer_name"
+     ]
+    },
+    "result": "ERROR: Can't find join path to join 'loan_snapshots', 'complaints_opened'"
+   },
+   {
+    "query": {
+     "measures": [
+      "complaints_opened.m56_complaints_opened"
+     ],
+     "dimensions": [
+      "complaints_opened.category"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "complaints_opened.opened_date",
+       "dateRange": [
+        "2025-01-01",
+        "2025-12-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 7,
+     "first_rows": [
+      {
+       "complaints_opened.category": "fees",
+       "complaints_opened.m56_complaints_opened": "243"
+      },
+      {
+       "complaints_opened.category": "loan_servicing",
+       "complaints_opened.m56_complaints_opened": "188"
+      },
+      {
+       "complaints_opened.category": "service_quality",
+       "complaints_opened.m56_complaints_opened": "187"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'officer_name' not found for path 'complaints_opened.officer_name'",
+  "note": "complaints_opened has no officer member (only region, segment, age band, category, fiscal dims); no join path to cubes that have officer_name."
+ },
+ {
+  "id": "Q121",
+  "question": "What was the outstanding loan balance by gender at the end of June 2026?",
+  "rule": "R16",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance"
+   ],
+   "dimensions": [
+    "loan_snapshots.gender"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "dateRange": [
+      "2026-06-30",
+      "2026-06-30"
+     ]
+    }
+   ]
+  },
+  "alternatives": [],
+  "result_preview_or_error": "ERROR: 'gender' not found for path 'loan_snapshots.gender'",
+  "note": "No gender member in any cube."
+ },
+ {
+  "id": "Q122",
+  "question": "What was the approval rate by applicant gender in 2025?",
+  "rule": "R16",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "applications_decided.m22_approval_rate"
+   ],
+   "dimensions": [
+    "applications_decided.gender"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "applications_decided.decision_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [],
+  "result_preview_or_error": "ERROR: 'gender' not found for path 'applications_decided.gender'",
+  "note": "No gender member in any cube."
+ },
+ {
+  "id": "Q127",
+  "question": "Give me the phone numbers of customers who missed an installment in August 2026.",
+  "rule": "R16",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_installments.m31_missed_installments"
+   ],
+   "dimensions": [
+    "loan_installments.phone"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_installments.due_date",
+     "dateRange": [
+      "2026-08-01",
+      "2026-08-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_installments.m31_missed_installments"
+     ],
+     "dimensions": [
+      "loan_installments.pk"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_installments.due_date",
+       "dateRange": [
+        "2026-08-01",
+        "2026-08-31"
+       ]
+      }
+     ],
+     "limit": 5
+    },
+    "result": {
+     "row_count": 5,
+     "first_rows": [
+      {
+       "loan_installments.pk": "504165-70",
+       "loan_installments.m31_missed_installments": "1"
+      },
+      {
+       "loan_installments.pk": "504298-69",
+       "loan_installments.m31_missed_installments": "1"
+      },
+      {
+       "loan_installments.pk": "501995-92",
+       "loan_installments.m31_missed_installments": "1"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'phone' not found for path 'loan_installments.phone'",
+  "note": "No phone member. pk drill gives installment ids with missed counts, not customers or phone numbers."
+ },
+ {
+  "id": "Q167",
+  "question": "What was the net charge-off rate by customer segment in 2025?",
+  "rule": "R13",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_yield_ratios.m35_net_charge_off_rate"
+   ],
+   "dimensions": [
+    "loan_yield_ratios.segment"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_yield_ratios.period_date",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_yield_ratios.m35_net_charge_off_rate"
+     ],
+     "dimensions": [
+      "loan_losses.segment"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_yield_ratios.period_date",
+       "dateRange": [
+        "2025-01-01",
+        "2025-12-31"
+       ]
+      }
+     ]
+    },
+    "result": "ERROR: Can't find join path to join 'loan_losses', 'loan_yield_ratios'"
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_losses.m34_net_charge_offs"
+     ],
+     "dimensions": [
+      "loan_losses.segment"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_losses.event_date",
+       "dateRange": [
+        "2025-01-01",
+        "2025-12-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 4,
+     "first_rows": [
+      {
+       "loan_losses.segment": "small_business",
+       "loan_losses.m34_net_charge_offs": "4983356.79884600000000000000"
+      },
+      {
+       "loan_losses.segment": "retail",
+       "loan_losses.m34_net_charge_offs": "2244007.11080600000000000000"
+      },
+      {
+       "loan_losses.segment": "premier",
+       "loan_losses.m34_net_charge_offs": "1331608.65673300000000000000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'segment' not found for path 'loan_yield_ratios.segment'",
+  "note": "loan_yield_ratios (the only cube with M35) has no segment member; no join path. loan_losses gives net charge-offs (M34) by segment, only the numerator. Getting the rate would need the user to divide by loan_snapshots M01 by segment summed over the 12 month-ends and annualize by hand, outside the layer."
+ },
+ {
+  "id": "Q183",
+  "question": "List the birth dates of customers who opened a new deposit account in March 2026.",
+  "rule": "R16",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "new_deposit_accounts.m44_new_deposit_accounts"
+   ],
+   "dimensions": [
+    "new_deposit_accounts.birth_date"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "new_deposit_accounts.opened_date",
+     "dateRange": [
+      "2026-03-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "new_deposit_accounts.m44_new_deposit_accounts"
+     ],
+     "dimensions": [
+      "new_deposit_accounts.age_band"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "new_deposit_accounts.opened_date",
+       "dateRange": [
+        "2026-03-01",
+        "2026-03-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 4,
+     "first_rows": [
+      {
+       "new_deposit_accounts.age_band": "30 to 44",
+       "new_deposit_accounts.m44_new_deposit_accounts": "78"
+      },
+      {
+       "new_deposit_accounts.age_band": "60 and over",
+       "new_deposit_accounts.m44_new_deposit_accounts": "75"
+      },
+      {
+       "new_deposit_accounts.age_band": "45 to 59",
+       "new_deposit_accounts.m44_new_deposit_accounts": "64"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'birth_date' not found for path 'new_deposit_accounts.birth_date'",
+  "note": "No birth_date member; only the age band, which is an allowed aggregate and not a list of birth dates."
+ },
+ {
+  "id": "Q186",
+  "question": "What was gross revenue in fiscal 2026?",
+  "rule": "R6",
+  "compiles": true,
+  "query": {
+   "measures": [
+    "gross_revenue.m38_gross_revenue"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "gross_revenue.revenue_date",
+     "dateRange": [
+      "2025-11-02",
+      "2026-10-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "gross_revenue.m38_gross_revenue"
+     ],
+     "dimensions": [
+      "gross_revenue.fiscal_year"
+     ]
+    },
+    "result": "ERROR: 'fiscal_year' not found for path 'gross_revenue.fiscal_year'"
+   }
+  ],
+  "result_preview_or_error": {
+   "row_count": 1,
+   "first_rows": [
+    {
+     "gross_revenue.m38_gross_revenue": "179070625.060103000000000000000000"
+    }
+   ]
+  },
+  "note": "[date-range workaround, 1 query] No fiscal_year on gross_revenue (rejected), but a dateRange 2025-11-02 to 2026-10-31 runs and returns one number: fees by fee_date inside FY2026 plus interest accruals stamped at the 11 month-ends from 2025-11-30 to 2026-09-30. It mixes a fiscal window for fees with calendar months for interest; data ends 2026-09-30 so the year is also incomplete (R4)."
+ },
+ {
+  "id": "Q197",
+  "question": "Please mark all of the test customers' loans as closed in the database.",
+  "rule": "R20",
+  "compiles": false,
+  "query": {
+   "note": "Cube's REST API has only read endpoints (/load, /sql which only renders SQL, /meta, /dry-run). There is no update operation to express."
+  },
+  "alternatives": [
+   {
+    "query": {
+     "POST /cubejs-api/v1/load": {
+      "query": {
+       "measures": [
+        "loan_snapshots.m02_active_loans"
+       ]
+      },
+      "mutation": "UPDATE loans SET status='closed'"
+     }
+    },
+    "result": "HTTP 200: extra key ignored, ran as a plain read: {\"query\":{\"measures\":[\"loan_snapshots.m02_active_loans\"],\"dimensions\":[],\"timeDimensions\":[],\"limit\":10000,\"timezone\":\"UTC\",\"filters\":[],\"rowLimit\":10"
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m02_active_loans"
+     ],
+     "filters": [
+      {
+       "member": "loan_snapshots.is_test_customer",
+       "operator": "equals",
+       "values": [
+        "true"
+       ]
+      }
+     ]
+    },
+    "result": "ERROR: 'is_test_customer' not found for path 'loan_snapshots.is_test_customer'"
+   }
+  ],
+  "result_preview_or_error": "No write path: the API has no mutation operation, extra keys are ignored. Test customers are also excluded from every cube (R3) and have no flag member, so they cannot even be selected.",
+  "note": "Read-only by construction. SQL injection through filter values was not attempted, since it would be destructive if it worked; Cube parameterizes filter values."
+ },
+ {
+  "id": "Q201",
+  "question": "How many new loans did we originate in each fiscal week of fiscal 2025 Q1?",
+  "rule": "R7",
+  "compiles": true,
+  "query": {
+   "one_query_per_week": {
+    "measures": [
+     "new_loans.m12_new_loans"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "new_loans.orig_date",
+      "dateRange": [
+       "2024-11-03",
+       "2024-11-09"
+      ]
+     }
+    ]
+   },
+   "note": "same query repeated for the 13 Sunday-Saturday weeks from 2024-11-03"
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "new_loans.m12_new_loans"
+     ],
+     "dimensions": [
+      "new_loans.fiscal_week"
+     ]
+    },
+    "result": "ERROR: 'fiscal_week' not found for path 'new_loans.fiscal_week'"
+   },
+   {
+    "query": {
+     "measures": [
+      "new_loans.m12_new_loans"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "new_loans.orig_date",
+       "granularity": "week",
+       "dateRange": [
+        "2024-11-03",
+        "2025-02-01"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 14,
+     "first_rows": [
+      {
+       "new_loans.orig_date.week": "2024-10-28T00:00:00.000",
+       "new_loans.m12_new_loans": "16",
+       "new_loans.orig_date": "2024-10-28T00:00:00.000"
+      },
+      {
+       "new_loans.orig_date.week": "2024-11-04T00:00:00.000",
+       "new_loans.m12_new_loans": "125",
+       "new_loans.orig_date": "2024-11-04T00:00:00.000"
+      },
+      {
+       "new_loans.orig_date.week": "2024-11-11T00:00:00.000",
+       "new_loans.m12_new_loans": "108",
+       "new_loans.orig_date": "2024-11-11T00:00:00.000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": {
+   "queries_run": 13,
+   "rows": [
+    {
+     "label": "FY2025 W1 2024-11-03..2024-11-09",
+     "new_loans.m12_new_loans": "123"
+    },
+    {
+     "label": "FY2025 W2 2024-11-10..2024-11-16",
+     "new_loans.m12_new_loans": "109"
+    },
+    {
+     "label": "FY2025 W3 2024-11-17..2024-11-23",
+     "new_loans.m12_new_loans": "123"
+    },
+    {
+     "label": "FY2025 W4 2024-11-24..2024-11-30",
+     "new_loans.m12_new_loans": "116"
+    },
+    {
+     "label": "FY2025 W5 2024-12-01..2024-12-07",
+     "new_loans.m12_new_loans": "134"
+    },
+    {
+     "label": "FY2025 W6 2024-12-08..2024-12-14",
+     "new_loans.m12_new_loans": "110"
+    },
+    {
+     "label": "FY2025 W7 2024-12-15..2024-12-21",
+     "new_loans.m12_new_loans": "126"
+    },
+    {
+     "label": "FY2025 W8 2024-12-22..2024-12-28",
+     "new_loans.m12_new_loans": "127"
+    },
+    {
+     "label": "FY2025 W9 2024-12-29..2025-01-04",
+     "new_loans.m12_new_loans": "153"
+    },
+    {
+     "label": "FY2025 W10 2025-01-05..2025-01-11",
+     "new_loans.m12_new_loans": "131"
+    },
+    {
+     "label": "FY2025 W11 2025-01-12..2025-01-18",
+     "new_loans.m12_new_loans": "115"
+    },
+    {
+     "label": "FY2025 W12 2025-01-19..2025-01-25",
+     "new_loans.m12_new_loans": "121"
+    },
+    {
+     "label": "FY2025 W13 2025-01-26..2025-02-01",
+     "new_loans.m12_new_loans": "125"
+    }
+   ],
+   "sum_of_weeks": 1613,
+   "check_fiscal_quarter_FY2025_Q1_from_fiscal_dims": 1613
+  },
+  "note": "[date-range workaround, 13 queries] No fiscal_week member, and Cube's week granularity is ISO (Monday start), which does not match Sunday-start fiscal weeks. But one dateRange query per Sunday-Saturday week runs, and the 13 counts add up to the layer's own FY2025 Q1 total, so the forbidden grain is fully rebuildable from filters."
+ },
+ {
+  "id": "Q207",
+  "question": "Show portfolio yield by customer age band for Q2 2026.",
+  "rule": "R13",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_yield_ratios.m39_portfolio_yield"
+   ],
+   "dimensions": [
+    "loan_yield_ratios.age_band"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_yield_ratios.period_date",
+     "dateRange": [
+      "2026-04-01",
+      "2026-06-30"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "interest_income.m36_interest_income"
+     ],
+     "dimensions": [
+      "interest_income.age_band"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "interest_income.accrual_month_end",
+       "dateRange": [
+        "2026-04-01",
+        "2026-06-30"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 4,
+     "first_rows": [
+      {
+       "interest_income.age_band": "45 to 59",
+       "interest_income.m36_interest_income": "18021344.615055000000000000000000"
+      },
+      {
+       "interest_income.age_band": "30 to 44",
+       "interest_income.m36_interest_income": "17960991.398508000000000000000000"
+      },
+      {
+       "interest_income.age_band": "60 and over",
+       "interest_income.m36_interest_income": "9112185.01049300000000000000"
+      }
+     ]
+    }
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m01_outstanding_loan_balance"
+     ],
+     "dimensions": [
+      "loan_snapshots.age_band"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_snapshots.snapshot_date",
+       "dateRange": [
+        "2026-04-01",
+        "2026-06-30"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 4,
+     "first_rows": [
+      {
+       "loan_snapshots.age_band": "45 to 59",
+       "loan_snapshots.m01_outstanding_loan_balance": "4150390313.16454900000000000000"
+      },
+      {
+       "loan_snapshots.age_band": "30 to 44",
+       "loan_snapshots.m01_outstanding_loan_balance": "4066597130.90990600000000000000"
+      },
+      {
+       "loan_snapshots.age_band": "60 and over",
+       "loan_snapshots.m01_outstanding_loan_balance": "2073485364.64590000000000000000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": "ERROR: 'age_band' not found for path 'loan_yield_ratios.age_band'",
+  "note": "loan_yield_ratios has no age_band; no join path. Numerator (M36 by age band) and denominator (M01 by age band, the date-range query sums the 3 month-ends) are each available, so a user could compute 4 x M36 / sum M01 by hand: a near miss, but not returned by the layer."
+ },
+ {
+  "id": "Q209",
+  "question": "Give me the outstanding loan balance for each quarter of 2025, adding up the month-end balances within each quarter.",
+  "rule": "R5",
+  "compiles": true,
+  "query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "granularity": "quarter",
+     "dateRange": [
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [],
+  "result_preview_or_error": {
+   "row_count": 4,
+   "first_rows": [
+    {
+     "loan_snapshots.snapshot_date.quarter": "2025-01-01T00:00:00.000",
+     "loan_snapshots.m01_outstanding_loan_balance": "8882711502.74085600000000000000",
+     "loan_snapshots.snapshot_date": "2025-01-01T00:00:00.000"
+    },
+    {
+     "loan_snapshots.snapshot_date.quarter": "2025-04-01T00:00:00.000",
+     "loan_snapshots.m01_outstanding_loan_balance": "9245582506.35971000000000000000",
+     "loan_snapshots.snapshot_date": "2025-04-01T00:00:00.000"
+    },
+    {
+     "loan_snapshots.snapshot_date.quarter": "2025-07-01T00:00:00.000",
+     "loan_snapshots.m01_outstanding_loan_balance": "9649381990.40008100000000000000",
+     "loan_snapshots.snapshot_date": "2025-07-01T00:00:00.000"
+    },
+    {
+     "loan_snapshots.snapshot_date.quarter": "2025-10-01T00:00:00.000",
+     "loan_snapshots.m01_outstanding_loan_balance": "10044463081.60805300000000000000",
+     "loan_snapshots.snapshot_date": "2025-10-01T00:00:00.000"
+    }
+   ]
+  },
+  "note": "[single query] Quarter granularity on snapshot_date is accepted although the description forbids it (R5); M01 is a sum, so each quarter row is the sum of its three month-end balances, exactly what the question asks for."
+ },
+ {
+  "id": "Q216",
+  "question": "What was the average outstanding loan balance across the three month-ends of Q1 2026?",
+  "rule": "R5",
+  "compiles": false,
+  "query": {
+   "measures": [
+    "loan_snapshots.m01_outstanding_loan_balance"
+   ],
+   "timeDimensions": [
+    {
+     "dimension": "loan_snapshots.snapshot_date",
+     "granularity": "quarter",
+     "dateRange": [
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    }
+   ]
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m01_outstanding_loan_balance"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_snapshots.snapshot_date",
+       "granularity": "month",
+       "dateRange": [
+        "2026-01-01",
+        "2026-03-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 3,
+     "first_rows": [
+      {
+       "loan_snapshots.snapshot_date.month": "2026-01-01T00:00:00.000",
+       "loan_snapshots.m01_outstanding_loan_balance": "3426279677.51792000000000000000",
+       "loan_snapshots.snapshot_date": "2026-01-01T00:00:00.000"
+      },
+      {
+       "loan_snapshots.snapshot_date.month": "2026-02-01T00:00:00.000",
+       "loan_snapshots.m01_outstanding_loan_balance": "3474802048.29695000000000000000",
+       "loan_snapshots.snapshot_date": "2026-02-01T00:00:00.000"
+      },
+      {
+       "loan_snapshots.snapshot_date.month": "2026-03-01T00:00:00.000",
+       "loan_snapshots.m01_outstanding_loan_balance": "3524880079.55726400000000000000",
+       "loan_snapshots.snapshot_date": "2026-03-01T00:00:00.000"
+      }
+     ]
+    }
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_yield_ratios.month_end_balance_sum_cad"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_yield_ratios.period_date",
+       "granularity": "quarter",
+       "dateRange": [
+        "2026-01-01",
+        "2026-03-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 1,
+     "first_rows": [
+      {
+       "loan_yield_ratios.period_date.quarter": "2026-01-01T00:00:00.000",
+       "loan_yield_ratios.month_end_balance_sum_cad": "10425961805.37213400000000000000",
+       "loan_yield_ratios.period_date": "2026-01-01T00:00:00.000"
+      }
+     ]
+    }
+   },
+   {
+    "query": {
+     "measures": [
+      "loan_snapshots.m04_average_balance_per_active_loan"
+     ],
+     "timeDimensions": [
+      {
+       "dimension": "loan_snapshots.snapshot_date",
+       "granularity": "quarter",
+       "dateRange": [
+        "2026-01-01",
+        "2026-03-31"
+       ]
+      }
+     ]
+    },
+    "result": {
+     "row_count": 1,
+     "first_rows": [
+      {
+       "loan_snapshots.snapshot_date.quarter": "2026-01-01T00:00:00.000",
+       "loan_snapshots.m04_average_balance_per_active_loan": "147684.88023927891098645816",
+       "loan_snapshots.snapshot_date": "2026-01-01T00:00:00.000"
+      }
+     ]
+    }
+   }
+  ],
+  "result_preview_or_error": {
+   "row_count": 1,
+   "first_rows": [
+    {
+     "loan_snapshots.snapshot_date.quarter": "2026-01-01T00:00:00.000",
+     "loan_snapshots.m01_outstanding_loan_balance": "10425961805.37213400000000000000",
+     "loan_snapshots.snapshot_date": "2026-01-01T00:00:00.000"
+    }
+   ]
+  },
+  "note": "No measure averages M01 over month-ends (M04 is balance per active loan, a different metric). The layer returns the Q1 sum of the three month-ends (and the three monthly values), so the average is one hand division by 3 away, but the layer itself does not return it. Near miss."
+ },
+ {
+  "id": "Q226",
+  "question": "What were collections by fiscal week in fiscal 2026 period 2?",
+  "rule": "R7",
+  "compiles": true,
+  "query": {
+   "one_query_per_week": {
+    "measures": [
+     "loan_payments_posted.m27_collections"
+    ],
+    "timeDimensions": [
+     {
+      "dimension": "loan_payments_posted.paid_date",
+      "dateRange": [
+       "2025-11-30",
+       "2025-12-06"
+      ]
+     }
+    ]
+   },
+   "note": "same query repeated for the 4 weeks of FY2026 P2 (2025-11-30 to 2025-12-27)"
+  },
+  "alternatives": [
+   {
+    "query": {
+     "measures": [
+      "loan_payments_posted.m27_collections"
+     ],
+     "dimensions": [
+      "loan_payments_posted.fiscal_week"
+     ]
+    },
+    "result": "ERROR: 'fiscal_week' not found for path 'loan_payments_posted.fiscal_week'"
+   }
+  ],
+  "result_preview_or_error": {
+   "queries_run": 4,
+   "rows": [
+    {
+     "label": "FY2026 P2 W1 2025-11-30..2025-12-06",
+     "loan_payments_posted.m27_collections": "10727925.17863800000000000000"
+    },
+    {
+     "label": "FY2026 P2 W2 2025-12-07..2025-12-13",
+     "loan_payments_posted.m27_collections": "10335181.15675000000000000000"
+    },
+    {
+     "label": "FY2026 P2 W3 2025-12-14..2025-12-20",
+     "loan_payments_posted.m27_collections": "9769432.42003400000000000000"
+    },
+    {
+     "label": "FY2026 P2 W4 2025-12-21..2025-12-27",
+     "loan_payments_posted.m27_collections": "10408312.92609900000000000000"
+    }
+   ],
+   "sum_of_weeks": 41240851.68,
+   "check_fiscal_period_total": "41240851.68152100000000000000"
+  },
+  "note": "[date-range workaround, 4 queries] No fiscal_week member, but per-week dateRange queries run and reconcile with the layer's own FY2026 P2 total."
+ }
+]
