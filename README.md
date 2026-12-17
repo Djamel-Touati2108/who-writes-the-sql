@@ -37,6 +37,7 @@ Each experiment folder has its protocol, written before the run, and a results f
 | `literature/` | The related-work review (38 works) |
 | `REPRODUCE.md` | How to rebuild the databases and Cube servers, rescore the archived answers and rerun a session |
 | `VERSIONS.md`, `roles.sql` | Software versions and the base database roles |
+| `STATUS.md` | The running status log kept during the study: what was done, how it was checked, where the files are |
 
 Start with `world2/exam/EXAM_REPORT.md` for the exam, then `experiments/exp1c-base/RESULTS.md` for the core comparison.
 
